@@ -3,6 +3,7 @@ package net.minestom.server.entity;
 import net.kyori.adventure.text.Component;
 import net.minestom.server.color.DyeColor;
 import net.minestom.server.coordinate.Point;
+import net.minestom.server.coordinate.Quaternion;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.metadata.animal.ArmadilloMeta;
 import net.minestom.server.entity.metadata.animal.ChickenSoundVariant;
@@ -203,7 +204,7 @@ public final class Metadata {
         return VECTOR3.entry(value);
     }
 
-    public static Entry<float[]> Quaternion(float[] value) {
+    public static Entry<Quaternion> Quaternion(Quaternion value) {
         return QUATERNION.entry(value);
     }
 
@@ -269,7 +270,7 @@ public final class Metadata {
     private static final Type<CopperGolemMeta.State> COPPER_GOLEM_STATE = type(CopperGolemMeta.State.NETWORK_TYPE, CopperGolemMeta.State.IDLE);
     private static final Type<CopperGolemMeta.WeatherState> WEATHER_STATE = type(CopperGolemMeta.WeatherState.NETWORK_TYPE, CopperGolemMeta.WeatherState.UNAFFECTED);
     private static final Type<Point> VECTOR3 = type(NetworkBuffer.VECTOR3, Vec.ZERO);
-    private static final Type<float[]> QUATERNION = type(NetworkBuffer.QUATERNION, new float[]{0, 0, 0, 0});
+    private static final Type<Quaternion> QUATERNION = type(NetworkBuffer.QUATERNION, Quaternion.IDENTITY);
     private static final Type<ResolvableProfile> RESOLVABLE_PROFILE = type(ResolvableProfile.NETWORK_TYPE, ResolvableProfile.EMPTY);
     private static final Type<MainHand> MAIN_HAND = type(MainHand.NETWORK_TYPE, MainHand.RIGHT);
     private static final Type<DyeColor> DYE_COLOR = type(DyeColor.NETWORK_TYPE, DyeColor.WHITE);
