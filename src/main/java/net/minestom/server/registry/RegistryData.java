@@ -41,10 +41,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -174,30 +176,31 @@ public final class RegistryData {
             namespaces.put(value.key(), value);
         }
         // Load tags if they exist
-        Map<TagKey<T>, RegistryTagImpl.Backed<T>> tags = loadTags(key);
+        Map<TagKey<T>, RegistryTag<T>> tags = loadTags(key);
         return new StaticRegistry<>(key, namespaces, ids, tags);
     }
 
     @ApiStatus.Internal
-    static <T> @Unmodifiable Map<TagKey<T>, RegistryTagImpl.Backed<T>> loadTags(Key registryKey) {
+    static <T> @Unmodifiable Map<TagKey<T>, RegistryTag<T>> loadTags(Key registryKey) {
         final var tagJson = RegistryData.load(String.format("tags/%s.json", registryKey.value()), false);
-        final HashMap<TagKey<T>, RegistryTagImpl.Backed<T>> tags = new HashMap<>(tagJson.size());
+        final HashMap<TagKey<T>, RegistryTag<T>> tags = new HashMap<>(tagJson.size());
         for (String tagName : tagJson.asMap().keySet()) {
-            final TagKeyImpl<T> tagKey = new TagKeyImpl<>(Key.key(tagName));
-            final RegistryTagImpl.Backed<T> tagValue = tags.computeIfAbsent(tagKey, RegistryTagImpl.Backed::new);
-            getTagValues(tagValue, tagJson, tagName);
+            final Set<RegistryKey<T>> members = new HashSet<>();
+            getTagValues(members, tagJson, tagName);
+            final TagKey<T> tagKey = TagKey.of(Key.key(tagName));
+            tags.put(tagKey, new RegistryTagImpl<>(tagKey, members));
         }
         return Map.copyOf(tags);
     }
 
-    private static <T> void getTagValues(RegistryTagImpl.Backed<T> tag, Properties main, String value) {
+    private static <T> void getTagValues(Set<RegistryKey<T>> members, Properties main, String value) {
         Properties section = main.section(value);
         final List<String> tagValues = section.getList("values");
         tagValues.forEach(tagString -> {
             if (tagString.startsWith("#")) {
-                getTagValues(tag, main, tagString.substring(1));
+                getTagValues(members, main, tagString.substring(1));
             } else {
-                tag.add(RegistryKey.of(tagString));
+                members.add(RegistryKey.of(tagString));
             }
         });
     }

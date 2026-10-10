@@ -1,14 +1,14 @@
 package net.minestom.server.entity.metadata.cube;
 
 import net.minestom.server.item.Material;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.HolderSet;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
 
 record SulfurCubeArchetypeImpl(
-        RegistryTag<Material> items,
+        HolderSet<Material> items,
         List<AttributeEntry> attributeModifiers,
         boolean buoyant,
         @Nullable Explosion explosion,

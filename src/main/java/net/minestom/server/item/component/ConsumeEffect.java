@@ -6,8 +6,8 @@ import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.potion.CustomPotionEffect;
 import net.minestom.server.potion.PotionEffect;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.utils.validate.Check;
 
@@ -41,12 +41,12 @@ public sealed interface ConsumeEffect {
         }
     }
 
-    record RemoveEffects(RegistryTag<PotionEffect> effects) implements ConsumeEffect {
+    record RemoveEffects(HolderSet<PotionEffect> effects) implements ConsumeEffect {
         public static final NetworkBuffer.Type<RemoveEffects> NETWORK_TYPE = NetworkBufferTemplate.template(
-                RegistryTag.networkType(Registries::potionEffect), RemoveEffects::effects,
+                HolderSet.networkType(Registries::potionEffect), RemoveEffects::effects,
                 RemoveEffects::new);
         public static final StructCodec<RemoveEffects> CODEC = StructCodec.struct(
-                "effects", RegistryTag.codec(Registries::potionEffect), RemoveEffects::effects,
+                "effects", HolderSet.codec(Registries::potionEffect), RemoveEffects::effects,
                 RemoveEffects::new);
     }
 

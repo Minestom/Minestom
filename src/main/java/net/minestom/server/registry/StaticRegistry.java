@@ -26,13 +26,13 @@ final class StaticRegistry<T extends StaticProtocolObject<T>> implements Registr
     private final Map<T, RegistryKey<T>> valueToKey;
     private final List<T> idToValue;
 
-    private final Map<TagKey<T>, RegistryTagImpl.Backed<T>> tags;
+    private final Map<TagKey<T>, RegistryTag<T>> tags;
 
     StaticRegistry(
             Key key,
             Map<Key, T> namespaces,
             ObjectArray<T> ids,
-            Map<TagKey<T>, RegistryTagImpl.Backed<T>> tags
+            Map<TagKey<T>, RegistryTag<T>> tags
     ) {
         this.key = key;
         this.keyToValue = Map.copyOf(namespaces);
@@ -110,7 +110,7 @@ final class StaticRegistry<T extends StaticProtocolObject<T>> implements Registr
 
     @Override
     public RegistryTag<T> getOrCreateTag(TagKey<T> key) {
-        return this.tags.computeIfAbsent(key, RegistryTagImpl.Backed::new);
+        return this.tags.computeIfAbsent(key, tag -> new RegistryTagImpl<>(tag, Set.of()));
     }
 
     @Override
@@ -126,13 +126,11 @@ final class StaticRegistry<T extends StaticProtocolObject<T>> implements Registr
     @Override
     public TagsPacket.Registry tagRegistry() {
         final List<TagsPacket.Tag> tagList = new ArrayList<>(tags.size());
-        for (final RegistryTagImpl.Backed<T> tag : tags.values()) {
+        for (RegistryTag<T> tag : tags.values()) {
             final int[] entries = new int[tag.size()];
             int i = 0;
-            for (var staticEntry : tag) {
-                entries[i++] = staticEntry instanceof StaticProtocolObject<T> po
-                        ? po.id() : getId(staticEntry);
-            }
+            for (RegistryKey<T> member : tag)
+                entries[i++] = getId(member);
             tagList.add(new TagsPacket.Tag(tag.key().key().asString(), entries));
         }
         return new TagsPacket.Registry(key().asString(), tagList);

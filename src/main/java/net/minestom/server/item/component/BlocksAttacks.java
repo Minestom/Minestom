@@ -5,8 +5,8 @@ import net.minestom.server.codec.StructCodec;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,7 +17,7 @@ public record BlocksAttacks(
         float disableCooldownScale,
         List<DamageReduction> damageReductions,
         ItemDamageFunction itemDamage,
-        @Nullable RegistryTag<DamageType> bypassedBy,
+        @Nullable HolderSet<DamageType> bypassedBy,
         @Nullable SoundEvent blockSound,
         @Nullable SoundEvent disableSound
 ) {
@@ -26,7 +26,7 @@ public record BlocksAttacks(
             NetworkBuffer.FLOAT, BlocksAttacks::disableCooldownScale,
             DamageReduction.NETWORK_TYPE.list(Short.MAX_VALUE), BlocksAttacks::damageReductions,
             ItemDamageFunction.NETWORK_TYPE, BlocksAttacks::itemDamage,
-            RegistryTag.networkType(Registries::damageType).optional(), BlocksAttacks::bypassedBy,
+            HolderSet.networkType(Registries::damageType).optional(), BlocksAttacks::bypassedBy,
             SoundEvent.NETWORK_TYPE.optional(), BlocksAttacks::blockSound,
             SoundEvent.NETWORK_TYPE.optional(), BlocksAttacks::disableSound,
             BlocksAttacks::new);
@@ -35,7 +35,7 @@ public record BlocksAttacks(
             "disable_cooldown_scale", Codec.FLOAT.optional(1f), BlocksAttacks::disableCooldownScale,
             "damage_reductions", DamageReduction.CODEC.list().optional(List.of(DamageReduction.DEFAULT)), BlocksAttacks::damageReductions,
             "item_damage", ItemDamageFunction.CODEC.optional(ItemDamageFunction.DEFAULT), BlocksAttacks::itemDamage,
-            "bypassed_by", RegistryTag.codec(Registries::damageType).optional(), BlocksAttacks::bypassedBy,
+            "bypassed_by", HolderSet.codec(Registries::damageType).optional(), BlocksAttacks::bypassedBy,
             "block_sound", SoundEvent.CODEC.optional(), BlocksAttacks::blockSound,
             "disabled_sound", SoundEvent.CODEC.optional(), BlocksAttacks::disableSound,
             BlocksAttacks::new);
@@ -61,20 +61,20 @@ public record BlocksAttacks(
 
     public record DamageReduction(
             float horizontalBlockingAngle,
-            @Nullable RegistryTag<DamageType> type,
+            @Nullable HolderSet<DamageType> type,
             float base, float factor
     ) {
         public static final DamageReduction DEFAULT = new DamageReduction(90.0f, null, 0.0f, 1.0f);
 
         public static final NetworkBuffer.Type<DamageReduction> NETWORK_TYPE = NetworkBufferTemplate.template(
                 NetworkBuffer.FLOAT, DamageReduction::horizontalBlockingAngle,
-                RegistryTag.networkType(Registries::damageType).optional(), DamageReduction::type,
+                HolderSet.networkType(Registries::damageType).optional(), DamageReduction::type,
                 NetworkBuffer.FLOAT, DamageReduction::base,
                 NetworkBuffer.FLOAT, DamageReduction::factor,
                 DamageReduction::new);
         public static final Codec<DamageReduction> CODEC = StructCodec.struct(
                 "horizontal_blocking_angle", Codec.FLOAT.optional(90f), DamageReduction::horizontalBlockingAngle,
-                "type", RegistryTag.codec(Registries::damageType).optional(), DamageReduction::type,
+                "type", HolderSet.codec(Registries::damageType).optional(), DamageReduction::type,
                 "base", Codec.FLOAT, DamageReduction::base,
                 "factor", Codec.FLOAT, DamageReduction::factor,
                 DamageReduction::new);

@@ -1,23 +1,27 @@
 package net.minestom.server.registry;
 
+import net.kyori.adventure.key.InvalidKeyException;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.Result;
 import net.minestom.server.codec.Transcoder;
-import net.minestom.server.registry.RegistryTagImpl.Backed;
-import net.minestom.server.registry.RegistryTagImpl.Direct;
-import net.minestom.server.registry.RegistryTagImpl.Empty;
 import net.minestom.server.utils.Either;
 import org.intellij.lang.annotations.Subst;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 final class RegistryCodecs {
+
+    private static Result<Key> decodeKey(String value) {
+        try {
+            return new Result.Ok<>(Key.key(value));
+        } catch (InvalidKeyException exception) {
+            return new Result.Error<>(exception.getMessage());
+        }
+    }
 
     record RegistryKeyImpl<T>(Registries.Selector<T> selector) implements Codec<RegistryKey<T>> {
         RegistryKeyImpl {
@@ -84,8 +88,8 @@ final class RegistryCodecs {
         }
     }
 
-    record TagKeyImpl<T>(Registries.Selector<T> selector) implements Codec<TagKey<T>> {
-        TagKeyImpl {
+    record TagKeyCodec<T>(Registries.Selector<T> selector) implements Codec<TagKey<T>> {
+        TagKeyCodec {
             Objects.requireNonNull(selector, "selector");
         }
 
@@ -94,141 +98,116 @@ final class RegistryCodecs {
             if (!(coder instanceof RegistryTranscoder<D> context))
                 return new Result.Error<>("Missing registries in transcoder");
             final var registry = selector.select(context.registries());
-            final var result = coder.getString(value);
-            if (!(result instanceof Result.Ok(@Subst("a")String reference)))
-                return result.cast();
-            final TagKey<T> tagKey = new net.minestom.server.registry.TagKeyImpl<>(Key.key(reference));
+            final Result<Key> keyResult = Codec.KEY.decode(coder, value);
+            if (!(keyResult instanceof Result.Ok(Key parsedKey))) return keyResult.cast();
+            final TagKey<T> tagKey = TagKey.of(parsedKey);
             if (registry.getTag(tagKey) == null)
-                return new Result.Error<>("Unknown tag " + reference + " for registry " + registry.key());
+                return new Result.Error<>("Unknown tag " + parsedKey.asString() + " for registry " + registry.key());
             return new Result.Ok<>(tagKey);
         }
 
         @Override
         public <D> Result<D> encode(Transcoder<D> coder, @Nullable TagKey<T> value) {
             if (value == null) return new Result.Error<>("null");
-            if (!(coder instanceof RegistryTranscoder<D>))
+            if (!(coder instanceof RegistryTranscoder<D> context))
                 return new Result.Error<>("Missing registries in transcoder");
+            final var registry = selector.select(context.registries());
+            if (registry.getTag(value) == null)
+                return new Result.Error<>("Unknown tag " + value.key() + " for registry " + registry.key());
             return new Result.Ok<>(coder.createString(value.key().asString()));
         }
     }
 
-    record RegistryTagImpl<T>(Registries.Selector<T> selector) implements Codec<RegistryTag<T>> {
-        // Per vanilla, this codec supports registryless context, in which case it can only decode direct tags.
-        RegistryTagImpl {
+    record HolderSetCodec<T>(Registries.Selector<T> selector,
+                             @Nullable Codec<T> directCodec) implements Codec<HolderSet<T>> {
+        HolderSetCodec {
             Objects.requireNonNull(selector, "selector");
         }
 
         @Override
-        public <D> Result<RegistryTag<T>> decode(Transcoder<D> coder, D value) {
-            final var context = coder instanceof RegistryTranscoder<D> transcoder ? transcoder : null;
-            final var registry = context != null ? selector.select(context.registries()) : null;
-            final Result<String> tagKeyResult = coder.getString(value);
-            if (tagKeyResult instanceof Result.Ok(String tagKeyStr)) {
-                if (registry != null && tagKeyStr.startsWith("#")) {
-                    final var tagKey = TagKey.<T>ofHash(tagKeyStr);
-                    final var tag = registry.getTag(tagKey);
-                    return tag != null ? new Result.Ok<>(tag)
-                            : new Result.Error<>("Unknown tag " + tagKey + " for registry " + registry.key());
-                }
-                return new Result.Ok<>(RegistryTag.direct(RegistryKey.of(tagKeyStr)));
-            }
-            final Result<List<D>> entriesResult = coder.getList(value);
-            if (entriesResult instanceof Result.Ok(List<D> entries)) {
-                final Set<RegistryKey<T>> keys = new HashSet<>(entries.size());
-                for (D entry : entries) {
-                    final Result<String> keyResult = coder.getString(entry);
-                    if (!(keyResult instanceof Result.Ok(@Subst("a")String key)))
-                        return keyResult.mapError(e -> "Invalid tag entry: " + e).cast();
-                    final RegistryKey<T> registryKey = registry != null ? registry.getKey(Key.key(key)) : RegistryKey.of(key);
-                    if (registryKey == null)
-                        return new Result.Error<>("Unknown key " + key + " for registry " + registry.key());
-                    keys.add(registryKey);
-                }
-                return new Result.Ok<>(RegistryTag.direct(keys));
-            }
-
-            return new Result.Error<>("Invalid tag value: " + value);
-        }
-
-        @Override
-        public <D> Result<D> encode(Transcoder<D> coder, @Nullable RegistryTag<T> value) {
-            if (value == null) return new Result.Error<>("null");
-            return switch (value) {
-                case Backed<T> backed ->
-                        new Result.Ok<>(coder.createString(backed.key().hashedKey()));
-                case Empty() -> new Result.Ok<>(coder.emptyList());
-                case Direct(var entries) -> {
-                    if (entries.isEmpty()) yield new Result.Ok<>(coder.emptyList());
-                    if (entries.size() == 1)
-                        yield new Result.Ok<>(coder.createString(entries.getFirst().key().asString()));
-                    final Transcoder.ListBuilder<D> result = coder.createList(entries.size());
-                    for (final RegistryKey<T> key : entries)
-                        result.add(coder.createString(key.key().asString()));
-                    yield new Result.Ok<>(result.build());
-                }
-            };
-        }
-    }
-
-    record HolderSetImpl<T extends Holder<T>>(
-            Codec<RegistryTag<T>> tagCodec,
-            Codec<T> directCodec
-    ) implements Codec<HolderSet<T>> {
-        HolderSetImpl {
-            Objects.requireNonNull(tagCodec, "tagCodec");
-            Objects.requireNonNull(directCodec, "directCodec");
-        }
-        @Override
-        @SuppressWarnings({"unchecked", "rawtypes"}) // heterogeneous holder entries by design
         public <D> Result<HolderSet<T>> decode(Transcoder<D> coder, D value) {
-            // First try to decode as a tag
-            final Result<RegistryTag<T>> tagResult = tagCodec.decode(coder, value);
-            if (tagResult instanceof Result.Ok(RegistryTag<T> tag))
-                return new Result.Ok<>(tag);
-
-            // Otherwise try to decode as a direct holder set
-            final Result<List<D>> entriesResult = coder.getList(value);
-            if (!(entriesResult instanceof Result.Ok(List<D> entries)))
-                return entriesResult.mapError(e -> "Invalid holder set value: " + e).cast();
-
-            final List<T> directEntries = new ArrayList<>(entries.size());
-            for (D entry : entries) {
-                final Result<T> directResult = directCodec.decode(coder, entry);
-                if (directResult instanceof Result.Ok(T direct)) {
-                    directEntries.add(direct);
-                } else {
-                    return directResult.mapError(e -> "Invalid holder set entry: " + e).cast();
-                }
+            final Registry<T> registry = registry(coder);
+            if (coder.getString(value) instanceof Result.Ok(String string) && string.startsWith("#")) {
+                final Result<Key> keyResult = decodeKey(string.substring(1));
+                if (!(keyResult instanceof Result.Ok(Key parsedKey))) return keyResult.cast();
+                final TagKey<T> tagKey = TagKey.of(parsedKey);
+                if (registry != null && registry.getTag(tagKey) == null)
+                    return new Result.Error<>("Unknown tag " + tagKey + " for registry " + registry.key());
+                return new Result.Ok<>(tagKey);
             }
-            // This raw type is kinda gross. Its safe because direct is checked only
-            // to be instantiated with Holder.Direct types, but HolderSet itself supports non-direct types.
-            //noinspection rawtypes,unchecked
-            return new Result.Ok<>((HolderSet<T>) new HolderSet.Direct(directEntries));
+            if (coder.getList(value) instanceof Result.Ok(List<D> entries)) {
+                final List<Holder<T>> holders = new ArrayList<>(entries.size());
+                for (D entry : entries) {
+                    final Result<Holder<T>> holderResult = decodeElement(coder, registry, entry);
+                    if (!(holderResult instanceof Result.Ok(Holder<T> holder)))
+                        return holderResult.mapError(e -> "Invalid holder set entry: " + e).cast();
+                    holders.add(holder);
+                }
+                return new Result.Ok<>(HolderSet.direct(holders));
+            }
+            // A single entry uses the compact form, without a list
+            return decodeElement(coder, registry, value).mapResult(holder -> HolderSet.direct(List.of(holder)));
+        }
+
+        @SuppressWarnings("unchecked")
+        private <D> Result<Holder<T>> decodeElement(Transcoder<D> coder, @Nullable Registry<T> registry, D value) {
+            final Result<String> stringResult = coder.getString(value);
+            if (stringResult instanceof Result.Ok(String reference)) {
+                final Result<Key> keyResult = decodeKey(reference);
+                if (!(keyResult instanceof Result.Ok(Key parsedKey))) return keyResult.cast();
+                if (registry == null) return new Result.Ok<>(RegistryKey.of(parsedKey));
+                final RegistryKey<T> key = registry.getKey(parsedKey);
+                if (key == null)
+                    return new Result.Error<>("Unknown key " + parsedKey.asString() + " for registry " + registry.key());
+                return new Result.Ok<>(key);
+            }
+            if (directCodec == null) return stringResult.cast();
+            final Result<T> directResult = directCodec.decode(coder, value);
+            if (!(directResult instanceof Result.Ok(T direct))) return directResult.cast();
+            return new Result.Ok<>((Holder<T>) direct);
         }
 
         @Override
-        @SuppressWarnings({"unchecked", "rawtypes"}) // heterogeneous holder entries by design
         public <D> Result<D> encode(Transcoder<D> coder, @Nullable HolderSet<T> value) {
             if (value == null) return new Result.Error<>("null");
-            return switch (value) {
-                case RegistryTag<T> tag -> tagCodec.encode(coder, tag);
-                // This raw type is kinda gross. Its safe because direct is checked only
-                // to be instantiated with Holder.Direct types, but HolderSet itself supports non-direct types.
-                //noinspection rawtypes
-                case HolderSet.Direct d -> {
-                    final Transcoder.ListBuilder<D> result = coder.createList(d.values().size());
-                    for (final Object rawValue : d.values()) {
-                        @SuppressWarnings("unchecked")
-                        final var directResult = directCodec.encode(coder, (T) rawValue);
-                        if (directResult instanceof Result.Ok(D direct)) {
-                            result.add(direct);
-                        } else {
-                            yield directResult.mapError(e -> "Invalid holder set entry: " + e).cast();
-                        }
+            final Registry<T> registry = registry(coder);
+            return switch (value.unwrap()) {
+                case Either.Left(TagKey<T> tagKey) -> {
+                    if (registry != null && registry.getTag(tagKey) == null)
+                        yield new Result.Error<>("Unknown tag " + tagKey + " for registry " + registry.key());
+                    yield new Result.Ok<>(coder.createString(tagKey.hashedKey()));
+                }
+                case Either.Right(List<Holder<T>> holders) when holders.isEmpty() -> new Result.Ok<>(coder.emptyList());
+                case Either.Right(List<Holder<T>> holders) -> {
+                    if (holders.size() == 1) yield encodeElement(coder, registry, holders.getFirst());
+                    final Transcoder.ListBuilder<D> result = coder.createList(holders.size());
+                    for (Holder<T> holder : holders) {
+                        final Result<D> encoded = encodeElement(coder, registry, holder);
+                        if (!(encoded instanceof Result.Ok(D element)))
+                            yield encoded.mapError(e -> "Invalid holder set entry: " + e).cast();
+                        result.add(element);
                     }
                     yield new Result.Ok<>(result.build());
                 }
             };
+        }
+
+        private <D> Result<D> encodeElement(Transcoder<D> coder, @Nullable Registry<T> registry, Holder<T> holder) {
+            return switch (holder.unwrap()) {
+                case Either.Left(RegistryKey<T> key) -> {
+                    if (registry != null && registry.getId(key) == -1)
+                        yield new Result.Error<>("Unknown key " + key.key() + " for registry " + registry.key());
+                    yield new Result.Ok<>(coder.createString(key.key().asString()));
+                }
+                case Either.Right(T direct) -> directCodec != null
+                        ? directCodec.encode(coder, direct)
+                        : new Result.Error<>("Direct values are not supported in this holder set");
+            };
+        }
+
+        // Without a registry context, keys and tags pass through unchecked
+        private <D> @Nullable Registry<T> registry(Transcoder<D> coder) {
+            return coder instanceof RegistryTranscoder<D> context ? selector.select(context.registries()) : null;
         }
     }
 }
