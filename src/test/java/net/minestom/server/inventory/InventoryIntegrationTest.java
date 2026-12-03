@@ -8,6 +8,7 @@ import net.minestom.server.event.inventory.InventoryOpenEvent;
 import net.minestom.server.event.item.ItemDropEvent;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.minestom.server.network.packet.client.play.ClientCloseWindowPacket;
 import net.minestom.server.network.packet.client.play.ClientSelectBundleItemPacket;
 import net.minestom.server.network.packet.server.play.EntityEquipmentPacket;
 import net.minestom.server.network.packet.server.play.SetCursorItemPacket;
@@ -312,14 +313,11 @@ public class InventoryIntegrationTest {
         var player = connection.connect(instance, new Pos(0, 42, 0));
 
         var listener = env.trackEvent(InventoryBundleItemSelectEvent.class, EventFilter.PLAYER, player);
-        // Window slot 46 corresponds to player inventory size slot (which is 46)
+        // Window 0 has 46 slots, so slot 46 is out of bounds
         player.addPacketToQueue(new ClientSelectBundleItemPacket(46, 42));
         player.interpretPacketQueue();
 
-        listener.assertSingle(event -> {
-            assertEquals(player.getInventory().getSize(), event.getSlot());
-            assertEquals(player.getInventory(), event.getInventory());
-        });
+        listener.assertEmpty();
     }
 
     @Test
@@ -331,13 +329,28 @@ public class InventoryIntegrationTest {
         player.openInventory(inventory);
 
         var listener = env.trackEvent(InventoryBundleItemSelectEvent.class, EventFilter.PLAYER, player);
-        // Window slot 64 translates to player inventory size slot (which is 46)
-        player.addPacketToQueue(new ClientSelectBundleItemPacket(64, 42));
+        // The window has 27 container slots followed by 36 player slots, so slot 63 is out of bounds
+        player.addPacketToQueue(new ClientSelectBundleItemPacket(63, 42));
         player.interpretPacketQueue();
 
-        listener.assertSingle(event -> {
-            assertEquals(player.getInventory().getSize(), event.getSlot());
-            assertEquals(player.getInventory(), event.getInventory());
-        });
+        listener.assertEmpty();
+    }
+
+    @Test
+    public void bundleDeselectAfterClosingContainer(Env env) {
+        var instance = env.createFlatInstance();
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 42, 0));
+        final var inventory = new Inventory(InventoryType.CHEST_6_ROW, "title");
+        player.openInventory(inventory);
+
+        var listener = env.trackEvent(InventoryBundleItemSelectEvent.class, EventFilter.PLAYER, player);
+        // The client closes the window before deselecting the bundle it was hovering in container slot 47
+        player.addPacketToQueue(new ClientCloseWindowPacket(inventory.getWindowId()));
+        player.addPacketToQueue(new ClientSelectBundleItemPacket(47, -1));
+        player.interpretPacketQueue();
+
+        assertNull(player.getOpenInventory());
+        listener.assertEmpty();
     }
 }
