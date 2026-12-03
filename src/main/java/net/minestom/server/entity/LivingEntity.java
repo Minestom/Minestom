@@ -575,7 +575,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
      * item held in that hand.
      */
     public void swingMainHand() {
-        swingMainHand(false);
+        swingHand(PlayerHand.MAIN, attackAnimation(PlayerHand.MAIN));
     }
 
     /**
@@ -583,7 +583,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
      * item held in that hand.
      */
     public void swingOffHand() {
-        swingOffHand(false);
+        swingHand(PlayerHand.OFF, attackAnimation(PlayerHand.OFF));
     }
 
     /**
@@ -593,38 +593,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
      * @param animation the animation to play, {@link SwingAnimation#DEFAULT} for the bare hand swing
      */
     public void swingHand(PlayerHand hand, SwingAnimation animation) {
-        swingHand(false, hand, animation);
-    }
-
-    /**
-     * Sends a {@link SwingAnimationPacket} to swing the main hand, using the attack animation of the
-     * item held in that hand.
-     *
-     * @param fromClient if true, broadcast only to viewers
-     */
-    @ApiStatus.Internal
-    public void swingMainHand(boolean fromClient) {
-        swingHand(fromClient, PlayerHand.MAIN, attackAnimation(PlayerHand.MAIN));
-    }
-
-    /**
-     * Sends a {@link SwingAnimationPacket} to swing the off hand, using the attack animation of the
-     * item held in that hand.
-     *
-     * @param fromClient if true, broadcast only to viewers
-     */
-    @ApiStatus.Internal
-    public void swingOffHand(boolean fromClient) {
-        swingHand(fromClient, PlayerHand.OFF, attackAnimation(PlayerHand.OFF));
-    }
-
-    private void swingHand(boolean fromClient, PlayerHand hand, SwingAnimation animation) {
-        SwingAnimationPacket packet = new SwingAnimationPacket(getEntityId(), hand, animation);
-        if (fromClient) {
-            sendPacketToViewers(packet);
-        } else {
-            sendPacketToViewersAndSelf(packet);
-        }
+        sendPacketToViewersAndSelf(new SwingAnimationPacket(getEntityId(), hand, animation));
     }
 
     private SwingAnimation attackAnimation(PlayerHand hand) {
