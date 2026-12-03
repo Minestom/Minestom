@@ -8,6 +8,7 @@ import net.minestom.server.event.inventory.InventoryBundleItemSelectEvent;
 import net.minestom.server.event.inventory.InventoryButtonClickEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.AbstractInventory;
+import net.minestom.server.inventory.PlayerInventory;
 import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.network.packet.client.common.ClientPongPacket;
@@ -107,30 +108,22 @@ public class WindowListener {
         }
 
         final int rawSlot = packet.slot();
-        if (rawSlot < 0) {
-            throw new IllegalArgumentException("Slot index cannot be negative: " + rawSlot);
-        }
-
         final AbstractInventory openInventory = player.getOpenInventory();
         final AbstractInventory targetInventory;
         final int translatedSlot;
 
         if (openInventory == null) {
+            if (rawSlot < 0 || rawSlot >= PlayerInventory.INVENTORY_SIZE) return;
             translatedSlot = PlayerInventoryUtils.convertWindow0SlotToMinestomSlot(rawSlot);
-            if (translatedSlot > player.getInventory().getSize() || translatedSlot < 0) {
-                throw new IllegalArgumentException("Slot index " + rawSlot + " is out of bounds for player inventory");
-            }
             targetInventory = player.getInventory();
         } else {
             final int containerSize = openInventory.getSize();
+            if (rawSlot < 0 || rawSlot >= containerSize + PlayerInventory.INNER_INVENTORY_SIZE) return;
             if (rawSlot < containerSize) {
                 targetInventory = openInventory;
                 translatedSlot = rawSlot;
             } else {
                 translatedSlot = PlayerInventoryUtils.convertWindowSlotToMinestomSlot(rawSlot, containerSize);
-                if (translatedSlot > player.getInventory().getSize() || translatedSlot < 0) {
-                    throw new IllegalArgumentException("Slot index " + rawSlot + " is out of bounds for player inventory");
-                }
                 targetInventory = player.getInventory();
             }
         }
