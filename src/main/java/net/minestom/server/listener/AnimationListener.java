@@ -17,6 +17,10 @@ public class AnimationListener {
         swingForViewers(player, PlayerHand.MAIN, heldItem.get(DataComponents.ATTACK_ANIMATION, SwingAnimation.DEFAULT));
     }
 
+    static void interactionSwing(Player player, PlayerHand hand, ItemStack usedItem) {
+        swingForViewers(player, hand, usedItem.get(DataComponents.INTERACT_ANIMATION, SwingAnimation.DEFAULT));
+    }
+
     private static void swingForViewers(Player player, PlayerHand hand, SwingAnimation animation) {
         PlayerHandAnimationEvent handAnimationEvent = new PlayerHandAnimationEvent(player, hand);
         EventDispatcher.callCancellable(handAnimationEvent, () ->

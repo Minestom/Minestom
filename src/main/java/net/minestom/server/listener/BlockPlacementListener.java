@@ -87,6 +87,7 @@ public class BlockPlacementListener {
             // So ack the change with the current world state.
             refreshUsedHandSlot(player, hand);
             player.sendPacket(new AcknowledgeBlockChangePacket(packet.sequence()));
+            if (!playerBlockInteractEvent.isCancelled()) AnimationListener.interactionSwing(player, hand, usedItem);
             return;
         }
 
@@ -198,6 +199,7 @@ public class BlockPlacementListener {
             // Prevent invisible item on client: it predicted a decrement that didn't happen, so refresh just that slot.
             refreshUsedHandSlot(player, hand);
         }
+        AnimationListener.interactionSwing(player, hand, usedItem);
     }
 
     // Corrects a rejected placement with a targeted block change instead of resending the whole chunk, and refreshes
