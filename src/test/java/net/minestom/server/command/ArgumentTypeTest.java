@@ -406,6 +406,9 @@ public class ArgumentTypeTest {
         assertInvalidArg(arg, "^-3 14 ^+255");
         assertInvalidArg(arg, "1 2");
         assertInvalidArg(arg, "1 2 3 4");
+
+        assertArgInput(arg, "1 2 3", "1 2 3 4");
+        assertArgInput(arg, "1 2", "1 2");
     }
 
     @Test
