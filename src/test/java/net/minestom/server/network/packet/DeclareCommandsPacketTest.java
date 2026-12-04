@@ -14,13 +14,32 @@ public class DeclareCommandsPacketTest {
 
     @Test
     void testWriteGameProfileArg() {
-        var root = new DeclareCommandsPacket.Node();
-        root.flags = getFlag(DeclareCommandsPacket.NodeType.ARGUMENT, false, false, false);
-        root.parser = ArgumentParserType.GAME_PROFILE;
+        var root = new DeclareCommandsPacket.Node(getFlag(DeclareCommandsPacket.NodeType.ARGUMENT, false, false, false), new int[0], 0,
+                "", ArgumentParserType.GAME_PROFILE, null,
+                "");
         var packet = new DeclareCommandsPacket(List.of(root), 0);
 
+        assertEquals(packet, roundTrip(packet));
+    }
+
+    @Test
+    void testRoundTripEveryNodeKind() {
+        var root = new DeclareCommandsPacket.Node(getFlag(DeclareCommandsPacket.NodeType.ROOT, false, false, false), new int[]{1, 2}, 0,
+                "", null, null,
+                "");
+        var literal = new DeclareCommandsPacket.Node(getFlag(DeclareCommandsPacket.NodeType.LITERAL, true, true, false), new int[0], 0,
+                "alias", null, null,
+                "");
+        var argument = new DeclareCommandsPacket.Node(getFlag(DeclareCommandsPacket.NodeType.ARGUMENT, true, false, true), new int[0], 0,
+                "amount", ArgumentParserType.INTEGER, new byte[]{0x03, 0, 0, 0, 1, 0, 0, 0, 64},
+                "minecraft:ask_server");
+        var packet = new DeclareCommandsPacket(List.of(root, literal, argument), 0);
+
+        assertEquals(packet, roundTrip(packet));
+    }
+
+    private static DeclareCommandsPacket roundTrip(DeclareCommandsPacket packet) {
         var array = NetworkBuffer.makeArray(DeclareCommandsPacket.SERIALIZER, packet);
-        var readPacket = NetworkBuffer.wrap(array, 0, array.length).read(DeclareCommandsPacket.SERIALIZER);
-        assertEquals(ArgumentParserType.GAME_PROFILE, readPacket.nodes().getFirst().parser);
+        return NetworkBuffer.wrap(array, 0, array.length).read(DeclareCommandsPacket.SERIALIZER);
     }
 }
