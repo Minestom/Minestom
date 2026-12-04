@@ -164,31 +164,31 @@ public class ArgumentEntity extends Argument<EntityFinder> {
         final String structureData = structure.substring(1, structure.length() - 1);
         //System.out.println("structure data: " + structureData);
 
-        String currentArgument = "";
+        final StringBuilder currentArgument = new StringBuilder();
         boolean danglingComma = false;
         for (int i = 0; i < structureData.length(); i++) {
             final char c = structureData.charAt(i);
             if (c == '=') {
 
                 // Replace all unnecessary spaces
-                currentArgument = currentArgument.trim();
+                final String argumentName = currentArgument.toString().trim();
 
-                if (!VALID_ARGUMENTS.contains(currentArgument))
-                    throw new ArgumentSyntaxException("Argument name '" + currentArgument + "' does not exist", input, INVALID_ARGUMENT_NAME);
+                if (!VALID_ARGUMENTS.contains(argumentName))
+                    throw new ArgumentSyntaxException("Argument name '" + argumentName + "' does not exist", input, INVALID_ARGUMENT_NAME);
 
-                i = parseArgument(sender, entityFinder, currentArgument, input, structureData, i);
+                i = parseArgument(sender, entityFinder, argumentName, input, structureData, i);
                 danglingComma = i < structureData.length() && structureData.charAt(i) == ',';
-                currentArgument = ""; // Reset current argument
+                currentArgument.setLength(0); // Reset current argument
             } else {
-                currentArgument += c;
+                currentArgument.append(c);
             }
         }
 
-        currentArgument = currentArgument.trim();
+        final String trailingArgument = currentArgument.toString().trim();
 
         // Prevents @e[a=b,c]
-        if (!currentArgument.isEmpty()) {
-            throw new ArgumentSyntaxException("Argument name '" + currentArgument + "' does not have a value", input, INVALID_ARGUMENT_NAME);
+        if (!trailingArgument.isEmpty()) {
+            throw new ArgumentSyntaxException("Argument name '" + trailingArgument + "' does not have a value", input, INVALID_ARGUMENT_NAME);
         }
 
         // Prevents @e[a=b,]

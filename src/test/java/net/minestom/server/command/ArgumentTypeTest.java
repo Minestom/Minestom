@@ -39,6 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
 public class ArgumentTypeTest {
 
@@ -159,6 +160,15 @@ public class ArgumentTypeTest {
         assertInvalidArg(arg, "@e[type=pig,garbage]");
         assertInvalidArg(arg, "@e[type=pig,]");
         assertInvalidArg(arg, "@e[garbage]");
+    }
+
+    @Test
+    public void testArgumentEntityLongInvalidSelector() {
+        var graph = Graph.merge(Graph.builder(ArgumentType.Literal("kill"))
+                .append(ArgumentType.Entity("entity"))
+                .build());
+        final String input = "kill @e[a" + " ]".repeat(16_000);
+        assertTimeoutPreemptively(Duration.ofSeconds(5), () -> CommandParser.parser().parse(new ServerSender(), graph, input));
     }
 
     @Test
