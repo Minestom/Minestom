@@ -229,6 +229,27 @@ public class CommandSuggestionIntegrationTest {
     }
 
     @Test
+    public void suggestionAfterSpaceWithLiteralSibling(Env env) {
+        var instance = env.createFlatInstance();
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 42, 0));
+
+        var command = new Command("test");
+        command.setDefaultExecutor((_, _) -> {});
+        command.addSyntax((_, _) -> {}, Literal("reload"));
+        command.addSyntax((_, _) -> {}, Word("name").setSuggestionCallback(
+                (_, _, suggestion) -> suggestion.addEntry(new SuggestionEntry("value"))));
+        env.process().command().register(command);
+
+        var listener = connection.trackIncoming(TabCompletePacket.class);
+        player.addPacketToQueue(new ClientTabCompletePacket(1, "/test "));
+        player.interpretPacketQueue();
+
+        listener.assertSingle(tabCompletePacket ->
+                assertEquals(List.of(new TabCompletePacket.Match("value", null)), tabCompletePacket.matches()));
+    }
+
+    @Test
     public void suggestionNotLeakedFromUnrelatedSyntax(Env env) {
         var instance = env.createFlatInstance();
         var connection = env.createConnection();

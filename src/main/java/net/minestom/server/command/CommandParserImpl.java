@@ -214,13 +214,18 @@ final class CommandParserImpl implements CommandParser {
                     reader.cursor(start);
                     return nodeResult;
                 }
+                if (!argument.useRemaining() && reader.atTrailingSpace()) {
+                    // the input ends with a space, so suggest for the first child being typed that has suggestions
+                    chain.suggestionCallback = node.next().stream()
+                            .map(child -> child.argument().getSuggestionCallback())
+                            .filter(Objects::nonNull)
+                            .findFirst().orElse(null);
+                }
             }
         } else if (reader.atTrailingSpace()) {
-            // the input ends with a space, so this is the argument being typed
-            final SuggestionCallback suggestionCallback = argument.getSuggestionCallback();
-            chain.suggestionCallback = suggestionCallback;
+            // the input ends with a space, so this is the argument being typed and it has no value yet
             return new NodeResult(node, chain,
-                    new ArgumentResult.SyntaxError<>("Not enough arguments", "", -1), suggestionCallback);
+                    new ArgumentResult.SyntaxError<>("Not enough arguments", "", -1), argument.getSuggestionCallback());
         } else {
             // Nothing left, yet we're still being asked to parse? There must be defaults then
             Function<CommandSender, ?> defaultSupplier = node.argument().getDefaultValue();
@@ -283,12 +288,13 @@ final class CommandParserImpl implements CommandParser {
         // None were successful. Either incompatible types, or syntax error. It doesn't matter to us, though
         // Try to execute this node
         CommandExecutor executor = nullSafeGetter(node.execution(), Graph.Execution::executor);
-        // a trailing space means the next argument is the one being typed, so keep its suggestion chain
-        if (error != null && (executor == null || reader.atTrailingSpace())) {
-            return error;
-        }
         if (executor == null) {
-            return chain.nodeResults.peekLast();
+            // Stuck here with no executor
+            if (error != null) {
+                return error;
+            } else {
+                return chain.nodeResults.peekLast();
+            }
         }
 
         if (reader.hasRemaining()) {
