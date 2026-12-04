@@ -269,6 +269,6 @@ public class CommandParseTest {
     }
 
     private static Graph.Execution createExecutor(AtomicBoolean atomicBoolean) {
-        return new GraphImpl.ExecutionImpl(null, null, null, (_, _) -> atomicBoolean.set(true), null);
+        return new GraphImpl.ExecutionImpl(_ -> true, null, null, (_, _) -> atomicBoolean.set(true), null);
     }
 }
