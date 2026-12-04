@@ -70,7 +70,7 @@ final class GraphConverter {
 
         if (argument instanceof ArgumentLiteral literal) {
             if (literal.getId().isEmpty()) {
-                node.flags = 0; //root
+                node.flags = DeclareCommandsPacket.TYPE_ROOT;
             } else {
                 node.flags = literal(isExecutable, false);
                 node.name = argument.getId();
@@ -192,11 +192,17 @@ final class GraphConverter {
     }
 
     private static byte literal(boolean executable, boolean hasRedirect) {
-        return DeclareCommandsPacket.getFlag(DeclareCommandsPacket.NodeType.LITERAL, executable, hasRedirect, false);
+        byte flags = DeclareCommandsPacket.TYPE_LITERAL;
+        if (executable) flags |= DeclareCommandsPacket.IS_EXECUTABLE;
+        if (hasRedirect) flags |= DeclareCommandsPacket.HAS_REDIRECT;
+        return flags;
     }
 
     private static byte arg(boolean executable, boolean hasSuggestion) {
-        return DeclareCommandsPacket.getFlag(DeclareCommandsPacket.NodeType.ARGUMENT, executable, false, hasSuggestion);
+        byte flags = DeclareCommandsPacket.TYPE_ARGUMENT;
+        if (executable) flags |= DeclareCommandsPacket.IS_EXECUTABLE;
+        if (hasSuggestion) flags |= DeclareCommandsPacket.HAS_SUGGESTION_TYPE;
+        return flags;
     }
 
     private static final class NodeBuilder {

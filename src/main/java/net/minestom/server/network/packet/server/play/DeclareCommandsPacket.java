@@ -5,6 +5,7 @@ import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.network.packet.server.ServerPacket;
 import net.minestom.server.utils.validate.Check;
+import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -37,7 +38,10 @@ public record DeclareCommandsPacket(List<Node> nodes,
             DeclareCommandsPacket::new
     );
 
-    public static final int NODE_TYPE = 0x03;
+    public static final int TYPE_ROOT = 0x00;
+    public static final int TYPE_LITERAL = 0x01;
+    public static final int TYPE_ARGUMENT = 0x02;
+    public static final int NODE_TYPE = TYPE_ROOT | TYPE_LITERAL | TYPE_ARGUMENT;
     public static final int IS_EXECUTABLE = 0x04;
     public static final int HAS_REDIRECT = 0x08;
     public static final int HAS_SUGGESTION_TYPE = 0x10;
@@ -45,7 +49,7 @@ public record DeclareCommandsPacket(List<Node> nodes,
     /**
      * A node of the command graph.
      *
-     * @param flags           the {@link NodeType} in the {@link #NODE_TYPE} bits, combined with
+     * @param flags           one of {@link #TYPE_ROOT}, {@link #TYPE_LITERAL}, or {@link #TYPE_ARGUMENT}, combined with
      *                        {@link #IS_EXECUTABLE}, {@link #HAS_REDIRECT}, and {@link #HAS_SUGGESTION_TYPE}
      * @param children        the indices of the child nodes in {@link DeclareCommandsPacket#nodes()}
      * @param redirectedNode  the index of the node to redirect to, which is only sent when {@link #HAS_REDIRECT} is set
@@ -54,9 +58,12 @@ public record DeclareCommandsPacket(List<Node> nodes,
      * @param properties      the encoded parser properties, or null when the parser has none
      * @param suggestionsType the suggestions type identifier, which is only sent when {@link #HAS_SUGGESTION_TYPE} is set
      */
-    public record Node(byte flags, int[] children, int redirectedNode,
-                       String name, @Nullable ArgumentParserType parser, byte @Nullable [] properties,
-                       String suggestionsType) {
+    public record Node(
+            @MagicConstant(flags = {TYPE_ROOT, TYPE_LITERAL, TYPE_ARGUMENT, IS_EXECUTABLE, HAS_REDIRECT, HAS_SUGGESTION_TYPE}) byte flags,
+            int[] children, int redirectedNode,
+            String name, @Nullable ArgumentParserType parser, byte @Nullable [] properties,
+            String suggestionsType
+    ) {
         private static final int MAX_CHILDREN = 262114;
 
         public Node {
@@ -107,6 +114,7 @@ public record DeclareCommandsPacket(List<Node> nodes,
                 }
 
                 final String suggestionsType = (flags & HAS_SUGGESTION_TYPE) != 0 ? reader.read(STRING) : "";
+                //noinspection MagicConstant
                 return new Node(flags, children, redirectedNode, name, parser, properties, suggestionsType);
             }
         };
@@ -135,11 +143,11 @@ public record DeclareCommandsPacket(List<Node> nodes,
         }
 
         private static boolean isLiteral(byte flags) {
-            return (flags & 0b1) != 0;
+            return (flags & TYPE_LITERAL) != 0;
         }
 
         private static boolean isArgument(byte flags) {
-            return (flags & 0b10) != 0;
+            return (flags & TYPE_ARGUMENT) != 0;
         }
 
         @Override
@@ -148,6 +156,7 @@ public record DeclareCommandsPacket(List<Node> nodes,
                                          ArgumentParserType parser1, byte[] properties1, String suggestionsType1))) {
                 return false;
             }
+            //noinspection MagicConstant
             return flags() == flags1 && Arrays.equals(children(), children1) && redirectedNode() == redirectedNode1 &&
                     Objects.equals(name(), name1) && parser() == parser1 && Arrays.equals(properties(), properties1) &&
                     Objects.equals(suggestionsType(), suggestionsType1);
@@ -164,17 +173,5 @@ public record DeclareCommandsPacket(List<Node> nodes,
             result = 31 * result + Objects.hashCode(suggestionsType());
             return result;
         }
-    }
-
-    public static byte getFlag(NodeType type, boolean executable, boolean redirect, boolean suggestionType) {
-        byte result = (byte) type.ordinal();
-        if (executable) result |= IS_EXECUTABLE;
-        if (redirect) result |= HAS_REDIRECT;
-        if (suggestionType) result |= HAS_SUGGESTION_TYPE;
-        return result;
-    }
-
-    public enum NodeType {
-        ROOT, LITERAL, ARGUMENT, NONE
     }
 }
