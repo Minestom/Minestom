@@ -10,6 +10,7 @@ import net.minestom.server.command.builder.condition.CommandCondition;
 import net.minestom.server.command.builder.exception.ArgumentSyntaxException;
 import net.minestom.server.command.builder.suggestion.Suggestion;
 import net.minestom.server.command.builder.suggestion.SuggestionCallback;
+import net.minestom.server.utils.StringUtils;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -214,6 +215,12 @@ final class CommandParserImpl implements CommandParser {
                     return nodeResult;
                 }
             }
+        } else if (reader.atTrailingSpace()) {
+            // the input ends with a space, so this is the argument being typed
+            final SuggestionCallback suggestionCallback = argument.getSuggestionCallback();
+            chain.suggestionCallback = suggestionCallback;
+            return new NodeResult(node, chain,
+                    new ArgumentResult.SyntaxError<>("Not enough arguments", "", -1), suggestionCallback);
         } else {
             // Nothing left, yet we're still being asked to parse? There must be defaults then
             Function<CommandSender, ?> defaultSupplier = node.argument().getDefaultValue();
@@ -234,7 +241,6 @@ final class CommandParserImpl implements CommandParser {
         }
         // Successfully matched this node's argument
         start = reader.cursor();
-        if (!reader.hasRemaining()) start--; // This is needed otherwise the reader throws an AssertionError
 
         NodeResult error = null;
         for (Node child : node.next()) {
@@ -277,13 +283,12 @@ final class CommandParserImpl implements CommandParser {
         // None were successful. Either incompatible types, or syntax error. It doesn't matter to us, though
         // Try to execute this node
         CommandExecutor executor = nullSafeGetter(node.execution(), Graph.Execution::executor);
+        // a trailing space means the next argument is the one being typed, so keep its suggestion chain
+        if (error != null && (executor == null || reader.atTrailingSpace())) {
+            return error;
+        }
         if (executor == null) {
-            // Stuck here with no executor
-            if (error != null) {
-                return error;
-            } else {
-                return chain.nodeResults.peekLast();
-            }
+            return chain.nodeResults.peekLast();
         }
 
         if (reader.hasRemaining()) {
@@ -485,14 +490,21 @@ final class CommandParserImpl implements CommandParser {
 
     static final class CommandStringReader {
         private final String input;
+        private final boolean trailingSpace;
         private int cursor = 0;
 
         CommandStringReader(String input) {
             this.input = input;
+            this.trailingSpace = input.endsWith(StringUtils.SPACE);
         }
 
         boolean hasRemaining() {
             return cursor < input.length();
+        }
+
+        // true when the input ends with a space and nothing was read after it
+        boolean atTrailingSpace() {
+            return trailingSpace && cursor == input.length();
         }
 
         String readWord() {
@@ -501,7 +513,7 @@ final class CommandParserImpl implements CommandParser {
 
             final int i = input.indexOf(' ', cursor);
             if (i == -1) {
-                this.cursor = input.length() + 1;
+                this.cursor = input.length();
                 return input.substring(cursor);
             }
             final String read = input.substring(cursor, i);

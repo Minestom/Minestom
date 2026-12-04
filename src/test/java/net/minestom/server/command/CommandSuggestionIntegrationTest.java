@@ -10,6 +10,7 @@ import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static net.minestom.server.command.builder.arguments.ArgumentType.Integer;
 import static net.minestom.server.command.builder.arguments.ArgumentType.Literal;
@@ -143,6 +144,88 @@ public class CommandSuggestionIntegrationTest {
         player.interpretPacketQueue();
 
         listener.assertSingle(tabCompletePacket -> assertEquals(List.of(new TabCompletePacket.Match("42", null)), tabCompletePacket.matches()));
+    }
+
+    @Test
+    public void suggestionInputEndingWithSpace(Env env) {
+        var instance = env.createFlatInstance();
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 42, 0));
+
+        var suggestionInput = new AtomicReference<String>();
+        var contextInput = new AtomicReference<String>();
+
+        var command = new Command("test");
+        command.addSyntax((_, _) -> {}, Word("arg").setSuggestionCallback((_, context, suggestion) -> {
+            suggestionInput.set(suggestion.getInput());
+            contextInput.set(context.getInput());
+            suggestion.addEntry(new SuggestionEntry("value"));
+        }));
+        env.process().command().register(command);
+
+        var listener = connection.trackIncoming(TabCompletePacket.class);
+        player.addPacketToQueue(new ClientTabCompletePacket(1, "/test "));
+        player.interpretPacketQueue();
+
+        assertEquals("test ", suggestionInput.get());
+        assertEquals("test ", contextInput.get());
+        listener.assertSingle(tabCompletePacket -> {
+            // the replacement starts after the text the client sent, leading slash included
+            assertEquals("/test ".length(), tabCompletePacket.start());
+            assertEquals(0, tabCompletePacket.length());
+            assertEquals(List.of(new TabCompletePacket.Match("value", null)), tabCompletePacket.matches());
+        });
+    }
+
+    @Test
+    public void suggestionInputForArgumentAfterSpace(Env env) {
+        var instance = env.createFlatInstance();
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 42, 0));
+
+        var suggestionInput = new AtomicReference<String>();
+
+        var command = new Command("test");
+        command.addSyntax((_, _) -> {},
+                Word("first").setSuggestionCallback((_, _, suggestion) -> suggestion.addEntry(new SuggestionEntry("wrong"))),
+                Word("second").setSuggestionCallback((_, _, suggestion) -> {
+                    suggestionInput.set(suggestion.getInput());
+                    suggestion.addEntry(new SuggestionEntry("value"));
+                }));
+        env.process().command().register(command);
+
+        var listener = connection.trackIncoming(TabCompletePacket.class);
+        player.addPacketToQueue(new ClientTabCompletePacket(1, "/test typed "));
+        player.interpretPacketQueue();
+
+        assertEquals("test typed ", suggestionInput.get());
+        listener.assertSingle(tabCompletePacket ->
+                assertEquals(List.of(new TabCompletePacket.Match("value", null)), tabCompletePacket.matches()));
+    }
+
+    @Test
+    public void suggestionInputWithDefaultExecutor(Env env) {
+        var instance = env.createFlatInstance();
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 42, 0));
+
+        var suggestionInput = new AtomicReference<String>();
+
+        var command = new Command("test");
+        command.setDefaultExecutor((_, _) -> {});
+        command.addSyntax((_, _) -> {}, Word("arg").setSuggestionCallback((_, _, suggestion) -> {
+            suggestionInput.set(suggestion.getInput());
+            suggestion.addEntry(new SuggestionEntry("value"));
+        }));
+        env.process().command().register(command);
+
+        var listener = connection.trackIncoming(TabCompletePacket.class);
+        player.addPacketToQueue(new ClientTabCompletePacket(1, "/test "));
+        player.interpretPacketQueue();
+
+        assertEquals("test ", suggestionInput.get());
+        listener.assertSingle(tabCompletePacket ->
+                assertEquals(List.of(new TabCompletePacket.Match("value", null)), tabCompletePacket.matches()));
     }
 
     @Test
