@@ -46,6 +46,22 @@ public class DragIntegrationTest {
         assertEquals(64, countDiamonds(player, largeChest, smallChest));
     }
 
+    @Test
+    public void dragDoesNotCarryIntoOpenedInventory(Env env) {
+        var instance = env.createFlatInstance();
+        var player = env.createPlayer(instance, new Pos(0, 42, 0));
+        var chest = new Inventory(InventoryType.CHEST_3_ROW, "Chest");
+        player.getInventory().setCursorItem(ItemStack.of(Material.DIAMOND, 64));
+
+        drag(player, 0, 0, -999);
+        drag(player, 0, 1, 36);
+        player.openInventory(chest);
+        drag(player, chest.getWindowId(), 2, -999);
+
+        assertEquals(ItemStack.AIR, chest.getItemStack(0));
+        assertEquals(ItemStack.of(Material.DIAMOND, 64), player.getInventory().getCursorItem());
+    }
+
     private static void drag(Player player, int windowId, int button, int slot) {
         player.addPacketToQueue(clickPacket(QUICK_CRAFT, windowId, button, slot));
         player.interpretPacketQueue();

@@ -1933,6 +1933,7 @@ public class Player extends LivingEntity implements CommandSender, HoverEventSou
 
             newInventory.addViewer(this);
             this.openInventory = newInventory;
+            clickPreprocessor.clearCache();
         });
         return !inventoryOpenEvent.isCancelled();
     }
