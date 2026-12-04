@@ -72,6 +72,35 @@ public class ArgumentEntity extends Argument<EntityFinder> {
     }
 
     @Override
+    public int inputLength(String input) {
+        if (!input.startsWith(SELECTOR_PREFIX) || !input.startsWith("[", 2)) {
+            final int space = input.indexOf(' ');
+            return space == -1 ? input.length() : space;
+        }
+        int depth = 0;
+        char quote = 0;
+        for (int i = 3; i < input.length(); i++) {
+            final char c = input.charAt(i);
+            if (quote != 0) {
+                if (c == '\\') i++;
+                else if (c == quote) quote = 0;
+                continue;
+            }
+            switch (c) {
+                case '"', '\'' -> quote = c;
+                case '[', '{' -> depth++;
+                case ']', '}' -> {
+                    if (depth == 0) return i + 1;
+                    depth--;
+                }
+                default -> {
+                }
+            }
+        }
+        return input.length();
+    }
+
+    @Override
     public ArgumentParserType parser() {
         return ArgumentParserType.ENTITY;
     }

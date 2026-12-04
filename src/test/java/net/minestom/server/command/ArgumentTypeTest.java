@@ -163,12 +163,27 @@ public class ArgumentTypeTest {
     }
 
     @Test
+    public void testArgumentEntityInputLength() {
+        var arg = ArgumentType.Entity("entity");
+        assertArgInput(arg, "@a", "@a foo");
+        assertArgInput(arg, "Notch", "Notch foo");
+        assertArgInput(arg, "@e[type = pig]", "@e[type = pig] foo");
+        assertArgInput(arg, "@e[nbt={Tags:[\"a] b\"]}]", "@e[nbt={Tags:[\"a] b\"]}] foo");
+        assertArgInput(arg, "@e[a ]", "@e[a ] ] ]");
+        assertArgInput(arg.map(x -> x), "@e[type = pig]", "@e[type = pig] foo");
+    }
+
+    @Test
     public void testArgumentEntityLongInvalidSelector() {
         var graph = Graph.merge(Graph.builder(ArgumentType.Literal("kill"))
                 .append(ArgumentType.Entity("entity"))
                 .build());
-        final String input = "kill @e[a" + " ]".repeat(16_000);
-        assertTimeoutPreemptively(Duration.ofSeconds(5), () -> CommandParser.parser().parse(new ServerSender(), graph, input));
+        final String spaced = "kill @e[a" + " ]".repeat(64_000);
+        final String longOptions = "kill @e[" + "type=!pig,".repeat(6_400) + "a" + " ]".repeat(32_000);
+        assertTimeoutPreemptively(Duration.ofSeconds(5), () -> {
+            CommandParser.parser().parse(new ServerSender(), graph, spaced);
+            CommandParser.parser().parse(new ServerSender(), graph, longOptions);
+        });
     }
 
     @Test
@@ -532,5 +547,9 @@ public class ArgumentTypeTest {
 
     private static <T> void assertInvalidArg(Argument<T> arg, String input) {
         assertThrows(ArgumentSyntaxException.class, () -> arg.parse(new ServerSender(), input));
+    }
+
+    private static void assertArgInput(Argument<?> arg, String expected, String input) {
+        assertEquals(expected, input.substring(0, arg.inputLength(input)));
     }
 }
