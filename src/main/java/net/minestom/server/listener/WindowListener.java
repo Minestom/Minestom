@@ -24,12 +24,16 @@ public class WindowListener {
 
     @SuppressWarnings("LabelledBreakTarget")
     public static void clickWindowListener(ClientClickWindowPacket packet, Player player) {
-        final int windowId = packet.windowId();
-        final boolean playerInventory = windowId == 0;
-        final AbstractInventory inventory = playerInventory ? player.getInventory() : player.getOpenInventory();
+        final AbstractInventory openInventory = player.getOpenInventory();
+        final boolean playerInventory = openInventory == null;
+        final AbstractInventory inventory = playerInventory ? player.getInventory() : openInventory;
+        if (packet.windowId() != inventory.getWindowId()) {
+            player.getInventory().update(player);
+            return;
+        }
 
         // Prevent some invalid packets
-        if (inventory == null || packet.slot() == -1) return;
+        if (packet.slot() == -1) return;
 
         // Process the click
         @Nullable Integer size = playerInventory ? null : inventory.getSize();
