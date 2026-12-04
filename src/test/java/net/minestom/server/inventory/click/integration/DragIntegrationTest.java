@@ -6,6 +6,7 @@ import net.minestom.server.event.item.ItemDropEvent;
 import net.minestom.server.inventory.AbstractInventory;
 import net.minestom.server.inventory.Inventory;
 import net.minestom.server.inventory.InventoryType;
+import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.network.packet.client.play.ClientCloseWindowPacket;
@@ -81,6 +82,21 @@ public class DragIntegrationTest {
 
         windowItems.assertSingle(packet -> assertEquals(0, packet.windowId()));
         assertTrue(Arrays.stream(player.getInventory().getItemStacks()).allMatch(ItemStack::isAir));
+        assertEquals(ItemStack.of(Material.DIAMOND, 64), player.getInventory().getCursorItem());
+    }
+
+    @Test
+    public void dragWithInvalidSlotChangesNothing(Env env) {
+        var instance = env.createFlatInstance();
+        var player = env.createPlayer(instance, new Pos(0, 42, 0));
+        var chest = new Inventory(InventoryType.CHEST_3_ROW, "Chest");
+        player.getInventory().setCursorItem(ItemStack.of(Material.DIAMOND, 64));
+        player.openInventory(chest);
+
+        assertFalse(chest.handleClick(player, new Click.LeftDrag(List.of(0, 999))));
+        assertFalse(player.getInventory().handleClick(player, new Click.LeftDrag(List.of(50))));
+        assertEquals(ItemStack.AIR, chest.getItemStack(0));
+        assertEquals(ItemStack.AIR, player.getInventory().getItemStack(4));
         assertEquals(ItemStack.of(Material.DIAMOND, 64), player.getInventory().getCursorItem());
     }
 
