@@ -11,6 +11,7 @@ import net.minestom.server.registry.DynamicRegistry;
 import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.Registry;
+import net.minestom.server.registry.TagKey;
 import net.minestom.server.utils.Direction;
 import net.minestom.server.utils.validate.Check;
 import net.minestom.server.world.biome.Biome;
@@ -79,10 +80,10 @@ public sealed interface PositionPredicate {
      * @param offset the position to test, relative to the position being transformed, at most 16 blocks on each axis
      * @param tag    the block tag that satisfies the test
      */
-    record MatchingBlockTag(Point offset, Key tag) implements PositionPredicate {
+    record MatchingBlockTag(Point offset, TagKey<Block> tag) implements PositionPredicate {
         static final StructCodec<MatchingBlockTag> CODEC = StructCodec.struct(
                 "offset", Codec.BLOCK_POSITION.optional(Vec.ZERO), MatchingBlockTag::offset,
-                "tag", Codec.KEY, MatchingBlockTag::tag,
+                "tag", TagKey.codec(Registries::blocks), MatchingBlockTag::tag,
                 MatchingBlockTag::new);
 
         public MatchingBlockTag {

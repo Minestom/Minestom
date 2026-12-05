@@ -1,7 +1,7 @@
 package net.minestom.server.world.generation;
 
-import net.kyori.adventure.key.Key;
 import net.minestom.server.coordinate.Vec;
+import net.minestom.server.instance.block.BlockTags;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -18,7 +18,7 @@ public class PositionPredicateTest {
     @Test
     public void offsetOutOfBounds() {
         assertThrows(IllegalArgumentException.class, () -> new PositionPredicate.Solid(new Vec(17, 0, 0)));
-        assertThrows(IllegalArgumentException.class, () -> new PositionPredicate.MatchingBlockTag(new Vec(0, -17, 0), Key.key("dirt")));
+        assertThrows(IllegalArgumentException.class, () -> new PositionPredicate.MatchingBlockTag(new Vec(0, -17, 0), BlockTags.DIRT));
         assertThrows(IllegalArgumentException.class, () -> new PositionPredicate.InsideWorldBounds(new Vec(0, 0, 17)));
         assertThrows(IllegalArgumentException.class, () -> new PositionPredicate.VolumeMatch(new Vec(-17, 0, 0), Vec.ZERO, new PositionPredicate.True()));
         assertThrows(IllegalArgumentException.class, () -> new PositionPredicate.VolumeMatch(Vec.ZERO, new Vec(0, 17, 0), new PositionPredicate.True()));

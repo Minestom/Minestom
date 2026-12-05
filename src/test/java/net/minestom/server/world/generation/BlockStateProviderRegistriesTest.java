@@ -3,11 +3,11 @@ package net.minestom.server.world.generation;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
-import net.kyori.adventure.key.Key;
 import net.minestom.server.codec.Result;
 import net.minestom.server.codec.Transcoder;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.instance.block.BlockTags;
 import net.minestom.server.registry.Holder;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryTranscoder;
@@ -31,7 +31,7 @@ public class BlockStateProviderRegistriesTest {
         assertEquals(8, registry.size());
 
         var expected = new BlockStateProvider.RuleBased(null, List.of(new BlockStateProvider.RuleBased.Rule(
-                new PositionPredicate.MatchingBlockTag(Vec.ZERO, Key.key("beneath_tree_podzol_replaceable")),
+                new PositionPredicate.MatchingBlockTag(Vec.ZERO, BlockTags.BENEATH_TREE_PODZOL_REPLACEABLE),
                 new BlockStateProvider.Simple(Block.PODZOL))));
         assertEquals(expected, registry.get(BlockStateProvider.PODZOL_BENEATH_TREE));
 
