@@ -534,6 +534,24 @@ final class CommandParserImpl implements CommandParser {
             return result;
         }
 
+        String peekRemaining() {
+            return input.substring(cursor);
+        }
+
+        /**
+         * Reads the next {@code length} characters and the space after them, like {@link #readWord()}.
+         *
+         * @return the read characters, or null if they are not followed by a space or the end of the input
+         */
+        @Nullable String read(int length) {
+            final String input = this.input;
+            final int end = cursor + length;
+            if (end < input.length() && input.charAt(end) != ' ') return null;
+            final String read = input.substring(cursor, end);
+            this.cursor = end + 1;
+            return read;
+        }
+
         int cursor() {
             return cursor;
         }
@@ -558,6 +576,13 @@ final class CommandParserImpl implements CommandParser {
             if (argument.useRemaining()) {
                 final String remaining = reader.readRemaining();
                 return new ArgumentResult.Success<>(argument.parse(sender, remaining), remaining);
+            }
+            // Argument that knows where its input ends
+            final int length = argument.inputLength(reader.peekRemaining());
+            if (length != -1) {
+                final String input = reader.read(length);
+                if (input == null) return new ArgumentResult.IncompatibleType<>();
+                return new ArgumentResult.Success<>(argument.parse(sender, input), input);
             }
         } catch (ArgumentSyntaxException _) {
             return new ArgumentResult.IncompatibleType<>();
