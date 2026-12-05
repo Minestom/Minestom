@@ -50,17 +50,13 @@ jobs:
           TAGS=$(git tag --list "${DATE}*")
           echo "Existing tags: $TAGS"
           
-          if [ -z "$TAGS" ]; then
-            VERSION="$DATE-$MC_VERSION"
-          else
-            SUFFIXES=$(echo "$TAGS" | sed -n "s/^$DATE\([a-z]\)\-.*$/\1/p")
-            NEXT_SUFFIX="b"
-            if [ -n "$SUFFIXES" ]; then
-              LAST_SUFFIX=$(echo "$SUFFIXES" | sort | tail -n1)
-              NEXT_SUFFIX=$(printf "\\$(printf '%03o' $(( $(printf '%d' "'$LAST_SUFFIX") + 1 )) )")
-            fi
-            VERSION="${DATE}${NEXT_SUFFIX}-$MC_VERSION"
+          SUFFIXES=$(echo "$TAGS" | sed -n "s/^$DATE\([a-z]\)\-.*$/\1/p")
+          NEXT_SUFFIX="a"
+          if [ -n "$SUFFIXES" ]; then
+            LAST_SUFFIX=$(echo "$SUFFIXES" | sort | tail -n1)
+            NEXT_SUFFIX=$(printf "\\$(printf '%03o' $(( $(printf '%d' "'$LAST_SUFFIX") + 1 )) )")
           fi
+          VERSION="${DATE}${NEXT_SUFFIX}-$MC_VERSION"
 
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Version: ${VERSION}" >> $GITHUB_STEP_SUMMARY
