@@ -171,7 +171,7 @@ public class CommandPacketTest {
     @Test
     public void singleCommandChainedRestrictedWordWrappers() {
         var graph = Graph.builder(ArgumentType.Literal("foo"))
-                .append(ArgumentType.Word("colour").from("red", "green", "blue")
+                .append(ArgumentType.Word("color").from("red", "green", "blue")
                         .map(String::length).filter(length -> length > 3).map(String::valueOf))
                 .build();
         assertPacketGraph("""
