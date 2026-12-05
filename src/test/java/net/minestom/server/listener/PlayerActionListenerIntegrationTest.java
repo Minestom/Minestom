@@ -6,10 +6,12 @@ import net.minestom.server.codec.Transcoder;
 import net.minestom.server.component.DataComponent;
 import net.minestom.server.component.DataComponentMap;
 import net.minestom.server.component.DataComponents;
+import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.GameMode;
 import net.minestom.server.event.EventFilter;
+import net.minestom.server.event.player.PlayerChangeDiggingDirectionEvent;
 import net.minestom.server.event.player.PlayerStabEvent;
 import net.minestom.server.event.player.PlayerStartDiggingEvent;
 import net.minestom.server.instance.Instance;
@@ -25,6 +27,7 @@ import net.minestom.server.item.component.EnchantmentList;
 import net.minestom.server.item.enchant.Enchantment;
 import net.minestom.server.item.enchant.EnchantmentTags;
 import net.minestom.server.network.packet.client.play.ClientPlayerActionPacket;
+import net.minestom.server.network.packet.server.play.AcknowledgeBlockChangePacket;
 import net.minestom.server.registry.DynamicRegistry;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryTranscoder;
@@ -36,6 +39,8 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @EnvTest
 public class PlayerActionListenerIntegrationTest {
@@ -67,6 +72,46 @@ public class PlayerActionListenerIntegrationTest {
         ), player);
 
         tracker.assertSingle();
+    }
+
+    @Test
+    public void changedDiggingDirectionIsAcknowledged(Env env) {
+        var instance = env.createFlatInstance();
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 42, 0));
+
+        var acks = connection.trackIncoming(AcknowledgeBlockChangePacket.class);
+        var events = env.trackEvent(PlayerChangeDiggingDirectionEvent.class, EventFilter.PLAYER, player);
+        player.addPacketToQueue(new ClientPlayerActionPacket(
+                ClientPlayerActionPacket.Status.CHANGED_DIGGING_DIRECTION,
+                new Pos(0, 39, 0), BlockFace.EAST, 7
+        ));
+        player.interpretPacketQueue();
+
+        acks.assertSingle(ack -> assertEquals(7, ack.sequence()));
+        events.assertSingle(event -> {
+            assertEquals(new BlockVec(0, 39, 0), event.getBlockPosition());
+            assertEquals(BlockFace.EAST, event.getBlockFace());
+            assertEquals(Block.STONE, event.getBlock());
+        });
+    }
+
+    @Test
+    public void changedDiggingDirectionInUnloadedChunkIsIgnored(Env env) {
+        var instance = env.createFlatInstance();
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 42, 0));
+
+        var acks = connection.trackIncoming(AcknowledgeBlockChangePacket.class);
+        var events = env.trackEvent(PlayerChangeDiggingDirectionEvent.class, EventFilter.PLAYER, player);
+        player.addPacketToQueue(new ClientPlayerActionPacket(
+                ClientPlayerActionPacket.Status.CHANGED_DIGGING_DIRECTION,
+                new Pos(10_000, 39, 10_000), BlockFace.EAST, 7
+        ));
+        player.interpretPacketQueue();
+
+        acks.assertEmpty();
+        events.assertEmpty();
     }
 
     @Test

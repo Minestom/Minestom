@@ -95,11 +95,12 @@ public class UseItemListener {
 
         // If the item was not usable, we can try to do an equipment swap with it.
         final Equippable equippable = itemStack.get(DataComponents.EQUIPPABLE);
-        if (equippable != null && equippable.swappable() && equippable.slot().armorSlot() > 0) {
-            final ItemStack currentlyEquipped = player.getEquipment(equippable.slot());
-            player.setEquipment(equippable.slot(), itemStack);
-            player.setItemInHand(hand, currentlyEquipped);
-        }
+        if (equippable == null || !equippable.swappable() || equippable.slot().armorSlot() <= 0) return;
+
+        final ItemStack currentlyEquipped = player.getEquipment(equippable.slot());
+        player.setEquipment(equippable.slot(), itemStack);
+        player.setItemInHand(hand, currentlyEquipped);
+        AnimationListener.interactionSwing(player, hand, itemStack);
     }
 
     private static int getInstrumentTime(ItemStack itemStack) {

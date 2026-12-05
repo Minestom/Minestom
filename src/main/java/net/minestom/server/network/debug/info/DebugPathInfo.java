@@ -53,7 +53,8 @@ public record DebugPathInfo(Path path, float maxNodeDistance) {
         STICKY_HONEY,
         COCOA,
         DAMAGE_CAUTIOUS,
-        DANGER_TRAPDOOR;
+        DANGER_TRAPDOOR,
+        BIG_MOBS_CLOSE_TO_DANGER;
 
         public static final NetworkBuffer.Type<NodeType> SERIALIZER = NetworkBuffer.Enum(NodeType.class);
     }
