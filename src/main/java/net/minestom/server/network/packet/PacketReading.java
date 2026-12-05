@@ -198,6 +198,8 @@ public final class PacketReading {
         try {
             packetLength = buffer.read(VAR_INT);
         } catch (IndexOutOfBoundsException _) {
+            buffer.readIndex(beginMark);
+            if (buffer.readableBytes() >= MAX_VAR_INT_SIZE) throw new DataFormatException("Packet length too long");
             // Couldn't read a single var-int
             return new Result.Failure<>(MAX_VAR_INT_SIZE);
         }

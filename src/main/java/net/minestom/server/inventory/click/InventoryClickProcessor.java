@@ -140,6 +140,10 @@ public final class InventoryClickProcessor {
 
     public @Nullable ItemStack dragging(Player player, AbstractInventory inventory,
                                         List<Integer> slots, int button, ItemStack cursor) {
+        final int slotLimit = inventory.getSize() + (inventory instanceof PlayerInventory ? 0 : player.getInventory().getSize());
+        for (int slot : slots) {
+            if (slot < 0 || slot >= slotLimit) return null;
+        }
         // Drag instruction
         if (button == 2) {
             // End left

@@ -32,6 +32,16 @@ abstract class ArgumentRelativeVec extends Argument<RelativeVec> {
         this.numberCount = numberCount;
     }
 
+    @Override
+    public int inputLength(String input) {
+        int end = -1;
+        for (int i = 0; i < numberCount; i++) {
+            end = input.indexOf(' ', end + 1);
+            if (end == -1) return input.length();
+        }
+        return end;
+    }
+
     abstract Function<String, ? extends Number> getRelativeNumberParser();
 
     abstract Function<String, ? extends Number> getAbsoluteNumberParser();
