@@ -36,6 +36,7 @@ import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.dialog.Dialog;
 import net.minestom.server.entity.metadata.LivingEntityMeta;
+import net.minestom.server.entity.metadata.avatar.AvatarMeta;
 import net.minestom.server.entity.metadata.avatar.PlayerMeta;
 import net.minestom.server.entity.vehicle.PlayerInputs;
 import net.minestom.server.event.EventDispatcher;
@@ -1701,12 +1702,13 @@ public class Player extends LivingEntity implements CommandSender, HoverEventSou
     public void refreshSettings(ClientSettings settings) {
         final ClientSettings previous = this.settings;
         this.settings = settings;
-        boolean isInPlayState = getPlayerConnection().getClientState() == ConnectionState.PLAY;
-        PlayerMeta playerMeta = getPlayerMeta();
-        if (isInPlayState) playerMeta.setNotifyAboutChanges(false);
-        playerMeta.setDisplayedSkinParts(settings.displayedSkinParts());
-        playerMeta.setMainHand(settings.mainHand());
-        if (isInPlayState) playerMeta.setNotifyAboutChanges(true);
+        if (getEntityMeta() instanceof AvatarMeta avatarMeta) {
+            boolean isInPlayState = getPlayerConnection().getClientState() == ConnectionState.PLAY;
+            if (isInPlayState) avatarMeta.setNotifyAboutChanges(false);
+            avatarMeta.setDisplayedSkinParts(settings.displayedSkinParts());
+            avatarMeta.setMainHand(settings.mainHand());
+            if (isInPlayState) avatarMeta.setNotifyAboutChanges(true);
+        }
         // Update view distance
         final Instance instance = this.instance;
         if (instance == null) return;
