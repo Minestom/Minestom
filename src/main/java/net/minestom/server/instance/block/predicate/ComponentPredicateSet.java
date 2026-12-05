@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Predicate;
+import java.util.function.BiPredicate;
 
 /**
  * A list of {@link DataComponentPredicate}s.
@@ -25,7 +25,7 @@ import java.util.function.Predicate;
  * Note: instances of this class are immutable. Calling {@link #add} or {@link #remove}
  * will return a new instance of this class with the element added or removed.
  */
-public record ComponentPredicateSet(List<DataComponentPredicate> predicates) implements Predicate<DataComponent.Holder> {
+public record ComponentPredicateSet(List<DataComponentPredicate> predicates) implements BiPredicate<DataComponent.Holder, Registries> {
 
     private static final int MAX_NETWORK_SIZE = 64;
     private static final Codec<Either<RegistryKey<Codec<? extends DataComponentPredicate>>, DataComponent<?>>> PREDICATE_TYPE_CODEC =
@@ -213,10 +213,17 @@ public record ComponentPredicateSet(List<DataComponentPredicate> predicates) imp
         return value.predicates;
     }
 
+    /**
+     * Tests the components. Tag references resolve against {@code registries}.
+     *
+     * @param holder     the components to test
+     * @param registries the registry context of the components
+     * @return whether every predicate matches
+     */
     @Override
-    public boolean test(DataComponent.Holder holder) {
+    public boolean test(DataComponent.Holder holder, Registries registries) {
         for (DataComponentPredicate predicate : predicates()) {
-            if (!predicate.test(holder)) {
+            if (!predicate.test(holder, registries)) {
                 return false;
             }
         }

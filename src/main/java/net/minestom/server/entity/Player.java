@@ -1918,6 +1918,7 @@ public class Player extends LivingEntity implements CommandSender, HoverEventSou
 
             newInventory.addViewer(this);
             this.openInventory = newInventory;
+            clickPreprocessor.clearCache();
         });
         return !inventoryOpenEvent.isCancelled();
     }
@@ -1935,10 +1936,11 @@ public class Player extends LivingEntity implements CommandSender, HoverEventSou
 
     @ApiStatus.Internal
     public void closeInventory(boolean fromClient, byte windowId) {
-        AbstractInventory openInventory = windowId == 0 ? getInventory() : getOpenInventory();
+        AbstractInventory openInventory = getOpenInventory();
+        if (openInventory == null) openInventory = getInventory();
 
-        // Nothing happens if it has the wrong ID or if there's no inventory
-        if (openInventory == null || windowId != openInventory.getWindowId()) return;
+        // Nothing happens if it has the wrong ID
+        if (windowId != openInventory.getWindowId()) return;
 
         InventoryCloseEvent inventoryCloseEvent = new InventoryCloseEvent(openInventory, this, fromClient);
         EventDispatcher.call(inventoryCloseEvent);

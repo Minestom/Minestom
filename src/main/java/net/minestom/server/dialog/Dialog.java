@@ -14,6 +14,8 @@ import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.Registry;
 import net.minestom.server.registry.RegistryKey;
+import net.minestom.server.registry.TagKey;
+import net.minestom.server.utils.Either;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -172,9 +174,9 @@ public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialog
         @Override
         public List<Component> components() {
             List<Component> components = new ArrayList<>(metadata.components());
-            if (dialogs instanceof HolderSet.Direct<Dialog>(List<Dialog> values)) {
-                for (Dialog value : values) {
-                    components.addAll(value.components());
+            if (dialogs.unwrap() instanceof Either.Right(List<Holder<Dialog>> holders)) {
+                for (Holder<Dialog> holder : holders) {
+                    if (holder instanceof Dialog value) components.addAll(value.components());
                 }
             }
             if (exitAction != null) components.addAll(exitAction.components());
@@ -183,16 +185,20 @@ public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialog
 
         @Override
         public DialogList copyWithOperator(UnaryOperator<Component> operator) {
-            List<Dialog> dialogs = new ArrayList<>();
-            if (this.dialogs instanceof HolderSet.Direct<Dialog>(List<Dialog> values)) {
-                for (Dialog value : values) {
-                    dialogs.add(value.copyWithOperator(operator));
+            final HolderSet<Dialog> dialogs = switch (this.dialogs.unwrap()) {
+                case Either.Left(TagKey<Dialog> tag) -> tag;
+                case Either.Right(List<Holder<Dialog>> holders) -> {
+                    final List<Holder<Dialog>> copied = new ArrayList<>(holders.size());
+                    for (Holder<Dialog> holder : holders) {
+                        copied.add(holder instanceof Dialog value ? value.copyWithOperator(operator) : holder);
+                    }
+                    yield HolderSet.direct(copied);
                 }
-            }
+            };
 
             return new DialogList(
                     metadata.copyWithOperator(operator),
-                    new HolderSet.Direct<>(dialogs),
+                    dialogs,
                     exitAction != null ? exitAction.copyWithOperator(operator) : null,
                     columns,
                     buttonWidth

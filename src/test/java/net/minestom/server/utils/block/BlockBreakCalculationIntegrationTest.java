@@ -3,15 +3,22 @@ package net.minestom.server.utils.block;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.attribute.Attribute;
+import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.instance.fluid.Fluid;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.potion.Potion;
 import net.minestom.server.potion.PotionEffect;
+import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.Registries;
+import net.minestom.server.world.DimensionType;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.Map;
 
 import static net.minestom.server.utils.block.BlockBreakCalculation.breakTicks;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -65,6 +72,50 @@ public class BlockBreakCalculationIntegrationTest {
         assertEquals(0, breakTicks(Block.SCAFFOLDING, player));
         player.getAttribute(Attribute.BLOCK_BREAK_SPEED).setBaseValue(0);
         assertEquals(BlockBreakCalculation.UNBREAKABLE, breakTicks(Block.SCAFFOLDING, player));
+    }
+
+    @Test
+    public void testBambooWithSword() {
+        player.setItemInMainHand(ItemStack.of(Material.DIAMOND_SWORD));
+        assertEquals(0, breakTicks(Block.BAMBOO, player));
+        player.setItemInMainHand(ItemStack.AIR);
+        assertTrue(breakTicks(Block.BAMBOO, player) > 0);
+    }
+
+    @Test
+    public void testToolRulesUseInstanceBlockTags(Env env) {
+        final Registries registries = env.process().registries();
+        // The instance knows stone but not the pickaxe tag that lists it
+        record Untagged(Registries registries, DynamicRegistry<Block> blocks) implements Registries.Delegating {
+        }
+        final Registries untagged = new Untagged(registries, DynamicRegistry.fromMap(registries.blocks().key(),
+                Map.entry(Block.STONE.key(), Block.STONE)));
+        final Instance instance = env.process().instance().createInstanceContainer(untagged, DimensionType.OVERWORLD);
+        final Player miner = env.createPlayer(instance, new Pos(0, 40, 0));
+        miner.refreshOnGround(true);
+
+        miner.setItemInMainHand(ItemStack.AIR);
+        final int bareHand = breakTicks(Block.STONE, miner);
+        miner.setItemInMainHand(ItemStack.of(Material.DIAMOND_PICKAXE));
+        assertEquals(bareHand, breakTicks(Block.STONE, miner));
+    }
+
+    @Test
+    public void testWaterUsesInstanceFluidTags(Env env) {
+        final Registries registries = env.process().registries();
+        // The instance knows water but not the water tag that lists it
+        record Untagged(Registries registries, DynamicRegistry<Fluid> fluid) implements Registries.Delegating {
+        }
+        final Registries untagged = new Untagged(registries, DynamicRegistry.fromMap(registries.fluid().key(),
+                Map.entry(Fluid.WATER.key(), Fluid.WATER)));
+        final Instance instance = env.process().instance().createInstanceContainer(untagged, DimensionType.OVERWORLD);
+        final Player diver = env.createPlayer(instance, new Pos(0, 40, 0));
+        diver.refreshOnGround(true);
+        diver.setItemInMainHand(ItemStack.AIR);
+
+        final int dry = breakTicks(Block.STONE, diver);
+        instance.setBlock(diver.getPosition().add(0, diver.getEyeHeight(), 0), Block.WATER);
+        assertEquals(dry, breakTicks(Block.STONE, diver));
     }
 
     @Test

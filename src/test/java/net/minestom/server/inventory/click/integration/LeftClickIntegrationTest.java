@@ -2,9 +2,13 @@ package net.minestom.server.inventory.click.integration;
 
 import net.minestom.server.component.DataComponents;
 import net.minestom.server.coordinate.Pos;
+import net.minestom.server.entity.EntityType;
+import net.minestom.server.entity.EntityTypeKeys;
+import net.minestom.server.entity.EntityTypeTags;
 import net.minestom.server.entity.EquipmentSlot;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
+import net.minestom.server.instance.Instance;
 import net.minestom.server.inventory.AbstractInventory;
 import net.minestom.server.inventory.Inventory;
 import net.minestom.server.inventory.InventoryType;
@@ -13,7 +17,11 @@ import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
 import net.minestom.server.item.component.Equippable;
 import net.minestom.server.network.packet.client.play.ClientClickWindowPacket;
+import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
+import net.minestom.server.registry.Registries;
 import net.minestom.server.utils.inventory.PlayerInventoryUtils;
+import net.minestom.server.world.DimensionType;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.Test;
@@ -321,6 +329,45 @@ public class LeftClickIntegrationTest {
         // Assert that the item successfully lands in slot 0
         assertEquals(ItemStack.of(Material.IRON_HELMET), inventory.getItemStack(0));
         assertEquals(ItemStack.AIR, inventory.getItemStack(36));
+    }
+
+    @Test
+    public void shiftClickEquipChecksAllowedEntities(Env env) {
+        final Player player = env.createPlayer(env.createFlatInstance(), new Pos(0, 40, 0));
+        final ItemStack undeadHat = hat(EntityTypeTags.UNDEAD);
+        player.getInventory().setItemStack(2, undeadHat);
+
+        shiftClick(player, 2);
+        assertEquals(ItemStack.AIR, player.getHelmet());
+
+        final ItemStack playerHat = hat(HolderSet.direct(EntityTypeKeys.PLAYER));
+        player.getInventory().setItemStack(3, playerHat);
+
+        shiftClick(player, 3);
+        assertEquals(ItemStack.AIR, player.getInventory().getItemStack(3));
+        assertEquals(playerHat, player.getHelmet());
+    }
+
+    @Test
+    public void shiftClickEquipUsesInstanceEntityTags(Env env) {
+        final Registries registries = env.process().registries();
+        // The instance knows the player but not the tag that lists it
+        record Untagged(Registries registries, DynamicRegistry<EntityType> entityType) implements Registries.Delegating {
+        }
+        final Registries untagged = new Untagged(registries, DynamicRegistry.fromMap(registries.entityType().key(),
+                Map.entry(EntityType.PLAYER.key(), EntityType.PLAYER)));
+        final Instance instance = env.process().instance().createInstanceContainer(untagged, DimensionType.OVERWORLD);
+        final Player player = env.createPlayer(instance, new Pos(0, 40, 0));
+        player.getInventory().setItemStack(2, hat(EntityTypeTags.CANNOT_BE_PUSHED_ONTO_BOATS));
+
+        shiftClick(player, 2);
+        assertEquals(ItemStack.AIR, player.getHelmet());
+    }
+
+    private static ItemStack hat(HolderSet<EntityType> allowedEntities) {
+        return ItemStack.builder(Material.DIAMOND).set(DataComponents.EQUIPPABLE,
+                new Equippable(EquipmentSlot.HELMET, Equippable.DEFAULT_EQUIP_SOUND, null, null, allowedEntities,
+                        true, true, true, true, true, Equippable.DEFAULT_SHEARING_SOUND)).build();
     }
 
     private static void shiftClickOpenInventory(Player player, int slot) {

@@ -16,6 +16,7 @@ import net.minestom.server.entity.attribute.AttributeOperation;
 import net.minestom.server.instance.block.jukebox.JukeboxSong;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
+import net.minestom.server.item.MaterialTags;
 import net.minestom.server.item.armor.TrimMaterial;
 import net.minestom.server.item.armor.TrimPattern;
 import net.minestom.server.item.book.FilteredText;
@@ -29,12 +30,17 @@ import net.minestom.server.item.component.PotionContents;
 import net.minestom.server.item.component.WritableBookContent;
 import net.minestom.server.item.component.WrittenBookContent;
 import net.minestom.server.item.enchant.Enchantment;
+import net.minestom.server.item.enchant.EnchantmentTags;
 import net.minestom.server.item.predicate.ItemPredicate;
 import net.minestom.server.potion.PotionType;
 import net.minestom.server.potion.PotionTypeKeys;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.HolderSet;
+import net.minestom.server.registry.Registries;
+import net.minestom.server.registry.TagKey;
 import net.minestom.server.utils.Range;
+import net.minestom.testing.RegistriesTest;
 import org.jetbrains.annotations.Nullable;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -43,7 +49,15 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class DataComponentPredicateTest {
+@RegistriesTest
+public class DataComponentPredicateRegistriesTest {
+    private Registries registries;
+
+    @BeforeEach
+    void setUp(Registries registries) {
+        this.registries = registries;
+    }
+
     private static <T> DataComponent.Holder holderOf(DataComponent<T> component, T value) {
         return DataComponentMap.builder().set(component, value);
     }
@@ -59,20 +73,20 @@ public class DataComponentPredicateTest {
         }
     };
 
-    private static <T> void assertPass(DataComponentPredicate predicate, DataComponent<T> component, T value) {
+    private <T> void assertPass(DataComponentPredicate predicate, DataComponent<T> component, T value) {
         assertPass(predicate, holderOf(component, value));
     }
 
-    private static void assertPass(DataComponentPredicate predicate, DataComponent.Holder holder) {
-        assertTrue(predicate.test(holder));
+    private void assertPass(DataComponentPredicate predicate, DataComponent.Holder holder) {
+        assertTrue(predicate.test(holder, registries));
     }
 
-    private static <T> void assertFail(DataComponentPredicate predicate, DataComponent<T> component, T value) {
+    private <T> void assertFail(DataComponentPredicate predicate, DataComponent<T> component, T value) {
         assertFail(predicate, holderOf(component, value));
     }
 
-    private static void assertFail(DataComponentPredicate predicate, DataComponent.Holder holder) {
-        assertFalse(predicate.test(holder));
+    private void assertFail(DataComponentPredicate predicate, DataComponent.Holder holder) {
+        assertFalse(predicate.test(holder, registries));
     }
 
     @Test
@@ -122,7 +136,7 @@ public class DataComponentPredicateTest {
     void testEnchantments() {
         // Enchantments and StoredEnchantments work the same way, so this test covers both of them
 
-        var enchOnly = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(RegistryTag.direct(Enchantment.SHARPNESS), null)));
+        var enchOnly = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(HolderSet.direct(Enchantment.SHARPNESS), null)));
         assertPass(enchOnly, DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.SHARPNESS, 2));
         assertPass(enchOnly, DataComponents.ENCHANTMENTS, new EnchantmentList(Map.of(Enchantment.SHARPNESS, 2, Enchantment.PROTECTION, 2)));
         assertFail(enchOnly, DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.PROTECTION, 2));
@@ -139,14 +153,14 @@ public class DataComponentPredicateTest {
         assertFail(new DataComponentPredicate.Enchantments(List.of(none)), DataComponents.ENCHANTMENTS, EnchantmentList.EMPTY);
         assertPass(new DataComponentPredicate.Enchantments(List.of(none)), DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.PROTECTION, 1));
 
-        var both = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(RegistryTag.direct(Enchantment.SHARPNESS), new Range.Int(2, 3))));
+        var both = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(HolderSet.direct(Enchantment.SHARPNESS), new Range.Int(2, 3))));
 
         assertPass(both, DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.SHARPNESS, 2)); // matching enchantment and level
         assertFail(both, DataComponents.ENCHANTMENTS, new EnchantmentList(Map.of(Enchantment.SHARPNESS, 4, Enchantment.PROTECTION, 2))); // matching level on a different enchantment
         assertFail(both, DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.PROTECTION, 2)); // matching level on the wrong enchantment
         assertFail(both, DataComponents.ENCHANTMENTS, EnchantmentList.EMPTY);
 
-        var multiple = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(RegistryTag.direct(Enchantment.SHARPNESS), new Range.Int(2, 3)), new DataComponentPredicate.EnchantmentListPredicate(RegistryTag.direct(Enchantment.PROTECTION), null)));
+        var multiple = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(HolderSet.direct(Enchantment.SHARPNESS), new Range.Int(2, 3)), new DataComponentPredicate.EnchantmentListPredicate(HolderSet.direct(Enchantment.PROTECTION), null)));
 
         // If multiple predicates are specified, all of them must return true for the parent to return true
         assertPass(multiple, DataComponents.ENCHANTMENTS, new EnchantmentList(Map.of(Enchantment.SHARPNESS, 2, Enchantment.PROTECTION, 4)));
@@ -154,14 +168,25 @@ public class DataComponentPredicateTest {
     }
 
     @Test
+    void testEnchantmentsTag() {
+        var tagged = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(EnchantmentTags.EXCLUSIVE_SET_DAMAGE, null)));
+        assertPass(tagged, DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.SHARPNESS, 1));
+        assertFail(tagged, DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.PROTECTION, 1));
+
+        // A tag that the registry does not define matches nothing
+        var undefined = new DataComponentPredicate.Enchantments(List.of(new DataComponentPredicate.EnchantmentListPredicate(TagKey.of("minestom:undefined"), null)));
+        assertFail(undefined, DataComponents.ENCHANTMENTS, new EnchantmentList(Enchantment.SHARPNESS, 1));
+    }
+
+    @Test
     void testPotionContents() {
-        var potions = new DataComponentPredicate.Potions(RegistryTag.direct(
+        var potions = new DataComponentPredicate.Potions(HolderSet.direct(
                 PotionTypeKeys.FIRE_RESISTANCE, PotionTypeKeys.HEALING, PotionTypeKeys.HARMING));
         assertPass(potions, DataComponents.POTION_CONTENTS, new PotionContents(PotionType.HEALING));
         assertFail(potions, DataComponents.POTION_CONTENTS, new PotionContents(PotionType.STRENGTH)); // Potion type isn't contained in the predicate's list
         assertFail(potions, DataComponents.POTION_CONTENTS, new PotionContents(null, null, List.of(), null));
         assertFail(potions, EMPTY_HOLDER);
-        assertFail(new DataComponentPredicate.Potions(RegistryTag.empty()), DataComponents.POTION_CONTENTS, new PotionContents(PotionType.STRENGTH)); // Predicate's list is empty
+        assertFail(new DataComponentPredicate.Potions(HolderSet.empty()), DataComponents.POTION_CONTENTS, new PotionContents(PotionType.STRENGTH)); // Predicate's list is empty
     }
 
     @Test
@@ -231,6 +256,26 @@ public class DataComponentPredicateTest {
         // If the inner CollectionPredicate is null, the predicate always returns true
         assertFail(new DataComponentPredicate.Container(null), EMPTY_HOLDER);
         assertPass(new DataComponentPredicate.Container(null), DataComponents.CONTAINER, List.of());
+    }
+
+    @Test
+    void testContainerResolvesItemTags() {
+        // The item predicates inside the collection resolve tags through the registries passed to the container
+        var container = new DataComponentPredicate.Container(
+                CollectionPredicate.<ItemStack, ItemPredicate>builder()
+                        .mustContain(new ItemPredicate(MaterialTags.ACACIA_LOGS, null, null))
+                        .build()
+        );
+        assertPass(container, DataComponents.CONTAINER, List.of(ItemStack.of(Material.ACACIA_LOG)));
+        assertFail(container, DataComponents.CONTAINER, List.of(ItemStack.of(Material.STONE)));
+
+        var bundle = new DataComponentPredicate.BundleContents(
+                CollectionPredicate.<ItemStack, ItemPredicate>builder()
+                        .mustContain(new ItemPredicate(MaterialTags.ACACIA_LOGS, null, null))
+                        .build()
+        );
+        assertPass(bundle, DataComponents.BUNDLE_CONTENTS, List.of(ItemStack.of(Material.ACACIA_LOG)));
+        assertFail(bundle, DataComponents.BUNDLE_CONTENTS, List.of(ItemStack.of(Material.STONE)));
     }
 
     @Test
@@ -394,9 +439,9 @@ public class DataComponentPredicateTest {
     @Test
     void testTrim() {
         var empty = new DataComponentPredicate.ArmorTrim(null, null);
-        var materialOnly = new DataComponentPredicate.ArmorTrim(RegistryTag.direct(TrimMaterial.AMETHYST), null);
-        var patternOnly = new DataComponentPredicate.ArmorTrim(null, RegistryTag.direct(TrimPattern.BOLT));
-        var both = new DataComponentPredicate.ArmorTrim(RegistryTag.direct(TrimMaterial.AMETHYST), RegistryTag.direct(TrimPattern.BOLT));
+        var materialOnly = new DataComponentPredicate.ArmorTrim(HolderSet.direct(TrimMaterial.AMETHYST), null);
+        var patternOnly = new DataComponentPredicate.ArmorTrim(null, HolderSet.direct(TrimPattern.BOLT));
+        var both = new DataComponentPredicate.ArmorTrim(HolderSet.direct(TrimMaterial.AMETHYST), HolderSet.direct(TrimPattern.BOLT));
 
         assertFail(empty, EMPTY_HOLDER);
         assertPass(empty, DataComponents.TRIM, new ArmorTrim(TrimMaterial.COPPER, TrimPattern.FLOW));
@@ -415,8 +460,8 @@ public class DataComponentPredicateTest {
     @Test
     void testJukeboxPlayable() {
         var none = new DataComponentPredicate.JukeboxPlayable(null);
-        var single = new DataComponentPredicate.JukeboxPlayable(RegistryTag.direct(JukeboxSong.CAT));
-        var multiple = new DataComponentPredicate.JukeboxPlayable(RegistryTag.direct(JukeboxSong.CAT, JukeboxSong.STAL, JukeboxSong.WAIT));
+        var single = new DataComponentPredicate.JukeboxPlayable(HolderSet.direct(JukeboxSong.CAT));
+        var multiple = new DataComponentPredicate.JukeboxPlayable(HolderSet.direct(JukeboxSong.CAT, JukeboxSong.STAL, JukeboxSong.WAIT));
 
         assertFail(none, EMPTY_HOLDER);
         assertPass(none, DataComponents.JUKEBOX_PLAYABLE, JukeboxSong.PIGSTEP);

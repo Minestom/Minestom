@@ -133,6 +133,22 @@ public abstract class Argument<T> {
     }
 
     /**
+     * Returns how many characters at the start of {@code input} belong to this argument.
+     * <p>
+     * The command parser calls this for arguments that {@link #allowSpace() allow spaces} and do not
+     * {@link #useRemaining() use the remaining input}, then parses exactly that many characters.
+     * The length must end at a space or at the end of {@code input}, otherwise the argument does not match.
+     * When this returns -1, the parser instead parses one more word at a time until
+     * {@link #parse(CommandSender, String)} succeeds.
+     *
+     * @param input the remaining command input, starting at this argument
+     * @return the length of this argument's input, at most {@code input.length()}, or -1 to try each word boundary
+     */
+    public int inputLength(String input) {
+        return -1;
+    }
+
+    /**
      * Gets the {@link ArgumentCallback} to check if the argument-specific conditions are validated or not.
      *
      * @return the argument callback, null if not any
@@ -310,6 +326,11 @@ public abstract class Argument<T> {
         }
 
         @Override
+        public int inputLength(String input) {
+            return argument.inputLength(input);
+        }
+
+        @Override
         public ArgumentParserType parser() {
             return argument.parser();
         }
@@ -341,6 +362,11 @@ public abstract class Argument<T> {
             if (!predicate.test(result))
                 throw new ArgumentSyntaxException("Predicate failed", input, INVALID_FILTER);
             return result;
+        }
+
+        @Override
+        public int inputLength(String input) {
+            return argument.inputLength(input);
         }
 
         @Override

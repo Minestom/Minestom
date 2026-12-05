@@ -72,6 +72,35 @@ public class ArgumentEntity extends Argument<EntityFinder> {
     }
 
     @Override
+    public int inputLength(String input) {
+        if (!input.startsWith(SELECTOR_PREFIX) || !input.startsWith("[", 2)) {
+            final int space = input.indexOf(' ');
+            return space == -1 ? input.length() : space;
+        }
+        int depth = 0;
+        char quote = 0;
+        for (int i = 3; i < input.length(); i++) {
+            final char c = input.charAt(i);
+            if (quote != 0) {
+                if (c == '\\') i++;
+                else if (c == quote) quote = 0;
+                continue;
+            }
+            switch (c) {
+                case '"', '\'' -> quote = c;
+                case '[', '{' -> depth++;
+                case ']', '}' -> {
+                    if (depth == 0) return i + 1;
+                    depth--;
+                }
+                default -> {
+                }
+            }
+        }
+        return input.length();
+    }
+
+    @Override
     public ArgumentParserType parser() {
         return ArgumentParserType.ENTITY;
     }
@@ -164,31 +193,31 @@ public class ArgumentEntity extends Argument<EntityFinder> {
         final String structureData = structure.substring(1, structure.length() - 1);
         //System.out.println("structure data: " + structureData);
 
-        String currentArgument = "";
+        final StringBuilder currentArgument = new StringBuilder();
         boolean danglingComma = false;
         for (int i = 0; i < structureData.length(); i++) {
             final char c = structureData.charAt(i);
             if (c == '=') {
 
                 // Replace all unnecessary spaces
-                currentArgument = currentArgument.trim();
+                final String argumentName = currentArgument.toString().trim();
 
-                if (!VALID_ARGUMENTS.contains(currentArgument))
-                    throw new ArgumentSyntaxException("Argument name '" + currentArgument + "' does not exist", input, INVALID_ARGUMENT_NAME);
+                if (!VALID_ARGUMENTS.contains(argumentName))
+                    throw new ArgumentSyntaxException("Argument name '" + argumentName + "' does not exist", input, INVALID_ARGUMENT_NAME);
 
-                i = parseArgument(sender, entityFinder, currentArgument, input, structureData, i);
+                i = parseArgument(sender, entityFinder, argumentName, input, structureData, i);
                 danglingComma = i < structureData.length() && structureData.charAt(i) == ',';
-                currentArgument = ""; // Reset current argument
+                currentArgument.setLength(0); // Reset current argument
             } else {
-                currentArgument += c;
+                currentArgument.append(c);
             }
         }
 
-        currentArgument = currentArgument.trim();
+        final String trailingArgument = currentArgument.toString().trim();
 
         // Prevents @e[a=b,c]
-        if (!currentArgument.isEmpty()) {
-            throw new ArgumentSyntaxException("Argument name '" + currentArgument + "' does not have a value", input, INVALID_ARGUMENT_NAME);
+        if (!trailingArgument.isEmpty()) {
+            throw new ArgumentSyntaxException("Argument name '" + trailingArgument + "' does not have a value", input, INVALID_ARGUMENT_NAME);
         }
 
         // Prevents @e[a=b,]
