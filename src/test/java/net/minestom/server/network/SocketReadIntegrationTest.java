@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.zip.DataFormatException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @EnvTest
 public class SocketReadIntegrationTest {
@@ -150,6 +151,15 @@ public class SocketReadIntegrationTest {
         }
         // 5 = max var-int size
         assertEquals(5, requiredCapacity);
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    public void malformedLength(boolean compressed) {
+        var buffer = NetworkBuffer.staticBuffer(5);
+        for (int i = 0; i < 5; i++) buffer.write(NetworkBuffer.BYTE, (byte) 0x80);
+
+        assertThrows(DataFormatException.class, () -> PacketReading.readClients(buffer, ConnectionState.PLAY, compressed));
     }
 
 }
