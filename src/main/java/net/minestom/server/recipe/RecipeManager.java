@@ -11,7 +11,6 @@ import net.minestom.server.network.packet.server.play.DeclareRecipesPacket;
 import net.minestom.server.network.packet.server.play.RecipeBookAddPacket;
 import net.minestom.server.recipe.display.RecipeDisplay;
 import net.minestom.server.recipe.display.SlotDisplay;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.utils.validate.Check;
 import org.jetbrains.annotations.Nullable;
 
@@ -144,10 +143,7 @@ public final class RecipeManager {
     private static @Nullable Ingredient ingredientFromSlotDisplay(SlotDisplay slotDisplay) {
         return switch (slotDisplay) {
             case SlotDisplay.Item item -> new Ingredient(item.material());
-            case SlotDisplay.Tag tag -> {
-                final RegistryTag<Material> tagValue = Material.staticRegistry().getTag(tag.tag());
-                yield tagValue != null ? new Ingredient(tagValue) : null;
-            }
+            case SlotDisplay.Tag tag -> new Ingredient(tag.tag());
             default -> null;
         };
     }

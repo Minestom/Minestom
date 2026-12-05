@@ -92,7 +92,7 @@ import net.minestom.server.network.packet.server.common.CustomReportDetailsPacke
 import net.minestom.server.network.packet.server.common.ServerLinksPacket;
 import net.minestom.server.network.packet.server.play.TrackedWaypointPacket;
 import net.minestom.server.network.player.ResolvableProfile;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.utils.Either;
 import net.minestom.server.utils.MathUtils;
@@ -198,18 +198,18 @@ public class PlayerInit {
                 ItemStack itemStack = ItemStack.builder(Material.STONE)
                         .amount(64)
                         .set(DataComponents.CAN_PLACE_ON, new BlockPredicates(List.of(
-                                new BlockPredicate(RegistryTag.direct(Block.OAK_SIGN.registryKey()),
+                                new BlockPredicate(HolderSet.direct(Block.OAK_SIGN.registryKey()),
                                         PropertiesPredicate.exact("rotation", "1"), null,
                                         DataComponentPredicates.EMPTY),
-                                new BlockPredicate(RegistryTag.direct(
+                                new BlockPredicate(HolderSet.direct(
                                         Block.PLAYER_HEAD.registryKey(), Block.PLAYER_WALL_HEAD.registryKey()), null,
                                         new NbtPredicate(CompoundBinaryTag.builder()
                                                 .put("Owner", StringBinaryTag.stringBinaryTag("test")).build())),
-                                new BlockPredicate(RegistryTag.direct(
+                                new BlockPredicate(HolderSet.direct(
                                         Block.BEEHIVE.registryKey(), Block.BEE_NEST.registryKey()), null, null,
                                         new DataComponentPredicates(DataComponentMap.builder().set(DataComponents.BEES, List.of(new Bee(new TypedCustomData<>(EntityType.BEE, CompoundBinaryTag.empty()), 10, 5))).build(), ComponentPredicateSet.EMPTY)
                                 ),
-                                new BlockPredicate(RegistryTag.direct(
+                                new BlockPredicate(HolderSet.direct(
                                         Block.PLAYER_HEAD.registryKey(),
                                         Block.PLAYER_WALL_HEAD.registryKey()), null, null,
                                         new DataComponentPredicates(DataComponentMap.EMPTY, ComponentPredicateSet.EMPTY.add(new DataComponentPredicate.CustomData(CompoundBinaryTag.builder().put("Owner", StringBinaryTag.stringBinaryTag("test")).build())))

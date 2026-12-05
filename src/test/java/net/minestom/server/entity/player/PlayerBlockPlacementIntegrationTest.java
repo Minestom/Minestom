@@ -18,7 +18,7 @@ import net.minestom.server.item.component.BlockPredicates;
 import net.minestom.server.network.packet.client.play.ClientPlayerBlockPlacementPacket;
 import net.minestom.server.network.packet.server.play.AcknowledgeBlockChangePacket;
 import net.minestom.server.network.packet.server.play.BlockChangePacket;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.Test;
@@ -131,7 +131,7 @@ public class PlayerBlockPlacementIntegrationTest {
         return Stream.of(
                 Arguments.of(Block.ACACIA_STAIRS.withProperty("facing", "south"), new BlockPredicates(new BlockPredicate(Block.ACACIA_STAIRS))),
                 Arguments.of(Block.ACACIA_STAIRS.withProperty("facing", "south"),
-                        new BlockPredicates(new BlockPredicate(RegistryTag.direct(BlockKeys.ACACIA_STAIRS),
+                        new BlockPredicates(new BlockPredicate(HolderSet.direct(BlockKeys.ACACIA_STAIRS),
                                 PropertiesPredicate.exact("facing", "south"), null))),
                 Arguments.of(Block.AMETHYST_BLOCK, new BlockPredicates(new BlockPredicate(Block.AMETHYST_BLOCK)))
         );

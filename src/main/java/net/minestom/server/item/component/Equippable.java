@@ -6,8 +6,8 @@ import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.EquipmentSlot;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,7 +16,7 @@ public record Equippable(
         SoundEvent equipSound,
         @Nullable String assetId,
         @Nullable String cameraOverlay,
-        @Nullable RegistryTag<EntityType> allowedEntities,
+        @Nullable HolderSet<EntityType> allowedEntities,
         boolean dispensable,
         boolean swappable,
         boolean damageOnHurt,
@@ -32,7 +32,7 @@ public record Equippable(
             SoundEvent.NETWORK_TYPE, Equippable::equipSound,
             NetworkBuffer.STRING.optional(), Equippable::assetId,
             NetworkBuffer.STRING.optional(), Equippable::cameraOverlay,
-            RegistryTag.networkType(Registries::entityType).optional(), Equippable::allowedEntities,
+            HolderSet.networkType(Registries::entityType).optional(), Equippable::allowedEntities,
             NetworkBuffer.BOOLEAN, Equippable::dispensable,
             NetworkBuffer.BOOLEAN, Equippable::swappable,
             NetworkBuffer.BOOLEAN, Equippable::damageOnHurt,
@@ -45,7 +45,7 @@ public record Equippable(
             "equip_sound", SoundEvent.CODEC.optional(DEFAULT_EQUIP_SOUND), Equippable::equipSound,
             "asset_id", Codec.STRING.optional(), Equippable::assetId,
             "camera_overlay", Codec.STRING.optional(), Equippable::cameraOverlay,
-            "allowed_entities", RegistryTag.codec(Registries::entityType).optional(), Equippable::allowedEntities,
+            "allowed_entities", HolderSet.codec(Registries::entityType).optional(), Equippable::allowedEntities,
             "dispensable", Codec.BOOLEAN.optional(true), Equippable::dispensable,
             "swappable", Codec.BOOLEAN.optional(true), Equippable::swappable,
             "damage_on_hurt", Codec.BOOLEAN.optional(true), Equippable::damageOnHurt,
@@ -70,7 +70,7 @@ public record Equippable(
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 
-    public Equippable withAllowedEntities(@Nullable RegistryTag<EntityType> allowedEntities) {
+    public Equippable withAllowedEntities(@Nullable HolderSet<EntityType> allowedEntities) {
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 

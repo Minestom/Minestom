@@ -30,9 +30,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 @ApiStatus.Internal
@@ -52,7 +54,7 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
     private final Map<T, RegistryKey<T>> valueToKey;
     private final List<DataPack> packById;
 
-    private final Map<TagKey<T>, RegistryTagImpl.Backed<T>> tags;
+    private final Map<TagKey<T>, RegistryTag<T>> tags;
 
     private final Key key;
     private final Codec<T> codec;
@@ -75,7 +77,7 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
     DynamicRegistryImpl(Key key, @Nullable Codec<T> codec, List<T> idToValue,
                         Map<RegistryKey<T>, Integer> keyToId, List<RegistryKey<T>> idToKey,
                         Map<Key, T> keyToValue, Map<T, RegistryKey<T>> valueToKey,
-                        List<DataPack> packById, Map<TagKey<T>, RegistryTagImpl.Backed<T>> tags) {
+                        List<DataPack> packById, Map<TagKey<T>, RegistryTag<T>> tags) {
         this.key = key;
         this.codec = codec;
         this.idToValue = idToValue;
@@ -181,9 +183,18 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
             packById.remove(id);
 
             // Remove all references from tags
-            for (final var tag : tags.values()) {
-                tag.remove(registryKey);
+            boolean tagsChanged = false;
+            for (Map.Entry<TagKey<T>, RegistryTag<T>> tag : tags.entrySet()) {
+                final RegistryTag<T> members = tag.getValue();
+                if (!members.contains(registryKey)) continue;
+                final Set<RegistryKey<T>> remaining = new HashSet<>();
+                members.forEach(remaining::add);
+                remaining.remove(registryKey);
+                tag.setValue(new RegistryTagImpl<>(tag.getKey(), remaining));
+                tagsChanged = true;
             }
+            final var process = MinecraftServer.process();
+            if (tagsChanged && process != null) process.connection().invalidateTags();
 
             vanillaRegistryDataPacket.invalidate();
             return true;
@@ -221,7 +232,7 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
 
     @Override
     public RegistryTag<T> getOrCreateTag(TagKey<T> key) {
-        return this.tags.computeIfAbsent(key, RegistryTagImpl.Backed::new);
+        return this.tags.computeIfAbsent(key, tag -> new RegistryTagImpl<>(tag, Set.of()));
     }
 
     @Override
@@ -256,7 +267,7 @@ final class DynamicRegistryImpl<T> implements DynamicRegistry<T> {
     @Override
     public TagsPacket.Registry tagRegistry() {
         final List<TagsPacket.Tag> tagList = new ArrayList<>(tags.size());
-        for (final RegistryTagImpl.Backed<T> tag : tags.values()) {
+        for (RegistryTag<T> tag : tags.values()) {
             final int[] entries = new int[tag.size()];
             int i = 0;
             for (var registryKey : tag)

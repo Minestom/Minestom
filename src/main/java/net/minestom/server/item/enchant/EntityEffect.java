@@ -9,9 +9,9 @@ import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.gamedata.DataPack;
 import net.minestom.server.potion.PotionEffect;
 import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
@@ -63,14 +63,14 @@ public non-sealed interface EntityEffect extends Enchantment.Effect {
     }
 
     record ApplyPotionEffect(
-            RegistryTag<PotionEffect> toApply,
+            HolderSet<PotionEffect> toApply,
             LevelBasedValue minDuration,
             LevelBasedValue maxDuration,
             LevelBasedValue minAmplifier,
             LevelBasedValue maxAmplifier
     ) implements EntityEffect, LocationEffect {
         public static final StructCodec<ApplyPotionEffect> CODEC = StructCodec.struct(
-                "to_apply", RegistryTag.codec(Registries::potionEffect), ApplyPotionEffect::toApply,
+                "to_apply", HolderSet.codec(Registries::potionEffect), ApplyPotionEffect::toApply,
                 "min_duration", LevelBasedValue.CODEC, ApplyPotionEffect::minDuration,
                 "max_duration", LevelBasedValue.CODEC, ApplyPotionEffect::maxDuration,
                 "min_amplifier", LevelBasedValue.CODEC, ApplyPotionEffect::minAmplifier,

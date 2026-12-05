@@ -4,9 +4,9 @@ import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.StructCodec;
 import net.minestom.server.registry.BuiltinRegistries;
 import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.utils.IntProvider;
 import net.minestom.server.utils.validate.Check;
 import net.minestom.server.world.attribute.EnvironmentAttribute;
@@ -40,7 +40,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
             "skybox", Skybox.CODEC.optional(Skybox.OVERWORLD), DimensionType::skybox,
             "cardinal_light", CardinalLight.CODEC.optional(CardinalLight.DEFAULT), DimensionType::cardinalLight,
             "attributes", EnvironmentAttributeMap.CODEC.optional(EnvironmentAttributeMap.EMPTY), DimensionType::attributes,
-            "timelines", RegistryTag.codec(Registries::timeline).optional(RegistryTag.empty()), DimensionType::timelines,
+            "timelines", HolderSet.codec(Registries::timeline).optional(HolderSet.empty()), DimensionType::timelines,
             "default_clock", WorldClock.CODEC.optional(), DimensionType::defaultClock,
             DimensionType::create);
 
@@ -50,7 +50,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
             String infiniburn, float ambientLight,
             IntProvider monsterSpawnLightLevel, int monsterSpawnBlockLightLimit,
             Skybox skybox, CardinalLight cardinalLight,
-            EnvironmentAttributeMap attributes, RegistryTag<Timeline> timelines, RegistryKey<WorldClock> defaultClock
+            EnvironmentAttributeMap attributes, HolderSet<Timeline> timelines, RegistryKey<WorldClock> defaultClock
     ) {
         return new DimensionTypeImpl(hasFixedTime, hasSkyLight, hasCeiling, hasEnderDragonFight,
                 coordinateScale, minY, height, logicalHeight, infiniburn,
@@ -111,7 +111,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
 
     EnvironmentAttributeMap attributes();
 
-    RegistryTag<Timeline> timelines();
+    HolderSet<Timeline> timelines();
 
     RegistryKey<WorldClock> defaultClock();
 
@@ -150,7 +150,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
         private Skybox skybox = Skybox.OVERWORLD;
         private CardinalLight cardinalLight = CardinalLight.DEFAULT;
         private final EnvironmentAttributeMap.Builder attributes;
-        private RegistryTag<Timeline> timelines = RegistryTag.empty();
+        private HolderSet<Timeline> timelines = HolderSet.empty();
         private @Nullable RegistryKey<WorldClock> defaultClock = null;
 
         private Builder() {
@@ -282,7 +282,7 @@ public sealed interface DimensionType extends DimensionTypes permits DimensionTy
         }
 
         @Contract(value = "_ -> this")
-        public Builder timelines(RegistryTag<Timeline> timelines) {
+        public Builder timelines(HolderSet<Timeline> timelines) {
             this.timelines = timelines;
             return this;
         }
