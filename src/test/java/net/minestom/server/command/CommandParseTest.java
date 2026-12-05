@@ -239,6 +239,15 @@ public class CommandParseTest {
         assertEquals(0, suggestion.getLength());
     }
 
+    @Test
+    public void missingArgumentAfterRelativeVec() {
+        var foo = Graph.merge(Graph.builder(Literal("foo"))
+                .append(ArgumentType.RelativeVec3("pos"),
+                        x -> x.append(Word("name"), createExecutor(new AtomicBoolean())))
+                .build());
+        assertSyntaxError(foo, "foo 1 2 3");
+    }
+
     private static void assertSyntaxError(Graph graph, String input) {
         assertInstanceOf(CommandParser.Result.KnownCommand.Invalid.class, parseCommand(graph, input));
     }

@@ -548,7 +548,7 @@ final class CommandParserImpl implements CommandParser {
             final int end = cursor + length;
             if (end < input.length() && input.charAt(end) != ' ') return null;
             final String read = input.substring(cursor, end);
-            this.cursor = end + 1;
+            this.cursor = Math.min(end + 1, input.length());
             return read;
         }
 
