@@ -14,6 +14,7 @@ import net.minestom.server.entity.MetadataDef;
 import net.minestom.server.entity.Player;
 import net.minestom.server.entity.RelativeFlags;
 import net.minestom.server.entity.damage.DamageType;
+import net.minestom.server.entity.metadata.monster.zombie.ZombieMeta;
 import net.minestom.server.event.EventFilter;
 import net.minestom.server.event.player.PlayerChunkUnloadEvent;
 import net.minestom.server.event.player.PlayerGameModeChangeEvent;
@@ -109,6 +110,31 @@ public class PlayerIntegrationTest {
             assertFalse(player.setGameMode(GameMode.CREATIVE));
             assertEquals(GameMode.SPECTATOR, player.getGameMode());
         }
+    }
+
+    @Test
+    public void switchedPlayerMetadata(Env env) {
+        var player = env.createConnection().connect(env.createFlatInstance(), new Pos(0, 42, 0));
+        player.setGameMode(GameMode.SURVIVAL);
+        player.switchEntityType(EntityType.ZOMBIE);
+        float health = player.getHealth();
+        player.damage(DamageType.GENERIC, 3);
+        assertEquals(health - 3, player.getHealth());
+
+        var settings = new ClientSettings(Locale.US, (byte) 16, ChatMessageType.FULL, true,
+                (byte) 42, MainHand.LEFT, true, true, ClientSettings.ParticleSetting.ALL);
+        player.refreshSettings(settings);
+        assertEquals(settings, player.getSettings());
+        assertTrue(player.getEntityMeta() instanceof ZombieMeta);
+
+        player.switchEntityType(EntityType.PLAYER);
+        player.setAdditionalHearts(2);
+        player.damage(DamageType.GENERIC, 3);
+        assertEquals(0f, player.getAdditionalHearts());
+        assertEquals(health - 4, player.getHealth());
+        player.refreshSettings(settings);
+        assertEquals(MainHand.LEFT, player.getPlayerMeta().getMainHand());
+        assertEquals((byte) 42, player.getPlayerMeta().getDisplayedSkinParts());
     }
 
     @Test
