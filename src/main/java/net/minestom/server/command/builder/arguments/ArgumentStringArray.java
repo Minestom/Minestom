@@ -2,9 +2,7 @@ package net.minestom.server.command.builder.arguments;
 
 import net.minestom.server.command.ArgumentParserType;
 import net.minestom.server.command.CommandSender;
-import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.utils.StringUtils;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.regex.Pattern;
 
@@ -26,12 +24,7 @@ public class ArgumentStringArray extends Argument<String[]> {
 
     @Override
     public ArgumentParserType parser() {
-        return ArgumentParserType.STRING;
-    }
-
-    @Override
-    public byte @Nullable [] nodeProperties() {
-        return NetworkBuffer.makeArray(NetworkBuffer.VAR_INT, 2); // Greedy phrase
+        return ArgumentParserType.GREEDY_STRING;
     }
 
     @Override

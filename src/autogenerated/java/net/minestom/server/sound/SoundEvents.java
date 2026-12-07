@@ -65,53 +65,13 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent AMBIENT_UNDERWATER_LOOP_ADDITIONS_ULTRA_RARE = BuiltinSoundEvent.get(SoundEventKeys.AMBIENT_UNDERWATER_LOOP_ADDITIONS_ULTRA_RARE);
 
-    SoundEvent BLOCK_AMETHYST_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_BREAK);
-
     SoundEvent BLOCK_AMETHYST_BLOCK_CHIME = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_CHIME);
-
-    SoundEvent BLOCK_AMETHYST_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_FALL);
-
-    SoundEvent BLOCK_AMETHYST_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_HIT);
-
-    SoundEvent BLOCK_AMETHYST_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_PLACE);
 
     SoundEvent BLOCK_AMETHYST_BLOCK_RESONATE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_RESONATE);
 
-    SoundEvent BLOCK_AMETHYST_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_STEP);
-
-    SoundEvent BLOCK_AMETHYST_CLUSTER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_BREAK);
-
-    SoundEvent BLOCK_AMETHYST_CLUSTER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_FALL);
-
-    SoundEvent BLOCK_AMETHYST_CLUSTER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_HIT);
-
-    SoundEvent BLOCK_AMETHYST_CLUSTER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_PLACE);
-
-    SoundEvent BLOCK_AMETHYST_CLUSTER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_STEP);
-
-    SoundEvent BLOCK_ANCIENT_DEBRIS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_BREAK);
-
-    SoundEvent BLOCK_ANCIENT_DEBRIS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_STEP);
-
-    SoundEvent BLOCK_ANCIENT_DEBRIS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_PLACE);
-
-    SoundEvent BLOCK_ANCIENT_DEBRIS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_HIT);
-
-    SoundEvent BLOCK_ANCIENT_DEBRIS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_FALL);
-
-    SoundEvent BLOCK_ANVIL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_BREAK);
-
     SoundEvent BLOCK_ANVIL_DESTROY = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_DESTROY);
 
-    SoundEvent BLOCK_ANVIL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_FALL);
-
-    SoundEvent BLOCK_ANVIL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_HIT);
-
     SoundEvent BLOCK_ANVIL_LAND = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_LAND);
-
-    SoundEvent BLOCK_ANVIL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_PLACE);
-
-    SoundEvent BLOCK_ANVIL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_STEP);
 
     SoundEvent BLOCK_ANVIL_USE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_USE);
 
@@ -203,26 +163,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_AXOLOTL_SWIM = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_AXOLOTL_SWIM);
 
-    SoundEvent BLOCK_AZALEA_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_BREAK);
-
-    SoundEvent BLOCK_AZALEA_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_FALL);
-
-    SoundEvent BLOCK_AZALEA_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_HIT);
-
-    SoundEvent BLOCK_AZALEA_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_PLACE);
-
-    SoundEvent BLOCK_AZALEA_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_STEP);
-
-    SoundEvent BLOCK_AZALEA_LEAVES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_BREAK);
-
-    SoundEvent BLOCK_AZALEA_LEAVES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_FALL);
-
-    SoundEvent BLOCK_AZALEA_LEAVES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_HIT);
-
-    SoundEvent BLOCK_AZALEA_LEAVES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_PLACE);
-
-    SoundEvent BLOCK_AZALEA_LEAVES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_STEP);
-
     SoundEvent ENTITY_BABY_NAUTILUS_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_NAUTILUS_AMBIENT);
 
     SoundEvent ENTITY_BABY_NAUTILUS_AMBIENT_LAND = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_NAUTILUS_AMBIENT_LAND);
@@ -240,32 +180,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_NAUTILUS_RIDING = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_NAUTILUS_RIDING);
 
     SoundEvent ENTITY_BABY_NAUTILUS_SWIM = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_NAUTILUS_SWIM);
-
-    SoundEvent BLOCK_BAMBOO_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_BREAK);
-
-    SoundEvent BLOCK_BAMBOO_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_FALL);
-
-    SoundEvent BLOCK_BAMBOO_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_HIT);
-
-    SoundEvent BLOCK_BAMBOO_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_PLACE);
-
-    SoundEvent BLOCK_BAMBOO_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_STEP);
-
-    SoundEvent BLOCK_BAMBOO_SAPLING_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_SAPLING_BREAK);
-
-    SoundEvent BLOCK_BAMBOO_SAPLING_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_SAPLING_HIT);
-
-    SoundEvent BLOCK_BAMBOO_SAPLING_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_SAPLING_PLACE);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_BREAK);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_FALL);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HIT);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_PLACE);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_STEP);
 
     SoundEvent BLOCK_BAMBOO_WOOD_DOOR_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_DOOR_CLOSE);
 
@@ -290,16 +204,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent BLOCK_BARREL_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BARREL_CLOSE);
 
     SoundEvent BLOCK_BARREL_OPEN = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BARREL_OPEN);
-
-    SoundEvent BLOCK_BASALT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_BREAK);
-
-    SoundEvent BLOCK_BASALT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_STEP);
-
-    SoundEvent BLOCK_BASALT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_PLACE);
-
-    SoundEvent BLOCK_BASALT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_HIT);
-
-    SoundEvent BLOCK_BASALT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_FALL);
 
     SoundEvent ENTITY_BAT_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BAT_AMBIENT);
 
@@ -345,16 +249,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_BELL_RESONATE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BELL_RESONATE);
 
-    SoundEvent BLOCK_BIG_DRIPLEAF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_BREAK);
-
-    SoundEvent BLOCK_BIG_DRIPLEAF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_FALL);
-
-    SoundEvent BLOCK_BIG_DRIPLEAF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_HIT);
-
-    SoundEvent BLOCK_BIG_DRIPLEAF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_PLACE);
-
-    SoundEvent BLOCK_BIG_DRIPLEAF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_STEP);
-
     SoundEvent ENTITY_BLAZE_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BLAZE_AMBIENT);
 
     SoundEvent ENTITY_BLAZE_BURN = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BLAZE_BURN);
@@ -378,16 +272,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_BOGGED_SHEAR = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BOGGED_SHEAR);
 
     SoundEvent ENTITY_BOGGED_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BOGGED_STEP);
-
-    SoundEvent BLOCK_BONE_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_BREAK);
-
-    SoundEvent BLOCK_BONE_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_FALL);
-
-    SoundEvent BLOCK_BONE_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_HIT);
-
-    SoundEvent BLOCK_BONE_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_PLACE);
-
-    SoundEvent BLOCK_BONE_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_STEP);
 
     SoundEvent ITEM_BONE_MEAL_USE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_BONE_MEAL_USE);
 
@@ -451,8 +335,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_BUBBLE_COLUMN_WHIRLPOOL_INSIDE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BUBBLE_COLUMN_WHIRLPOOL_INSIDE);
 
-    SoundEvent UI_HUD_BUBBLE_POP = BuiltinSoundEvent.get(SoundEventKeys.UI_HUD_BUBBLE_POP);
-
     SoundEvent ITEM_BUCKET_EMPTY = BuiltinSoundEvent.get(SoundEventKeys.ITEM_BUCKET_EMPTY);
 
     SoundEvent ITEM_BUCKET_EMPTY_AXOLOTL = BuiltinSoundEvent.get(SoundEventKeys.ITEM_BUCKET_EMPTY_AXOLOTL);
@@ -489,21 +371,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ITEM_BUNDLE_REMOVE_ONE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_BUNDLE_REMOVE_ONE);
 
-    SoundEvent BLOCK_CACTUS_FLOWER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CACTUS_FLOWER_BREAK);
-
-    SoundEvent BLOCK_CACTUS_FLOWER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CACTUS_FLOWER_PLACE);
-
     SoundEvent BLOCK_CAKE_ADD_CANDLE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAKE_ADD_CANDLE);
-
-    SoundEvent BLOCK_CALCITE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_BREAK);
-
-    SoundEvent BLOCK_CALCITE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_STEP);
-
-    SoundEvent BLOCK_CALCITE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_PLACE);
-
-    SoundEvent BLOCK_CALCITE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_HIT);
-
-    SoundEvent BLOCK_CALCITE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_FALL);
 
     SoundEvent ENTITY_CAMEL_HUSK_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CAMEL_HUSK_AMBIENT);
 
@@ -553,31 +421,21 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_CANDLE_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_AMBIENT);
 
-    SoundEvent BLOCK_CANDLE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_BREAK);
-
     SoundEvent BLOCK_CANDLE_EXTINGUISH = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_EXTINGUISH);
-
-    SoundEvent BLOCK_CANDLE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_FALL);
-
-    SoundEvent BLOCK_CANDLE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_HIT);
-
-    SoundEvent BLOCK_CANDLE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_PLACE);
-
-    SoundEvent BLOCK_CANDLE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_STEP);
 
     SoundEvent ENTITY_BABY_CAT_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_AMBIENT);
 
     SoundEvent ENTITY_BABY_CAT_STRAY_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_STRAY_AMBIENT);
 
+    SoundEvent ENTITY_BABY_CAT_HISS = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_HISS);
+
+    SoundEvent ENTITY_BABY_CAT_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_HURT);
+
     SoundEvent ENTITY_BABY_CAT_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_DEATH);
 
     SoundEvent ENTITY_BABY_CAT_EAT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_EAT);
 
-    SoundEvent ENTITY_BABY_CAT_HISS = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_HISS);
-
     SoundEvent ENTITY_BABY_CAT_BEG_FOR_FOOD = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_BEG_FOR_FOOD);
-
-    SoundEvent ENTITY_BABY_CAT_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_HURT);
 
     SoundEvent ENTITY_BABY_CAT_PURR = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CAT_PURR);
 
@@ -619,67 +477,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_CAT_ROYAL_PURREOW = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CAT_ROYAL_PURREOW);
 
-    SoundEvent BLOCK_CAVE_VINES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_BREAK);
-
-    SoundEvent BLOCK_CAVE_VINES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_FALL);
-
-    SoundEvent BLOCK_CAVE_VINES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_HIT);
-
-    SoundEvent BLOCK_CAVE_VINES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_PLACE);
-
-    SoundEvent BLOCK_CAVE_VINES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_STEP);
-
     SoundEvent BLOCK_CAVE_VINES_PICK_BERRIES = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_PICK_BERRIES);
-
-    SoundEvent BLOCK_CHAIN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_BREAK);
-
-    SoundEvent BLOCK_CHAIN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_FALL);
-
-    SoundEvent BLOCK_CHAIN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_HIT);
-
-    SoundEvent BLOCK_CHAIN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_PLACE);
-
-    SoundEvent BLOCK_CHAIN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_STEP);
-
-    SoundEvent BLOCK_CHERRY_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_BREAK);
-
-    SoundEvent BLOCK_CHERRY_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_FALL);
-
-    SoundEvent BLOCK_CHERRY_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HIT);
-
-    SoundEvent BLOCK_CHERRY_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_PLACE);
-
-    SoundEvent BLOCK_CHERRY_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_STEP);
-
-    SoundEvent BLOCK_CHERRY_SAPLING_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_BREAK);
-
-    SoundEvent BLOCK_CHERRY_SAPLING_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_FALL);
-
-    SoundEvent BLOCK_CHERRY_SAPLING_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_HIT);
-
-    SoundEvent BLOCK_CHERRY_SAPLING_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_PLACE);
-
-    SoundEvent BLOCK_CHERRY_SAPLING_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_STEP);
-
-    SoundEvent BLOCK_CHERRY_LEAVES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_BREAK);
-
-    SoundEvent BLOCK_CHERRY_LEAVES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_FALL);
-
-    SoundEvent BLOCK_CHERRY_LEAVES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_HIT);
-
-    SoundEvent BLOCK_CHERRY_LEAVES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_PLACE);
-
-    SoundEvent BLOCK_CHERRY_LEAVES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_STEP);
-
-    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_STEP);
-
-    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_BREAK);
-
-    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_FALL);
-
-    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_HIT);
-
-    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_PLACE);
 
     SoundEvent BLOCK_CHERRY_WOOD_DOOR_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_DOOR_CLOSE);
 
@@ -707,15 +505,13 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_CHEST_OPEN = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHEST_OPEN);
 
-    SoundEvent ENTITY_BABY_CHICKEN_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CHICKEN_AMBIENT);
-
-    SoundEvent ENTITY_BABY_CHICKEN_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CHICKEN_DEATH);
-
     SoundEvent ENTITY_CHICKEN_EGG = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_EGG);
+
+    SoundEvent ENTITY_BABY_CHICKEN_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CHICKEN_AMBIENT);
 
     SoundEvent ENTITY_BABY_CHICKEN_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CHICKEN_HURT);
 
-    SoundEvent ENTITY_CHICKEN_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_STEP);
+    SoundEvent ENTITY_BABY_CHICKEN_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CHICKEN_DEATH);
 
     SoundEvent ENTITY_BABY_CHICKEN_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_CHICKEN_STEP);
 
@@ -725,45 +521,29 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_CHICKEN_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_DEATH);
 
+    SoundEvent ENTITY_CHICKEN_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_STEP);
+
     SoundEvent ENTITY_CHICKEN_PICKY_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_PICKY_AMBIENT);
 
     SoundEvent ENTITY_CHICKEN_PICKY_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_PICKY_HURT);
 
     SoundEvent ENTITY_CHICKEN_PICKY_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_PICKY_DEATH);
 
-    SoundEvent BLOCK_CHISELED_BOOKSHELF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_BREAK);
-
-    SoundEvent BLOCK_CHISELED_BOOKSHELF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_FALL);
-
-    SoundEvent BLOCK_CHISELED_BOOKSHELF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_HIT);
+    SoundEvent ENTITY_CHICKEN_PICKY_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CHICKEN_PICKY_STEP);
 
     SoundEvent BLOCK_CHISELED_BOOKSHELF_INSERT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_INSERT);
 
     SoundEvent BLOCK_CHISELED_BOOKSHELF_INSERT_ENCHANTED = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_INSERT_ENCHANTED);
 
-    SoundEvent BLOCK_CHISELED_BOOKSHELF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_STEP);
-
     SoundEvent BLOCK_CHISELED_BOOKSHELF_PICKUP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_PICKUP);
 
     SoundEvent BLOCK_CHISELED_BOOKSHELF_PICKUP_ENCHANTED = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_PICKUP_ENCHANTED);
-
-    SoundEvent BLOCK_CHISELED_BOOKSHELF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_PLACE);
 
     SoundEvent BLOCK_CHORUS_FLOWER_DEATH = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHORUS_FLOWER_DEATH);
 
     SoundEvent BLOCK_CHORUS_FLOWER_GROW = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHORUS_FLOWER_GROW);
 
     SoundEvent ITEM_CHORUS_FRUIT_TELEPORT = BuiltinSoundEvent.get(SoundEventKeys.ITEM_CHORUS_FRUIT_TELEPORT);
-
-    SoundEvent BLOCK_COBWEB_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_BREAK);
-
-    SoundEvent BLOCK_COBWEB_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_STEP);
-
-    SoundEvent BLOCK_COBWEB_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_PLACE);
-
-    SoundEvent BLOCK_COBWEB_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_HIT);
-
-    SoundEvent BLOCK_COBWEB_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_FALL);
 
     SoundEvent ENTITY_COD_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_COD_AMBIENT);
 
@@ -793,29 +573,9 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_CONDUIT_DEACTIVATE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CONDUIT_DEACTIVATE);
 
-    SoundEvent BLOCK_COPPER_BULB_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_BREAK);
-
-    SoundEvent BLOCK_COPPER_BULB_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_STEP);
-
-    SoundEvent BLOCK_COPPER_BULB_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_PLACE);
-
-    SoundEvent BLOCK_COPPER_BULB_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_HIT);
-
-    SoundEvent BLOCK_COPPER_BULB_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_FALL);
-
     SoundEvent BLOCK_COPPER_BULB_TURN_ON = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_TURN_ON);
 
     SoundEvent BLOCK_COPPER_BULB_TURN_OFF = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_TURN_OFF);
-
-    SoundEvent BLOCK_COPPER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BREAK);
-
-    SoundEvent BLOCK_COPPER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_STEP);
-
-    SoundEvent BLOCK_COPPER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_PLACE);
-
-    SoundEvent BLOCK_COPPER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_HIT);
-
-    SoundEvent BLOCK_COPPER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_FALL);
 
     SoundEvent BLOCK_COPPER_CHEST_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_CHEST_CLOSE);
 
@@ -867,43 +627,13 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_COPPER_GOLEM_BECOME_STATUE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_COPPER_GOLEM_BECOME_STATUE);
 
-    SoundEvent BLOCK_COPPER_GOLEM_STATUE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_BREAK);
-
-    SoundEvent BLOCK_COPPER_GOLEM_STATUE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_PLACE);
-
-    SoundEvent BLOCK_COPPER_GOLEM_STATUE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_HIT);
-
-    SoundEvent BLOCK_COPPER_GOLEM_STATUE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_STEP);
-
-    SoundEvent BLOCK_COPPER_GOLEM_STATUE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_FALL);
-
     SoundEvent ENTITY_COPPER_GOLEM_SPAWN = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_COPPER_GOLEM_SPAWN);
 
     SoundEvent ENTITY_COPPER_GOLEM_SHEAR = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_COPPER_GOLEM_SHEAR);
 
-    SoundEvent BLOCK_COPPER_GRATE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_BREAK);
-
-    SoundEvent BLOCK_COPPER_GRATE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_STEP);
-
-    SoundEvent BLOCK_COPPER_GRATE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_PLACE);
-
-    SoundEvent BLOCK_COPPER_GRATE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_HIT);
-
-    SoundEvent BLOCK_COPPER_GRATE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_FALL);
-
     SoundEvent BLOCK_COPPER_TRAPDOOR_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_TRAPDOOR_CLOSE);
 
     SoundEvent BLOCK_COPPER_TRAPDOOR_OPEN = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_TRAPDOOR_OPEN);
-
-    SoundEvent BLOCK_CORAL_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_BREAK);
-
-    SoundEvent BLOCK_CORAL_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_FALL);
-
-    SoundEvent BLOCK_CORAL_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_HIT);
-
-    SoundEvent BLOCK_CORAL_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_PLACE);
-
-    SoundEvent BLOCK_CORAL_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_STEP);
 
     SoundEvent ENTITY_COW_MILK = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_COW_MILK);
 
@@ -949,17 +679,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_CREAKING_TWITCH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_CREAKING_TWITCH);
 
-    SoundEvent BLOCK_CREAKING_HEART_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_BREAK);
-
-    SoundEvent BLOCK_CREAKING_HEART_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_FALL);
-
-    SoundEvent BLOCK_CREAKING_HEART_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_HIT);
-
     SoundEvent BLOCK_CREAKING_HEART_HURT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_HURT);
-
-    SoundEvent BLOCK_CREAKING_HEART_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_PLACE);
-
-    SoundEvent BLOCK_CREAKING_HEART_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_STEP);
 
     SoundEvent BLOCK_CREAKING_HEART_IDLE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_IDLE);
 
@@ -1001,51 +721,11 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_DEADBUSH_IDLE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEADBUSH_IDLE);
 
-    SoundEvent BLOCK_DECORATED_POT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_BREAK);
-
-    SoundEvent BLOCK_DECORATED_POT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_FALL);
-
-    SoundEvent BLOCK_DECORATED_POT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_HIT);
-
     SoundEvent BLOCK_DECORATED_POT_INSERT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_INSERT);
 
     SoundEvent BLOCK_DECORATED_POT_INSERT_FAIL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_INSERT_FAIL);
 
-    SoundEvent BLOCK_DECORATED_POT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_STEP);
-
-    SoundEvent BLOCK_DECORATED_POT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_PLACE);
-
     SoundEvent BLOCK_DECORATED_POT_SHATTER = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_SHATTER);
-
-    SoundEvent BLOCK_DEEPSLATE_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_BREAK);
-
-    SoundEvent BLOCK_DEEPSLATE_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_FALL);
-
-    SoundEvent BLOCK_DEEPSLATE_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_HIT);
-
-    SoundEvent BLOCK_DEEPSLATE_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_PLACE);
-
-    SoundEvent BLOCK_DEEPSLATE_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_STEP);
-
-    SoundEvent BLOCK_DEEPSLATE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BREAK);
-
-    SoundEvent BLOCK_DEEPSLATE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_FALL);
-
-    SoundEvent BLOCK_DEEPSLATE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_HIT);
-
-    SoundEvent BLOCK_DEEPSLATE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_PLACE);
-
-    SoundEvent BLOCK_DEEPSLATE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_STEP);
-
-    SoundEvent BLOCK_DEEPSLATE_TILES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_BREAK);
-
-    SoundEvent BLOCK_DEEPSLATE_TILES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_FALL);
-
-    SoundEvent BLOCK_DEEPSLATE_TILES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_HIT);
-
-    SoundEvent BLOCK_DEEPSLATE_TILES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_PLACE);
-
-    SoundEvent BLOCK_DEEPSLATE_TILES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_STEP);
 
     SoundEvent BLOCK_DISPENSER_DISPENSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DISPENSER_DISPENSE);
 
@@ -1087,12 +767,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_DONKEY_JUMP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_DONKEY_JUMP);
 
-    SoundEvent BLOCK_DRIED_GHAST_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_BREAK);
-
-    SoundEvent BLOCK_DRIED_GHAST_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_STEP);
-
-    SoundEvent BLOCK_DRIED_GHAST_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_FALL);
-
     SoundEvent BLOCK_DRIED_GHAST_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_AMBIENT);
 
     SoundEvent BLOCK_DRIED_GHAST_AMBIENT_WATER = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_AMBIENT_WATER);
@@ -1103,27 +777,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_DRIED_GHAST_TRANSITION = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_TRANSITION);
 
-    SoundEvent BLOCK_DRIPSTONE_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_BREAK);
-
-    SoundEvent BLOCK_DRIPSTONE_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_STEP);
-
-    SoundEvent BLOCK_DRIPSTONE_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_PLACE);
-
-    SoundEvent BLOCK_DRIPSTONE_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_HIT);
-
-    SoundEvent BLOCK_DRIPSTONE_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_FALL);
-
     SoundEvent BLOCK_DRY_GRASS_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRY_GRASS_AMBIENT);
-
-    SoundEvent BLOCK_POINTED_DRIPSTONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_BREAK);
-
-    SoundEvent BLOCK_POINTED_DRIPSTONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_STEP);
-
-    SoundEvent BLOCK_POINTED_DRIPSTONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_PLACE);
-
-    SoundEvent BLOCK_POINTED_DRIPSTONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_HIT);
-
-    SoundEvent BLOCK_POINTED_DRIPSTONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_FALL);
 
     SoundEvent BLOCK_POINTED_DRIPSTONE_LAND = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_LAND);
 
@@ -1142,6 +796,8 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_DROWNED_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_DROWNED_AMBIENT);
 
     SoundEvent ENTITY_DROWNED_AMBIENT_WATER = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_DROWNED_AMBIENT_WATER);
+
+    SoundEvent ENTITY_DROWNED_CONVERTED_TO_ZOMBIE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_DROWNED_CONVERTED_TO_ZOMBIE);
 
     SoundEvent ENTITY_DROWNED_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_DROWNED_DEATH);
 
@@ -1301,16 +957,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ITEM_FLINTANDSTEEL_USE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_FLINTANDSTEEL_USE);
 
-    SoundEvent BLOCK_FLOWERING_AZALEA_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_BREAK);
-
-    SoundEvent BLOCK_FLOWERING_AZALEA_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_FALL);
-
-    SoundEvent BLOCK_FLOWERING_AZALEA_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_HIT);
-
-    SoundEvent BLOCK_FLOWERING_AZALEA_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_PLACE);
-
-    SoundEvent BLOCK_FLOWERING_AZALEA_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_STEP);
-
     SoundEvent ENTITY_FOX_AGGRO = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FOX_AGGRO);
 
     SoundEvent ENTITY_FOX_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FOX_AMBIENT);
@@ -1333,47 +979,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_FOX_TELEPORT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FOX_TELEPORT);
 
-    SoundEvent BLOCK_SUSPICIOUS_SAND_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_BREAK);
-
-    SoundEvent BLOCK_SUSPICIOUS_SAND_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_STEP);
-
-    SoundEvent BLOCK_SUSPICIOUS_SAND_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_PLACE);
-
-    SoundEvent BLOCK_SUSPICIOUS_SAND_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_HIT);
-
-    SoundEvent BLOCK_SUSPICIOUS_SAND_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_FALL);
-
-    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_BREAK);
-
-    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_STEP);
-
-    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_PLACE);
-
-    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_HIT);
-
-    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_FALL);
-
-    SoundEvent BLOCK_FROGLIGHT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_BREAK);
-
-    SoundEvent BLOCK_FROGLIGHT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_FALL);
-
-    SoundEvent BLOCK_FROGLIGHT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_HIT);
-
-    SoundEvent BLOCK_FROGLIGHT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_PLACE);
-
-    SoundEvent BLOCK_FROGLIGHT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_STEP);
-
-    SoundEvent BLOCK_FROGSPAWN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_STEP);
-
-    SoundEvent BLOCK_FROGSPAWN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_BREAK);
-
-    SoundEvent BLOCK_FROGSPAWN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_FALL);
-
     SoundEvent BLOCK_FROGSPAWN_HATCH = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_HATCH);
-
-    SoundEvent BLOCK_FROGSPAWN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_HIT);
-
-    SoundEvent BLOCK_FROGSPAWN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_PLACE);
 
     SoundEvent ENTITY_FROG_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROG_AMBIENT);
 
@@ -1390,16 +996,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_FROG_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROG_STEP);
 
     SoundEvent ENTITY_FROG_TONGUE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROG_TONGUE);
-
-    SoundEvent BLOCK_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_BREAK);
-
-    SoundEvent BLOCK_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_STEP);
-
-    SoundEvent BLOCK_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_PLACE);
-
-    SoundEvent BLOCK_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_HIT);
-
-    SoundEvent BLOCK_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_FALL);
 
     SoundEvent BLOCK_FURNACE_FIRE_CRACKLE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FURNACE_FIRE_CRACKLE);
 
@@ -1444,26 +1040,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_GHASTLING_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_GHASTLING_HURT);
 
     SoundEvent ENTITY_GHASTLING_SPAWN = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_GHASTLING_SPAWN);
-
-    SoundEvent BLOCK_GILDED_BLACKSTONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_BREAK);
-
-    SoundEvent BLOCK_GILDED_BLACKSTONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_FALL);
-
-    SoundEvent BLOCK_GILDED_BLACKSTONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_HIT);
-
-    SoundEvent BLOCK_GILDED_BLACKSTONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_PLACE);
-
-    SoundEvent BLOCK_GILDED_BLACKSTONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_STEP);
-
-    SoundEvent BLOCK_GLASS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_BREAK);
-
-    SoundEvent BLOCK_GLASS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_FALL);
-
-    SoundEvent BLOCK_GLASS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_HIT);
-
-    SoundEvent BLOCK_GLASS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_PLACE);
-
-    SoundEvent BLOCK_GLASS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_STEP);
 
     SoundEvent ITEM_GLOW_INK_SAC_USE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_GLOW_INK_SAC_USE);
 
@@ -1525,26 +1101,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ITEM_GOLDEN_DANDELION_UNUSE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_GOLDEN_DANDELION_UNUSE);
 
-    SoundEvent BLOCK_GRASS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_BREAK);
-
-    SoundEvent BLOCK_GRASS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_FALL);
-
-    SoundEvent BLOCK_GRASS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_HIT);
-
-    SoundEvent BLOCK_GRASS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_PLACE);
-
-    SoundEvent BLOCK_GRASS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_STEP);
-
-    SoundEvent BLOCK_GRAVEL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_BREAK);
-
-    SoundEvent BLOCK_GRAVEL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_FALL);
-
-    SoundEvent BLOCK_GRAVEL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_HIT);
-
-    SoundEvent BLOCK_GRAVEL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_PLACE);
-
-    SoundEvent BLOCK_GRAVEL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_STEP);
-
     SoundEvent BLOCK_GRINDSTONE_USE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRINDSTONE_USE);
 
     SoundEvent BLOCK_GROWING_PLANT_CROP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GROWING_PLANT_CROP);
@@ -1565,26 +1121,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_GUARDIAN_HURT_LAND = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_GUARDIAN_HURT_LAND);
 
-    SoundEvent BLOCK_HANGING_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_BREAK);
-
-    SoundEvent BLOCK_HANGING_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_FALL);
-
-    SoundEvent BLOCK_HANGING_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_HIT);
-
-    SoundEvent BLOCK_HANGING_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_PLACE);
-
-    SoundEvent BLOCK_HANGING_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_STEP);
-
-    SoundEvent BLOCK_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_STEP);
-
-    SoundEvent BLOCK_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_BREAK);
-
-    SoundEvent BLOCK_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_FALL);
-
-    SoundEvent BLOCK_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_HIT);
-
-    SoundEvent BLOCK_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_PLACE);
-
     SoundEvent ENTITY_HAPPY_GHAST_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_HAPPY_GHAST_AMBIENT);
 
     SoundEvent ENTITY_HAPPY_GHAST_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_HAPPY_GHAST_DEATH);
@@ -1593,45 +1129,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_HAPPY_GHAST_RIDING = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_HAPPY_GHAST_RIDING);
 
-    SoundEvent BLOCK_HEAVY_CORE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_BREAK);
-
-    SoundEvent BLOCK_HEAVY_CORE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_FALL);
-
-    SoundEvent BLOCK_HEAVY_CORE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_HIT);
-
-    SoundEvent BLOCK_HEAVY_CORE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_PLACE);
-
-    SoundEvent BLOCK_HEAVY_CORE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_STEP);
-
-    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_STEP);
-
-    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_BREAK);
-
-    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_FALL);
-
-    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_HIT);
-
-    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_PLACE);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_STEP);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_BREAK);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_FALL);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_HIT);
-
-    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_PLACE);
-
-    SoundEvent BLOCK_TRIAL_SPAWNER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_BREAK);
-
-    SoundEvent BLOCK_TRIAL_SPAWNER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_STEP);
-
-    SoundEvent BLOCK_TRIAL_SPAWNER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_PLACE);
-
-    SoundEvent BLOCK_TRIAL_SPAWNER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_HIT);
-
-    SoundEvent BLOCK_TRIAL_SPAWNER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_FALL);
+    SoundEvent UI_HUD_BUBBLE_POP = BuiltinSoundEvent.get(SoundEventKeys.UI_HUD_BUBBLE_POP);
 
     SoundEvent BLOCK_TRIAL_SPAWNER_SPAWN_MOB = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_SPAWN_MOB);
 
@@ -1681,17 +1179,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_HOGLIN_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_HOGLIN_STEP);
 
-    SoundEvent BLOCK_HONEY_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_BREAK);
-
-    SoundEvent BLOCK_HONEY_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_FALL);
-
-    SoundEvent BLOCK_HONEY_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_HIT);
-
-    SoundEvent BLOCK_HONEY_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_PLACE);
-
     SoundEvent BLOCK_HONEY_BLOCK_SLIDE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_SLIDE);
-
-    SoundEvent BLOCK_HONEY_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_STEP);
 
     SoundEvent ITEM_HONEYCOMB_WAX_ON = BuiltinSoundEvent.get(SoundEventKeys.ITEM_HONEYCOMB_WAX_ON);
 
@@ -1795,16 +1283,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ITEM_INK_SAC_USE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_INK_SAC_USE);
 
-    SoundEvent BLOCK_IRON_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_BREAK);
-
-    SoundEvent BLOCK_IRON_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_STEP);
-
-    SoundEvent BLOCK_IRON_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_PLACE);
-
-    SoundEvent BLOCK_IRON_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_HIT);
-
-    SoundEvent BLOCK_IRON_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_FALL);
-
     SoundEvent BLOCK_IRON_DOOR_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_DOOR_CLOSE);
 
     SoundEvent BLOCK_IRON_DOOR_OPEN = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_DOOR_OPEN);
@@ -1839,45 +1317,11 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_ITEM_PICKUP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ITEM_PICKUP);
 
-    SoundEvent BLOCK_LADDER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_BREAK);
-
-    SoundEvent BLOCK_LADDER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_FALL);
-
-    SoundEvent BLOCK_LADDER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_HIT);
-
-    SoundEvent BLOCK_LADDER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_PLACE);
-
-    SoundEvent BLOCK_LADDER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_STEP);
-
-    SoundEvent BLOCK_LANTERN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_BREAK);
-
-    SoundEvent BLOCK_LANTERN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_FALL);
-
-    SoundEvent BLOCK_LANTERN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_HIT);
-
-    SoundEvent BLOCK_LANTERN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_PLACE);
-
-    SoundEvent BLOCK_LANTERN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_STEP);
-
-    SoundEvent BLOCK_LARGE_AMETHYST_BUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LARGE_AMETHYST_BUD_BREAK);
-
-    SoundEvent BLOCK_LARGE_AMETHYST_BUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LARGE_AMETHYST_BUD_PLACE);
-
     SoundEvent BLOCK_LAVA_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LAVA_AMBIENT);
 
     SoundEvent BLOCK_LAVA_EXTINGUISH = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LAVA_EXTINGUISH);
 
     SoundEvent BLOCK_LAVA_POP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LAVA_POP);
-
-    SoundEvent BLOCK_LEAF_LITTER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_BREAK);
-
-    SoundEvent BLOCK_LEAF_LITTER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_STEP);
-
-    SoundEvent BLOCK_LEAF_LITTER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_PLACE);
-
-    SoundEvent BLOCK_LEAF_LITTER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_HIT);
-
-    SoundEvent BLOCK_LEAF_LITTER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_FALL);
 
     SoundEvent ITEM_LEAD_UNTIED = BuiltinSoundEvent.get(SoundEventKeys.ITEM_LEAD_UNTIED);
 
@@ -1915,16 +1359,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_MAGMA_CUBE_DEATH_SMALL = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_MAGMA_CUBE_DEATH_SMALL);
 
-    SoundEvent BLOCK_LODESTONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_BREAK);
-
-    SoundEvent BLOCK_LODESTONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_STEP);
-
-    SoundEvent BLOCK_LODESTONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_PLACE);
-
-    SoundEvent BLOCK_LODESTONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_HIT);
-
-    SoundEvent BLOCK_LODESTONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_FALL);
-
     SoundEvent ITEM_LODESTONE_COMPASS_LOCK = BuiltinSoundEvent.get(SoundEventKeys.ITEM_LODESTONE_COMPASS_LOCK);
 
     SoundEvent ITEM_SPEAR_LUNGE_1 = BuiltinSoundEvent.get(SoundEventKeys.ITEM_SPEAR_LUNGE_1);
@@ -1951,33 +1385,9 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_MAGMA_CUBE_SQUISH_SMALL = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_MAGMA_CUBE_SQUISH_SMALL);
 
-    SoundEvent BLOCK_MANGROVE_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_BREAK);
-
-    SoundEvent BLOCK_MANGROVE_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_FALL);
-
-    SoundEvent BLOCK_MANGROVE_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_HIT);
-
-    SoundEvent BLOCK_MANGROVE_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_PLACE);
-
-    SoundEvent BLOCK_MANGROVE_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_STEP);
-
-    SoundEvent BLOCK_MEDIUM_AMETHYST_BUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MEDIUM_AMETHYST_BUD_BREAK);
-
-    SoundEvent BLOCK_MEDIUM_AMETHYST_BUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MEDIUM_AMETHYST_BUD_PLACE);
-
-    SoundEvent BLOCK_METAL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_BREAK);
-
-    SoundEvent BLOCK_METAL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_FALL);
-
-    SoundEvent BLOCK_METAL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_HIT);
-
-    SoundEvent BLOCK_METAL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_PLACE);
-
     SoundEvent BLOCK_METAL_PRESSURE_PLATE_CLICK_OFF = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_PRESSURE_PLATE_CLICK_OFF);
 
     SoundEvent BLOCK_METAL_PRESSURE_PLATE_CLICK_ON = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_PRESSURE_PLATE_CLICK_ON);
-
-    SoundEvent BLOCK_METAL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_STEP);
 
     SoundEvent ENTITY_MINECART_INSIDE_UNDERWATER = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_MINECART_INSIDE_UNDERWATER);
 
@@ -1994,66 +1404,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_MOOSHROOM_SUSPICIOUS_MILK = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_MOOSHROOM_SUSPICIOUS_MILK);
 
     SoundEvent ENTITY_MOOSHROOM_SHEAR = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_MOOSHROOM_SHEAR);
-
-    SoundEvent BLOCK_MOSS_CARPET_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_BREAK);
-
-    SoundEvent BLOCK_MOSS_CARPET_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_FALL);
-
-    SoundEvent BLOCK_MOSS_CARPET_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_HIT);
-
-    SoundEvent BLOCK_MOSS_CARPET_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_PLACE);
-
-    SoundEvent BLOCK_MOSS_CARPET_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_STEP);
-
-    SoundEvent BLOCK_PINK_PETALS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_BREAK);
-
-    SoundEvent BLOCK_PINK_PETALS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_FALL);
-
-    SoundEvent BLOCK_PINK_PETALS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_HIT);
-
-    SoundEvent BLOCK_PINK_PETALS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_PLACE);
-
-    SoundEvent BLOCK_PINK_PETALS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_STEP);
-
-    SoundEvent BLOCK_MOSS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_BREAK);
-
-    SoundEvent BLOCK_MOSS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_FALL);
-
-    SoundEvent BLOCK_MOSS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_HIT);
-
-    SoundEvent BLOCK_MOSS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_PLACE);
-
-    SoundEvent BLOCK_MOSS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_STEP);
-
-    SoundEvent BLOCK_MUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BREAK);
-
-    SoundEvent BLOCK_MUD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_FALL);
-
-    SoundEvent BLOCK_MUD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_HIT);
-
-    SoundEvent BLOCK_MUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_PLACE);
-
-    SoundEvent BLOCK_MUD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_STEP);
-
-    SoundEvent BLOCK_MUD_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_BREAK);
-
-    SoundEvent BLOCK_MUD_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_FALL);
-
-    SoundEvent BLOCK_MUD_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_HIT);
-
-    SoundEvent BLOCK_MUD_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_PLACE);
-
-    SoundEvent BLOCK_MUD_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_STEP);
-
-    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_BREAK);
-
-    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_FALL);
-
-    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_HIT);
-
-    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_PLACE);
-
-    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_STEP);
 
     SoundEvent ENTITY_MULE_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_MULE_AMBIENT);
 
@@ -2088,6 +1438,8 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent MUSIC_DISC_CHIRP = BuiltinSoundEvent.get(SoundEventKeys.MUSIC_DISC_CHIRP);
 
     SoundEvent MUSIC_DISC_FAR = BuiltinSoundEvent.get(SoundEventKeys.MUSIC_DISC_FAR);
+
+    SoundEvent MUSIC_DISC_FLURRY = BuiltinSoundEvent.get(SoundEventKeys.MUSIC_DISC_FLURRY);
 
     SoundEvent MUSIC_DISC_LAVA_CHICKEN = BuiltinSoundEvent.get(SoundEventKeys.MUSIC_DISC_LAVA_CHICKEN);
 
@@ -2201,29 +1553,9 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_NAUTILUS_SWIM = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_NAUTILUS_SWIM);
 
-    SoundEvent BLOCK_NETHER_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_BREAK);
-
-    SoundEvent BLOCK_NETHER_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_STEP);
-
-    SoundEvent BLOCK_NETHER_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_PLACE);
-
-    SoundEvent BLOCK_NETHER_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_HIT);
-
-    SoundEvent BLOCK_NETHER_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_FALL);
-
     SoundEvent BLOCK_NETHER_WART_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WART_BREAK);
 
     SoundEvent ITEM_NETHER_WART_PLANT = BuiltinSoundEvent.get(SoundEventKeys.ITEM_NETHER_WART_PLANT);
-
-    SoundEvent BLOCK_NETHER_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_BREAK);
-
-    SoundEvent BLOCK_NETHER_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_FALL);
-
-    SoundEvent BLOCK_NETHER_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HIT);
-
-    SoundEvent BLOCK_NETHER_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_PLACE);
-
-    SoundEvent BLOCK_NETHER_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_STEP);
 
     SoundEvent BLOCK_NETHER_WOOD_DOOR_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_DOOR_CLOSE);
 
@@ -2244,98 +1576,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent BLOCK_NETHER_WOOD_FENCE_GATE_CLOSE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_FENCE_GATE_CLOSE);
 
     SoundEvent BLOCK_NETHER_WOOD_FENCE_GATE_OPEN = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_FENCE_GATE_OPEN);
-
-    SoundEvent INTENTIONALLY_EMPTY = BuiltinSoundEvent.get(SoundEventKeys.INTENTIONALLY_EMPTY);
-
-    SoundEvent BLOCK_PACKED_MUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_BREAK);
-
-    SoundEvent BLOCK_PACKED_MUD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_FALL);
-
-    SoundEvent BLOCK_PACKED_MUD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_HIT);
-
-    SoundEvent BLOCK_PACKED_MUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_PLACE);
-
-    SoundEvent BLOCK_PACKED_MUD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_STEP);
-
-    SoundEvent BLOCK_STEM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_BREAK);
-
-    SoundEvent BLOCK_STEM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_STEP);
-
-    SoundEvent BLOCK_STEM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_PLACE);
-
-    SoundEvent BLOCK_STEM_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_HIT);
-
-    SoundEvent BLOCK_STEM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_FALL);
-
-    SoundEvent BLOCK_NYLIUM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_BREAK);
-
-    SoundEvent BLOCK_NYLIUM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_STEP);
-
-    SoundEvent BLOCK_NYLIUM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_PLACE);
-
-    SoundEvent BLOCK_NYLIUM_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_HIT);
-
-    SoundEvent BLOCK_NYLIUM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_FALL);
-
-    SoundEvent BLOCK_NETHER_SPROUTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_BREAK);
-
-    SoundEvent BLOCK_NETHER_SPROUTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_STEP);
-
-    SoundEvent BLOCK_NETHER_SPROUTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_PLACE);
-
-    SoundEvent BLOCK_NETHER_SPROUTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_HIT);
-
-    SoundEvent BLOCK_NETHER_SPROUTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_FALL);
-
-    SoundEvent BLOCK_FUNGUS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_BREAK);
-
-    SoundEvent BLOCK_FUNGUS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_STEP);
-
-    SoundEvent BLOCK_FUNGUS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_PLACE);
-
-    SoundEvent BLOCK_FUNGUS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_HIT);
-
-    SoundEvent BLOCK_FUNGUS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_FALL);
-
-    SoundEvent BLOCK_WEEPING_VINES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_BREAK);
-
-    SoundEvent BLOCK_WEEPING_VINES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_STEP);
-
-    SoundEvent BLOCK_WEEPING_VINES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_PLACE);
-
-    SoundEvent BLOCK_WEEPING_VINES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_HIT);
-
-    SoundEvent BLOCK_WEEPING_VINES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_FALL);
-
-    SoundEvent BLOCK_WART_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_BREAK);
-
-    SoundEvent BLOCK_WART_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_STEP);
-
-    SoundEvent BLOCK_WART_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_PLACE);
-
-    SoundEvent BLOCK_WART_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_HIT);
-
-    SoundEvent BLOCK_WART_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_FALL);
-
-    SoundEvent BLOCK_NETHERITE_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_BREAK);
-
-    SoundEvent BLOCK_NETHERITE_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_STEP);
-
-    SoundEvent BLOCK_NETHERITE_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_PLACE);
-
-    SoundEvent BLOCK_NETHERITE_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_HIT);
-
-    SoundEvent BLOCK_NETHERITE_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_FALL);
-
-    SoundEvent BLOCK_NETHERRACK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_BREAK);
-
-    SoundEvent BLOCK_NETHERRACK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_STEP);
-
-    SoundEvent BLOCK_NETHERRACK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_PLACE);
-
-    SoundEvent BLOCK_NETHERRACK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_HIT);
-
-    SoundEvent BLOCK_NETHERRACK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_FALL);
 
     SoundEvent BLOCK_NOTE_BLOCK_BASEDRUM = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NOTE_BLOCK_BASEDRUM);
 
@@ -2465,6 +1705,8 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_PARROT_IMITATE_EVOKER = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_PARROT_IMITATE_EVOKER);
 
+    SoundEvent ENTITY_PARROT_IMITATE_FROSTBITE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_PARROT_IMITATE_FROSTBITE);
+
     SoundEvent ENTITY_PARROT_IMITATE_GHAST = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_PARROT_IMITATE_GHAST);
 
     SoundEvent ENTITY_PARROT_IMITATE_GUARDIAN = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_PARROT_IMITATE_GUARDIAN);
@@ -2541,15 +1783,15 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_PIG_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_PIG_STEP);
 
-    SoundEvent ENTITY_BABY_PIG_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_PIG_STEP);
-
     SoundEvent ENTITY_BABY_PIG_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_PIG_AMBIENT);
-
-    SoundEvent ENTITY_BABY_PIG_EAT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_PIG_EAT);
 
     SoundEvent ENTITY_BABY_PIG_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_PIG_HURT);
 
     SoundEvent ENTITY_BABY_PIG_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_PIG_DEATH);
+
+    SoundEvent ENTITY_BABY_PIG_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_PIG_STEP);
+
+    SoundEvent ENTITY_BABY_PIG_EAT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_PIG_EAT);
 
     SoundEvent ENTITY_PIG_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_PIG_AMBIENT);
 
@@ -2673,31 +1915,11 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_POLAR_BEAR_WARNING = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_POLAR_BEAR_WARNING);
 
-    SoundEvent BLOCK_POLISHED_DEEPSLATE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_BREAK);
-
-    SoundEvent BLOCK_POLISHED_DEEPSLATE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_FALL);
-
-    SoundEvent BLOCK_POLISHED_DEEPSLATE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_HIT);
-
-    SoundEvent BLOCK_POLISHED_DEEPSLATE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_PLACE);
-
-    SoundEvent BLOCK_POLISHED_DEEPSLATE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_STEP);
-
     SoundEvent BLOCK_PORTAL_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PORTAL_AMBIENT);
 
     SoundEvent BLOCK_PORTAL_TRAVEL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PORTAL_TRAVEL);
 
     SoundEvent BLOCK_PORTAL_TRIGGER = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PORTAL_TRIGGER);
-
-    SoundEvent BLOCK_POWDER_SNOW_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_BREAK);
-
-    SoundEvent BLOCK_POWDER_SNOW_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_FALL);
-
-    SoundEvent BLOCK_POWDER_SNOW_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_HIT);
-
-    SoundEvent BLOCK_POWDER_SNOW_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_PLACE);
-
-    SoundEvent BLOCK_POWDER_SNOW_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_STEP);
 
     SoundEvent ENTITY_PUFFER_FISH_BLOW_OUT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_PUFFER_FISH_BLOW_OUT);
 
@@ -2741,45 +1963,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_RAVAGER_ROAR = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_RAVAGER_ROAR);
 
-    SoundEvent BLOCK_NETHER_GOLD_ORE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_BREAK);
-
-    SoundEvent BLOCK_NETHER_GOLD_ORE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_FALL);
-
-    SoundEvent BLOCK_NETHER_GOLD_ORE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_HIT);
-
-    SoundEvent BLOCK_NETHER_GOLD_ORE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_PLACE);
-
-    SoundEvent BLOCK_NETHER_GOLD_ORE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_STEP);
-
-    SoundEvent BLOCK_NETHER_ORE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_BREAK);
-
-    SoundEvent BLOCK_NETHER_ORE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_FALL);
-
-    SoundEvent BLOCK_NETHER_ORE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_HIT);
-
-    SoundEvent BLOCK_NETHER_ORE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_PLACE);
-
-    SoundEvent BLOCK_NETHER_ORE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_STEP);
-
     SoundEvent BLOCK_REDSTONE_TORCH_BURNOUT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_REDSTONE_TORCH_BURNOUT);
-
-    SoundEvent BLOCK_RESIN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BREAK);
-
-    SoundEvent BLOCK_RESIN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_FALL);
-
-    SoundEvent BLOCK_RESIN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_PLACE);
-
-    SoundEvent BLOCK_RESIN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_STEP);
-
-    SoundEvent BLOCK_RESIN_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_BREAK);
-
-    SoundEvent BLOCK_RESIN_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_FALL);
-
-    SoundEvent BLOCK_RESIN_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_HIT);
-
-    SoundEvent BLOCK_RESIN_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_PLACE);
-
-    SoundEvent BLOCK_RESIN_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_STEP);
 
     SoundEvent BLOCK_RESPAWN_ANCHOR_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESPAWN_ANCHOR_AMBIENT);
 
@@ -2789,16 +1973,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_RESPAWN_ANCHOR_SET_SPAWN = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESPAWN_ANCHOR_SET_SPAWN);
 
-    SoundEvent BLOCK_ROOTED_DIRT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_BREAK);
-
-    SoundEvent BLOCK_ROOTED_DIRT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_FALL);
-
-    SoundEvent BLOCK_ROOTED_DIRT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_HIT);
-
-    SoundEvent BLOCK_ROOTED_DIRT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_PLACE);
-
-    SoundEvent BLOCK_ROOTED_DIRT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_STEP);
-
     SoundEvent ENTITY_SALMON_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SALMON_AMBIENT);
 
     SoundEvent ENTITY_SALMON_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SALMON_DEATH);
@@ -2807,89 +1981,19 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_SALMON_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SALMON_HURT);
 
-    SoundEvent BLOCK_SAND_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_BREAK);
-
-    SoundEvent BLOCK_SAND_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_FALL);
-
-    SoundEvent BLOCK_SAND_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_HIT);
-
-    SoundEvent BLOCK_SAND_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_PLACE);
-
-    SoundEvent BLOCK_SAND_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_STEP);
-
     SoundEvent BLOCK_SAND_IDLE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_IDLE);
-
-    SoundEvent BLOCK_SCAFFOLDING_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_BREAK);
-
-    SoundEvent BLOCK_SCAFFOLDING_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_FALL);
-
-    SoundEvent BLOCK_SCAFFOLDING_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_HIT);
-
-    SoundEvent BLOCK_SCAFFOLDING_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_PLACE);
-
-    SoundEvent BLOCK_SCAFFOLDING_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_STEP);
 
     SoundEvent BLOCK_SCULK_SPREAD = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SPREAD);
 
     SoundEvent BLOCK_SCULK_CHARGE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CHARGE);
 
-    SoundEvent BLOCK_SCULK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_BREAK);
-
-    SoundEvent BLOCK_SCULK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_FALL);
-
-    SoundEvent BLOCK_SCULK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_HIT);
-
-    SoundEvent BLOCK_SCULK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_PLACE);
-
-    SoundEvent BLOCK_SCULK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_STEP);
-
     SoundEvent BLOCK_SCULK_CATALYST_BLOOM = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_BLOOM);
-
-    SoundEvent BLOCK_SCULK_CATALYST_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_BREAK);
-
-    SoundEvent BLOCK_SCULK_CATALYST_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_FALL);
-
-    SoundEvent BLOCK_SCULK_CATALYST_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_HIT);
-
-    SoundEvent BLOCK_SCULK_CATALYST_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_PLACE);
-
-    SoundEvent BLOCK_SCULK_CATALYST_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_STEP);
 
     SoundEvent BLOCK_SCULK_SENSOR_CLICKING = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_CLICKING);
 
     SoundEvent BLOCK_SCULK_SENSOR_CLICKING_STOP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_CLICKING_STOP);
 
-    SoundEvent BLOCK_SCULK_SENSOR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_BREAK);
-
-    SoundEvent BLOCK_SCULK_SENSOR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_FALL);
-
-    SoundEvent BLOCK_SCULK_SENSOR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_HIT);
-
-    SoundEvent BLOCK_SCULK_SENSOR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_PLACE);
-
-    SoundEvent BLOCK_SCULK_SENSOR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_STEP);
-
-    SoundEvent BLOCK_SCULK_SHRIEKER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_BREAK);
-
-    SoundEvent BLOCK_SCULK_SHRIEKER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_FALL);
-
-    SoundEvent BLOCK_SCULK_SHRIEKER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_HIT);
-
-    SoundEvent BLOCK_SCULK_SHRIEKER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_PLACE);
-
     SoundEvent BLOCK_SCULK_SHRIEKER_SHRIEK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_SHRIEK);
-
-    SoundEvent BLOCK_SCULK_SHRIEKER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_STEP);
-
-    SoundEvent BLOCK_SCULK_VEIN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_BREAK);
-
-    SoundEvent BLOCK_SCULK_VEIN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_FALL);
-
-    SoundEvent BLOCK_SCULK_VEIN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_HIT);
-
-    SoundEvent BLOCK_SCULK_VEIN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_PLACE);
-
-    SoundEvent BLOCK_SCULK_VEIN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_STEP);
 
     SoundEvent ENTITY_SHEEP_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SHEEP_AMBIENT);
 
@@ -2905,39 +2009,19 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_SHELF_ACTIVATE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_ACTIVATE);
 
-    SoundEvent BLOCK_SHELF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_BREAK);
-
     SoundEvent BLOCK_SHELF_DEACTIVATE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_DEACTIVATE);
 
-    SoundEvent BLOCK_SHELF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_FALL);
-
-    SoundEvent BLOCK_SHELF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_HIT);
-
     SoundEvent BLOCK_SHELF_MULTI_SWAP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MULTI_SWAP);
-
-    SoundEvent BLOCK_SHELF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_PLACE);
 
     SoundEvent BLOCK_SHELF_PLACE_ITEM = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_PLACE_ITEM);
 
     SoundEvent BLOCK_SHELF_SINGLE_SWAP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_SINGLE_SWAP);
-
-    SoundEvent BLOCK_SHELF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_STEP);
 
     SoundEvent BLOCK_SHELF_TAKE_ITEM = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_TAKE_ITEM);
 
     SoundEvent ITEM_SHIELD_BLOCK = BuiltinSoundEvent.get(SoundEventKeys.ITEM_SHIELD_BLOCK);
 
     SoundEvent ITEM_SHIELD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.ITEM_SHIELD_BREAK);
-
-    SoundEvent BLOCK_SHROOMLIGHT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_BREAK);
-
-    SoundEvent BLOCK_SHROOMLIGHT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_STEP);
-
-    SoundEvent BLOCK_SHROOMLIGHT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_PLACE);
-
-    SoundEvent BLOCK_SHROOMLIGHT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_HIT);
-
-    SoundEvent BLOCK_SHROOMLIGHT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_FALL);
 
     SoundEvent ITEM_SHOVEL_FLATTEN = BuiltinSoundEvent.get(SoundEventKeys.ITEM_SHOVEL_FLATTEN);
 
@@ -3011,61 +2095,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_SLIME_SQUISH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SLIME_SQUISH);
 
-    SoundEvent BLOCK_SLIME_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_BREAK);
-
-    SoundEvent BLOCK_SLIME_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_FALL);
-
-    SoundEvent BLOCK_SLIME_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_HIT);
-
-    SoundEvent BLOCK_SLIME_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_PLACE);
-
-    SoundEvent BLOCK_SLIME_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_STEP);
-
-    SoundEvent BLOCK_SMALL_AMETHYST_BUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_AMETHYST_BUD_BREAK);
-
-    SoundEvent BLOCK_SMALL_AMETHYST_BUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_AMETHYST_BUD_PLACE);
-
-    SoundEvent BLOCK_SMALL_DRIPLEAF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_BREAK);
-
-    SoundEvent BLOCK_SMALL_DRIPLEAF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_FALL);
-
-    SoundEvent BLOCK_SMALL_DRIPLEAF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_HIT);
-
-    SoundEvent BLOCK_SMALL_DRIPLEAF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_PLACE);
-
-    SoundEvent BLOCK_SMALL_DRIPLEAF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_STEP);
-
-    SoundEvent BLOCK_SOUL_SAND_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_BREAK);
-
-    SoundEvent BLOCK_SOUL_SAND_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_STEP);
-
-    SoundEvent BLOCK_SOUL_SAND_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_PLACE);
-
-    SoundEvent BLOCK_SOUL_SAND_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_HIT);
-
-    SoundEvent BLOCK_SOUL_SAND_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_FALL);
-
-    SoundEvent BLOCK_SOUL_SOIL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_BREAK);
-
-    SoundEvent BLOCK_SOUL_SOIL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_STEP);
-
-    SoundEvent BLOCK_SOUL_SOIL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_PLACE);
-
-    SoundEvent BLOCK_SOUL_SOIL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_HIT);
-
-    SoundEvent BLOCK_SOUL_SOIL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_FALL);
-
     SoundEvent PARTICLE_SOUL_ESCAPE = BuiltinSoundEvent.get(SoundEventKeys.PARTICLE_SOUL_ESCAPE);
-
-    SoundEvent BLOCK_SPAWNER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_BREAK);
-
-    SoundEvent BLOCK_SPAWNER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_FALL);
-
-    SoundEvent BLOCK_SPAWNER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_HIT);
-
-    SoundEvent BLOCK_SPAWNER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_PLACE);
-
-    SoundEvent BLOCK_SPAWNER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_STEP);
 
     SoundEvent ITEM_SPEAR_USE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_SPEAR_USE);
 
@@ -3078,16 +2108,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ITEM_SPEAR_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.ITEM_SPEAR_WOOD_HIT);
 
     SoundEvent ITEM_SPEAR_WOOD_ATTACK = BuiltinSoundEvent.get(SoundEventKeys.ITEM_SPEAR_WOOD_ATTACK);
-
-    SoundEvent BLOCK_SPORE_BLOSSOM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_BREAK);
-
-    SoundEvent BLOCK_SPORE_BLOSSOM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_FALL);
-
-    SoundEvent BLOCK_SPORE_BLOSSOM_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_HIT);
-
-    SoundEvent BLOCK_SPORE_BLOSSOM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_PLACE);
-
-    SoundEvent BLOCK_SPORE_BLOSSOM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_STEP);
 
     SoundEvent ENTITY_STRIDER_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_STRIDER_AMBIENT);
 
@@ -3151,10 +2171,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_SNOWBALL_THROW = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SNOWBALL_THROW);
 
-    SoundEvent BLOCK_SNOW_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_BREAK);
-
-    SoundEvent BLOCK_SNOW_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_FALL);
-
     SoundEvent ENTITY_SNOW_GOLEM_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SNOW_GOLEM_AMBIENT);
 
     SoundEvent ENTITY_SNOW_GOLEM_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SNOW_GOLEM_DEATH);
@@ -3164,12 +2180,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_SNOW_GOLEM_SHOOT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SNOW_GOLEM_SHOOT);
 
     SoundEvent ENTITY_SNOW_GOLEM_SHEAR = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SNOW_GOLEM_SHEAR);
-
-    SoundEvent BLOCK_SNOW_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_HIT);
-
-    SoundEvent BLOCK_SNOW_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_PLACE);
-
-    SoundEvent BLOCK_SNOW_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_STEP);
 
     SoundEvent ENTITY_SPIDER_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SPIDER_AMBIENT);
 
@@ -3182,16 +2192,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_SPLASH_POTION_BREAK = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SPLASH_POTION_BREAK);
 
     SoundEvent ENTITY_SPLASH_POTION_THROW = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SPLASH_POTION_THROW);
-
-    SoundEvent BLOCK_SPONGE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_BREAK);
-
-    SoundEvent BLOCK_SPONGE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_FALL);
-
-    SoundEvent BLOCK_SPONGE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_HIT);
-
-    SoundEvent BLOCK_SPONGE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_PLACE);
-
-    SoundEvent BLOCK_SPONGE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_STEP);
 
     SoundEvent BLOCK_SPONGE_ABSORB = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_ABSORB);
 
@@ -3207,23 +2207,13 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_SQUID_SQUIRT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SQUID_SQUIRT);
 
-    SoundEvent BLOCK_STONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_BREAK);
-
     SoundEvent BLOCK_STONE_BUTTON_CLICK_OFF = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_BUTTON_CLICK_OFF);
 
     SoundEvent BLOCK_STONE_BUTTON_CLICK_ON = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_BUTTON_CLICK_ON);
 
-    SoundEvent BLOCK_STONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_FALL);
-
-    SoundEvent BLOCK_STONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_HIT);
-
-    SoundEvent BLOCK_STONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_PLACE);
-
     SoundEvent BLOCK_STONE_PRESSURE_PLATE_CLICK_OFF = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_PRESSURE_PLATE_CLICK_OFF);
 
     SoundEvent BLOCK_STONE_PRESSURE_PLATE_CLICK_ON = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_PRESSURE_PLATE_CLICK_ON);
-
-    SoundEvent BLOCK_STONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_STEP);
 
     SoundEvent ENTITY_STRAY_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_STRAY_AMBIENT);
 
@@ -3233,21 +2223,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_STRAY_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_STRAY_STEP);
 
-    SoundEvent BLOCK_SULFUR_SPIKE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_BREAK);
-
-    SoundEvent BLOCK_SULFUR_SPIKE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_STEP);
-
-    SoundEvent BLOCK_SULFUR_SPIKE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_PLACE);
-
-    SoundEvent BLOCK_SULFUR_SPIKE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_HIT);
-
-    SoundEvent BLOCK_SULFUR_SPIKE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_FALL);
-
     SoundEvent BLOCK_SULFUR_SPIKE_LAND = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_LAND);
-
-    SoundEvent BLOCK_SWEET_BERRY_BUSH_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SWEET_BERRY_BUSH_BREAK);
-
-    SoundEvent BLOCK_SWEET_BERRY_BUSH_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SWEET_BERRY_BUSH_PLACE);
 
     SoundEvent BLOCK_SWEET_BERRY_BUSH_PICK_BERRIES = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SWEET_BERRY_BUSH_PICK_BERRIES);
 
@@ -3297,36 +2273,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_TROPICAL_FISH_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_TROPICAL_FISH_HURT);
 
-    SoundEvent BLOCK_TUFF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BREAK);
-
-    SoundEvent BLOCK_TUFF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_STEP);
-
-    SoundEvent BLOCK_TUFF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_PLACE);
-
-    SoundEvent BLOCK_TUFF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_HIT);
-
-    SoundEvent BLOCK_TUFF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_FALL);
-
-    SoundEvent BLOCK_TUFF_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_BREAK);
-
-    SoundEvent BLOCK_TUFF_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_FALL);
-
-    SoundEvent BLOCK_TUFF_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_HIT);
-
-    SoundEvent BLOCK_TUFF_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_PLACE);
-
-    SoundEvent BLOCK_TUFF_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_STEP);
-
-    SoundEvent BLOCK_POLISHED_TUFF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_BREAK);
-
-    SoundEvent BLOCK_POLISHED_TUFF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_FALL);
-
-    SoundEvent BLOCK_POLISHED_TUFF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_HIT);
-
-    SoundEvent BLOCK_POLISHED_TUFF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_PLACE);
-
-    SoundEvent BLOCK_POLISHED_TUFF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_STEP);
-
     SoundEvent ENTITY_TURTLE_AMBIENT_LAND = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_TURTLE_AMBIENT_LAND);
 
     SoundEvent ENTITY_TURTLE_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_TURTLE_DEATH);
@@ -3373,8 +2319,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_VAULT_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_AMBIENT);
 
-    SoundEvent BLOCK_VAULT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_BREAK);
-
     SoundEvent BLOCK_VAULT_CLOSE_SHUTTER = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_CLOSE_SHUTTER);
 
     SoundEvent BLOCK_VAULT_DEACTIVATE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_DEACTIVATE);
@@ -3383,19 +2327,11 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_VAULT_REJECT_REWARDED_PLAYER = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_REJECT_REWARDED_PLAYER);
 
-    SoundEvent BLOCK_VAULT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_FALL);
-
-    SoundEvent BLOCK_VAULT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_HIT);
-
     SoundEvent BLOCK_VAULT_INSERT_ITEM = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_INSERT_ITEM);
 
     SoundEvent BLOCK_VAULT_INSERT_ITEM_FAIL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_INSERT_ITEM_FAIL);
 
     SoundEvent BLOCK_VAULT_OPEN_SHUTTER = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_OPEN_SHUTTER);
-
-    SoundEvent BLOCK_VAULT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_PLACE);
-
-    SoundEvent BLOCK_VAULT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_STEP);
 
     SoundEvent ENTITY_VEX_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_VEX_AMBIENT);
 
@@ -3452,18 +2388,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent ENTITY_VINDICATOR_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_VINDICATOR_DEATH);
 
     SoundEvent ENTITY_VINDICATOR_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_VINDICATOR_HURT);
-
-    SoundEvent BLOCK_VINE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_BREAK);
-
-    SoundEvent BLOCK_VINE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_FALL);
-
-    SoundEvent BLOCK_VINE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_HIT);
-
-    SoundEvent BLOCK_VINE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_PLACE);
-
-    SoundEvent BLOCK_VINE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_STEP);
-
-    SoundEvent BLOCK_LILY_PAD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LILY_PAD_PLACE);
 
     SoundEvent ENTITY_WANDERING_TRADER_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_WANDERING_TRADER_AMBIENT);
 
@@ -3537,27 +2461,7 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent WEATHER_RAIN_ABOVE = BuiltinSoundEvent.get(SoundEventKeys.WEATHER_RAIN_ABOVE);
 
-    SoundEvent BLOCK_WET_GRASS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_BREAK);
-
-    SoundEvent BLOCK_WET_GRASS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_FALL);
-
-    SoundEvent BLOCK_WET_GRASS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_HIT);
-
-    SoundEvent BLOCK_WET_GRASS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_PLACE);
-
-    SoundEvent BLOCK_WET_GRASS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_STEP);
-
-    SoundEvent BLOCK_WET_SPONGE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_BREAK);
-
     SoundEvent BLOCK_WET_SPONGE_DRIES = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_DRIES);
-
-    SoundEvent BLOCK_WET_SPONGE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_FALL);
-
-    SoundEvent BLOCK_WET_SPONGE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_HIT);
-
-    SoundEvent BLOCK_WET_SPONGE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_PLACE);
-
-    SoundEvent BLOCK_WET_SPONGE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_STEP);
 
     SoundEvent ENTITY_WIND_CHARGE_WIND_BURST = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_WIND_CHARGE_WIND_BURST);
 
@@ -3597,13 +2501,17 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ITEM_WOLF_ARMOR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.ITEM_WOLF_ARMOR_BREAK);
 
-    SoundEvent ENTITY_BABY_WOLF_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_WOLF_AMBIENT);
-
     SoundEvent ITEM_WOLF_ARMOR_CRACK = BuiltinSoundEvent.get(SoundEventKeys.ITEM_WOLF_ARMOR_CRACK);
 
     SoundEvent ITEM_WOLF_ARMOR_DAMAGE = BuiltinSoundEvent.get(SoundEventKeys.ITEM_WOLF_ARMOR_DAMAGE);
 
     SoundEvent ITEM_WOLF_ARMOR_REPAIR = BuiltinSoundEvent.get(SoundEventKeys.ITEM_WOLF_ARMOR_REPAIR);
+
+    SoundEvent ENTITY_WOLF_SHAKE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_WOLF_SHAKE);
+
+    SoundEvent ENTITY_WOLF_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_WOLF_STEP);
+
+    SoundEvent ENTITY_BABY_WOLF_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_WOLF_AMBIENT);
 
     SoundEvent ENTITY_BABY_WOLF_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_WOLF_DEATH);
 
@@ -3613,13 +2521,9 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_BABY_WOLF_PANT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_WOLF_PANT);
 
-    SoundEvent ENTITY_WOLF_SHAKE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_WOLF_SHAKE);
-
-    SoundEvent ENTITY_WOLF_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_WOLF_STEP);
+    SoundEvent ENTITY_BABY_WOLF_WHINE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_WOLF_WHINE);
 
     SoundEvent ENTITY_BABY_WOLF_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_WOLF_STEP);
-
-    SoundEvent ENTITY_BABY_WOLF_WHINE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_BABY_WOLF_WHINE);
 
     SoundEvent ENTITY_WOLF_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_WOLF_AMBIENT);
 
@@ -3721,26 +2625,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_WOODEN_PRESSURE_PLATE_CLICK_ON = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOODEN_PRESSURE_PLATE_CLICK_ON);
 
-    SoundEvent BLOCK_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_BREAK);
-
-    SoundEvent BLOCK_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_FALL);
-
-    SoundEvent BLOCK_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_HIT);
-
-    SoundEvent BLOCK_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_PLACE);
-
-    SoundEvent BLOCK_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_STEP);
-
-    SoundEvent BLOCK_WOOL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_BREAK);
-
-    SoundEvent BLOCK_WOOL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_FALL);
-
-    SoundEvent BLOCK_WOOL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_HIT);
-
-    SoundEvent BLOCK_WOOL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_PLACE);
-
-    SoundEvent BLOCK_WOOL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_STEP);
-
     SoundEvent ENTITY_ZOGLIN_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ZOGLIN_AMBIENT);
 
     SoundEvent ENTITY_ZOGLIN_ANGRY = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ZOGLIN_ANGRY);
@@ -3803,6 +2687,8 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_ZOMBIE_NAUTILUS_HURT_LAND = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ZOMBIE_NAUTILUS_HURT_LAND);
 
+    SoundEvent ENTITY_ZOMBIE_NAUTILUS_RIDING = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ZOMBIE_NAUTILUS_RIDING);
+
     SoundEvent ENTITY_ZOMBIE_NAUTILUS_SWIM = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ZOMBIE_NAUTILUS_SWIM);
 
     SoundEvent ENTITY_ZOMBIFIED_PIGLIN_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ZOMBIFIED_PIGLIN_AMBIENT);
@@ -3839,26 +2725,6 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ITEM_NAUTILUS_SADDLE_EQUIP = BuiltinSoundEvent.get(SoundEventKeys.ITEM_NAUTILUS_SADDLE_EQUIP);
 
-    SoundEvent BLOCK_SULFUR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_BREAK);
-
-    SoundEvent BLOCK_SULFUR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_STEP);
-
-    SoundEvent BLOCK_SULFUR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_PLACE);
-
-    SoundEvent BLOCK_SULFUR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_HIT);
-
-    SoundEvent BLOCK_SULFUR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_FALL);
-
-    SoundEvent BLOCK_POTENT_SULFUR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_BREAK);
-
-    SoundEvent BLOCK_POTENT_SULFUR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_STEP);
-
-    SoundEvent BLOCK_POTENT_SULFUR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_PLACE);
-
-    SoundEvent BLOCK_POTENT_SULFUR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_HIT);
-
-    SoundEvent BLOCK_POTENT_SULFUR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_FALL);
-
     SoundEvent BLOCK_POTENT_SULFUR_GEYSER_ERUPTION = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_GEYSER_ERUPTION);
 
     SoundEvent BLOCK_POTENT_SULFUR_GEYSER_ERUPTION_ACTIVE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_GEYSER_ERUPTION_ACTIVE);
@@ -3866,16 +2732,6 @@ sealed interface SoundEvents permits SoundEvent {
     SoundEvent BLOCK_POTENT_SULFUR_GEYSER_CONTINUOUS_ERUPTION = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_GEYSER_CONTINUOUS_ERUPTION);
 
     SoundEvent BLOCK_POTENT_SULFUR_GEYSER_CONTINUOUS_ERUPTION_ACTIVE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_GEYSER_CONTINUOUS_ERUPTION_ACTIVE);
-
-    SoundEvent BLOCK_CINNABAR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_BREAK);
-
-    SoundEvent BLOCK_CINNABAR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_STEP);
-
-    SoundEvent BLOCK_CINNABAR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_PLACE);
-
-    SoundEvent BLOCK_CINNABAR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_HIT);
-
-    SoundEvent BLOCK_CINNABAR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_FALL);
 
     SoundEvent ENTITY_SULFUR_CUBE_ABSORB = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SULFUR_CUBE_ABSORB);
 
@@ -3951,31 +2807,1161 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent ENTITY_SMALL_SULFUR_CUBE_EAT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_SMALL_SULFUR_CUBE_EAT);
 
-    SoundEvent BLOCK_SHELF_MUSHROOM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_BREAK);
-
-    SoundEvent BLOCK_SHELF_MUSHROOM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_FALL);
-
-    SoundEvent BLOCK_SHELF_MUSHROOM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_PLACE);
-
-    SoundEvent BLOCK_SHELF_MUSHROOM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_STEP);
-
     SoundEvent BLOCK_SHELF_MUSHROOM_BOUNCE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_BOUNCE);
 
+    SoundEvent BLOCK_POPLAR_LEAVES_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_AMBIENT);
+
+    SoundEvent BLOCK_STRAW_BED_BREAK_LEAVE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STRAW_BED_BREAK_LEAVE);
+
+    SoundEvent BLOCK_ICE_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_AMBIENT);
+
+    SoundEvent ENTITY_FROSTBITE_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROSTBITE_AMBIENT);
+
+    SoundEvent ENTITY_FROSTBITE_DEATH = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROSTBITE_DEATH);
+
+    SoundEvent ENTITY_FROSTBITE_HURT = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROSTBITE_HURT);
+
+    SoundEvent ENTITY_FROSTBITE_STEP = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROSTBITE_STEP);
+
+    SoundEvent ENTITY_FROSTBITE_THROW = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROSTBITE_THROW);
+
+    SoundEvent BLOCK_ICE_CRYSTAL_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_CRYSTAL_AMBIENT);
+
+    SoundEvent BLOCK_ICICLE_LAND = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICICLE_LAND);
+
+    SoundEvent ENTITY_ICE_BALL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ICE_BALL_BREAK);
+
+    SoundEvent ENTITY_ICE_BALL_THROW = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ICE_BALL_THROW);
+
+    SoundEvent BLOCK_BRITTLE_ICE_CRACK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BRITTLE_ICE_CRACK);
+
+    SoundEvent ENTITY_ZOMBIE_CONVERTED_TO_FROSTBITE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_ZOMBIE_CONVERTED_TO_FROSTBITE);
+
+    SoundEvent ENTITY_FROSTBITE_CONVERTED_TO_ZOMBIE = BuiltinSoundEvent.get(SoundEventKeys.ENTITY_FROSTBITE_CONVERTED_TO_ZOMBIE);
+
+    SoundEvent EVENT_MOB_EFFECT_FREEZING = BuiltinSoundEvent.get(SoundEventKeys.EVENT_MOB_EFFECT_FREEZING);
+
+    SoundEvent BLOCK_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_BREAK);
+
+    SoundEvent BLOCK_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_STEP);
+
+    SoundEvent BLOCK_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_PLACE);
+
+    SoundEvent BLOCK_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_HIT);
+
+    SoundEvent BLOCK_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOD_FALL);
+
+    SoundEvent BLOCK_GRAVEL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_BREAK);
+
+    SoundEvent BLOCK_GRAVEL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_STEP);
+
+    SoundEvent BLOCK_GRAVEL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_PLACE);
+
+    SoundEvent BLOCK_GRAVEL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_HIT);
+
+    SoundEvent BLOCK_GRAVEL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRAVEL_FALL);
+
+    SoundEvent BLOCK_GRASS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_BREAK);
+
+    SoundEvent BLOCK_GRASS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_STEP);
+
+    SoundEvent BLOCK_GRASS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_PLACE);
+
+    SoundEvent BLOCK_GRASS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_HIT);
+
+    SoundEvent BLOCK_GRASS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GRASS_FALL);
+
+    SoundEvent BLOCK_STONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_BREAK);
+
+    SoundEvent BLOCK_STONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_STEP);
+
+    SoundEvent BLOCK_STONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_PLACE);
+
+    SoundEvent BLOCK_STONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_HIT);
+
+    SoundEvent BLOCK_STONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STONE_FALL);
+
+    SoundEvent BLOCK_METAL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_BREAK);
+
+    SoundEvent BLOCK_METAL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_STEP);
+
+    SoundEvent BLOCK_METAL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_PLACE);
+
+    SoundEvent BLOCK_METAL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_HIT);
+
+    SoundEvent BLOCK_METAL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_METAL_FALL);
+
+    SoundEvent BLOCK_GLASS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_BREAK);
+
+    SoundEvent BLOCK_GLASS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_STEP);
+
+    SoundEvent BLOCK_GLASS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_PLACE);
+
+    SoundEvent BLOCK_GLASS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_HIT);
+
+    SoundEvent BLOCK_GLASS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GLASS_FALL);
+
+    SoundEvent BLOCK_WOOL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_BREAK);
+
+    SoundEvent BLOCK_WOOL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_STEP);
+
+    SoundEvent BLOCK_WOOL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_PLACE);
+
+    SoundEvent BLOCK_WOOL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_HIT);
+
+    SoundEvent BLOCK_WOOL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WOOL_FALL);
+
+    SoundEvent BLOCK_SAND_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_BREAK);
+
+    SoundEvent BLOCK_SAND_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_STEP);
+
+    SoundEvent BLOCK_SAND_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_PLACE);
+
+    SoundEvent BLOCK_SAND_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_HIT);
+
+    SoundEvent BLOCK_SAND_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SAND_FALL);
+
+    SoundEvent BLOCK_SNOW_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_BREAK);
+
+    SoundEvent BLOCK_SNOW_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_STEP);
+
+    SoundEvent BLOCK_SNOW_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_PLACE);
+
+    SoundEvent BLOCK_SNOW_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_HIT);
+
+    SoundEvent BLOCK_SNOW_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SNOW_FALL);
+
+    SoundEvent BLOCK_POWDER_SNOW_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_BREAK);
+
+    SoundEvent BLOCK_POWDER_SNOW_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_STEP);
+
+    SoundEvent BLOCK_POWDER_SNOW_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_PLACE);
+
+    SoundEvent BLOCK_POWDER_SNOW_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_HIT);
+
+    SoundEvent BLOCK_POWDER_SNOW_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POWDER_SNOW_FALL);
+
+    SoundEvent BLOCK_LADDER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_BREAK);
+
+    SoundEvent BLOCK_LADDER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_STEP);
+
+    SoundEvent BLOCK_LADDER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_PLACE);
+
+    SoundEvent BLOCK_LADDER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_HIT);
+
+    SoundEvent BLOCK_LADDER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LADDER_FALL);
+
+    SoundEvent BLOCK_ANVIL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_BREAK);
+
+    SoundEvent BLOCK_ANVIL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_STEP);
+
+    SoundEvent BLOCK_ANVIL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_PLACE);
+
+    SoundEvent BLOCK_ANVIL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_HIT);
+
+    SoundEvent BLOCK_ANVIL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANVIL_FALL);
+
+    SoundEvent BLOCK_SLIME_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_BREAK);
+
+    SoundEvent BLOCK_SLIME_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_STEP);
+
+    SoundEvent BLOCK_SLIME_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_PLACE);
+
+    SoundEvent BLOCK_SLIME_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_HIT);
+
+    SoundEvent BLOCK_SLIME_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SLIME_BLOCK_FALL);
+
+    SoundEvent BLOCK_HONEY_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_BREAK);
+
+    SoundEvent BLOCK_HONEY_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_STEP);
+
+    SoundEvent BLOCK_HONEY_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_PLACE);
+
+    SoundEvent BLOCK_HONEY_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_HIT);
+
+    SoundEvent BLOCK_HONEY_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HONEY_BLOCK_FALL);
+
+    SoundEvent BLOCK_WET_GRASS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_BREAK);
+
+    SoundEvent BLOCK_WET_GRASS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_STEP);
+
+    SoundEvent BLOCK_WET_GRASS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_PLACE);
+
+    SoundEvent BLOCK_WET_GRASS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_HIT);
+
+    SoundEvent BLOCK_WET_GRASS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_GRASS_FALL);
+
+    SoundEvent BLOCK_CORAL_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_BREAK);
+
+    SoundEvent BLOCK_CORAL_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_STEP);
+
+    SoundEvent BLOCK_CORAL_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_PLACE);
+
+    SoundEvent BLOCK_CORAL_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_HIT);
+
+    SoundEvent BLOCK_CORAL_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CORAL_BLOCK_FALL);
+
+    SoundEvent BLOCK_BAMBOO_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_BREAK);
+
+    SoundEvent BLOCK_BAMBOO_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_STEP);
+
+    SoundEvent BLOCK_BAMBOO_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_PLACE);
+
+    SoundEvent BLOCK_BAMBOO_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_HIT);
+
+    SoundEvent BLOCK_BAMBOO_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_FALL);
+
+    SoundEvent BLOCK_SCAFFOLDING_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_BREAK);
+
+    SoundEvent BLOCK_SCAFFOLDING_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_STEP);
+
+    SoundEvent BLOCK_SCAFFOLDING_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_PLACE);
+
+    SoundEvent BLOCK_SCAFFOLDING_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_HIT);
+
+    SoundEvent BLOCK_SCAFFOLDING_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCAFFOLDING_FALL);
+
+    SoundEvent BLOCK_VINE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_BREAK);
+
+    SoundEvent BLOCK_VINE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_STEP);
+
+    SoundEvent BLOCK_VINE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_PLACE);
+
+    SoundEvent BLOCK_VINE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_HIT);
+
+    SoundEvent BLOCK_VINE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VINE_FALL);
+
+    SoundEvent BLOCK_LANTERN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_BREAK);
+
+    SoundEvent BLOCK_LANTERN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_STEP);
+
+    SoundEvent BLOCK_LANTERN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_PLACE);
+
+    SoundEvent BLOCK_LANTERN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_HIT);
+
+    SoundEvent BLOCK_LANTERN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LANTERN_FALL);
+
+    SoundEvent BLOCK_STEM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_BREAK);
+
+    SoundEvent BLOCK_STEM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_STEP);
+
+    SoundEvent BLOCK_STEM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_PLACE);
+
+    SoundEvent BLOCK_STEM_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_HIT);
+
+    SoundEvent BLOCK_STEM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STEM_FALL);
+
+    SoundEvent BLOCK_NYLIUM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_BREAK);
+
+    SoundEvent BLOCK_NYLIUM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_STEP);
+
+    SoundEvent BLOCK_NYLIUM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_PLACE);
+
+    SoundEvent BLOCK_NYLIUM_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_HIT);
+
+    SoundEvent BLOCK_NYLIUM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NYLIUM_FALL);
+
+    SoundEvent BLOCK_FUNGUS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_BREAK);
+
+    SoundEvent BLOCK_FUNGUS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_STEP);
+
+    SoundEvent BLOCK_FUNGUS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_PLACE);
+
+    SoundEvent BLOCK_FUNGUS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_HIT);
+
+    SoundEvent BLOCK_FUNGUS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FUNGUS_FALL);
+
+    SoundEvent BLOCK_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_BREAK);
+
+    SoundEvent BLOCK_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_STEP);
+
+    SoundEvent BLOCK_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_PLACE);
+
+    SoundEvent BLOCK_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_HIT);
+
+    SoundEvent BLOCK_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTS_FALL);
+
+    SoundEvent BLOCK_SHROOMLIGHT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_BREAK);
+
+    SoundEvent BLOCK_SHROOMLIGHT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_STEP);
+
+    SoundEvent BLOCK_SHROOMLIGHT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_PLACE);
+
+    SoundEvent BLOCK_SHROOMLIGHT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_HIT);
+
+    SoundEvent BLOCK_SHROOMLIGHT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHROOMLIGHT_FALL);
+
+    SoundEvent BLOCK_WEEPING_VINES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_BREAK);
+
+    SoundEvent BLOCK_WEEPING_VINES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_STEP);
+
+    SoundEvent BLOCK_WEEPING_VINES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_PLACE);
+
+    SoundEvent BLOCK_WEEPING_VINES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_HIT);
+
+    SoundEvent BLOCK_WEEPING_VINES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WEEPING_VINES_FALL);
+
+    SoundEvent BLOCK_SOUL_SAND_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_BREAK);
+
+    SoundEvent BLOCK_SOUL_SAND_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_STEP);
+
+    SoundEvent BLOCK_SOUL_SAND_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_PLACE);
+
+    SoundEvent BLOCK_SOUL_SAND_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_HIT);
+
+    SoundEvent BLOCK_SOUL_SAND_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SAND_FALL);
+
+    SoundEvent BLOCK_SOUL_SOIL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_BREAK);
+
+    SoundEvent BLOCK_SOUL_SOIL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_STEP);
+
+    SoundEvent BLOCK_SOUL_SOIL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_PLACE);
+
+    SoundEvent BLOCK_SOUL_SOIL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_HIT);
+
+    SoundEvent BLOCK_SOUL_SOIL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SOUL_SOIL_FALL);
+
+    SoundEvent BLOCK_BASALT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_BREAK);
+
+    SoundEvent BLOCK_BASALT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_STEP);
+
+    SoundEvent BLOCK_BASALT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_PLACE);
+
+    SoundEvent BLOCK_BASALT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_HIT);
+
+    SoundEvent BLOCK_BASALT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BASALT_FALL);
+
+    SoundEvent BLOCK_WART_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_BREAK);
+
+    SoundEvent BLOCK_WART_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_STEP);
+
+    SoundEvent BLOCK_WART_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_PLACE);
+
+    SoundEvent BLOCK_WART_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_HIT);
+
+    SoundEvent BLOCK_WART_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WART_BLOCK_FALL);
+
+    SoundEvent BLOCK_NETHERRACK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_BREAK);
+
+    SoundEvent BLOCK_NETHERRACK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_STEP);
+
+    SoundEvent BLOCK_NETHERRACK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_PLACE);
+
+    SoundEvent BLOCK_NETHERRACK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_HIT);
+
+    SoundEvent BLOCK_NETHERRACK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERRACK_FALL);
+
+    SoundEvent BLOCK_NETHER_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_BREAK);
+
+    SoundEvent BLOCK_NETHER_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_STEP);
+
+    SoundEvent BLOCK_NETHER_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_PLACE);
+
+    SoundEvent BLOCK_NETHER_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_HIT);
+
+    SoundEvent BLOCK_NETHER_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_BRICKS_FALL);
+
+    SoundEvent BLOCK_NETHER_SPROUTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_BREAK);
+
+    SoundEvent BLOCK_NETHER_SPROUTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_STEP);
+
+    SoundEvent BLOCK_NETHER_SPROUTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_PLACE);
+
+    SoundEvent BLOCK_NETHER_SPROUTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_HIT);
+
+    SoundEvent BLOCK_NETHER_SPROUTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_SPROUTS_FALL);
+
+    SoundEvent BLOCK_NETHER_ORE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_BREAK);
+
+    SoundEvent BLOCK_NETHER_ORE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_STEP);
+
+    SoundEvent BLOCK_NETHER_ORE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_PLACE);
+
+    SoundEvent BLOCK_NETHER_ORE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_HIT);
+
+    SoundEvent BLOCK_NETHER_ORE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_ORE_FALL);
+
+    SoundEvent BLOCK_BONE_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_BREAK);
+
+    SoundEvent BLOCK_BONE_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_STEP);
+
+    SoundEvent BLOCK_BONE_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_PLACE);
+
+    SoundEvent BLOCK_BONE_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_HIT);
+
+    SoundEvent BLOCK_BONE_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BONE_BLOCK_FALL);
+
+    SoundEvent BLOCK_NETHERITE_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_BREAK);
+
+    SoundEvent BLOCK_NETHERITE_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_STEP);
+
+    SoundEvent BLOCK_NETHERITE_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_PLACE);
+
+    SoundEvent BLOCK_NETHERITE_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_HIT);
+
+    SoundEvent BLOCK_NETHERITE_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHERITE_BLOCK_FALL);
+
+    SoundEvent BLOCK_ANCIENT_DEBRIS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_BREAK);
+
+    SoundEvent BLOCK_ANCIENT_DEBRIS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_STEP);
+
+    SoundEvent BLOCK_ANCIENT_DEBRIS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_PLACE);
+
+    SoundEvent BLOCK_ANCIENT_DEBRIS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_HIT);
+
+    SoundEvent BLOCK_ANCIENT_DEBRIS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ANCIENT_DEBRIS_FALL);
+
+    SoundEvent BLOCK_LODESTONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_BREAK);
+
+    SoundEvent BLOCK_LODESTONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_STEP);
+
+    SoundEvent BLOCK_LODESTONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_PLACE);
+
+    SoundEvent BLOCK_LODESTONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_HIT);
+
+    SoundEvent BLOCK_LODESTONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LODESTONE_FALL);
+
+    SoundEvent BLOCK_CHAIN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_BREAK);
+
+    SoundEvent BLOCK_CHAIN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_STEP);
+
+    SoundEvent BLOCK_CHAIN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_PLACE);
+
+    SoundEvent BLOCK_CHAIN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_HIT);
+
+    SoundEvent BLOCK_CHAIN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHAIN_FALL);
+
+    SoundEvent BLOCK_NETHER_GOLD_ORE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_BREAK);
+
+    SoundEvent BLOCK_NETHER_GOLD_ORE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_STEP);
+
+    SoundEvent BLOCK_NETHER_GOLD_ORE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_PLACE);
+
+    SoundEvent BLOCK_NETHER_GOLD_ORE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_HIT);
+
+    SoundEvent BLOCK_NETHER_GOLD_ORE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_GOLD_ORE_FALL);
+
+    SoundEvent BLOCK_GILDED_BLACKSTONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_BREAK);
+
+    SoundEvent BLOCK_GILDED_BLACKSTONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_STEP);
+
+    SoundEvent BLOCK_GILDED_BLACKSTONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_PLACE);
+
+    SoundEvent BLOCK_GILDED_BLACKSTONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_HIT);
+
+    SoundEvent BLOCK_GILDED_BLACKSTONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_GILDED_BLACKSTONE_FALL);
+
+    SoundEvent BLOCK_CANDLE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_BREAK);
+
+    SoundEvent BLOCK_CANDLE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_STEP);
+
+    SoundEvent BLOCK_CANDLE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_PLACE);
+
+    SoundEvent BLOCK_CANDLE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_HIT);
+
+    SoundEvent BLOCK_CANDLE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CANDLE_FALL);
+
+    SoundEvent BLOCK_AMETHYST_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_BREAK);
+
+    SoundEvent BLOCK_AMETHYST_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_STEP);
+
+    SoundEvent BLOCK_AMETHYST_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_PLACE);
+
+    SoundEvent BLOCK_AMETHYST_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_HIT);
+
+    SoundEvent BLOCK_AMETHYST_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_BLOCK_FALL);
+
+    SoundEvent BLOCK_AMETHYST_CLUSTER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_BREAK);
+
+    SoundEvent BLOCK_AMETHYST_CLUSTER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_STEP);
+
+    SoundEvent BLOCK_AMETHYST_CLUSTER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_PLACE);
+
+    SoundEvent BLOCK_AMETHYST_CLUSTER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_HIT);
+
+    SoundEvent BLOCK_AMETHYST_CLUSTER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AMETHYST_CLUSTER_FALL);
+
+    SoundEvent BLOCK_TUFF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BREAK);
+
+    SoundEvent BLOCK_TUFF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_STEP);
+
+    SoundEvent BLOCK_TUFF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_PLACE);
+
+    SoundEvent BLOCK_TUFF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_HIT);
+
+    SoundEvent BLOCK_TUFF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_FALL);
+
+    SoundEvent BLOCK_TUFF_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_BREAK);
+
+    SoundEvent BLOCK_TUFF_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_STEP);
+
+    SoundEvent BLOCK_TUFF_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_PLACE);
+
+    SoundEvent BLOCK_TUFF_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_HIT);
+
+    SoundEvent BLOCK_TUFF_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TUFF_BRICKS_FALL);
+
+    SoundEvent BLOCK_POLISHED_TUFF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_BREAK);
+
+    SoundEvent BLOCK_POLISHED_TUFF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_STEP);
+
+    SoundEvent BLOCK_POLISHED_TUFF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_PLACE);
+
+    SoundEvent BLOCK_POLISHED_TUFF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_HIT);
+
+    SoundEvent BLOCK_POLISHED_TUFF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_TUFF_FALL);
+
+    SoundEvent BLOCK_CALCITE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_BREAK);
+
+    SoundEvent BLOCK_CALCITE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_STEP);
+
+    SoundEvent BLOCK_CALCITE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_PLACE);
+
+    SoundEvent BLOCK_CALCITE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_HIT);
+
+    SoundEvent BLOCK_CALCITE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CALCITE_FALL);
+
+    SoundEvent BLOCK_DRIPSTONE_BLOCK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_BREAK);
+
+    SoundEvent BLOCK_DRIPSTONE_BLOCK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_STEP);
+
+    SoundEvent BLOCK_DRIPSTONE_BLOCK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_PLACE);
+
+    SoundEvent BLOCK_DRIPSTONE_BLOCK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_HIT);
+
+    SoundEvent BLOCK_DRIPSTONE_BLOCK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIPSTONE_BLOCK_FALL);
+
+    SoundEvent BLOCK_POINTED_DRIPSTONE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_BREAK);
+
+    SoundEvent BLOCK_POINTED_DRIPSTONE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_STEP);
+
+    SoundEvent BLOCK_POINTED_DRIPSTONE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_PLACE);
+
+    SoundEvent BLOCK_POINTED_DRIPSTONE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_HIT);
+
+    SoundEvent BLOCK_POINTED_DRIPSTONE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POINTED_DRIPSTONE_FALL);
+
+    SoundEvent BLOCK_COPPER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BREAK);
+
+    SoundEvent BLOCK_COPPER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_STEP);
+
+    SoundEvent BLOCK_COPPER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_PLACE);
+
+    SoundEvent BLOCK_COPPER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_HIT);
+
+    SoundEvent BLOCK_COPPER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_FALL);
+
+    SoundEvent BLOCK_COPPER_BULB_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_BREAK);
+
+    SoundEvent BLOCK_COPPER_BULB_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_STEP);
+
+    SoundEvent BLOCK_COPPER_BULB_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_PLACE);
+
+    SoundEvent BLOCK_COPPER_BULB_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_HIT);
+
+    SoundEvent BLOCK_COPPER_BULB_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_BULB_FALL);
+
+    SoundEvent BLOCK_COPPER_GRATE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_BREAK);
+
+    SoundEvent BLOCK_COPPER_GRATE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_STEP);
+
+    SoundEvent BLOCK_COPPER_GRATE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_PLACE);
+
+    SoundEvent BLOCK_COPPER_GRATE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_HIT);
+
+    SoundEvent BLOCK_COPPER_GRATE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GRATE_FALL);
+
+    SoundEvent BLOCK_COPPER_GOLEM_STATUE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_BREAK);
+
+    SoundEvent BLOCK_COPPER_GOLEM_STATUE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_STEP);
+
+    SoundEvent BLOCK_COPPER_GOLEM_STATUE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_PLACE);
+
+    SoundEvent BLOCK_COPPER_GOLEM_STATUE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_HIT);
+
+    SoundEvent BLOCK_COPPER_GOLEM_STATUE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COPPER_GOLEM_STATUE_FALL);
+
+    SoundEvent BLOCK_CAVE_VINES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_BREAK);
+
+    SoundEvent BLOCK_CAVE_VINES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_STEP);
+
+    SoundEvent BLOCK_CAVE_VINES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_PLACE);
+
+    SoundEvent BLOCK_CAVE_VINES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_HIT);
+
+    SoundEvent BLOCK_CAVE_VINES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CAVE_VINES_FALL);
+
+    SoundEvent BLOCK_SPORE_BLOSSOM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_BREAK);
+
+    SoundEvent BLOCK_SPORE_BLOSSOM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_STEP);
+
+    SoundEvent BLOCK_SPORE_BLOSSOM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_PLACE);
+
+    SoundEvent BLOCK_SPORE_BLOSSOM_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_HIT);
+
+    SoundEvent BLOCK_SPORE_BLOSSOM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPORE_BLOSSOM_FALL);
+
+    SoundEvent BLOCK_AZALEA_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_BREAK);
+
+    SoundEvent BLOCK_AZALEA_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_STEP);
+
+    SoundEvent BLOCK_AZALEA_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_PLACE);
+
+    SoundEvent BLOCK_AZALEA_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_HIT);
+
+    SoundEvent BLOCK_AZALEA_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_FALL);
+
+    SoundEvent BLOCK_FLOWERING_AZALEA_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_BREAK);
+
+    SoundEvent BLOCK_FLOWERING_AZALEA_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_STEP);
+
+    SoundEvent BLOCK_FLOWERING_AZALEA_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_PLACE);
+
+    SoundEvent BLOCK_FLOWERING_AZALEA_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_HIT);
+
+    SoundEvent BLOCK_FLOWERING_AZALEA_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FLOWERING_AZALEA_FALL);
+
+    SoundEvent BLOCK_MOSS_CARPET_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_BREAK);
+
+    SoundEvent BLOCK_MOSS_CARPET_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_STEP);
+
+    SoundEvent BLOCK_MOSS_CARPET_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_PLACE);
+
+    SoundEvent BLOCK_MOSS_CARPET_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_HIT);
+
+    SoundEvent BLOCK_MOSS_CARPET_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_CARPET_FALL);
+
+    SoundEvent BLOCK_PINK_PETALS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_BREAK);
+
+    SoundEvent BLOCK_PINK_PETALS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_STEP);
+
+    SoundEvent BLOCK_PINK_PETALS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_PLACE);
+
+    SoundEvent BLOCK_PINK_PETALS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_HIT);
+
+    SoundEvent BLOCK_PINK_PETALS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PINK_PETALS_FALL);
+
+    SoundEvent BLOCK_LEAF_LITTER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_BREAK);
+
+    SoundEvent BLOCK_LEAF_LITTER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_STEP);
+
+    SoundEvent BLOCK_LEAF_LITTER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_PLACE);
+
+    SoundEvent BLOCK_LEAF_LITTER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_HIT);
+
+    SoundEvent BLOCK_LEAF_LITTER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LEAF_LITTER_FALL);
+
+    SoundEvent BLOCK_MOSS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_BREAK);
+
+    SoundEvent BLOCK_MOSS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_STEP);
+
+    SoundEvent BLOCK_MOSS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_PLACE);
+
+    SoundEvent BLOCK_MOSS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_HIT);
+
+    SoundEvent BLOCK_MOSS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MOSS_FALL);
+
+    SoundEvent BLOCK_BIG_DRIPLEAF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_BREAK);
+
+    SoundEvent BLOCK_BIG_DRIPLEAF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_STEP);
+
+    SoundEvent BLOCK_BIG_DRIPLEAF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_PLACE);
+
+    SoundEvent BLOCK_BIG_DRIPLEAF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_HIT);
+
+    SoundEvent BLOCK_BIG_DRIPLEAF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BIG_DRIPLEAF_FALL);
+
+    SoundEvent BLOCK_SMALL_DRIPLEAF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_BREAK);
+
+    SoundEvent BLOCK_SMALL_DRIPLEAF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_STEP);
+
+    SoundEvent BLOCK_SMALL_DRIPLEAF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_PLACE);
+
+    SoundEvent BLOCK_SMALL_DRIPLEAF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_HIT);
+
+    SoundEvent BLOCK_SMALL_DRIPLEAF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_DRIPLEAF_FALL);
+
+    SoundEvent BLOCK_ROOTED_DIRT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_BREAK);
+
+    SoundEvent BLOCK_ROOTED_DIRT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_STEP);
+
+    SoundEvent BLOCK_ROOTED_DIRT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_PLACE);
+
+    SoundEvent BLOCK_ROOTED_DIRT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_HIT);
+
+    SoundEvent BLOCK_ROOTED_DIRT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ROOTED_DIRT_FALL);
+
+    SoundEvent BLOCK_HANGING_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_BREAK);
+
+    SoundEvent BLOCK_HANGING_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_STEP);
+
+    SoundEvent BLOCK_HANGING_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_PLACE);
+
+    SoundEvent BLOCK_HANGING_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_HIT);
+
+    SoundEvent BLOCK_HANGING_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_ROOTS_FALL);
+
+    SoundEvent BLOCK_AZALEA_LEAVES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_BREAK);
+
+    SoundEvent BLOCK_AZALEA_LEAVES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_STEP);
+
+    SoundEvent BLOCK_AZALEA_LEAVES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_PLACE);
+
+    SoundEvent BLOCK_AZALEA_LEAVES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_HIT);
+
+    SoundEvent BLOCK_AZALEA_LEAVES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_AZALEA_LEAVES_FALL);
+
+    SoundEvent BLOCK_SCULK_SENSOR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_BREAK);
+
+    SoundEvent BLOCK_SCULK_SENSOR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_STEP);
+
+    SoundEvent BLOCK_SCULK_SENSOR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_PLACE);
+
+    SoundEvent BLOCK_SCULK_SENSOR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_HIT);
+
+    SoundEvent BLOCK_SCULK_SENSOR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SENSOR_FALL);
+
+    SoundEvent BLOCK_SCULK_CATALYST_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_BREAK);
+
+    SoundEvent BLOCK_SCULK_CATALYST_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_STEP);
+
+    SoundEvent BLOCK_SCULK_CATALYST_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_PLACE);
+
+    SoundEvent BLOCK_SCULK_CATALYST_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_HIT);
+
+    SoundEvent BLOCK_SCULK_CATALYST_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_CATALYST_FALL);
+
+    SoundEvent BLOCK_SCULK_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_BREAK);
+
+    SoundEvent BLOCK_SCULK_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_STEP);
+
+    SoundEvent BLOCK_SCULK_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_PLACE);
+
+    SoundEvent BLOCK_SCULK_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_HIT);
+
+    SoundEvent BLOCK_SCULK_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_FALL);
+
+    SoundEvent BLOCK_SCULK_VEIN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_BREAK);
+
+    SoundEvent BLOCK_SCULK_VEIN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_STEP);
+
+    SoundEvent BLOCK_SCULK_VEIN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_PLACE);
+
+    SoundEvent BLOCK_SCULK_VEIN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_HIT);
+
+    SoundEvent BLOCK_SCULK_VEIN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_VEIN_FALL);
+
+    SoundEvent BLOCK_SCULK_SHRIEKER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_BREAK);
+
+    SoundEvent BLOCK_SCULK_SHRIEKER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_STEP);
+
+    SoundEvent BLOCK_SCULK_SHRIEKER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_PLACE);
+
+    SoundEvent BLOCK_SCULK_SHRIEKER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_HIT);
+
+    SoundEvent BLOCK_SCULK_SHRIEKER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SCULK_SHRIEKER_FALL);
+
+    SoundEvent BLOCK_DEEPSLATE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BREAK);
+
+    SoundEvent BLOCK_DEEPSLATE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_STEP);
+
+    SoundEvent BLOCK_DEEPSLATE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_PLACE);
+
+    SoundEvent BLOCK_DEEPSLATE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_HIT);
+
+    SoundEvent BLOCK_DEEPSLATE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_FALL);
+
+    SoundEvent BLOCK_DEEPSLATE_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_BREAK);
+
+    SoundEvent BLOCK_DEEPSLATE_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_STEP);
+
+    SoundEvent BLOCK_DEEPSLATE_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_PLACE);
+
+    SoundEvent BLOCK_DEEPSLATE_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_HIT);
+
+    SoundEvent BLOCK_DEEPSLATE_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_BRICKS_FALL);
+
+    SoundEvent BLOCK_DEEPSLATE_TILES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_BREAK);
+
+    SoundEvent BLOCK_DEEPSLATE_TILES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_STEP);
+
+    SoundEvent BLOCK_DEEPSLATE_TILES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_PLACE);
+
+    SoundEvent BLOCK_DEEPSLATE_TILES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_HIT);
+
+    SoundEvent BLOCK_DEEPSLATE_TILES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DEEPSLATE_TILES_FALL);
+
+    SoundEvent BLOCK_POLISHED_DEEPSLATE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_BREAK);
+
+    SoundEvent BLOCK_POLISHED_DEEPSLATE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_STEP);
+
+    SoundEvent BLOCK_POLISHED_DEEPSLATE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_PLACE);
+
+    SoundEvent BLOCK_POLISHED_DEEPSLATE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_HIT);
+
+    SoundEvent BLOCK_POLISHED_DEEPSLATE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POLISHED_DEEPSLATE_FALL);
+
+    SoundEvent BLOCK_FROGLIGHT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_BREAK);
+
+    SoundEvent BLOCK_FROGLIGHT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_STEP);
+
+    SoundEvent BLOCK_FROGLIGHT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_PLACE);
+
+    SoundEvent BLOCK_FROGLIGHT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_HIT);
+
+    SoundEvent BLOCK_FROGLIGHT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGLIGHT_FALL);
+
+    SoundEvent BLOCK_FROGSPAWN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_BREAK);
+
+    SoundEvent BLOCK_FROGSPAWN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_STEP);
+
+    SoundEvent BLOCK_FROGSPAWN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_PLACE);
+
+    SoundEvent BLOCK_FROGSPAWN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_HIT);
+
+    SoundEvent BLOCK_FROGSPAWN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROGSPAWN_FALL);
+
+    SoundEvent BLOCK_MANGROVE_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_BREAK);
+
+    SoundEvent BLOCK_MANGROVE_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_STEP);
+
+    SoundEvent BLOCK_MANGROVE_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_PLACE);
+
+    SoundEvent BLOCK_MANGROVE_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_HIT);
+
+    SoundEvent BLOCK_MANGROVE_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MANGROVE_ROOTS_FALL);
+
+    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_BREAK);
+
+    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_STEP);
+
+    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_PLACE);
+
+    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_HIT);
+
+    SoundEvent BLOCK_MUDDY_MANGROVE_ROOTS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUDDY_MANGROVE_ROOTS_FALL);
+
+    SoundEvent BLOCK_MUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BREAK);
+
+    SoundEvent BLOCK_MUD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_STEP);
+
+    SoundEvent BLOCK_MUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_PLACE);
+
+    SoundEvent BLOCK_MUD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_HIT);
+
+    SoundEvent BLOCK_MUD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_FALL);
+
+    SoundEvent BLOCK_MUD_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_BREAK);
+
+    SoundEvent BLOCK_MUD_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_STEP);
+
+    SoundEvent BLOCK_MUD_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_PLACE);
+
+    SoundEvent BLOCK_MUD_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_HIT);
+
+    SoundEvent BLOCK_MUD_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MUD_BRICKS_FALL);
+
+    SoundEvent BLOCK_PACKED_MUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_BREAK);
+
+    SoundEvent BLOCK_PACKED_MUD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_STEP);
+
+    SoundEvent BLOCK_PACKED_MUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_PLACE);
+
+    SoundEvent BLOCK_PACKED_MUD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_HIT);
+
+    SoundEvent BLOCK_PACKED_MUD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_MUD_FALL);
+
+    SoundEvent BLOCK_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_BREAK);
+
+    SoundEvent BLOCK_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_STEP);
+
+    SoundEvent BLOCK_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_PLACE);
+
+    SoundEvent BLOCK_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_HIT);
+
+    SoundEvent BLOCK_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HANGING_SIGN_FALL);
+
+    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_BREAK);
+
+    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_STEP);
+
+    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_PLACE);
+
+    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_HIT);
+
+    SoundEvent BLOCK_NETHER_WOOD_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HANGING_SIGN_FALL);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_BREAK);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_STEP);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_PLACE);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_HIT);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HANGING_SIGN_FALL);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_BREAK);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_STEP);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_PLACE);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_HIT);
+
+    SoundEvent BLOCK_BAMBOO_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_WOOD_FALL);
+
+    SoundEvent BLOCK_NETHER_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_BREAK);
+
+    SoundEvent BLOCK_NETHER_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_STEP);
+
+    SoundEvent BLOCK_NETHER_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_PLACE);
+
+    SoundEvent BLOCK_NETHER_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_HIT);
+
+    SoundEvent BLOCK_NETHER_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_NETHER_WOOD_FALL);
+
+    SoundEvent BLOCK_CHERRY_WOOD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_BREAK);
+
+    SoundEvent BLOCK_CHERRY_WOOD_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_STEP);
+
+    SoundEvent BLOCK_CHERRY_WOOD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_PLACE);
+
+    SoundEvent BLOCK_CHERRY_WOOD_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HIT);
+
+    SoundEvent BLOCK_CHERRY_WOOD_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_FALL);
+
+    SoundEvent BLOCK_CHERRY_SAPLING_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_BREAK);
+
+    SoundEvent BLOCK_CHERRY_SAPLING_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_STEP);
+
+    SoundEvent BLOCK_CHERRY_SAPLING_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_PLACE);
+
+    SoundEvent BLOCK_CHERRY_SAPLING_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_HIT);
+
+    SoundEvent BLOCK_CHERRY_SAPLING_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_SAPLING_FALL);
+
+    SoundEvent BLOCK_CHERRY_LEAVES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_BREAK);
+
+    SoundEvent BLOCK_CHERRY_LEAVES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_STEP);
+
+    SoundEvent BLOCK_CHERRY_LEAVES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_PLACE);
+
+    SoundEvent BLOCK_CHERRY_LEAVES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_HIT);
+
+    SoundEvent BLOCK_CHERRY_LEAVES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_LEAVES_FALL);
+
+    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_BREAK);
+
+    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_STEP);
+
+    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_PLACE);
+
+    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_HIT);
+
+    SoundEvent BLOCK_CHERRY_WOOD_HANGING_SIGN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHERRY_WOOD_HANGING_SIGN_FALL);
+
+    SoundEvent BLOCK_CHISELED_BOOKSHELF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_BREAK);
+
+    SoundEvent BLOCK_CHISELED_BOOKSHELF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_STEP);
+
+    SoundEvent BLOCK_CHISELED_BOOKSHELF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_PLACE);
+
+    SoundEvent BLOCK_CHISELED_BOOKSHELF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_HIT);
+
+    SoundEvent BLOCK_CHISELED_BOOKSHELF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_BOOKSHELF_FALL);
+
+    SoundEvent BLOCK_SHELF_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_BREAK);
+
+    SoundEvent BLOCK_SHELF_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_STEP);
+
+    SoundEvent BLOCK_SHELF_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_PLACE);
+
+    SoundEvent BLOCK_SHELF_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_HIT);
+
+    SoundEvent BLOCK_SHELF_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_FALL);
+
+    SoundEvent BLOCK_SUSPICIOUS_SAND_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_BREAK);
+
+    SoundEvent BLOCK_SUSPICIOUS_SAND_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_STEP);
+
+    SoundEvent BLOCK_SUSPICIOUS_SAND_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_PLACE);
+
+    SoundEvent BLOCK_SUSPICIOUS_SAND_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_HIT);
+
+    SoundEvent BLOCK_SUSPICIOUS_SAND_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_SAND_FALL);
+
+    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_BREAK);
+
+    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_STEP);
+
+    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_PLACE);
+
+    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_HIT);
+
+    SoundEvent BLOCK_SUSPICIOUS_GRAVEL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SUSPICIOUS_GRAVEL_FALL);
+
+    SoundEvent BLOCK_DECORATED_POT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_BREAK);
+
+    SoundEvent BLOCK_DECORATED_POT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_STEP);
+
+    SoundEvent BLOCK_DECORATED_POT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_PLACE);
+
+    SoundEvent BLOCK_DECORATED_POT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_HIT);
+
+    SoundEvent BLOCK_DECORATED_POT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DECORATED_POT_FALL);
+
+    SoundEvent BLOCK_TRIAL_SPAWNER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_BREAK);
+
+    SoundEvent BLOCK_TRIAL_SPAWNER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_STEP);
+
+    SoundEvent BLOCK_TRIAL_SPAWNER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_PLACE);
+
+    SoundEvent BLOCK_TRIAL_SPAWNER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_HIT);
+
+    SoundEvent BLOCK_TRIAL_SPAWNER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_TRIAL_SPAWNER_FALL);
+
+    SoundEvent BLOCK_SPONGE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_BREAK);
+
+    SoundEvent BLOCK_SPONGE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_STEP);
+
+    SoundEvent BLOCK_SPONGE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_PLACE);
+
+    SoundEvent BLOCK_SPONGE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_HIT);
+
+    SoundEvent BLOCK_SPONGE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPONGE_FALL);
+
+    SoundEvent BLOCK_WET_SPONGE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_BREAK);
+
+    SoundEvent BLOCK_WET_SPONGE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_STEP);
+
+    SoundEvent BLOCK_WET_SPONGE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_PLACE);
+
+    SoundEvent BLOCK_WET_SPONGE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_HIT);
+
+    SoundEvent BLOCK_WET_SPONGE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_WET_SPONGE_FALL);
+
+    SoundEvent BLOCK_VAULT_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_BREAK);
+
+    SoundEvent BLOCK_VAULT_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_STEP);
+
+    SoundEvent BLOCK_VAULT_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_PLACE);
+
+    SoundEvent BLOCK_VAULT_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_HIT);
+
+    SoundEvent BLOCK_VAULT_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_VAULT_FALL);
+
+    SoundEvent BLOCK_CREAKING_HEART_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_BREAK);
+
+    SoundEvent BLOCK_CREAKING_HEART_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_STEP);
+
+    SoundEvent BLOCK_CREAKING_HEART_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_PLACE);
+
+    SoundEvent BLOCK_CREAKING_HEART_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_HIT);
+
+    SoundEvent BLOCK_CREAKING_HEART_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CREAKING_HEART_FALL);
+
+    SoundEvent BLOCK_HEAVY_CORE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_BREAK);
+
+    SoundEvent BLOCK_HEAVY_CORE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_STEP);
+
+    SoundEvent BLOCK_HEAVY_CORE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_PLACE);
+
+    SoundEvent BLOCK_HEAVY_CORE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_HIT);
+
+    SoundEvent BLOCK_HEAVY_CORE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_HEAVY_CORE_FALL);
+
+    SoundEvent BLOCK_COBWEB_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_BREAK);
+
+    SoundEvent BLOCK_COBWEB_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_STEP);
+
+    SoundEvent BLOCK_COBWEB_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_PLACE);
+
+    SoundEvent BLOCK_COBWEB_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_HIT);
+
+    SoundEvent BLOCK_COBWEB_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_COBWEB_FALL);
+
+    SoundEvent BLOCK_SPAWNER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_BREAK);
+
+    SoundEvent BLOCK_SPAWNER_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_STEP);
+
+    SoundEvent BLOCK_SPAWNER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_PLACE);
+
+    SoundEvent BLOCK_SPAWNER_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_HIT);
+
+    SoundEvent BLOCK_SPAWNER_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SPAWNER_FALL);
+
+    SoundEvent BLOCK_RESIN_BRICKS_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_BREAK);
+
+    SoundEvent BLOCK_RESIN_BRICKS_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_STEP);
+
+    SoundEvent BLOCK_RESIN_BRICKS_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_PLACE);
+
+    SoundEvent BLOCK_RESIN_BRICKS_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_HIT);
+
+    SoundEvent BLOCK_RESIN_BRICKS_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BRICKS_FALL);
+
+    SoundEvent BLOCK_IRON_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_BREAK);
+
+    SoundEvent BLOCK_IRON_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_STEP);
+
+    SoundEvent BLOCK_IRON_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_PLACE);
+
+    SoundEvent BLOCK_IRON_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_HIT);
+
+    SoundEvent BLOCK_IRON_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_IRON_FALL);
+
+    SoundEvent BLOCK_SULFUR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_BREAK);
+
+    SoundEvent BLOCK_SULFUR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_STEP);
+
+    SoundEvent BLOCK_SULFUR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_PLACE);
+
+    SoundEvent BLOCK_SULFUR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_HIT);
+
+    SoundEvent BLOCK_SULFUR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_FALL);
+
+    SoundEvent BLOCK_POTENT_SULFUR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_BREAK);
+
+    SoundEvent BLOCK_POTENT_SULFUR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_STEP);
+
+    SoundEvent BLOCK_POTENT_SULFUR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_PLACE);
+
+    SoundEvent BLOCK_POTENT_SULFUR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_HIT);
+
+    SoundEvent BLOCK_POTENT_SULFUR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POTENT_SULFUR_FALL);
+
+    SoundEvent BLOCK_SULFUR_SPIKE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_BREAK);
+
+    SoundEvent BLOCK_SULFUR_SPIKE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_STEP);
+
+    SoundEvent BLOCK_SULFUR_SPIKE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_PLACE);
+
+    SoundEvent BLOCK_SULFUR_SPIKE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_HIT);
+
+    SoundEvent BLOCK_SULFUR_SPIKE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SULFUR_SPIKE_FALL);
+
+    SoundEvent BLOCK_CINNABAR_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_BREAK);
+
+    SoundEvent BLOCK_CINNABAR_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_STEP);
+
+    SoundEvent BLOCK_CINNABAR_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_PLACE);
+
+    SoundEvent BLOCK_CINNABAR_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_HIT);
+
+    SoundEvent BLOCK_CINNABAR_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CINNABAR_FALL);
+
     SoundEvent BLOCK_POPLAR_LEAVES_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_BREAK);
+
+    SoundEvent BLOCK_POPLAR_LEAVES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_STEP);
+
+    SoundEvent BLOCK_POPLAR_LEAVES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_PLACE);
 
     SoundEvent BLOCK_POPLAR_LEAVES_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_HIT);
 
     SoundEvent BLOCK_POPLAR_LEAVES_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_FALL);
 
-    SoundEvent BLOCK_POPLAR_LEAVES_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_PLACE);
-
-    SoundEvent BLOCK_POPLAR_LEAVES_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_STEP);
-
-    SoundEvent BLOCK_POPLAR_LEAVES_AMBIENT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_POPLAR_LEAVES_AMBIENT);
-
     SoundEvent BLOCK_STRAW_BED_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STRAW_BED_BREAK);
-
-    SoundEvent BLOCK_STRAW_BED_BREAK_LEAVE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STRAW_BED_BREAK_LEAVE);
 
     SoundEvent BLOCK_STRAW_BED_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STRAW_BED_STEP);
 
@@ -3985,7 +3971,137 @@ sealed interface SoundEvents permits SoundEvent {
 
     SoundEvent BLOCK_STRAW_BED_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_STRAW_BED_FALL);
 
+    SoundEvent BLOCK_ICE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_BREAK);
+
+    SoundEvent BLOCK_ICE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_STEP);
+
+    SoundEvent BLOCK_ICE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_PLACE);
+
+    SoundEvent BLOCK_ICE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_HIT);
+
+    SoundEvent BLOCK_ICE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_FALL);
+
+    SoundEvent BLOCK_BLUE_ICE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BLUE_ICE_BREAK);
+
+    SoundEvent BLOCK_BLUE_ICE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BLUE_ICE_STEP);
+
+    SoundEvent BLOCK_BLUE_ICE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BLUE_ICE_PLACE);
+
+    SoundEvent BLOCK_BLUE_ICE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BLUE_ICE_HIT);
+
+    SoundEvent BLOCK_BLUE_ICE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BLUE_ICE_FALL);
+
+    SoundEvent BLOCK_BRITTLE_ICE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BRITTLE_ICE_BREAK);
+
+    SoundEvent BLOCK_BRITTLE_ICE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BRITTLE_ICE_STEP);
+
+    SoundEvent BLOCK_BRITTLE_ICE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BRITTLE_ICE_PLACE);
+
+    SoundEvent BLOCK_BRITTLE_ICE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BRITTLE_ICE_HIT);
+
+    SoundEvent BLOCK_BRITTLE_ICE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BRITTLE_ICE_FALL);
+
+    SoundEvent BLOCK_FROSTED_ICE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROSTED_ICE_BREAK);
+
+    SoundEvent BLOCK_FROSTED_ICE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROSTED_ICE_STEP);
+
+    SoundEvent BLOCK_FROSTED_ICE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROSTED_ICE_PLACE);
+
+    SoundEvent BLOCK_FROSTED_ICE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROSTED_ICE_HIT);
+
+    SoundEvent BLOCK_FROSTED_ICE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_FROSTED_ICE_FALL);
+
+    SoundEvent BLOCK_PACKED_ICE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_ICE_BREAK);
+
+    SoundEvent BLOCK_PACKED_ICE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_ICE_STEP);
+
+    SoundEvent BLOCK_PACKED_ICE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_ICE_PLACE);
+
+    SoundEvent BLOCK_PACKED_ICE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_ICE_HIT);
+
+    SoundEvent BLOCK_PACKED_ICE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_PACKED_ICE_FALL);
+
+    SoundEvent BLOCK_ICICLE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICICLE_BREAK);
+
+    SoundEvent BLOCK_ICICLE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICICLE_STEP);
+
+    SoundEvent BLOCK_ICICLE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICICLE_PLACE);
+
+    SoundEvent BLOCK_ICICLE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICICLE_HIT);
+
+    SoundEvent BLOCK_ICICLE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICICLE_FALL);
+
+    SoundEvent BLOCK_ICE_CRYSTAL_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_CRYSTAL_BREAK);
+
+    SoundEvent BLOCK_ICE_CRYSTAL_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_CRYSTAL_STEP);
+
+    SoundEvent BLOCK_ICE_CRYSTAL_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_CRYSTAL_PLACE);
+
+    SoundEvent BLOCK_ICE_CRYSTAL_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_CRYSTAL_HIT);
+
+    SoundEvent BLOCK_ICE_CRYSTAL_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_ICE_CRYSTAL_FALL);
+
+    SoundEvent BLOCK_CHISELED_SOULSHALE_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_SOULSHALE_BREAK);
+
+    SoundEvent BLOCK_CHISELED_SOULSHALE_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_SOULSHALE_STEP);
+
+    SoundEvent BLOCK_CHISELED_SOULSHALE_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_SOULSHALE_PLACE);
+
+    SoundEvent BLOCK_CHISELED_SOULSHALE_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_SOULSHALE_HIT);
+
+    SoundEvent BLOCK_CHISELED_SOULSHALE_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CHISELED_SOULSHALE_FALL);
+
+    SoundEvent BLOCK_LILY_PAD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LILY_PAD_PLACE);
+
+    SoundEvent BLOCK_BAMBOO_SAPLING_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_SAPLING_BREAK);
+
+    SoundEvent BLOCK_BAMBOO_SAPLING_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_SAPLING_PLACE);
+
+    SoundEvent BLOCK_BAMBOO_SAPLING_HIT = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_BAMBOO_SAPLING_HIT);
+
+    SoundEvent BLOCK_SWEET_BERRY_BUSH_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SWEET_BERRY_BUSH_BREAK);
+
+    SoundEvent BLOCK_SWEET_BERRY_BUSH_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SWEET_BERRY_BUSH_PLACE);
+
+    SoundEvent BLOCK_SMALL_AMETHYST_BUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_AMETHYST_BUD_BREAK);
+
+    SoundEvent BLOCK_SMALL_AMETHYST_BUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SMALL_AMETHYST_BUD_PLACE);
+
+    SoundEvent BLOCK_MEDIUM_AMETHYST_BUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MEDIUM_AMETHYST_BUD_BREAK);
+
+    SoundEvent BLOCK_MEDIUM_AMETHYST_BUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_MEDIUM_AMETHYST_BUD_PLACE);
+
+    SoundEvent BLOCK_LARGE_AMETHYST_BUD_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LARGE_AMETHYST_BUD_BREAK);
+
+    SoundEvent BLOCK_LARGE_AMETHYST_BUD_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_LARGE_AMETHYST_BUD_PLACE);
+
+    SoundEvent BLOCK_RESIN_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_BREAK);
+
+    SoundEvent BLOCK_RESIN_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_STEP);
+
+    SoundEvent BLOCK_RESIN_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_PLACE);
+
+    SoundEvent BLOCK_RESIN_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RESIN_FALL);
+
+    SoundEvent BLOCK_DRIED_GHAST_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_BREAK);
+
+    SoundEvent BLOCK_DRIED_GHAST_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_STEP);
+
+    SoundEvent BLOCK_DRIED_GHAST_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_DRIED_GHAST_FALL);
+
+    SoundEvent BLOCK_SHELF_MUSHROOM_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_BREAK);
+
+    SoundEvent BLOCK_SHELF_MUSHROOM_STEP = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_STEP);
+
+    SoundEvent BLOCK_SHELF_MUSHROOM_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_PLACE);
+
+    SoundEvent BLOCK_SHELF_MUSHROOM_FALL = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_SHELF_MUSHROOM_FALL);
+
     SoundEvent BLOCK_RED_SHRUB_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RED_SHRUB_BREAK);
 
     SoundEvent BLOCK_RED_SHRUB_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_RED_SHRUB_PLACE);
+
+    SoundEvent BLOCK_CACTUS_FLOWER_BREAK = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CACTUS_FLOWER_BREAK);
+
+    SoundEvent BLOCK_CACTUS_FLOWER_PLACE = BuiltinSoundEvent.get(SoundEventKeys.BLOCK_CACTUS_FLOWER_PLACE);
 }

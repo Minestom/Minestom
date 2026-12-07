@@ -86,4 +86,6 @@ sealed interface PotionEffects permits PotionEffect {
     PotionEffect INFESTED = PotionEffectImpl.get(PotionEffectKeys.INFESTED);
 
     PotionEffect BREATH_OF_THE_NAUTILUS = PotionEffectImpl.get(PotionEffectKeys.BREATH_OF_THE_NAUTILUS);
+
+    PotionEffect FREEZING = PotionEffectImpl.get(PotionEffectKeys.FREEZING);
 }

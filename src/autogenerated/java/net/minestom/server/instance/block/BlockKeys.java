@@ -285,6 +285,8 @@ public interface BlockKeys {
 
     RegistryKey<Block> BRICKS = RegistryKey.of("bricks");
 
+    RegistryKey<Block> BRITTLE_ICE = RegistryKey.of("brittle_ice");
+
     RegistryKey<Block> BROWN_BANNER = RegistryKey.of("brown_banner");
 
     RegistryKey<Block> BROWN_BED = RegistryKey.of("brown_bed");
@@ -346,6 +348,14 @@ public interface BlockKeys {
     RegistryKey<Block> CAKE = RegistryKey.of("cake");
 
     RegistryKey<Block> CALCITE = RegistryKey.of("calcite");
+
+    RegistryKey<Block> CALCITE_PILLAR = RegistryKey.of("calcite_pillar");
+
+    RegistryKey<Block> CALCITE_SLAB = RegistryKey.of("calcite_slab");
+
+    RegistryKey<Block> CALCITE_STAIRS = RegistryKey.of("calcite_stairs");
+
+    RegistryKey<Block> CALCITE_WALL = RegistryKey.of("calcite_wall");
 
     RegistryKey<Block> CALIBRATED_SCULK_SENSOR = RegistryKey.of("calibrated_sculk_sensor");
 
@@ -421,6 +431,8 @@ public interface BlockKeys {
 
     RegistryKey<Block> CHISELED_NETHER_BRICKS = RegistryKey.of("chiseled_nether_bricks");
 
+    RegistryKey<Block> CHISELED_PACKED_ICE = RegistryKey.of("chiseled_packed_ice");
+
     RegistryKey<Block> CHISELED_POLISHED_BLACKSTONE = RegistryKey.of("chiseled_polished_blackstone");
 
     RegistryKey<Block> CHISELED_QUARTZ_BLOCK = RegistryKey.of("chiseled_quartz_block");
@@ -430,6 +442,8 @@ public interface BlockKeys {
     RegistryKey<Block> CHISELED_RESIN_BRICKS = RegistryKey.of("chiseled_resin_bricks");
 
     RegistryKey<Block> CHISELED_SANDSTONE = RegistryKey.of("chiseled_sandstone");
+
+    RegistryKey<Block> CHISELED_SOULSHALE = RegistryKey.of("chiseled_soulshale");
 
     RegistryKey<Block> CHISELED_STONE_BRICKS = RegistryKey.of("chiseled_stone_bricks");
 
@@ -1007,6 +1021,10 @@ public interface BlockKeys {
 
     RegistryKey<Block> ICE = RegistryKey.of("ice");
 
+    RegistryKey<Block> ICE_CRYSTAL = RegistryKey.of("ice_crystal");
+
+    RegistryKey<Block> ICICLE = RegistryKey.of("icicle");
+
     RegistryKey<Block> INFESTED_CHISELED_STONE_BRICKS = RegistryKey.of("infested_chiseled_stone_bricks");
 
     RegistryKey<Block> INFESTED_COBBLESTONE = RegistryKey.of("infested_cobblestone");
@@ -1491,6 +1509,14 @@ public interface BlockKeys {
 
     RegistryKey<Block> PACKED_ICE = RegistryKey.of("packed_ice");
 
+    RegistryKey<Block> PACKED_ICE_BRICK_SLAB = RegistryKey.of("packed_ice_brick_slab");
+
+    RegistryKey<Block> PACKED_ICE_BRICK_STAIRS = RegistryKey.of("packed_ice_brick_stairs");
+
+    RegistryKey<Block> PACKED_ICE_BRICK_WALL = RegistryKey.of("packed_ice_brick_wall");
+
+    RegistryKey<Block> PACKED_ICE_BRICKS = RegistryKey.of("packed_ice_bricks");
+
     RegistryKey<Block> PACKED_MUD = RegistryKey.of("packed_mud");
 
     RegistryKey<Block> PALE_HANGING_MOSS = RegistryKey.of("pale_hanging_moss");
@@ -1628,6 +1654,22 @@ public interface BlockKeys {
     RegistryKey<Block> POLISHED_BLACKSTONE_STAIRS = RegistryKey.of("polished_blackstone_stairs");
 
     RegistryKey<Block> POLISHED_BLACKSTONE_WALL = RegistryKey.of("polished_blackstone_wall");
+
+    RegistryKey<Block> POLISHED_CALCITE = RegistryKey.of("polished_calcite");
+
+    RegistryKey<Block> POLISHED_CALCITE_BRICK_SLAB = RegistryKey.of("polished_calcite_brick_slab");
+
+    RegistryKey<Block> POLISHED_CALCITE_BRICK_STAIRS = RegistryKey.of("polished_calcite_brick_stairs");
+
+    RegistryKey<Block> POLISHED_CALCITE_BRICK_WALL = RegistryKey.of("polished_calcite_brick_wall");
+
+    RegistryKey<Block> POLISHED_CALCITE_BRICKS = RegistryKey.of("polished_calcite_bricks");
+
+    RegistryKey<Block> POLISHED_CALCITE_SLAB = RegistryKey.of("polished_calcite_slab");
+
+    RegistryKey<Block> POLISHED_CALCITE_STAIRS = RegistryKey.of("polished_calcite_stairs");
+
+    RegistryKey<Block> POLISHED_CALCITE_WALL = RegistryKey.of("polished_calcite_wall");
 
     RegistryKey<Block> POLISHED_CINNABAR = RegistryKey.of("polished_cinnabar");
 
@@ -2058,6 +2100,14 @@ public interface BlockKeys {
     RegistryKey<Block> SNOW = RegistryKey.of("snow");
 
     RegistryKey<Block> SNOW_BLOCK = RegistryKey.of("snow_block");
+
+    RegistryKey<Block> SNOW_BRICK_SLAB = RegistryKey.of("snow_brick_slab");
+
+    RegistryKey<Block> SNOW_BRICK_STAIRS = RegistryKey.of("snow_brick_stairs");
+
+    RegistryKey<Block> SNOW_BRICK_WALL = RegistryKey.of("snow_brick_wall");
+
+    RegistryKey<Block> SNOW_BRICKS = RegistryKey.of("snow_bricks");
 
     RegistryKey<Block> SOUL_CAMPFIRE = RegistryKey.of("soul_campfire");
 

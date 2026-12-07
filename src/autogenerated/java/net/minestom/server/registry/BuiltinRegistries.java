@@ -23,7 +23,7 @@ import net.minestom.server.entity.metadata.other.PaintingVariant;
 import net.minestom.server.game.GameEvent;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockEntityType;
-import net.minestom.server.instance.block.BlockSoundType;
+import net.minestom.server.instance.block.BlockSoundSet;
 import net.minestom.server.instance.block.banner.BannerPattern;
 import net.minestom.server.instance.block.jukebox.JukeboxSong;
 import net.minestom.server.instance.block.pot.DecoratedPotPattern;
@@ -33,6 +33,7 @@ import net.minestom.server.instance.gamerule.GameRule;
 import net.minestom.server.item.Material;
 import net.minestom.server.item.armor.TrimMaterial;
 import net.minestom.server.item.armor.TrimPattern;
+import net.minestom.server.item.dispense.DispenseBehavior;
 import net.minestom.server.item.enchant.Enchantment;
 import net.minestom.server.item.instrument.Instrument;
 import net.minestom.server.message.ChatType;
@@ -78,9 +79,9 @@ public interface BuiltinRegistries {
     RegistryKey<Registry<BlockEntityType>> BLOCK_ENTITY_TYPE = RegistryKey.of("block_entity_type");
 
     /**
-     * The registry key for {@link BlockSoundType}.
+     * The registry key for {@link BlockSoundSet}.
      */
-    RegistryKey<Registry<BlockSoundType>> BLOCK_SOUND_TYPE = RegistryKey.of("block_sound_type");
+    RegistryKey<Registry<BlockSoundSet>> BLOCK_SOUND_SET = RegistryKey.of("block_sound_set");
 
     /**
      * The registry key for {@link BlockTransformer}.
@@ -151,6 +152,11 @@ public interface BuiltinRegistries {
      * The registry key for {@link DimensionType}.
      */
     RegistryKey<Registry<DimensionType>> DIMENSION_TYPE = RegistryKey.of("dimension_type");
+
+    /**
+     * The registry key for {@link DispenseBehavior}.
+     */
+    RegistryKey<Registry<DispenseBehavior>> DISPENSE_BEHAVIOR = RegistryKey.of("dispense_behavior");
 
     /**
      * The registry key for {@link Enchantment}.

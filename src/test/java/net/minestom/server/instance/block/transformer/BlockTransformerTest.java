@@ -1,7 +1,6 @@
 package net.minestom.server.instance.block.transformer;
 
 import net.minestom.server.instance.block.Block;
-import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.world.generation.BlockStateProvider;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +14,7 @@ public class BlockTransformerTest {
 
     private static BlockTransformer.BlockTransformData transform(int itemDamagePerUse) {
         return new BlockTransformer.BlockTransformData(new BlockStateProvider.Simple(Block.DIRT_PATH),
-                SoundEvent.INTENTIONALLY_EMPTY, BlockTransformer.TransformParticle.NONE, List.of(), null,
+                null, BlockTransformer.TransformParticle.NONE, List.of(), null,
                 BlockTransformer.DropStrategy.FROM_MIDDLE, true, BlockTransformer.TransformType.SINGLE_BLOCK, true,
                 itemDamagePerUse);
     }

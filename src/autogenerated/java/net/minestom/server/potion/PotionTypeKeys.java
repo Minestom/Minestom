@@ -15,6 +15,8 @@ public interface PotionTypeKeys {
 
     RegistryKey<PotionType> FIRE_RESISTANCE = RegistryKey.of("fire_resistance");
 
+    RegistryKey<PotionType> FREEZING = RegistryKey.of("freezing");
+
     RegistryKey<PotionType> HARMING = RegistryKey.of("harming");
 
     RegistryKey<PotionType> HEALING = RegistryKey.of("healing");
@@ -26,6 +28,8 @@ public interface PotionTypeKeys {
     RegistryKey<PotionType> LEAPING = RegistryKey.of("leaping");
 
     RegistryKey<PotionType> LONG_FIRE_RESISTANCE = RegistryKey.of("long_fire_resistance");
+
+    RegistryKey<PotionType> LONG_FREEZING = RegistryKey.of("long_freezing");
 
     RegistryKey<PotionType> LONG_INVISIBILITY = RegistryKey.of("long_invisibility");
 

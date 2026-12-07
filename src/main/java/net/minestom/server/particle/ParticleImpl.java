@@ -62,6 +62,8 @@ final class ParticleImpl {
             case "geyser_base" -> new Particle.GeyserBase(key, id, 1, 0);
             case "geyser_plume" -> new Particle.GeyserPlume(key, id, 1);
             case "geyser_poof" -> new Particle.GeyserPoof(key, id, 1, 0);
+            case "current_down" -> new Particle.CurrentDown(key, id, 0.5f);
+            case "bubble_column_up" -> new Particle.BubbleColumnUp(key, id, 0);
             default -> new Particle.Simple(key, id);
         };
     }

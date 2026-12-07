@@ -17,8 +17,10 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.batch.Batch;
 import net.minestom.server.item.Material;
 import net.minestom.server.network.NetworkBuffer;
+import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.Registry;
 import net.minestom.server.registry.RegistryData;
+import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.registry.StaticProtocolObject;
 import net.minestom.server.tag.Tag;
 import net.minestom.server.tag.TagReadable;
@@ -530,13 +532,14 @@ public sealed interface Block extends StaticProtocolObject<Block>, TagReadable, 
     }
 
     /**
-     * Returns the sound type used by this block state.
+     * Returns the key of the sound set used by this block state.
+     * Sound sets are a dynamic registry, see {@link Registries#blockSoundSet()}.
      *
-     * @return the block sound type, or {@code null} when absent
+     * @return the block sound set key, or {@code null} when the block plays no sounds
      */
     @Contract(pure = true)
-    default @Nullable BlockSoundType blockSoundType() {
-        return registry().getBlockSoundType();
+    default @Nullable RegistryKey<BlockSoundSet> blockSoundSet() {
+        return registry().blockSoundSet();
     }
 
     @Override

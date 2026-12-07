@@ -84,6 +84,7 @@ import net.minestom.server.item.component.VillagerFood;
 import net.minestom.server.item.component.Weapon;
 import net.minestom.server.item.component.WritableBookContent;
 import net.minestom.server.item.component.WrittenBookContent;
+import net.minestom.server.item.dispense.DispenseBehavior;
 import net.minestom.server.item.instrument.Instrument;
 import net.minestom.server.item.predicate.ItemPredicate;
 import net.minestom.server.network.NetworkBuffer;
@@ -146,6 +147,7 @@ public class DataComponents {
     public static final DataComponent<Integer> ADDITIONAL_TRADE_COST = register("additional_trade_cost", NetworkBuffer.VAR_INT, null);
     public static final DataComponent<RegistryKey<BlockTransformer>> BLOCK_TRANSFORMER = register("block_transformer", BlockTransformer.NETWORK_TYPE, BlockTransformer.CODEC);
     public static final DataComponent<VillagerFood> VILLAGER_FOOD = register("villager_food", VillagerFood.NETWORK_TYPE, VillagerFood.CODEC);
+    public static final DataComponent<Holder<DispenseBehavior>> DISPENSE_BEHAVIOR = register("dispense_behavior", null, DispenseBehavior.CODEC);
     public static final DataComponent<EnchantmentList> STORED_ENCHANTMENTS = register("stored_enchantments", EnchantmentList.NETWORK_TYPE, EnchantmentList.CODEC);
     public static final DataComponent<DyeColor> DYE = register("dye", DyeColor.NETWORK_TYPE, DyeColor.CODEC);
     public static final DataComponent<RGBLike> DYED_COLOR = register("dyed_color", Color.NETWORK_TYPE, Color.CODEC);

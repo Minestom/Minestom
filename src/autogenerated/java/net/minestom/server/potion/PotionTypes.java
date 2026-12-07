@@ -98,4 +98,8 @@ sealed interface PotionTypes permits PotionType {
     PotionType OOZING = PotionTypeImpl.get(PotionTypeKeys.OOZING);
 
     PotionType INFESTED = PotionTypeImpl.get(PotionTypeKeys.INFESTED);
+
+    PotionType FREEZING = PotionTypeImpl.get(PotionTypeKeys.FREEZING);
+
+    PotionType LONG_FREEZING = PotionTypeImpl.get(PotionTypeKeys.LONG_FREEZING);
 }

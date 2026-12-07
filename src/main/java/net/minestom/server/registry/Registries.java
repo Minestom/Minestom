@@ -21,6 +21,7 @@ import net.minestom.server.entity.metadata.cube.SulfurCubeArchetype;
 import net.minestom.server.entity.metadata.other.PaintingVariant;
 import net.minestom.server.game.GameEvent;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.instance.block.BlockSoundSet;
 import net.minestom.server.instance.block.banner.BannerPattern;
 import net.minestom.server.instance.block.jukebox.JukeboxSong;
 import net.minestom.server.instance.block.pot.DecoratedPotPattern;
@@ -31,6 +32,7 @@ import net.minestom.server.instance.gamerule.GameRule;
 import net.minestom.server.item.Material;
 import net.minestom.server.item.armor.TrimMaterial;
 import net.minestom.server.item.armor.TrimPattern;
+import net.minestom.server.item.dispense.DispenseBehavior;
 import net.minestom.server.item.enchant.Enchantment;
 import net.minestom.server.item.enchant.EntityEffect;
 import net.minestom.server.item.enchant.LevelBasedValue;
@@ -165,6 +167,10 @@ public interface Registries {
     DynamicRegistry<BlockTransformer> blockTransformer();
 
     DynamicRegistry<BlockStateProvider> blockStateProvider();
+
+    DynamicRegistry<BlockSoundSet> blockSoundSet();
+
+    DynamicRegistry<DispenseBehavior> dispenseBehavior();
 
     // The following are _not_ sent to the client.
 
@@ -370,6 +376,16 @@ public interface Registries {
         @Override
         default DynamicRegistry<BlockStateProvider> blockStateProvider() {
             return registries().blockStateProvider();
+        }
+
+        @Override
+        default DynamicRegistry<BlockSoundSet> blockSoundSet() {
+            return registries().blockSoundSet();
+        }
+
+        @Override
+        default DynamicRegistry<DispenseBehavior> dispenseBehavior() {
+            return registries().dispenseBehavior();
         }
 
         @Override

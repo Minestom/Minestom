@@ -13,10 +13,6 @@ import org.jetbrains.annotations.ApiStatus;
 public interface FluidKeys {
     RegistryKey<Fluid> EMPTY = RegistryKey.of("empty");
 
-    RegistryKey<Fluid> FLOWING_LAVA = RegistryKey.of("flowing_lava");
-
-    RegistryKey<Fluid> FLOWING_WATER = RegistryKey.of("flowing_water");
-
     RegistryKey<Fluid> LAVA = RegistryKey.of("lava");
 
     RegistryKey<Fluid> WATER = RegistryKey.of("water");

@@ -209,6 +209,8 @@ public interface BlockTags {
 
     TagKey<Block> ENTITIES_CAN_TELEPORT_TO = TagKey.of("entities_can_teleport_to");
 
+    TagKey<Block> FACE_OCCLUDING_ICE_BLOCKS = TagKey.of("face_occluding_ice_blocks");
+
     TagKey<Block> FALL_DAMAGE_RESETTING = TagKey.of("fall_damage_resetting");
 
     TagKey<Block> FEATURES_CANNOT_REPLACE = TagKey.of("features_cannot_replace");
@@ -259,6 +261,10 @@ public interface BlockTags {
 
     TagKey<Block> ICE = TagKey.of("ice");
 
+    TagKey<Block> ICE_CAVE_ORE_REPLACEABLES = TagKey.of("ice_cave_ore_replaceables");
+
+    TagKey<Block> ICE_CREVASSE_REPLACEABLES = TagKey.of("ice_crevasse_replaceables");
+
     TagKey<Block> ICE_MELTS_WHEN_DESTROYED_ABOVE = TagKey.of("ice_melts_when_destroyed_above");
 
     TagKey<Block> ICE_SPIKE_REPLACEABLE = TagKey.of("ice_spike_replaceable");
@@ -291,11 +297,15 @@ public interface BlockTags {
 
     TagKey<Block> IRON_ORES = TagKey.of("iron_ores");
 
+    TagKey<Block> JUKEBOX_CONTAINERS = TagKey.of("jukebox_containers");
+
     TagKey<Block> JUNGLE_LOGS = TagKey.of("jungle_logs");
 
     TagKey<Block> LANTERNS = TagKey.of("lanterns");
 
     TagKey<Block> LAPIS_ORES = TagKey.of("lapis_ores");
+
+    TagKey<Block> LARGE_ICICLE_REPLACEABLE = TagKey.of("large_icicle_replaceable");
 
     TagKey<Block> LAVA_POOL_STONE_CANNOT_REPLACE = TagKey.of("lava_pool_stone_cannot_replace");
 
@@ -316,6 +326,8 @@ public interface BlockTags {
     TagKey<Block> MANGROVE_LOGS_CAN_GROW_THROUGH = TagKey.of("mangrove_logs_can_grow_through");
 
     TagKey<Block> MANGROVE_ROOTS_CAN_GROW_THROUGH = TagKey.of("mangrove_roots_can_grow_through");
+
+    TagKey<Block> MELTS_ICICLE_ABOVE = TagKey.of("melts_icicle_above");
 
     TagKey<Block> MINEABLE_AXE = TagKey.of("mineable/axe");
 
@@ -358,6 +370,24 @@ public interface BlockTags {
     TagKey<Block> PALE_OAK_LOGS = TagKey.of("pale_oak_logs");
 
     TagKey<Block> PARROTS_SPAWNABLE_ON = TagKey.of("parrots_spawnable_on");
+
+    TagKey<Block> PATHFINDING_AVOID_IN_AIR = TagKey.of("pathfinding/avoid_in_air");
+
+    TagKey<Block> PATHFINDING_DAMAGE_CAUTIOUS = TagKey.of("pathfinding/damage_cautious");
+
+    TagKey<Block> PATHFINDING_DAMAGING = TagKey.of("pathfinding/damaging");
+
+    TagKey<Block> PATHFINDING_DROP_DOWN = TagKey.of("pathfinding/drop_down");
+
+    TagKey<Block> PATHFINDING_LEAVES = TagKey.of("pathfinding/leaves");
+
+    TagKey<Block> PATHFINDING_OPEN = TagKey.of("pathfinding/open");
+
+    TagKey<Block> PATHFINDING_POWDER_SNOW = TagKey.of("pathfinding/powder_snow");
+
+    TagKey<Block> PATHFINDING_RAILS = TagKey.of("pathfinding/rails");
+
+    TagKey<Block> PATHFINDING_STICKY = TagKey.of("pathfinding/sticky");
 
     TagKey<Block> PIGLIN_REPELLENTS = TagKey.of("piglin_repellents");
 
@@ -543,6 +573,10 @@ public interface BlockTags {
 
     TagKey<Block> TRIGGERS_AMBIENT_DRIED_GHAST_BLOCK_SOUNDS = TagKey.of("triggers_ambient_dried_ghast_block_sounds");
 
+    TagKey<Block> TRIGGERS_AMBIENT_ICE_BLOCK_SOUNDS = TagKey.of("triggers_ambient_ice_block_sounds");
+
+    TagKey<Block> TRIGGERS_AMBIENT_ICE_CRYSTAL_SOUNDS = TagKey.of("triggers_ambient_ice_crystal_sounds");
+
     TagKey<Block> TURNS_INTO_DIRT_PATH = TagKey.of("turns_into_dirt_path");
 
     TagKey<Block> TURNS_INTO_FARMLAND = TagKey.of("turns_into_farmland");
@@ -566,6 +600,8 @@ public interface BlockTags {
     TagKey<Block> WALL_HANGING_SIGNS = TagKey.of("wall_hanging_signs");
 
     TagKey<Block> WALL_POST_OVERRIDE = TagKey.of("wall_post_override");
+
+    TagKey<Block> WALL_SIDE_SHAPE_OVERRIDE = TagKey.of("wall_side_shape_override");
 
     TagKey<Block> WALL_SIGNS = TagKey.of("wall_signs");
 

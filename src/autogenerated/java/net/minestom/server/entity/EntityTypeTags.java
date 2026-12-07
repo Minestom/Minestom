@@ -55,25 +55,33 @@ public interface EntityTypeTags {
 
     TagKey<EntityType> DISMOUNTS_UNDERWATER = TagKey.of("dismounts_underwater");
 
+    TagKey<EntityType> DOES_NOT_BREAK_BRITTLE_ICE = TagKey.of("does_not_break_brittle_ice");
+
     TagKey<EntityType> FALL_DAMAGE_IMMUNE = TagKey.of("fall_damage_immune");
 
     TagKey<EntityType> FOLLOWABLE_FRIENDLY_MOBS = TagKey.of("followable_friendly_mobs");
 
     TagKey<EntityType> FREEZE_HURTS_EXTRA_TYPES = TagKey.of("freeze_hurts_extra_types");
 
-    TagKey<EntityType> FREEZE_IMMUNE_ENTITY_TYPES = TagKey.of("freeze_immune_entity_types");
-
     TagKey<EntityType> FROG_FOOD = TagKey.of("frog_food");
-
-    TagKey<EntityType> IGNORES_POISON_AND_REGEN = TagKey.of("ignores_poison_and_regen");
 
     TagKey<EntityType> ILLAGER = TagKey.of("illager");
 
     TagKey<EntityType> ILLAGER_FRIENDS = TagKey.of("illager_friends");
 
+    TagKey<EntityType> IMMUNE_TO_FREEZING = TagKey.of("immune_to_freezing");
+
     TagKey<EntityType> IMMUNE_TO_INFESTED = TagKey.of("immune_to_infested");
 
     TagKey<EntityType> IMMUNE_TO_OOZING = TagKey.of("immune_to_oozing");
+
+    TagKey<EntityType> IMMUNE_TO_POISON = TagKey.of("immune_to_poison");
+
+    TagKey<EntityType> IMMUNE_TO_REGENERATION = TagKey.of("immune_to_regeneration");
+
+    TagKey<EntityType> IMMUNE_TO_WEAKNESS = TagKey.of("immune_to_weakness");
+
+    TagKey<EntityType> IMMUNE_TO_WITHER = TagKey.of("immune_to_wither");
 
     TagKey<EntityType> IMPACT_PROJECTILES = TagKey.of("impact_projectiles");
 

@@ -13,6 +13,10 @@ import javax.lang.model.element.Modifier;
 import java.util.List;
 
 record DyeColorGenerator(Codegen codegen) {
+    private static final int[] TEXT_COLORS = {
+            -1, -38881, -65281, -6635315, -256, -4194560, -38476, -8355712,
+            -2894893, -16711681, -6283024, -16776961, -7650029, -16711936, -65536, -16777216
+    };
 
     void generate() {
         ClassName colorCN = ClassName.get("net.minestom.server.color", "Color");
@@ -99,7 +103,7 @@ record DyeColorGenerator(Codegen codegen) {
             dyeColorEnum.addEnumConstant(codegen.constantName(dyeColorName), TypeSpec.anonymousClassBuilder(
                             "new $T(0x$L), new $T(0x$L), new $T(0x$L), $L",
                             colorCN, Integer.toHexString(dyeColorObject.get("textureDiffuseColor").getAsInt()),
-                            colorCN, Integer.toHexString(dyeColorObject.get("textColor").getAsInt()).substring(2),
+                            colorCN, Integer.toHexString(TEXT_COLORS[dyeColorObject.get("id").getAsInt()]).substring(2),
                             colorCN, Integer.toHexString(dyeColorObject.get("fireworkColor").getAsInt()),
                             dyeColorObject.get("mapColorId").getAsInt()
                     ).build()

@@ -134,10 +134,9 @@ public record DeclareCommandsPacket(List<Node> nodes,
                 case INTEGER -> minMaxExtractor.apply(b -> b.read(INT));
                 case FLOAT -> minMaxExtractor.apply(b -> b.read(FLOAT));
                 case LONG -> minMaxExtractor.apply(b -> b.read(LONG));
-                case STRING -> reader.extractBytes(b -> b.read(VAR_INT));
                 case ENTITY, SCORE_HOLDER -> reader.extractBytes(b -> b.read(BYTE));
                 case TIME -> reader.extractBytes(b -> b.read(INT));
-                case RESOURCE_OR_TAG, RESOURCE_OR_TAG_KEY, RESOURCE, RESOURCE_KEY, RESOURCE_SELECTOR -> reader.extractBytes(b -> b.read(STRING));
+                case RESOURCE_OR_TAG, RESOURCE, RESOURCE_SELECTOR -> reader.extractBytes(b -> b.read(STRING));
                 default -> new byte[0]; // unknown
             };
         }

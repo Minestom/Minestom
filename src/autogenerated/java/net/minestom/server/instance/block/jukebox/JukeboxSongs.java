@@ -29,6 +29,8 @@ sealed interface JukeboxSongs permits JukeboxSong {
 
     RegistryKey<JukeboxSong> FAR = RegistryKey.of("far");
 
+    RegistryKey<JukeboxSong> FLURRY = RegistryKey.of("flurry");
+
     RegistryKey<JukeboxSong> LAVA_CHICKEN = RegistryKey.of("lava_chicken");
 
     RegistryKey<JukeboxSong> MALL = RegistryKey.of("mall");

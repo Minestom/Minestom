@@ -127,6 +127,8 @@ public interface EntityTypeKeys {
 
     RegistryKey<EntityType> FROG = RegistryKey.of("frog");
 
+    RegistryKey<EntityType> FROSTBITE = RegistryKey.of("frostbite");
+
     RegistryKey<EntityType> FURNACE_MINECART = RegistryKey.of("furnace_minecart");
 
     RegistryKey<EntityType> GHAST = RegistryKey.of("ghast");
@@ -150,6 +152,8 @@ public interface EntityTypeKeys {
     RegistryKey<EntityType> HORSE = RegistryKey.of("horse");
 
     RegistryKey<EntityType> HUSK = RegistryKey.of("husk");
+
+    RegistryKey<EntityType> ICE_BALL = RegistryKey.of("ice_ball");
 
     RegistryKey<EntityType> ILLUSIONER = RegistryKey.of("illusioner");
 

@@ -32,6 +32,7 @@ sealed interface EnvironmentAttributes permits EnvironmentAttribute {
     EnvironmentAttribute<Float> STAR_ANGLE = register("visual/star_angle", EnvironmentAttribute.Type.ANGLE_DEGREES, 0f, true);
     EnvironmentAttribute<MoonPhase> MOON_PHASE = register("visual/moon_phase", EnvironmentAttribute.Type.MOON_PHASE, MoonPhase.FULL_MOON, true);
     EnvironmentAttribute<Float> STAR_BRIGHTNESS = register("visual/star_brightness", EnvironmentAttribute.Type.FLOAT, 0f, true);
+    EnvironmentAttribute<Boolean> HAS_SKY_OCCLUDER = register("visual/has_sky_occluder", EnvironmentAttribute.Type.BOOLEAN, false, true);
     EnvironmentAttribute<RGBLike> BLOCK_LIGHT_TINT = register("visual/block_light_tint", EnvironmentAttribute.Type.RGB_COLOR, new Color(0xFFD88C), true);
     EnvironmentAttribute<RGBLike> SKY_LIGHT_COLOR = register("visual/sky_light_color", EnvironmentAttribute.Type.RGB_COLOR, Color.WHITE, true);
     EnvironmentAttribute<Float> SKY_LIGHT_FACTOR = register("visual/sky_light_factor", EnvironmentAttribute.Type.FLOAT, 1f, true);

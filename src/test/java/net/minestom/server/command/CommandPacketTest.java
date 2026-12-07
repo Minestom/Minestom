@@ -98,7 +98,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo=%
-                bar=! STRING 0
+                bar=! WORD
                 0->foo
                 foo->bar
                 """, graph);
@@ -208,7 +208,7 @@ public class CommandPacketTest {
                 bar->cmd
                 cmd+>foo
                 foo->msg
-                msg=! STRING 1
+                msg=! QUOTED_STRING
                 """, foo, bar);
     }
 
@@ -226,7 +226,7 @@ public class CommandPacketTest {
                 bar->cmd
                 cmd+>foo
                 foo->msg
-                msg=! STRING 1
+                msg=! QUOTED_STRING
                 """, foo, bar);
     }
 

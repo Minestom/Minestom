@@ -201,6 +201,8 @@ public interface MaterialTags {
 
     TagKey<Material> FROG_FOOD = TagKey.of("frog_food");
 
+    TagKey<Material> FROSTBITE_PREFERRED_WEAPONS = TagKey.of("frostbite_preferred_weapons");
+
     TagKey<Material> FURNACE_FUEL_BOTTOM_TAKEABLE = TagKey.of("furnace_fuel_bottom_takeable");
 
     TagKey<Material> FURNACE_MINECART_FUEL = TagKey.of("furnace_minecart_fuel");
@@ -241,7 +243,11 @@ public interface MaterialTags {
 
     TagKey<Material> IRON_TOOL_MATERIALS = TagKey.of("iron_tool_materials");
 
+    TagKey<Material> JUKEBOX_CONTAINERS = TagKey.of("jukebox_containers");
+
     TagKey<Material> JUNGLE_LOGS = TagKey.of("jungle_logs");
+
+    TagKey<Material> KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE = TagKey.of("knocks_back_players_even_with_zero_damage");
 
     TagKey<Material> LANTERNS = TagKey.of("lanterns");
 
@@ -361,6 +367,8 @@ public interface MaterialTags {
 
     TagKey<Material> SHEEP_FOOD = TagKey.of("sheep_food");
 
+    TagKey<Material> SHEEP_WOOL_DYES = TagKey.of("sheep_wool_dyes");
+
     TagKey<Material> SHOVELS = TagKey.of("shovels");
 
     TagKey<Material> SHULKER_BOXES = TagKey.of("shulker_boxes");
@@ -400,6 +408,8 @@ public interface MaterialTags {
     TagKey<Material> STRIDER_TEMPT_ITEMS = TagKey.of("strider_tempt_items");
 
     TagKey<Material> SULFUR_CUBE_ARCHETYPE_BOUNCY = TagKey.of("sulfur_cube_archetype/bouncy");
+
+    TagKey<Material> SULFUR_CUBE_ARCHETYPE_COLD = TagKey.of("sulfur_cube_archetype/cold");
 
     TagKey<Material> SULFUR_CUBE_ARCHETYPE_EXPLOSIVE = TagKey.of("sulfur_cube_archetype/explosive");
 
