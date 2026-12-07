@@ -7,8 +7,10 @@ import net.minestom.server.entity.Player;
 import net.minestom.server.inventory.click.ClickType;
 import net.minestom.server.inventory.click.InventoryClickResult;
 import net.minestom.server.item.ItemStack;
+import net.minestom.server.item.Material;
 import net.minestom.server.network.packet.server.play.OpenWindowPacket;
 import net.minestom.server.network.packet.server.play.WindowPropertyPacket;
+import net.minestom.server.recipe.Recipe;
 import net.minestom.server.recipe.RecipeProperty;
 import net.minestom.server.utils.inventory.PlayerInventoryUtils;
 
@@ -201,11 +203,6 @@ public non-sealed class Inventory extends AbstractInventory {
         final ItemStack clicked = isInWindow ? getItemStack(slot) : playerInventory.getItemStack(clickSlot);
         final ItemStack cursor = playerInventory.getCursorItem(); // Isn't used in the algorithm
 
-        final InventoryType type = this.getInventoryType();
-        final boolean isFurnace = type == InventoryType.FURNACE
-                || type == InventoryType.BLAST_FURNACE
-                || type == InventoryType.SMOKER;
-
         InventoryClickResult clickResult;
         if (isInWindow) {
             // The player shift-clicked an item in this GUI into their inventory.
@@ -222,19 +219,15 @@ public non-sealed class Inventory extends AbstractInventory {
                         player, clickSlot, clicked, cursor);
             }
         } else {
-            if (isFurnace) {
-                clickResult = furnaceShiftClick(
-                        clicked,
-                        cursor,
-                        player,
-                        clickSlot
-                );
-            } else {
-                clickResult = clickProcessor.shiftClick(
+            clickResult = switch (inventoryType) {
+                case FURNACE -> furnaceShiftClick(player, clickSlot, clicked, cursor, RecipeProperty.FURNACE_INPUT);
+                case BLAST_FURNACE -> furnaceShiftClick(player, clickSlot, clicked, cursor, RecipeProperty.BLAST_FURNACE_INPUT);
+                case SMOKER -> furnaceShiftClick(player, clickSlot, clicked, cursor, RecipeProperty.SMOKER_INPUT);
+                default -> clickProcessor.shiftClick(
                         playerInventory, this,
                         0, getInnerSize(), 1,
                         player, clickSlot, clicked, cursor);
-            }
+            };
         }
 
         if (clickResult.isCancel()) {
@@ -253,55 +246,35 @@ public non-sealed class Inventory extends AbstractInventory {
         return true;
     }
 
-    private InventoryClickResult furnaceShiftClick(ItemStack clicked, ItemStack cursor, Player player, int clickSlot) {
-        PlayerInventory playerInventory = player.getInventory();
-
-        var property = switch (inventoryType) {
-            case FURNACE -> RecipeProperty.FURNACE_INPUT;
-            case BLAST_FURNACE -> RecipeProperty.BLAST_FURNACE_INPUT;
-            case SMOKER -> RecipeProperty.SMOKER_INPUT;
-            default -> throw new IllegalStateException("Unexpected inventory type: " + inventoryType);
-        };
-
-        boolean isValidInput = false;
-
-        for (var recipe : MinecraftServer.getRecipeManager().getRecipes()) {
-            var materials = recipe.itemProperties().get(property);
-
-            if (materials != null && materials.contains(clicked.material())) {
-                isValidInput = true;
-                break;
-            }
-        }
-
-        // Prefer shifting in valid inputs
-        if (isValidInput && canAddItemTo(itemStacks[0], clicked)) {
+    private InventoryClickResult furnaceShiftClick(Player player, int clickSlot,
+                                                   ItemStack clicked, ItemStack cursor,
+                                                   RecipeProperty inputProperty) {
+        final PlayerInventory playerInventory = player.getInventory();
+        if (isRecipeInput(inputProperty, clicked.material())) {
             return clickProcessor.shiftClick(
                     playerInventory, this,
                     0, 1, 1,
                     player, clickSlot, clicked, cursor);
         }
-
-        // Then try fuel
-        if (clicked.has(DataComponents.COOKING_FUEL) && canAddItemTo(itemStacks[1], clicked)) {
+        if (clicked.has(DataComponents.COOKING_FUEL)) {
             return clickProcessor.shiftClick(
                     playerInventory, this,
                     1, 2, 1,
                     player, clickSlot, clicked, cursor);
         }
-
-        // else: apply the regular in-inventory rules
         final boolean hotBarClick = clickSlot < 9;
         return clickProcessor.shiftClick(
                 this, playerInventory,
                 (hotBarClick ? 9 : 0), (hotBarClick ? PlayerInventory.INNER_INVENTORY_SIZE : 9), 1,
-                player, clickSlot, clicked, cursor
-        );
-
+                player, clickSlot, clicked, cursor);
     }
 
-    private static boolean canAddItemTo(ItemStack slot, ItemStack item) {
-        return slot.isAir() || (slot.amount() < item.maxStackSize() && slot.isSimilar(item));
+    private static boolean isRecipeInput(RecipeProperty property, Material material) {
+        for (Recipe recipe : MinecraftServer.getRecipeManager().getRecipes()) {
+            final List<Material> materials = recipe.itemProperties().get(property);
+            if (materials != null && materials.contains(material)) return true;
+        }
+        return false;
     }
 
     @Override
