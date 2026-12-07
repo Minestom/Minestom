@@ -40,6 +40,7 @@ import net.minestom.server.utils.validate.Check;
 import org.jctools.queues.MessagePassingQueue;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
 
 import javax.crypto.Cipher;
 import java.io.EOFException;
@@ -47,6 +48,7 @@ import java.io.IOException;
 import java.net.SocketAddress;
 import java.nio.channels.SocketChannel;
 import java.util.Collection;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -87,6 +89,7 @@ public class PlayerSocketConnection extends PlayerConnection {
     private volatile @Nullable GameProfile gameProfile;
     private @Nullable String serverAddress;
     private int serverPort;
+    private Map<String, String> connectionProperties = Map.of();
     private int protocolVersion;
 
     private final NetworkBuffer readBuffer = NetworkBuffer.resizableBuffer(
@@ -350,6 +353,11 @@ public class PlayerSocketConnection extends PlayerConnection {
         return serverPort;
     }
 
+    @Override
+    public @Unmodifiable Map<String, String> getConnectionProperties() {
+        return connectionProperties;
+    }
+
     /**
      * Gets the protocol version of a client.
      *
@@ -368,9 +376,23 @@ public class PlayerSocketConnection extends PlayerConnection {
      * @param protocolVersion the protocol version which the client used
      */
     public void refreshServerInformation(@Nullable String serverAddress, int serverPort, int protocolVersion) {
+        refreshServerInformation(serverAddress, serverPort, protocolVersion, Map.of());
+    }
+
+    /**
+     * Used in {@link ClientHandshakePacket} to change the internal fields.
+     *
+     * @param serverAddress        the server address which the client used, without its properties
+     * @param serverPort           the server port which the client used
+     * @param protocolVersion      the protocol version which the client used
+     * @param connectionProperties the properties the client appended to the server address
+     */
+    public void refreshServerInformation(@Nullable String serverAddress, int serverPort, int protocolVersion,
+                                         Map<String, String> connectionProperties) {
         this.serverAddress = serverAddress;
         this.serverPort = serverPort;
         this.protocolVersion = protocolVersion;
+        this.connectionProperties = Map.copyOf(connectionProperties);
     }
 
     private boolean writeSendable(NetworkBuffer buffer, SendablePacket sendable) {

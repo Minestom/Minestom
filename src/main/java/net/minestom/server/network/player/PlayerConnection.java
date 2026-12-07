@@ -23,6 +23,7 @@ import net.minestom.server.network.plugin.LoginPluginMessageProcessor;
 import net.minestom.server.utils.validate.Check;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
 
 import java.net.SocketAddress;
 import java.util.Collection;
@@ -129,6 +130,19 @@ public abstract class PlayerConnection {
      */
     public int getServerPort() {
         return MinecraftServer.getServer().getPort();
+    }
+
+    /**
+     * Gets the properties the client appended to the server address. A server that transfers the client
+     * chooses them with {@link TransferPacket}. When the client followed an SRV record, the {@code _o}
+     * property holds the address it was originally given.
+     * <p>
+     * WARNING: they are given by the client, they can hold anything.
+     *
+     * @return the properties, empty when the client sent none
+     */
+    public @Unmodifiable Map<String, String> getConnectionProperties() {
+        return Map.of();
     }
 
 
