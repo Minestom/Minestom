@@ -299,6 +299,15 @@ public class ArgumentTypeTest {
 
         assertInvalidArg(arg, "100x");
         assertInvalidArg(arg, "2147483648t");
+        assertInvalidArg(arg, "-1t");
+        assertInvalidArg(arg, "89479d");
+
+        var bounded = ArgumentType.Time("time").min(20).max(1200);
+        assertArg(bounded, Duration.of(1, TimeUnit.SECOND), "1s");
+        assertArg(bounded, Duration.of(1200, TimeUnit.SERVER_TICK), "1200");
+        assertInvalidArg(bounded, "19t");
+        assertInvalidArg(bounded, "61s");
+        assertInvalidArg(bounded, "1d");
     }
 
     @Test
