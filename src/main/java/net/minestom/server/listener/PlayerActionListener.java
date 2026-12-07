@@ -56,6 +56,7 @@ public final class PlayerActionListener {
             case DROP_ITEM_STACK -> dropStack(player);
             case DROP_ITEM -> dropSingle(player);
             case UPDATE_ITEM_STATE -> updateItemState(player);
+            case CANCEL_USE_ITEM -> cancelItemUse(player);
             case SWAP_ITEM_HAND -> swapItemHand(player);
             case STAB -> stab(player);
         }
@@ -181,6 +182,13 @@ public final class PlayerActionListener {
         // Reset server state
         final boolean isOffHand = hand == PlayerHand.OFF;
         player.refreshActiveHand(false, isOffHand, cancelUseEvent.isRiptideSpinAttack());
+        player.clearItemUse();
+    }
+
+    private static void cancelItemUse(Player player) {
+        LivingEntityMeta meta = player.getLivingEntityMeta();
+        if (meta == null || !meta.isHandActive()) return;
+        player.refreshActiveHand(false, meta.getActiveHand() == PlayerHand.OFF, false);
         player.clearItemUse();
     }
 

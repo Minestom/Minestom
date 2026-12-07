@@ -29,6 +29,7 @@ public record ClientPlayerActionPacket(
         DROP_ITEM_STACK,
         DROP_ITEM,
         UPDATE_ITEM_STATE,
+        CANCEL_USE_ITEM,
         SWAP_ITEM_HAND,
         STAB,
     }
