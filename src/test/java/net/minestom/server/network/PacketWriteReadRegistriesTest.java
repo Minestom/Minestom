@@ -202,6 +202,7 @@ import net.minestom.server.network.packet.server.play.EntityAttributesPacket;
 import net.minestom.server.network.packet.server.play.EntityEffectPacket;
 import net.minestom.server.network.packet.server.play.EntityEquipmentPacket;
 import net.minestom.server.network.packet.server.play.EntityHeadLookPacket;
+import net.minestom.server.network.packet.server.play.EntityImpulsePacket;
 import net.minestom.server.network.packet.server.play.EntityMetaDataPacket;
 import net.minestom.server.network.packet.server.play.EntityPositionAndRotationPacket;
 import net.minestom.server.network.packet.server.play.EntityPositionPacket;
@@ -603,7 +604,9 @@ public class PacketWriteReadRegistriesTest {
         addServerPackets(new EntityStatusPacket(5, (byte) 2));
         addServerPackets(new EntityTeleportPacket(5, new Pos(0, 64, 0, 0, 0), Vec.ZERO, RelativeFlags.NONE, false));
         addServerPackets(new EntityVelocityPacket(5, Vec.ONE));
-        addServerPackets(new ExplosionPacket(VEC, 4.0f, 3, null, Particle.FLAME, SoundEvent.ENTITY_GENERIC_EXPLODE, WeightedList.of(), true));
+        addServerPackets(new EntityImpulsePacket(5, Vec.ONE));
+        addServerPackets(new ExplosionPacket(VEC, 4.0f, 3, Particle.FLAME, SoundEvent.ENTITY_GENERIC_EXPLODE, WeightedList.of()),
+                new ExplosionPacket(VEC, 4.0f, 3, null, null, WeightedList.of()));
         addServerPackets(new FacePlayerPacket(FacePlayerPacket.FacePosition.EYES, VEC, 0, null), new FacePlayerPacket(FacePlayerPacket.FacePosition.FEET, VEC, 10, FacePlayerPacket.FacePosition.EYES));
         addServerPackets(new HeldItemChangePacket((byte) 0));
         addServerPackets(new HitAnimationPacket(5, 90f));

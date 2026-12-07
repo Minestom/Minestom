@@ -151,6 +151,7 @@ import net.minestom.server.network.packet.server.play.EntityAttributesPacket;
 import net.minestom.server.network.packet.server.play.EntityEffectPacket;
 import net.minestom.server.network.packet.server.play.EntityEquipmentPacket;
 import net.minestom.server.network.packet.server.play.EntityHeadLookPacket;
+import net.minestom.server.network.packet.server.play.EntityImpulsePacket;
 import net.minestom.server.network.packet.server.play.EntityMetaDataPacket;
 import net.minestom.server.network.packet.server.play.EntityPositionAndRotationPacket;
 import net.minestom.server.network.packet.server.play.EntityPositionPacket;
@@ -439,6 +440,7 @@ public final class PacketVanilla {
     static final PacketRegistry<ServerPacket.Play> SERVER_PLAY = PacketRegistry.<ServerPacket.Play>registry(ConnectionState.PLAY, PacketRegistry.ConnectionSide.SERVER,
             entry(BundlePacket.class, BundlePacket.SERIALIZER),
             entry(SpawnEntityPacket.class, SpawnEntityPacket.SERIALIZER),
+            entry(EntityImpulsePacket.class, EntityImpulsePacket.SERIALIZER),
             entry(EntityAnimationPacket.class, EntityAnimationPacket.SERIALIZER),
             entry(StatisticsPacket.class, StatisticsPacket.SERIALIZER),
             entry(AcknowledgeBlockChangePacket.class, AcknowledgeBlockChangePacket.SERIALIZER),
