@@ -12,6 +12,7 @@ import net.minestom.server.instance.block.BlockHandler;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.packet.server.play.data.ChunkData;
 import net.minestom.server.registry.RegistryKey;
+import net.minestom.server.world.DimensionType;
 import net.minestom.server.world.biome.Biome;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
@@ -44,7 +45,7 @@ public class AnvilLoaderIntegrationTest {
     public void loadVanillaRegion(Env env) throws IOException {
         // load a full vanilla region, not checking any content just making sure it loads without issues.
         var worldFolder = extractWorld("anvil_vanilla_sample");
-        AnvilLoader chunkLoader = new AnvilLoader(worldFolder) {
+        AnvilLoader chunkLoader = new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()) {
             // Force loads inside current thread
             @Override
             public boolean supportsParallelLoading() {
@@ -92,7 +93,7 @@ public class AnvilLoaderIntegrationTest {
         // load a world that contains only a basic house and make sure it is loaded properly
 
         var worldFolder = extractWorld("anvil_loader");
-        AnvilLoader chunkLoader = new AnvilLoader(worldFolder) {
+        AnvilLoader chunkLoader = new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()) {
             // Force loads inside current thread
             @Override
             public boolean supportsParallelLoading() {
@@ -187,7 +188,7 @@ public class AnvilLoaderIntegrationTest {
     @Test
     public void loadAndSaveChunk(Env env) throws IOException {
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder) {
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()) {
             // Force loads inside current thread
             @Override
             public boolean supportsParallelLoading() {
@@ -223,7 +224,7 @@ public class AnvilLoaderIntegrationTest {
     @Test
     public void loadAndSaveBlockNBT(Env env) throws IOException {
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder));
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()));
         Chunk originalChunk = instance.loadChunk(0, 0).join();
 
         var nbt = CompoundBinaryTag.builder()
@@ -258,7 +259,7 @@ public class AnvilLoaderIntegrationTest {
     @MethodSource("provideLocationsForLoadAndSaveBlockHandler")
     public void loadAndSaveBlockHandler(Point point, Env env) throws IOException {
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder));
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()));
         Chunk originalChunk = instance.loadChunk(point).join();
 
         var handler = new BlockHandler() {
@@ -287,7 +288,7 @@ public class AnvilLoaderIntegrationTest {
     public void loadAndSaveBlockHandlerWithPlacement(Env env) throws IOException {
         final Point point = new BlockVec(100_000, 16, 100_000);
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder));
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()));
         Chunk originalChunk = instance.loadChunk(point).join();
 
         var handler = new BlockHandler() {
