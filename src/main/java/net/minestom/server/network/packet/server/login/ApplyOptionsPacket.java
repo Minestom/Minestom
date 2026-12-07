@@ -3,6 +3,7 @@ package net.minestom.server.network.packet.server.login;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.network.packet.server.ServerPacket;
+import org.intellij.lang.annotations.MagicConstant;
 
 import static net.minestom.server.network.NetworkBuffer.BYTE;
 
@@ -13,7 +14,9 @@ import static net.minestom.server.network.NetworkBuffer.BYTE;
  *
  * @param options the options to enable, a combination of {@link #OPTION_ENCRYPTION} and {@link #OPTION_COMPRESSION}
  */
-public record ApplyOptionsPacket(byte options) implements ServerPacket.Login {
+public record ApplyOptionsPacket(
+        @MagicConstant(flags = {OPTION_ENCRYPTION, OPTION_COMPRESSION}) byte options
+) implements ServerPacket.Login {
     public static final byte OPTION_ENCRYPTION = 0x01;
     public static final byte OPTION_COMPRESSION = 0x02;
 
