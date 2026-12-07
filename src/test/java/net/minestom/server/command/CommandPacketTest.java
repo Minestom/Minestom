@@ -57,7 +57,7 @@ public class CommandPacketTest {
                 at->atEnt
                 as->asEnt
                 in->overworld the_nether the_end
-                pos=! VEC3
+                pos=! VEC3 0
                 facing->pos
                 pos atEnt asEnt overworld the_nether the_end+>execute
                 run+>0

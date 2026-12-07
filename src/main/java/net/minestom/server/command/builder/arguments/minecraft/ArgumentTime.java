@@ -69,7 +69,10 @@ public class ArgumentTime extends Argument<Duration> {
 
     @Override
     public byte @Nullable [] nodeProperties() {
-        return NetworkBuffer.makeArray(NetworkBuffer.INT, min);
+        return NetworkBuffer.makeArray(buffer -> {
+            buffer.write(NetworkBuffer.BYTE, (byte) 0x01);
+            buffer.write(NetworkBuffer.INT, min);
+        });
     }
 
     @Override
