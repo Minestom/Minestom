@@ -25,7 +25,8 @@ public record Status(
         byte @Nullable [] favicon,
         VersionInfo versionInfo,
         @Nullable PlayerInfo playerInfo,
-        boolean enforcesSecureChat
+        boolean enforcesSecureChat,
+        @Nullable String contact
 ) {
     private static final String FAVICON_PREFIX = "data:image/png;base64,";
 
@@ -41,12 +42,24 @@ public record Status(
             "version", VersionInfo.CODEC, Status::versionInfo,
             "players", PlayerInfo.CODEC.optional(), Status::playerInfo,
             "enforcesSecureChat", Codec.BOOLEAN.optional(false), Status::enforcesSecureChat,
+            "contact", Codec.STRING.optional(), Status::contact,
             Status::new);
 
     public Status {
         if (favicon != null) {
             favicon = favicon.clone();
         }
+    }
+
+    /**
+     * Creates a status without contact details.
+     *
+     * @deprecated use {@link #builder()} or the canonical constructor
+     */
+    @Deprecated
+    public Status(Component description, byte @Nullable [] favicon, VersionInfo versionInfo,
+                  @Nullable PlayerInfo playerInfo, boolean enforcesSecureChat) {
+        this(description, favicon, versionInfo, playerInfo, enforcesSecureChat, null);
     }
 
     public static Builder builder() {
@@ -189,6 +202,7 @@ public record Status(
         private VersionInfo versionInfo;
         private @Nullable PlayerInfo playerInfo;
         private boolean enforcesSecureChat;
+        private @Nullable String contact;
 
         private Builder() {
             this.description = DEFAULT_DESCRIPTION;
@@ -202,6 +216,7 @@ public record Status(
             this.versionInfo = status.versionInfo;
             this.playerInfo = status.playerInfo;
             this.enforcesSecureChat = status.enforcesSecureChat;
+            this.contact = status.contact;
         }
 
         @Contract(value = "_ -> this")
@@ -240,22 +255,37 @@ public record Status(
             return this;
         }
 
+        /**
+         * Sets the contact details of the server owners, which the server list shows to players.
+         *
+         * @param contact the contact details, or null to omit them
+         * @return this builder
+         */
+        @Contract(value = "_ -> this")
+        public Builder contact(@Nullable String contact) {
+            this.contact = contact;
+            return this;
+        }
+
         public Status build() {
             return new Status(
                     this.description,
                     this.favicon,
                     this.versionInfo,
                     this.playerInfo,
-                    this.enforcesSecureChat);
+                    this.enforcesSecureChat,
+                    this.contact);
         }
     }
 
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Status(
-                Component description1, byte[] favicon1, VersionInfo info, PlayerInfo playerInfo1, boolean secureChat
+                Component description1, byte[] favicon1, VersionInfo info, PlayerInfo playerInfo1, boolean secureChat,
+                String contact1
         ))) return false;
-        return enforcesSecureChat() == secureChat && description().equals(description1) && Objects.equals(playerInfo(), playerInfo1) && versionInfo().equals(info) && Arrays.equals(favicon(), favicon1);
+        return enforcesSecureChat() == secureChat && description().equals(description1) && Objects.equals(playerInfo(), playerInfo1) && versionInfo().equals(info) && Arrays.equals(favicon(), favicon1)
+                && Objects.equals(contact(), contact1);
     }
 
     @Override
@@ -265,6 +295,7 @@ public record Status(
         result = 31 * result + versionInfo().hashCode();
         result = 31 * result + Objects.hashCode(playerInfo());
         result = 31 * result + Boolean.hashCode(enforcesSecureChat());
+        result = 31 * result + Objects.hashCode(contact());
         return result;
     }
 }
