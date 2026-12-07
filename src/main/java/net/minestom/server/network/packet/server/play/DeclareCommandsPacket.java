@@ -26,7 +26,7 @@ import static net.minestom.server.network.NetworkBuffer.VAR_INT;
 import static net.minestom.server.network.NetworkBuffer.VAR_INT_ARRAY;
 
 public record DeclareCommandsPacket(List<Node> nodes,
-                                    int rootIndex) implements ServerPacket.Play {
+                                    int rootIndex) implements ServerPacket.Configuration, ServerPacket.Play {
     public static final int MAX_NODES = Short.MAX_VALUE;
 
     public DeclareCommandsPacket {

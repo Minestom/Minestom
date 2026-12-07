@@ -434,7 +434,8 @@ public final class PacketVanilla {
             entry(ServerLinksPacket.class, ServerLinksPacket.SERIALIZER),
             entry(ClearDialogPacket.class, ClearDialogPacket.SERIALIZER),
             entry(ShowDialogPacket.class, ShowDialogPacket.INLINE_SERIALIZER),
-            entry(CodeOfConductPacket.class, CodeOfConductPacket.SERIALIZER)
+            entry(CodeOfConductPacket.class, CodeOfConductPacket.SERIALIZER),
+            entry(DeclareCommandsPacket.class, DeclareCommandsPacket.SERIALIZER)
     );
 
     static final PacketRegistry<ServerPacket.Play> SERVER_PLAY = PacketRegistry.<ServerPacket.Play>registry(ConnectionState.PLAY, PacketRegistry.ConnectionSide.SERVER,
