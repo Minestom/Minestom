@@ -307,8 +307,20 @@ public abstract class PlayerConnection {
      * @param port the port, usually 25565.
      */
     public void transfer(String host, int port) {
-        OutgoingTransferEvent event = new OutgoingTransferEvent(this.player, host, port);
-        EventDispatcher.callCancellable(event, () -> this.sendPacket(new TransferPacket(event.getHost(), event.getPort())));
+        transfer(host, port, Map.of());
+    }
+
+    /**
+     * Attempts to transfer the player to another server, using the {@link TransferPacket}.
+     *
+     * @param host       the host, usually an IP or domain name.
+     * @param port       the port, usually 25565.
+     * @param properties the properties the client appends to the address in its handshake with the target server
+     */
+    public void transfer(String host, int port, Map<String, String> properties) {
+        OutgoingTransferEvent event = new OutgoingTransferEvent(this.player, host, port, properties);
+        EventDispatcher.callCancellable(event, () -> this.sendPacket(
+                new TransferPacket(event.getHost(), event.getPort(), event.getProperties())));
     }
 
     /**

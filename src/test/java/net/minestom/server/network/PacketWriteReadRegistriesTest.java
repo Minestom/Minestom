@@ -454,7 +454,7 @@ public class PacketWriteReadRegistriesTest {
         addServerPackets(new PostEffectsPacket(List.of()), new PostEffectsPacket(List.of(Key.key("minestom:blur"), Key.key("minecraft:invert"))));
         addServerPackets(new ResourcePackPopPacket(new UUID(Long.MAX_VALUE, 0)), new ResourcePackPopPacket(new UUID(0, Long.MAX_VALUE)));
         addServerPackets(new CookieStorePacket("somepacket", new byte[]{1, 2, 23, 123}), new CookieStorePacket("somepacket", new byte[5120]));
-        addServerPackets(new TransferPacket("test", 20000), new TransferPacket("0", 25565));
+        addServerPackets(new TransferPacket("test", 20000), new TransferPacket("0", 25565, Map.of("_id", "lobby", "key", "")));
         addServerPackets(new UpdateEnabledFeaturesPacket(List.of("unvalidated", "very")));
         addServerPackets(new TagsPacket(List.of(new TagsPacket.Registry("test", List.of(new TagsPacket.Tag("#cool", new int[]{1, 2, 23, 123}))))), new TagsPacket(List.of()));
         addServerPackets(new SelectKnownPacksPacket(List.of(new SelectKnownPacksPacket.Entry("test", "id", "randomversion"))));
