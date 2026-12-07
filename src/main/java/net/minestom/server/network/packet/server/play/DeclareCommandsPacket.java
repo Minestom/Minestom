@@ -4,8 +4,13 @@ import net.minestom.server.command.ArgumentParserType;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.network.packet.server.ServerPacket;
+import net.minestom.server.utils.validate.Check;
+import org.intellij.lang.annotations.MagicConstant;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -33,39 +38,56 @@ public record DeclareCommandsPacket(List<Node> nodes,
             DeclareCommandsPacket::new
     );
 
-    public static final int NODE_TYPE = 0x03;
+    public static final int TYPE_ROOT = 0x00;
+    public static final int TYPE_LITERAL = 0x01;
+    public static final int TYPE_ARGUMENT = 0x02;
+    public static final int NODE_TYPE = TYPE_ROOT | TYPE_LITERAL | TYPE_ARGUMENT;
     public static final int IS_EXECUTABLE = 0x04;
     public static final int HAS_REDIRECT = 0x08;
     public static final int HAS_SUGGESTION_TYPE = 0x10;
 
-    public static final class Node {
-        public byte flags;
-        public int[] children = new int[0];
-        public int redirectedNode; // Only if flags & 0x08
-        public String name = ""; // Only for literal and argument
-        public ArgumentParserType parser; // Only for argument
-        public byte[] properties; // Only for argument
-        public String suggestionsType = ""; // Only if flags 0x10
+    /**
+     * A node of the command graph.
+     *
+     * @param flags           one of {@link #TYPE_ROOT}, {@link #TYPE_LITERAL}, or {@link #TYPE_ARGUMENT}, combined with
+     *                        {@link #IS_EXECUTABLE}, {@link #HAS_REDIRECT}, and {@link #HAS_SUGGESTION_TYPE}
+     * @param children        the indices of the child nodes in {@link DeclareCommandsPacket#nodes()}
+     * @param redirectedNode  the index of the node to redirect to, which is only sent when {@link #HAS_REDIRECT} is set
+     * @param name            the literal or argument name, which is only sent for literal and argument nodes
+     * @param parser          the argument parser, which must be set for argument nodes
+     * @param properties      the encoded parser properties, or null when the parser has none
+     * @param suggestionsType the suggestions type identifier, which is only sent when {@link #HAS_SUGGESTION_TYPE} is set
+     */
+    public record Node(
+            @MagicConstant(flags = {TYPE_ROOT, TYPE_LITERAL, TYPE_ARGUMENT, IS_EXECUTABLE, HAS_REDIRECT, HAS_SUGGESTION_TYPE}) byte flags,
+            int[] children, int redirectedNode,
+            String name, @Nullable ArgumentParserType parser, byte @Nullable [] properties,
+            String suggestionsType
+    ) {
+        private static final int MAX_CHILDREN = 262114;
+
+        public Node {
+            Check.argCondition(children.length > MAX_CHILDREN,
+                    "Children length {0} is bigger than the maximum allowed {1}", children.length, MAX_CHILDREN);
+            children = children.clone();
+            properties = properties != null && properties.length > 0 ? properties.clone() : null;
+        }
 
         public static final NetworkBuffer.Type<Node> SERIALIZER = new NetworkBuffer.Type<>() {
             @Override
             public void write(NetworkBuffer writer, Node value) {
                 writer.write(BYTE, value.flags);
-
-                if (value.children != null && value.children.length > 262114) {
-                    throw new RuntimeException("Children length " + value.children.length + " is bigger than the maximum allowed " + 262114);
-                }
                 writer.write(VAR_INT_ARRAY, value.children);
 
                 if ((value.flags & HAS_REDIRECT) != 0) {
                     writer.write(VAR_INT, value.redirectedNode);
                 }
 
-                if (value.isLiteral() || value.isArgument()) {
+                if (isLiteral(value.flags) || isArgument(value.flags)) {
                     writer.write(STRING, value.name);
                 }
 
-                if (value.isArgument()) {
+                if (isArgument(value.flags)) {
                     writer.write(ArgumentParserType.NETWORK_TYPE, value.parser);
                     if (value.properties != null) {
                         writer.write(RAW_BYTES, value.properties);
@@ -79,26 +101,21 @@ public record DeclareCommandsPacket(List<Node> nodes,
 
             @Override
             public Node read(NetworkBuffer reader) {
-                Node node = new Node();
-                node.flags = reader.read(BYTE);
-                node.children = reader.read(VAR_INT_ARRAY);
-                if ((node.flags & HAS_REDIRECT) != 0) {
-                    node.redirectedNode = reader.read(VAR_INT);
+                final byte flags = reader.read(BYTE);
+                final int[] children = reader.read(VAR_INT_ARRAY);
+                final int redirectedNode = (flags & HAS_REDIRECT) != 0 ? reader.read(VAR_INT) : 0;
+                final String name = isLiteral(flags) || isArgument(flags) ? reader.read(STRING) : "";
+
+                ArgumentParserType parser = null;
+                byte[] properties = null;
+                if (isArgument(flags)) {
+                    parser = reader.read(ArgumentParserType.NETWORK_TYPE);
+                    properties = getProperties(reader, parser);
                 }
 
-                if (node.isLiteral() || node.isArgument()) {
-                    node.name = reader.read(STRING);
-                }
-
-                if (node.isArgument()) {
-                    node.parser = reader.read(ArgumentParserType.NETWORK_TYPE);
-                    node.properties = Node.getProperties(reader, node.parser);
-                }
-
-                if ((node.flags & HAS_SUGGESTION_TYPE) != 0) {
-                    node.suggestionsType = reader.read(STRING);
-                }
-                return node;
+                final String suggestionsType = (flags & HAS_SUGGESTION_TYPE) != 0 ? reader.read(STRING) : "";
+                //noinspection MagicConstant
+                return new Node(flags, children, redirectedNode, name, parser, properties, suggestionsType);
             }
         };
 
@@ -125,24 +142,36 @@ public record DeclareCommandsPacket(List<Node> nodes,
             };
         }
 
-        private boolean isLiteral() {
-            return (flags & 0b1) != 0;
+        private static boolean isLiteral(byte flags) {
+            return (flags & TYPE_LITERAL) != 0;
         }
 
-        private boolean isArgument() {
-            return (flags & 0b10) != 0;
+        private static boolean isArgument(byte flags) {
+            return (flags & TYPE_ARGUMENT) != 0;
         }
-    }
 
-    public static byte getFlag(NodeType type, boolean executable, boolean redirect, boolean suggestionType) {
-        byte result = (byte) type.ordinal();
-        if (executable) result |= 0x04;
-        if (redirect) result |= 0x08;
-        if (suggestionType) result |= 0x10;
-        return result;
-    }
+        @Override
+        public boolean equals(Object object) {
+            if (!(object instanceof Node(byte flags1, int[] children1, int redirectedNode1, String name1,
+                                         ArgumentParserType parser1, byte[] properties1, String suggestionsType1))) {
+                return false;
+            }
+            //noinspection MagicConstant
+            return flags() == flags1 && Arrays.equals(children(), children1) && redirectedNode() == redirectedNode1 &&
+                    Objects.equals(name(), name1) && parser() == parser1 && Arrays.equals(properties(), properties1) &&
+                    Objects.equals(suggestionsType(), suggestionsType1);
+        }
 
-    public enum NodeType {
-        ROOT, LITERAL, ARGUMENT, NONE
+        @Override
+        public int hashCode() {
+            int result = flags();
+            result = 31 * result + Arrays.hashCode(children());
+            result = 31 * result + redirectedNode();
+            result = 31 * result + Objects.hashCode(name());
+            result = 31 * result + Objects.hashCode(parser());
+            result = 31 * result + Arrays.hashCode(properties());
+            result = 31 * result + Objects.hashCode(suggestionsType());
+            return result;
+        }
     }
 }

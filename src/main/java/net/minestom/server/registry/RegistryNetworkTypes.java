@@ -1,9 +1,6 @@
 package net.minestom.server.registry;
 
 import net.minestom.server.network.NetworkBuffer;
-import net.minestom.server.registry.RegistryTagImpl.Backed;
-import net.minestom.server.registry.RegistryTagImpl.Direct;
-import net.minestom.server.registry.RegistryTagImpl.Empty;
 import net.minestom.server.utils.Either;
 import net.minestom.server.utils.validate.Check;
 
@@ -68,20 +65,26 @@ final class RegistryNetworkTypes {
         }
     }
 
-    record RegistryTagImpl<T>(Registries.Selector<T> selector) implements NetworkBuffer.Type<RegistryTag<T>> {
+    record HolderSetNetworkType<T>(Registries.Selector<T> selector) implements NetworkBuffer.Type<HolderSet<T>> {
         @Override
-        public void write(NetworkBuffer buffer, RegistryTag<T> value) {
-            switch (value) {
-                case Backed<T> backed -> {
-                    buffer.write(NetworkBuffer.VAR_INT, 0);
-                    buffer.write(NetworkBuffer.KEY, backed.key().key());
-                }
-                case Empty() -> buffer.write(NetworkBuffer.VAR_INT, 1);
-                case Direct(var entries) -> {
+        public void write(NetworkBuffer buffer, HolderSet<T> value) {
+            switch (value.unwrap()) {
+                case Either.Left(TagKey<T> tagKey) -> {
                     final var registries = Objects.requireNonNull(buffer.registries(), "Buffer is missing registries");
                     final var registry = selector.select(registries);
-                    buffer.write(NetworkBuffer.VAR_INT, entries.size() + 1);
-                    for (RegistryKey<T> key : entries) {
+                    Check.stateCondition(registry.getTag(tagKey) == null, "No such tag {0} for registry {1}", tagKey, registry.key());
+                    buffer.write(NetworkBuffer.VAR_INT, 0);
+                    buffer.write(TagKey.networkType(selector), tagKey);
+                }
+                case Either.Right(List<Holder<T>> holders) when holders.isEmpty() ->
+                        buffer.write(NetworkBuffer.VAR_INT, 1);
+                case Either.Right(List<Holder<T>> holders) -> {
+                    final var registries = Objects.requireNonNull(buffer.registries(), "Buffer is missing registries");
+                    final var registry = selector.select(registries);
+                    buffer.write(NetworkBuffer.VAR_INT, holders.size() + 1);
+                    for (Holder<T> holder : holders) {
+                        final RegistryKey<T> key = holder.asKey();
+                        Check.stateCondition(key == null, "Direct values cannot be written in a holder set of registry {0}", registry.key());
                         final int id = registry.getId(key);
                         Check.stateCondition(id == -1, "Key {0} is not registered in registry {1}", key, registry.key());
                         buffer.write(NetworkBuffer.VAR_INT, id);
@@ -91,32 +94,29 @@ final class RegistryNetworkTypes {
         }
 
         @Override
-        public RegistryTag<T> read(NetworkBuffer buffer) {
+        public HolderSet<T> read(NetworkBuffer buffer) {
+            final int encodedCount = buffer.read(NetworkBuffer.VAR_INT);
+            Check.stateCondition(encodedCount < 0, "Invalid holder set size: {0}", encodedCount);
+            if (encodedCount == 1) return HolderSet.empty();
             final var registries = Objects.requireNonNull(buffer.registries(), "Buffer is missing registries");
             final var registry = selector.select(registries);
-            final int encodedCount = buffer.read(NetworkBuffer.VAR_INT);
             if (encodedCount == 0) {
-                final var key = buffer.read(NetworkBuffer.KEY);
-                final var tag = registry.getTag(key);
-                Check.stateCondition(tag == null, "No such tag {0} for registry {1}", key, registry.key());
-                return tag;
-            } else if (encodedCount == 1) {
-                return RegistryTag.empty();
-            } else {
-                Check.stateCondition(encodedCount < 0, "Invalid registry tag size: {0}", encodedCount);
-                final int count = encodedCount - 1;
-                Check.stateCondition(count > registry.size(),
-                        "Registry tag size ({0}) is higher than registry size ({1})", count, registry.size());
-                final int initialSize = (int) Math.min(count, buffer.readableBytes());
-                final List<RegistryKey<T>> keys = new ArrayList<>(initialSize);
-                for (int i = 0; i < count; i++) {
-                    final int id = buffer.read(NetworkBuffer.VAR_INT);
-                    final var key = registry.getKey(id);
-                    Check.stateCondition(key == null, "Unknown id {0} for registry {1}", id, registry.key());
-                    keys.add(key);
-                }
-                return new Direct<>(keys);
+                final TagKey<T> tagKey = buffer.read(TagKey.networkType(selector));
+                Check.stateCondition(registry.getTag(tagKey) == null, "No such tag {0} for registry {1}", tagKey, registry.key());
+                return tagKey;
             }
+            final int count = encodedCount - 1;
+            Check.stateCondition(count > registry.size(),
+                    "Holder set size ({0}) is higher than registry size ({1})", count, registry.size());
+            final int initialSize = (int) Math.min(count, buffer.readableBytes());
+            final List<Holder<T>> keys = new ArrayList<>(initialSize);
+            for (int i = 0; i < count; i++) {
+                final int id = buffer.read(NetworkBuffer.VAR_INT);
+                final var key = registry.getKey(id);
+                Check.stateCondition(key == null, "Unknown id {0} for registry {1}", id, registry.key());
+                keys.add(key);
+            }
+            return HolderSet.direct(keys);
         }
     }
 

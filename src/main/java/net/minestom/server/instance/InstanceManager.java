@@ -1,6 +1,7 @@
 package net.minestom.server.instance;
 
 import net.minestom.server.MinecraftServer;
+import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.EventDispatcher;
 import net.minestom.server.event.instance.InstanceRegisterEvent;
@@ -12,6 +13,7 @@ import net.minestom.server.world.DimensionType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -52,9 +54,34 @@ public final class InstanceManager {
      * @return the created {@link InstanceContainer}
      */
     public InstanceContainer createInstanceContainer(RegistryKey<DimensionType> dimensionType, @Nullable ChunkLoader loader) {
+        return createInstanceContainer(registries, dimensionType, loader);
+    }
+
+    /**
+     * Creates and registers an instance container with the given registry context.
+     *
+     * @param registries the registry context used by the instance
+     * @param dimensionType the dimension type
+     * @param loader the chunk loader, or {@code null} to use the default loader
+     * @return the created instance container
+     * @throws IllegalArgumentException if {@code dimensionType} is not registered in {@code registries}
+     */
+    public InstanceContainer createInstanceContainer(Registries registries, RegistryKey<DimensionType> dimensionType, @Nullable ChunkLoader loader) {
         final InstanceContainer instanceContainer = new InstanceContainer(registries, UUID.randomUUID(), dimensionType, loader, dimensionType.key());
         registerInstance(instanceContainer);
         return instanceContainer;
+    }
+
+    /**
+     * Creates and registers an instance container with the given registry context.
+     *
+     * @param registries the registry context used by the instance
+     * @param dimensionType the dimension type
+     * @return the created instance container
+     * @throws IllegalArgumentException if {@code dimensionType} is not registered in {@code registries}
+     */
+    public InstanceContainer createInstanceContainer(Registries registries, RegistryKey<DimensionType> dimensionType) {
+        return createInstanceContainer(registries, dimensionType, null);
     }
 
     public InstanceContainer createInstanceContainer(RegistryKey<DimensionType> dimensionType) {
@@ -128,6 +155,9 @@ public final class InstanceManager {
                 instance.getChunks().forEach(dispatcher::deletePartition);
             }
             if (instance instanceof SharedInstance sharedInstance) {
+                for (Entity entity : List.copyOf(sharedInstance.getEntities())) {
+                    entity.remove();
+                }
                 sharedInstance.getInstanceContainer().removeSharedInstance(sharedInstance);
             }
             // Unregister

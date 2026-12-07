@@ -8,9 +8,10 @@ import net.minestom.server.coordinate.Vec;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.fluid.Fluid;
 import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.Registry;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.TagKey;
 import net.minestom.server.utils.Direction;
 import net.minestom.server.utils.validate.Check;
 import net.minestom.server.world.biome.Biome;
@@ -57,10 +58,10 @@ public sealed interface PositionPredicate {
      * @param offset the position to test, relative to the position being transformed, at most 16 blocks on each axis
      * @param blocks the blocks that satisfy the test
      */
-    record MatchingBlocks(Point offset, RegistryTag<Block> blocks) implements PositionPredicate {
+    record MatchingBlocks(Point offset, HolderSet<Block> blocks) implements PositionPredicate {
         static final StructCodec<MatchingBlocks> CODEC = StructCodec.struct(
                 "offset", Codec.BLOCK_POSITION.optional(Vec.ZERO), MatchingBlocks::offset,
-                "blocks", RegistryTag.codec(Registries::blocks), MatchingBlocks::blocks,
+                "blocks", HolderSet.codec(Registries::blocks), MatchingBlocks::blocks,
                 MatchingBlocks::new);
 
         public MatchingBlocks {
@@ -79,10 +80,10 @@ public sealed interface PositionPredicate {
      * @param offset the position to test, relative to the position being transformed, at most 16 blocks on each axis
      * @param tag    the block tag that satisfies the test
      */
-    record MatchingBlockTag(Point offset, Key tag) implements PositionPredicate {
+    record MatchingBlockTag(Point offset, TagKey<Block> tag) implements PositionPredicate {
         static final StructCodec<MatchingBlockTag> CODEC = StructCodec.struct(
                 "offset", Codec.BLOCK_POSITION.optional(Vec.ZERO), MatchingBlockTag::offset,
-                "tag", Codec.KEY, MatchingBlockTag::tag,
+                "tag", TagKey.codec(Registries::blocks), MatchingBlockTag::tag,
                 MatchingBlockTag::new);
 
         public MatchingBlockTag {
@@ -101,10 +102,10 @@ public sealed interface PositionPredicate {
      * @param offset the position to test, relative to the position being transformed, at most 16 blocks on each axis
      * @param fluids the fluids that satisfy the test
      */
-    record MatchingFluids(Point offset, RegistryTag<Fluid> fluids) implements PositionPredicate {
+    record MatchingFluids(Point offset, HolderSet<Fluid> fluids) implements PositionPredicate {
         static final StructCodec<MatchingFluids> CODEC = StructCodec.struct(
                 "offset", Codec.BLOCK_POSITION.optional(Vec.ZERO), MatchingFluids::offset,
-                "fluids", RegistryTag.codec(Registries::fluid), MatchingFluids::fluids,
+                "fluids", HolderSet.codec(Registries::fluid), MatchingFluids::fluids,
                 MatchingFluids::new);
 
         public MatchingFluids {
@@ -122,9 +123,9 @@ public sealed interface PositionPredicate {
      *
      * @param biomes the biomes that satisfy the test
      */
-    record MatchingBiomes(RegistryTag<Biome> biomes) implements PositionPredicate {
+    record MatchingBiomes(HolderSet<Biome> biomes) implements PositionPredicate {
         static final StructCodec<MatchingBiomes> CODEC = StructCodec.struct(
-                "biomes", RegistryTag.codec(Registries::biome), MatchingBiomes::biomes,
+                "biomes", HolderSet.codec(Registries::biome), MatchingBiomes::biomes,
                 MatchingBiomes::new);
 
         @Override

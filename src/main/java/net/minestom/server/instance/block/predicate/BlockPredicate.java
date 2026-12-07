@@ -2,7 +2,6 @@ package net.minestom.server.instance.block.predicate;
 
 import net.kyori.adventure.nbt.BinaryTag;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
-import net.minestom.server.MinecraftServer;
 import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.Result;
 import net.minestom.server.codec.StructCodec;
@@ -13,8 +12,8 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockHandler;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.registry.RegistryTranscoder;
 import net.minestom.server.utils.block.BlockUtils;
 import org.jetbrains.annotations.Nullable;
@@ -22,29 +21,26 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
-import java.util.function.Predicate;
+import java.util.function.BiPredicate;
 
 /**
- * <p>A predicate to filter blocks based on their name, properties, and/or nbt.</p>
+ * Tests a block's type, state, NBT, and components. A predicate with no filters matches every block.
+ * <p>
+ * NBT matching only checks data returned by {@link BlockHandler#getBlockEntityTags()}, which is the data sent to clients.
+ * Component matching decodes the block's serialized components. Block tags and components resolve against the registry
+ * context passed to {@link #test(Block, Registries)}, usually the context of the block's instance.
  *
- * <p>Note: Inline with vanilla, providing none of the filters will match any block.</p>
- *
- * <p>Note: To match the vanilla behavior of comparing block NBT, the NBT predicate
- * will ONLY match data which would be sent to the client eg with
- * {@link BlockHandler#getBlockEntityTags()}. This is relevant because this structure
- * is used for matching adventure mode blocks and must line up with client prediction.</p>
- *
- * @param blocks              The block names/tags to match.
- * @param state               The block properties to match.
- * @param nbt                 The block nbt to match.
- * @param components          The block data components to match.
+ * @param blocks the block keys or tags to match
+ * @param state the block properties to match
+ * @param nbt the block NBT to match
+ * @param components the block components to match
  */
 public record BlockPredicate(
-        @Nullable RegistryTag<Block> blocks,
+        @Nullable HolderSet<Block> blocks,
         @Nullable PropertiesPredicate state,
         @Nullable NbtPredicate nbt,
         DataComponentPredicates components
-) implements Predicate<Block> {
+) implements BiPredicate<Block, Registries> {
     /**
      * Matches all blocks.
      */
@@ -57,7 +53,7 @@ public record BlockPredicate(
     public static final BlockPredicate NONE = new BlockPredicate(null, new PropertiesPredicate(Map.of("no_such_property", new PropertiesPredicate.ValuePredicate.Exact("never"))), null, DataComponentPredicates.EMPTY);
 
     public static final NetworkBuffer.Type<BlockPredicate> NETWORK_TYPE = NetworkBufferTemplate.template(
-            RegistryTag.networkType(Registries::blocks).optional(), BlockPredicate::blocks,
+            HolderSet.networkType(Registries::blocks).optional(), BlockPredicate::blocks,
             PropertiesPredicate.NETWORK_TYPE.optional(), BlockPredicate::state,
             NbtPredicate.NETWORK_TYPE.optional(), BlockPredicate::nbt,
             DataComponentPredicates.NETWORK_TYPE, BlockPredicate::components,
@@ -65,19 +61,19 @@ public record BlockPredicate(
     );
 
     public static final Codec<BlockPredicate> CODEC = StructCodec.struct(
-            "blocks", RegistryTag.codec(Registries::blocks).optional(), BlockPredicate::blocks,
+            "blocks", HolderSet.codec(Registries::blocks).optional(), BlockPredicate::blocks,
             "state", PropertiesPredicate.CODEC.optional(), BlockPredicate::state,
             "nbt", NbtPredicate.CODEC.optional(), BlockPredicate::nbt,
             StructCodec.INLINE, DataComponentPredicates.CODEC, BlockPredicate::components,
             BlockPredicate::new
     );
 
-    public BlockPredicate(RegistryTag<Block> blocks) {
+    public BlockPredicate(HolderSet<Block> blocks) {
         this(blocks, null, null, DataComponentPredicates.EMPTY);
     }
 
     public BlockPredicate(Block... blocks) {
-        this(RegistryTag.direct(Arrays.stream(blocks).map(Block::registryKey).toList()));
+        this(HolderSet.direct(Arrays.stream(blocks).map(Block::registryKey).toList()));
     }
 
     public BlockPredicate(PropertiesPredicate state) {
@@ -104,7 +100,7 @@ public record BlockPredicate(
         this(null, null, null, predicates);
     }
 
-    public BlockPredicate(@Nullable RegistryTag<Block> blocks, @Nullable PropertiesPredicate state, @Nullable NbtPredicate nbt) {
+    public BlockPredicate(@Nullable HolderSet<Block> blocks, @Nullable PropertiesPredicate state, @Nullable NbtPredicate nbt) {
         this(blocks, state, nbt, DataComponentPredicates.EMPTY);
     }
 
@@ -112,9 +108,16 @@ public record BlockPredicate(
         Objects.requireNonNull(components, "Component predicates cannot be null");
     }
 
+    /**
+     * Tests a block. Block tags and components resolve against {@code registries}.
+     *
+     * @param block      the block to test
+     * @param registries the registry context of the block
+     * @return whether the block matches
+     */
     @Override
-    public boolean test(Block block) {
-        if (blocks != null && !blocks.contains(block.registryKey()))
+    public boolean test(Block block, Registries registries) {
+        if (blocks != null && !blocks.contains(registries.blocks(), block.registryKey()))
             return false;
         if (state != null && !state.test(block))
             return false;
@@ -126,8 +129,9 @@ public record BlockPredicate(
             return false; // If a block has no NBT (it's not a block entity), any component predicates must return false
 
         CompoundBinaryTag componentsTag = block.nbt().getCompound("components");
-        final Transcoder<BinaryTag> coder = new RegistryTranscoder<>(Transcoder.NBT, MinecraftServer.getRegistries());
+        final Transcoder<BinaryTag> coder = new RegistryTranscoder<>(Transcoder.NBT, registries);
         final var componentMapResult = DataComponent.MAP_NBT_TYPE.decode(coder, componentsTag);
-        return componentMapResult instanceof Result.Ok(DataComponentMap componentMap) && components.test(componentMap);
+        return componentMapResult instanceof Result.Ok(DataComponentMap componentMap)
+                && components.test(componentMap, registries);
     }
 }

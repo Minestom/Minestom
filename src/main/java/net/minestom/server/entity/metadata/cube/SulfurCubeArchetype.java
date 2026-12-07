@@ -9,9 +9,9 @@ import net.minestom.server.item.Material;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.registry.BuiltinRegistries;
 import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
@@ -25,7 +25,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     Codec<RegistryKey<SulfurCubeArchetype>> CODEC = RegistryKey.codec(Registries::sulfurCubeArchetype);
 
     Codec<SulfurCubeArchetype> REGISTRY_CODEC = StructCodec.struct(
-            "items", RegistryTag.codec(Registries::material), SulfurCubeArchetype::items,
+            "items", HolderSet.codec(Registries::material), SulfurCubeArchetype::items,
             "attribute_modifiers", AttributeEntry.CODEC.list(), SulfurCubeArchetype::attributeModifiers,
             "buoyant", Codec.BOOLEAN.optional(false), SulfurCubeArchetype::buoyant,
             "explosion", Explosion.CODEC.optional(), SulfurCubeArchetype::explosion,
@@ -46,7 +46,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     }
 
     static SulfurCubeArchetype create(
-            RegistryTag<Material> items,
+            HolderSet<Material> items,
             List<AttributeEntry> attributeModifiers,
             boolean buoyant,
             @Nullable Explosion explosion,
@@ -69,7 +69,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
         return new Builder();
     }
 
-    RegistryTag<Material> items();
+    HolderSet<Material> items();
 
     List<AttributeEntry> attributeModifiers();
 
@@ -152,7 +152,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     }
 
     final class Builder {
-        private RegistryTag<Material> items = RegistryTag.empty();
+        private HolderSet<Material> items = HolderSet.empty();
         private List<AttributeEntry> attributeModifiers = List.of();
         private boolean buoyant = false;
         private @Nullable Explosion explosion = null;
@@ -163,7 +163,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
         private Builder() {
         }
 
-        public Builder items(RegistryTag<Material> items) {
+        public Builder items(HolderSet<Material> items) {
             this.items = Objects.requireNonNull(items, "items");
             return this;
         }

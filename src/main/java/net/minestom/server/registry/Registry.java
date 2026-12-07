@@ -6,6 +6,7 @@ import net.minestom.server.gamedata.DataPack;
 import net.minestom.server.network.packet.server.common.TagsPacket;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnmodifiableView;
 
 import java.util.Collection;
 
@@ -60,24 +61,32 @@ public sealed interface Registry<T> extends Keyed permits StaticRegistry, Dynami
     // Tags
 
     /**
-     * Get a tag by its key.
+     * Returns the members of a tag in this registry.
      *
-     * @param key The key of the tag
-     * @return The tag, or null if not found
+     * @param key the tag key
+     * @return the tag, or {@code null} when this registry does not define it
      */
     @Nullable RegistryTag<T> getTag(TagKey<T> key);
-    default @Nullable RegistryTag<T> getTag(Key key) {
-        return getTag(new TagKeyImpl<>(key));
-    }
+
     /**
-     * Get a tag by its key, or create it if it does not exist.
+     * Returns the members of a tag in this registry by its raw key.
+     *
+     * @param key the tag key without a leading {@code #}
+     * @return the tag, or {@code null} when this registry does not define it
+     */
+    default @Nullable RegistryTag<T> getTag(Key key) {
+        return getTag(TagKey.of(key));
+    }
+
+    /**
+     * Returns the members of a tag, and defines the tag without members when this registry does not define it yet.
      *
      * <p><b>Note that if a tag is created by this operation, it will not be added to clients who previously received tags.
      * You must resend updated registry tags manually for this to take effect. Referencing a tag for which the client
      * is not aware will result in an immediate clientside disconnect.</b></p>
      *
-     * @param key The key of the tag
-     * @return The tag, never null
+     * @param key the tag key
+     * @return the tag, which has no members when this call defined it
      */
     RegistryTag<T> getOrCreateTag(TagKey<T> key);
 
@@ -93,14 +102,12 @@ public sealed interface Registry<T> extends Keyed permits StaticRegistry, Dynami
     boolean removeTag(TagKey<T> key);
 
     /**
-     * <p>Returns the available tags in this registry.</p>
+     * Returns every tag of this registry. The collection follows tags that are defined or removed later, but it cannot
+     * be modified. The order of its tags is unspecified.
      *
-     * <p>Note: The returned list is not guaranteed to update with the registry,
-     * it should be fetched again for updated values.</p>
-     *
-     * @return An immutable collection of the tags in this registry.
+     * @return the tags
      */
-    Collection<RegistryTag<T>> tags();
+    @UnmodifiableView Collection<RegistryTag<T>> tags();
 
     @ApiStatus.Internal
     TagsPacket.Registry tagRegistry();

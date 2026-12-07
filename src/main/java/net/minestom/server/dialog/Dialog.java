@@ -3,6 +3,7 @@ package net.minestom.server.dialog;
 import net.kyori.adventure.dialog.DialogLike;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.minestom.server.adventure.ComponentHolder;
 import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.StructCodec;
 import net.minestom.server.network.NetworkBuffer;
@@ -13,13 +14,17 @@ import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.Registry;
 import net.minestom.server.registry.RegistryKey;
+import net.minestom.server.registry.TagKey;
+import net.minestom.server.utils.Either;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.UnaryOperator;
 
-public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialogs {
+public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialogs, ComponentHolder<Dialog> {
     Registry<StructCodec<? extends Dialog>> REGISTRY = DynamicRegistry.fromMap(
             Key.key("dialog_type"),
             Map.entry(Key.key("notice"), Notice.CODEC),
@@ -95,6 +100,21 @@ public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialog
         public StructCodec<Notice> codec() {
             return CODEC;
         }
+
+        @Override
+        public List<Component> components() {
+            List<Component> components = new ArrayList<>(metadata.components());
+            components.addAll(action.components());
+            return List.copyOf(components);
+        }
+
+        @Override
+        public Notice copyWithOperator(UnaryOperator<Component> operator) {
+            return new Notice(
+                    metadata.copyWithOperator(operator),
+                    action.copyWithOperator(operator)
+            );
+        }
     }
 
     record ServerLinks(
@@ -112,6 +132,23 @@ public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialog
         @Override
         public StructCodec<ServerLinks> codec() {
             return CODEC;
+        }
+
+        @Override
+        public List<Component> components() {
+            List<Component> components = new ArrayList<>(metadata.components());
+            if (exitAction != null) components.addAll(exitAction.components());
+            return List.copyOf(components);
+        }
+
+        @Override
+        public ServerLinks copyWithOperator(UnaryOperator<Component> operator) {
+            return new ServerLinks(
+                    metadata.copyWithOperator(operator),
+                    exitAction != null ? exitAction.copyWithOperator(operator) : null,
+                    columns,
+                    buttonWidth
+            );
         }
     }
 
@@ -133,6 +170,40 @@ public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialog
         public StructCodec<DialogList> codec() {
             return CODEC;
         }
+
+        @Override
+        public List<Component> components() {
+            List<Component> components = new ArrayList<>(metadata.components());
+            if (dialogs.unwrap() instanceof Either.Right(List<Holder<Dialog>> holders)) {
+                for (Holder<Dialog> holder : holders) {
+                    if (holder instanceof Dialog value) components.addAll(value.components());
+                }
+            }
+            if (exitAction != null) components.addAll(exitAction.components());
+            return List.copyOf(components);
+        }
+
+        @Override
+        public DialogList copyWithOperator(UnaryOperator<Component> operator) {
+            final HolderSet<Dialog> dialogs = switch (this.dialogs.unwrap()) {
+                case Either.Left(TagKey<Dialog> tag) -> tag;
+                case Either.Right(List<Holder<Dialog>> holders) -> {
+                    final List<Holder<Dialog>> copied = new ArrayList<>(holders.size());
+                    for (Holder<Dialog> holder : holders) {
+                        copied.add(holder instanceof Dialog value ? value.copyWithOperator(operator) : holder);
+                    }
+                    yield HolderSet.direct(copied);
+                }
+            };
+
+            return new DialogList(
+                    metadata.copyWithOperator(operator),
+                    dialogs,
+                    exitAction != null ? exitAction.copyWithOperator(operator) : null,
+                    columns,
+                    buttonWidth
+            );
+        }
     }
 
     record MultiAction(
@@ -152,6 +223,33 @@ public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialog
         public StructCodec<MultiAction> codec() {
             return CODEC;
         }
+
+        @Override
+        public List<Component> components() {
+            List<Component> components = new ArrayList<>(metadata.components());
+
+            for (DialogActionButton action : actions) {
+                components.addAll(action.components());
+            }
+
+            if (exitAction != null) components.addAll(exitAction.components());
+            return List.copyOf(components);
+        }
+
+        @Override
+        public MultiAction copyWithOperator(UnaryOperator<Component> operator) {
+            List<DialogActionButton> actions = new ArrayList<>();
+            for (DialogActionButton action : this.actions) {
+                actions.add(action.copyWithOperator(operator));
+            }
+
+            return new MultiAction(
+                    metadata.copyWithOperator(operator),
+                    actions,
+                    exitAction != null ? exitAction.copyWithOperator(operator) : null,
+                    columns
+            );
+        }
     }
 
     record Confirmation(
@@ -168,6 +266,24 @@ public sealed interface Dialog extends Holder.Direct<Dialog>, DialogLike, Dialog
         @Override
         public StructCodec<Confirmation> codec() {
             return CODEC;
+        }
+
+        @Override
+        public List<Component> components() {
+            List<Component> components = new ArrayList<>(metadata.components());
+
+            components.addAll(yesButton.components());
+            components.addAll(noButton.components());
+            return List.copyOf(components);
+        }
+
+        @Override
+        public Confirmation copyWithOperator(UnaryOperator<Component> operator) {
+            return new Confirmation(
+                    metadata.copyWithOperator(operator),
+                    yesButton.copyWithOperator(operator),
+                    noButton.copyWithOperator(operator)
+            );
         }
     }
 

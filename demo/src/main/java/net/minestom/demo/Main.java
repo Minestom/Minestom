@@ -143,7 +143,8 @@ public class Main {
 
         MinecraftServer.getSchedulerManager().buildShutdownTask(() -> System.out.println("Good night"));
 
-        RegistryTag<Block> tag = Block.staticRegistry().getTag(TagKey.ofHash("#minecraft:all_signs"));
+        RegistryTag<Block> tag = MinecraftServer.getRegistries().blocks()
+                .getTag(TagKey.ofHash("#minecraft:all_signs"));
         SignHandler signHandler = new SignHandler();
         for (RegistryKey<Block> key : Objects.requireNonNull(tag)) {
             blockManager.registerHandler(key.key(), () -> signHandler);

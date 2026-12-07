@@ -8,6 +8,7 @@ import net.minestom.server.event.inventory.InventoryBundleItemSelectEvent;
 import net.minestom.server.event.inventory.InventoryButtonClickEvent;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
 import net.minestom.server.inventory.AbstractInventory;
+import net.minestom.server.inventory.PlayerInventory;
 import net.minestom.server.inventory.click.Click;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.network.packet.client.common.ClientPongPacket;
@@ -23,12 +24,16 @@ public class WindowListener {
 
     @SuppressWarnings("LabelledBreakTarget")
     public static void clickWindowListener(ClientClickWindowPacket packet, Player player) {
-        final int windowId = packet.windowId();
-        final boolean playerInventory = windowId == 0;
-        final AbstractInventory inventory = playerInventory ? player.getInventory() : player.getOpenInventory();
+        final AbstractInventory openInventory = player.getOpenInventory();
+        final boolean playerInventory = openInventory == null;
+        final AbstractInventory inventory = playerInventory ? player.getInventory() : openInventory;
+        if (packet.windowId() != inventory.getWindowId()) {
+            player.getInventory().update(player);
+            return;
+        }
 
         // Prevent some invalid packets
-        if (inventory == null || packet.slot() == -1) return;
+        if (packet.slot() == -1) return;
 
         // Process the click
         @Nullable Integer size = playerInventory ? null : inventory.getSize();
@@ -107,30 +112,22 @@ public class WindowListener {
         }
 
         final int rawSlot = packet.slot();
-        if (rawSlot < 0) {
-            throw new IllegalArgumentException("Slot index cannot be negative: " + rawSlot);
-        }
-
         final AbstractInventory openInventory = player.getOpenInventory();
         final AbstractInventory targetInventory;
         final int translatedSlot;
 
         if (openInventory == null) {
+            if (rawSlot < 0 || rawSlot >= PlayerInventory.INVENTORY_SIZE) return;
             translatedSlot = PlayerInventoryUtils.convertWindow0SlotToMinestomSlot(rawSlot);
-            if (translatedSlot > player.getInventory().getSize() || translatedSlot < 0) {
-                throw new IllegalArgumentException("Slot index " + rawSlot + " is out of bounds for player inventory");
-            }
             targetInventory = player.getInventory();
         } else {
             final int containerSize = openInventory.getSize();
+            if (rawSlot < 0 || rawSlot >= containerSize + PlayerInventory.INNER_INVENTORY_SIZE) return;
             if (rawSlot < containerSize) {
                 targetInventory = openInventory;
                 translatedSlot = rawSlot;
             } else {
                 translatedSlot = PlayerInventoryUtils.convertWindowSlotToMinestomSlot(rawSlot, containerSize);
-                if (translatedSlot > player.getInventory().getSize() || translatedSlot < 0) {
-                    throw new IllegalArgumentException("Slot index " + rawSlot + " is out of bounds for player inventory");
-                }
                 targetInventory = player.getInventory();
             }
         }

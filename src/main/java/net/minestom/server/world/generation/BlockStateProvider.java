@@ -7,9 +7,9 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.registry.BuiltinRegistries;
 import net.minestom.server.registry.DynamicRegistry;
 import net.minestom.server.registry.Holder;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.Registry;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.utils.Direction;
 import net.minestom.server.utils.Either;
 import net.minestom.server.utils.IntProvider;
@@ -169,9 +169,9 @@ public sealed interface BlockStateProvider extends Holder.Direct<BlockStateProvi
      *
      * @param blocks the candidate blocks
      */
-    record RandomBlock(RegistryTag<Block> blocks) implements BlockStateProvider {
+    record RandomBlock(HolderSet<Block> blocks) implements BlockStateProvider {
         static final StructCodec<RandomBlock> CODEC = StructCodec.struct(
-                "blocks", RegistryTag.codec(Registries::blocks), RandomBlock::blocks,
+                "blocks", HolderSet.codec(Registries::blocks), RandomBlock::blocks,
                 RandomBlock::new);
 
         @Override

@@ -41,10 +41,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -174,30 +176,31 @@ public final class RegistryData {
             namespaces.put(value.key(), value);
         }
         // Load tags if they exist
-        Map<TagKey<T>, RegistryTagImpl.Backed<T>> tags = loadTags(key);
+        Map<TagKey<T>, RegistryTag<T>> tags = loadTags(key);
         return new StaticRegistry<>(key, namespaces, ids, tags);
     }
 
     @ApiStatus.Internal
-    static <T> @Unmodifiable Map<TagKey<T>, RegistryTagImpl.Backed<T>> loadTags(Key registryKey) {
+    static <T> @Unmodifiable Map<TagKey<T>, RegistryTag<T>> loadTags(Key registryKey) {
         final var tagJson = RegistryData.load(String.format("tags/%s.json", registryKey.value()), false);
-        final HashMap<TagKey<T>, RegistryTagImpl.Backed<T>> tags = new HashMap<>(tagJson.size());
+        final HashMap<TagKey<T>, RegistryTag<T>> tags = new HashMap<>(tagJson.size());
         for (String tagName : tagJson.asMap().keySet()) {
-            final TagKeyImpl<T> tagKey = new TagKeyImpl<>(Key.key(tagName));
-            final RegistryTagImpl.Backed<T> tagValue = tags.computeIfAbsent(tagKey, RegistryTagImpl.Backed::new);
-            getTagValues(tagValue, tagJson, tagName);
+            final Set<RegistryKey<T>> members = new HashSet<>();
+            getTagValues(members, tagJson, tagName);
+            final TagKey<T> tagKey = TagKey.of(Key.key(tagName));
+            tags.put(tagKey, new RegistryTagImpl<>(tagKey, members));
         }
         return Map.copyOf(tags);
     }
 
-    private static <T> void getTagValues(RegistryTagImpl.Backed<T> tag, Properties main, String value) {
+    private static <T> void getTagValues(Set<RegistryKey<T>> members, Properties main, String value) {
         Properties section = main.section(value);
         final List<String> tagValues = section.getList("values");
         tagValues.forEach(tagString -> {
             if (tagString.startsWith("#")) {
-                getTagValues(tag, main, tagString.substring(1));
+                getTagValues(members, main, tagString.substring(1));
             } else {
-                tag.add(RegistryKey.unsafeOf(tagString));
+                members.add(RegistryKey.of(tagString));
             }
         });
     }
@@ -222,6 +225,7 @@ public final class RegistryData {
         private static final short REDSTONE_CONDUCTOR_OFFSET = 1 << 6;
         private static final short SIGNAL_SOURCE_OFFSET = 1 << 7;
         private static final short FLUID_OFFSET = 1 << 8;
+        private static final short LIGHT_USES_SHAPE_OFFSET = 1 << 9;
 
         private final Key key;
         private final int id;
@@ -265,6 +269,7 @@ public final class RegistryData {
             boolean requiresTool = fromParent(parent, BlockEntry::requiresTool, main, "requiresTool", Properties::getBoolean, true);
             this.lightEmission = fromParent(parent, BlockEntry::lightEmission, main, "lightEmission", Properties::getInt, 0).byteValue();
             this.lightBlocked = fromParent(parent, BlockEntry::lightBlocked, main, "lightBlock", Properties::getInt, 0).byteValue();
+            boolean lightUsesShape = fromParent(parent, BlockEntry::lightUsesShape, main, "lightUsesShape", Properties::getBoolean, false);
             boolean replaceable = fromParent(parent, BlockEntry::isReplaceable, main, "replaceable", Properties::getBoolean, false);
             this.blockSoundType = fromParent(parent, BlockEntry::getBlockSoundType, main, "soundType", (properties, string) -> {
                 final String soundTypeKey = properties.getString(string);
@@ -327,7 +332,8 @@ public final class RegistryData {
                             (requiresTool ? REQUIRES_TOOL_OFFSET : 0) |
                             (replaceable ? REPLACEABLE_OFFSET : 0) |
                             (redstoneConductor ? REDSTONE_CONDUCTOR_OFFSET : 0) |
-                            (signalSource ? SIGNAL_SOURCE_OFFSET : 0)
+                            (signalSource ? SIGNAL_SOURCE_OFFSET : 0) |
+                            (lightUsesShape ? LIGHT_USES_SHAPE_OFFSET : 0)
             );
         }
 
@@ -420,6 +426,10 @@ public final class RegistryData {
 
         public int lightBlocked() {
             return lightBlocked;
+        }
+
+        public boolean lightUsesShape() {
+            return (packedFlags & LIGHT_USES_SHAPE_OFFSET) != 0;
         }
 
         public boolean isReplaceable() {

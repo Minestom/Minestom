@@ -3,7 +3,7 @@ package net.minestom.server.item.component;
 import net.minestom.server.component.DataComponent;
 import net.minestom.server.component.DataComponents;
 import net.minestom.server.entity.EntityType;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.HolderSet;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -12,7 +12,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class MobVisibilityTest extends AbstractItemComponentRegistriesTest<MobVisibility> {
-    private static final RegistryTag<EntityType> TARGETS = RegistryTag.direct(EntityType.ZOMBIE, EntityType.SKELETON);
+    private static final HolderSet<EntityType> TARGETS = HolderSet.direct(EntityType.ZOMBIE, EntityType.SKELETON);
 
     @Override
     protected DataComponent<MobVisibility> component() {

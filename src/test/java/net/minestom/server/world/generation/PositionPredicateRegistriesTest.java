@@ -2,10 +2,10 @@ package net.minestom.server.world.generation;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
-import net.kyori.adventure.key.Key;
 import net.minestom.server.codec.Result;
 import net.minestom.server.codec.Transcoder;
 import net.minestom.server.coordinate.Vec;
+import net.minestom.server.instance.block.BlockTags;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryTranscoder;
 import net.minestom.server.utils.Direction;
@@ -32,7 +32,7 @@ public class PositionPredicateRegistriesTest {
         assertEquals(new PositionPredicate.Solid(Vec.ZERO), decode(registries, "{\"type\": \"minecraft:solid\"}"));
         assertEquals(new PositionPredicate.Solid(new Vec(1, -2, 3)),
                 decode(registries, "{\"type\": \"minecraft:solid\", \"offset\": [1, -2, 3]}"));
-        assertEquals(new PositionPredicate.MatchingBlockTag(Vec.ZERO, Key.key("dirt")),
+        assertEquals(new PositionPredicate.MatchingBlockTag(Vec.ZERO, BlockTags.DIRT),
                 decode(registries, "{\"type\": \"minecraft:matching_block_tag\", \"tag\": \"minecraft:dirt\"}"));
         assertEquals(new PositionPredicate.HasSturdyFace(new Vec(0, -1, 0), Direction.UP),
                 decode(registries, "{\"type\": \"minecraft:has_sturdy_face\", \"offset\": [0, -1, 0], \"direction\": \"up\"}"));
