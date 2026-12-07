@@ -184,8 +184,8 @@ public final class Scratch {
         connection.send(new JoinGamePacket(
                 ENTITY_ID, false, List.of(WORLD), 1,
                 VIEW_DISTANCE, VIEW_DISTANCE, false, true, false,
-                new PlayerSpawnInfo(dimensionTypeId, WORLD, 0L, GameMode.CREATIVE, null,
-                                    false, true, null, 0, SEA_LEVEL),
+                new PlayerSpawnInfo(dimensionTypeId, WORLD, GameMode.CREATIVE, null,
+                                    true, null, 0, SEA_LEVEL),
                 true, true
         ));
         connection.send(new ServerDifficultyPacket(Difficulty.PEACEFUL, true));

@@ -610,7 +610,7 @@ public class PacketWriteReadRegistriesTest {
         addServerPackets(new InitializeWorldBorderPacket(0.0, 0.0, 10.0, 5.0, 0L, 29999984, 5, 15));
         addServerPackets(new JoinGamePacket(
                 5, false, List.of("minecraft:overworld"), 0, 10, 10, false, true, false,
-                new PlayerSpawnInfo(0, "minecraft:overworld", 0L, GameMode.CREATIVE, GameMode.SURVIVAL, false, false, null, 0, 0),
+                new PlayerSpawnInfo(0, "minecraft:overworld", GameMode.CREATIVE, GameMode.SURVIVAL, false, null, 0, 0),
                 false, true));
         addServerPackets(new MapDataPacket(5, (byte) 1, true, true, List.of(), null));
         addServerPackets(new MultiBlockChangePacket(0, 0, 0, new long[0]));
@@ -629,7 +629,7 @@ public class PacketWriteReadRegistriesTest {
         addServerPackets(new PlayerRotationPacket(45f, false, 90f, false));
         addServerPackets(new ProjectilePowerPacket(5, 1.0));
         addServerPackets(new RespawnPacket(
-                new PlayerSpawnInfo(0, "overworld", 0L, GameMode.CREATIVE, GameMode.SURVIVAL, false, false, null, 5, 63),
+                new PlayerSpawnInfo(0, "overworld", GameMode.CREATIVE, GameMode.SURVIVAL, false, null, 5, 63),
                 (byte) RespawnPacket.COPY_METADATA)
         );
         addServerPackets(
