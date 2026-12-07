@@ -9,6 +9,7 @@ import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.Objects;
@@ -48,19 +49,19 @@ public sealed interface PigSoundVariant extends PigSoundVariants permits PigSoun
 
     sealed interface PigSoundSet permits PigSoundVariantImpl.PigSoundSetImpl {
         Codec<PigSoundSet> CODEC = StructCodec.struct(
-                "ambient_sound", SoundEvent.CODEC, PigSoundSet::ambientSound,
-                "hurt_sound", SoundEvent.CODEC, PigSoundSet::hurtSound,
-                "death_sound", SoundEvent.CODEC, PigSoundSet::deathSound,
-                "step_sound", SoundEvent.CODEC, PigSoundSet::stepSound,
-                "eat_sound", SoundEvent.CODEC, PigSoundSet::eatSound,
+                "ambient_sound", SoundEvent.CODEC.optional(), PigSoundSet::ambientSound,
+                "hurt_sound", SoundEvent.CODEC.optional(), PigSoundSet::hurtSound,
+                "death_sound", SoundEvent.CODEC.optional(), PigSoundSet::deathSound,
+                "step_sound", SoundEvent.CODEC.optional(), PigSoundSet::stepSound,
+                "eat_sound", SoundEvent.CODEC.optional(), PigSoundSet::eatSound,
                 PigSoundSet::create);
 
         static PigSoundSet create(
-                SoundEvent ambientSound,
-                SoundEvent hurtSound,
-                SoundEvent deathSound,
-                SoundEvent stepSound,
-                SoundEvent eatSound
+                @Nullable SoundEvent ambientSound,
+                @Nullable SoundEvent hurtSound,
+                @Nullable SoundEvent deathSound,
+                @Nullable SoundEvent stepSound,
+                @Nullable SoundEvent eatSound
         ) {
             return new PigSoundVariantImpl.PigSoundSetImpl(
                     ambientSound,
@@ -75,45 +76,45 @@ public sealed interface PigSoundVariant extends PigSoundVariants permits PigSoun
             return new PigSoundVariant.Builder();
         }
 
-        SoundEvent ambientSound();
+        @Nullable SoundEvent ambientSound();
 
-        SoundEvent hurtSound();
+        @Nullable SoundEvent hurtSound();
 
-        SoundEvent deathSound();
+        @Nullable SoundEvent deathSound();
 
-        SoundEvent stepSound();
+        @Nullable SoundEvent stepSound();
 
-        SoundEvent eatSound();
+        @Nullable SoundEvent eatSound();
 
         final class Builder {
-            private @UnknownNullability SoundEvent ambientSound;
-            private @UnknownNullability SoundEvent deathSound;
-            private @UnknownNullability SoundEvent hurtSound;
-            private @UnknownNullability SoundEvent stepSound;
-            private @UnknownNullability SoundEvent eatSound;
+            private @Nullable SoundEvent ambientSound;
+            private @Nullable SoundEvent deathSound;
+            private @Nullable SoundEvent hurtSound;
+            private @Nullable SoundEvent stepSound;
+            private @Nullable SoundEvent eatSound;
 
-            public PigSoundSet.Builder ambientSound(SoundEvent ambientSound) {
-                this.ambientSound = Objects.requireNonNull(ambientSound, "ambientSound");
+            public PigSoundSet.Builder ambientSound(@Nullable SoundEvent ambientSound) {
+                this.ambientSound = ambientSound;
                 return this;
             }
 
-            public PigSoundSet.Builder hurtSound(SoundEvent hurtSound) {
-                this.hurtSound = Objects.requireNonNull(hurtSound, "hurtSound");
+            public PigSoundSet.Builder hurtSound(@Nullable SoundEvent hurtSound) {
+                this.hurtSound = hurtSound;
                 return this;
             }
 
-            public PigSoundSet.Builder deathSound(SoundEvent deathSound) {
-                this.deathSound = Objects.requireNonNull(deathSound, "deathSound");
+            public PigSoundSet.Builder deathSound(@Nullable SoundEvent deathSound) {
+                this.deathSound = deathSound;
                 return this;
             }
 
-            public PigSoundSet.Builder stepSound(SoundEvent stepSound) {
-                this.stepSound = Objects.requireNonNull(stepSound, "stepSound");
+            public PigSoundSet.Builder stepSound(@Nullable SoundEvent stepSound) {
+                this.stepSound = stepSound;
                 return this;
             }
 
-            public PigSoundSet.Builder eatSound(SoundEvent eatSound) {
-                this.eatSound = Objects.requireNonNull(eatSound, "eatSound");
+            public PigSoundSet.Builder eatSound(@Nullable SoundEvent eatSound) {
+                this.eatSound = eatSound;
                 return this;
             }
 

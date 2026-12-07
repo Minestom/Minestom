@@ -9,6 +9,7 @@ import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.Objects;
@@ -48,17 +49,17 @@ public sealed interface ChickenSoundVariant extends ChickenSoundVariants permits
 
     sealed interface ChickenSoundSet permits ChickenSoundVariantImpl.ChickenSoundSetImpl {
         Codec<ChickenSoundSet> CODEC = StructCodec.struct(
-                "ambient_sound", SoundEvent.CODEC, ChickenSoundSet::ambientSound,
-                "hurt_sound", SoundEvent.CODEC, ChickenSoundSet::hurtSound,
-                "death_sound", SoundEvent.CODEC, ChickenSoundSet::deathSound,
-                "step_sound", SoundEvent.CODEC, ChickenSoundSet::stepSound,
+                "ambient_sound", SoundEvent.CODEC.optional(), ChickenSoundSet::ambientSound,
+                "hurt_sound", SoundEvent.CODEC.optional(), ChickenSoundSet::hurtSound,
+                "death_sound", SoundEvent.CODEC.optional(), ChickenSoundSet::deathSound,
+                "step_sound", SoundEvent.CODEC.optional(), ChickenSoundSet::stepSound,
                 ChickenSoundSet::create);
 
         static ChickenSoundSet create(
-                SoundEvent ambientSound,
-                SoundEvent hurtSound,
-                SoundEvent deathSound,
-                SoundEvent stepSound
+                @Nullable SoundEvent ambientSound,
+                @Nullable SoundEvent hurtSound,
+                @Nullable SoundEvent deathSound,
+                @Nullable SoundEvent stepSound
         ) {
             return new ChickenSoundVariantImpl.ChickenSoundSetImpl(
                     ambientSound,
@@ -72,37 +73,37 @@ public sealed interface ChickenSoundVariant extends ChickenSoundVariants permits
             return new ChickenSoundVariant.Builder();
         }
 
-        SoundEvent ambientSound();
+        @Nullable SoundEvent ambientSound();
 
-        SoundEvent hurtSound();
+        @Nullable SoundEvent hurtSound();
 
-        SoundEvent deathSound();
+        @Nullable SoundEvent deathSound();
 
-        SoundEvent stepSound();
+        @Nullable SoundEvent stepSound();
 
         final class Builder {
-            private @UnknownNullability SoundEvent ambientSound;
-            private @UnknownNullability SoundEvent deathSound;
-            private @UnknownNullability SoundEvent hurtSound;
-            private @UnknownNullability SoundEvent stepSound;
+            private @Nullable SoundEvent ambientSound;
+            private @Nullable SoundEvent deathSound;
+            private @Nullable SoundEvent hurtSound;
+            private @Nullable SoundEvent stepSound;
 
-            public ChickenSoundSet.Builder ambientSound(SoundEvent ambientSound) {
-                this.ambientSound = Objects.requireNonNull(ambientSound, "ambientSound");
+            public ChickenSoundSet.Builder ambientSound(@Nullable SoundEvent ambientSound) {
+                this.ambientSound = ambientSound;
                 return this;
             }
 
-            public ChickenSoundSet.Builder hurtSound(SoundEvent hurtSound) {
-                this.hurtSound = Objects.requireNonNull(hurtSound, "hurtSound");
+            public ChickenSoundSet.Builder hurtSound(@Nullable SoundEvent hurtSound) {
+                this.hurtSound = hurtSound;
                 return this;
             }
 
-            public ChickenSoundSet.Builder deathSound(SoundEvent deathSound) {
-                this.deathSound = Objects.requireNonNull(deathSound, "deathSound");
+            public ChickenSoundSet.Builder deathSound(@Nullable SoundEvent deathSound) {
+                this.deathSound = deathSound;
                 return this;
             }
 
-            public ChickenSoundSet.Builder stepSound(SoundEvent stepSound) {
-                this.stepSound = Objects.requireNonNull(stepSound, "stepSound");
+            public ChickenSoundSet.Builder stepSound(@Nullable SoundEvent stepSound) {
+                this.stepSound = stepSound;
                 return this;
             }
 

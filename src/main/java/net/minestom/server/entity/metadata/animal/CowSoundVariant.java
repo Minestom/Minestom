@@ -9,6 +9,7 @@ import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.Objects;
@@ -47,17 +48,17 @@ public sealed interface CowSoundVariant extends CowSoundVariants permits CowSoun
 
     sealed interface CowSoundSet permits CowSoundVariantImpl.CowSoundSetImpl {
         Codec<CowSoundSet> CODEC = StructCodec.struct(
-                "ambient_sound", SoundEvent.CODEC, CowSoundSet::ambientSound,
-                "hurt_sound", SoundEvent.CODEC, CowSoundSet::hurtSound,
-                "death_sound", SoundEvent.CODEC, CowSoundSet::deathSound,
-                "step_sound", SoundEvent.CODEC, CowSoundSet::stepSound,
+                "ambient_sound", SoundEvent.CODEC.optional(), CowSoundSet::ambientSound,
+                "hurt_sound", SoundEvent.CODEC.optional(), CowSoundSet::hurtSound,
+                "death_sound", SoundEvent.CODEC.optional(), CowSoundSet::deathSound,
+                "step_sound", SoundEvent.CODEC.optional(), CowSoundSet::stepSound,
                 CowSoundSet::create);
 
         static CowSoundSet create(
-                SoundEvent ambientSound,
-                SoundEvent hurtSound,
-                SoundEvent deathSound,
-                SoundEvent stepSound
+                @Nullable SoundEvent ambientSound,
+                @Nullable SoundEvent hurtSound,
+                @Nullable SoundEvent deathSound,
+                @Nullable SoundEvent stepSound
         ) {
             return new CowSoundVariantImpl.CowSoundSetImpl(
                     ambientSound,
@@ -71,37 +72,37 @@ public sealed interface CowSoundVariant extends CowSoundVariants permits CowSoun
             return new CowSoundVariant.Builder();
         }
 
-        SoundEvent ambientSound();
+        @Nullable SoundEvent ambientSound();
 
-        SoundEvent hurtSound();
+        @Nullable SoundEvent hurtSound();
 
-        SoundEvent deathSound();
+        @Nullable SoundEvent deathSound();
 
-        SoundEvent stepSound();
+        @Nullable SoundEvent stepSound();
 
         final class Builder {
-            private @UnknownNullability SoundEvent ambientSound;
-            private @UnknownNullability SoundEvent deathSound;
-            private @UnknownNullability SoundEvent hurtSound;
-            private @UnknownNullability SoundEvent stepSound;
+            private @Nullable SoundEvent ambientSound;
+            private @Nullable SoundEvent deathSound;
+            private @Nullable SoundEvent hurtSound;
+            private @Nullable SoundEvent stepSound;
 
-            public CowSoundSet.Builder ambientSound(SoundEvent ambientSound) {
-                this.ambientSound = Objects.requireNonNull(ambientSound, "ambientSound");
+            public CowSoundSet.Builder ambientSound(@Nullable SoundEvent ambientSound) {
+                this.ambientSound = ambientSound;
                 return this;
             }
 
-            public CowSoundSet.Builder hurtSound(SoundEvent hurtSound) {
-                this.hurtSound = Objects.requireNonNull(hurtSound, "hurtSound");
+            public CowSoundSet.Builder hurtSound(@Nullable SoundEvent hurtSound) {
+                this.hurtSound = hurtSound;
                 return this;
             }
 
-            public CowSoundSet.Builder deathSound(SoundEvent deathSound) {
-                this.deathSound = Objects.requireNonNull(deathSound, "deathSound");
+            public CowSoundSet.Builder deathSound(@Nullable SoundEvent deathSound) {
+                this.deathSound = deathSound;
                 return this;
             }
 
-            public CowSoundSet.Builder stepSound(SoundEvent stepSound) {
-                this.stepSound = Objects.requireNonNull(stepSound, "stepSound");
+            public CowSoundSet.Builder stepSound(@Nullable SoundEvent stepSound) {
+                this.stepSound = stepSound;
                 return this;
             }
 
