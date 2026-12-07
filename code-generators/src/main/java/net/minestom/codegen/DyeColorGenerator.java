@@ -13,11 +13,6 @@ import javax.lang.model.element.Modifier;
 import java.util.List;
 
 record DyeColorGenerator(Codegen codegen) {
-    private static final int[] TEXT_COLORS = {
-            -1, -38881, -65281, -6635315, -256, -4194560, -38476, -8355712,
-            -2894893, -16711681, -6283024, -16776961, -7650029, -16711936, -65536, -16777216
-    };
-
     void generate() {
         ClassName colorCN = ClassName.get("net.minestom.server.color", "Color");
         ClassName dyeColorCN = ClassName.get("net.minestom.server.color", "DyeColor");
@@ -40,7 +35,6 @@ record DyeColorGenerator(Codegen codegen) {
                         .initializer("$T.Enum($T.class)", codecCN, dyeColorCN)
                         .build(),
                 FieldSpec.builder(colorCN, "textureDiffuseColor", Modifier.PRIVATE, Modifier.FINAL).build(),
-                FieldSpec.builder(colorCN, "textColor", Modifier.PRIVATE, Modifier.FINAL).build(),
                 FieldSpec.builder(colorCN, "fireworkColor", Modifier.PRIVATE, Modifier.FINAL).build(),
                 FieldSpec.builder(TypeName.INT, "mapColorId", Modifier.PRIVATE, Modifier.FINAL).build()
         ));
@@ -49,12 +43,10 @@ record DyeColorGenerator(Codegen codegen) {
                 MethodSpec.constructorBuilder()
                         .addParameters(List.of(
                                 ParameterSpec.builder(colorCN, "textureDiffuseColor").build(),
-                                ParameterSpec.builder(colorCN, "textColor").build(),
                                 ParameterSpec.builder(colorCN, "fireworkColor").build(),
                                 ParameterSpec.builder(TypeName.INT, "mapColorId").build()
                         ))
                         .addStatement("this.textureDiffuseColor = textureDiffuseColor")
-                        .addStatement("this.textColor = textColor")
                         .addStatement("this.fireworkColor = fireworkColor")
                         .addStatement("this.mapColorId = mapColorId")
                         .build(),
@@ -62,11 +54,6 @@ record DyeColorGenerator(Codegen codegen) {
                         .addModifiers(Modifier.PUBLIC)
                         .returns(colorCN)
                         .addStatement("return this.textureDiffuseColor")
-                        .build(),
-                MethodSpec.methodBuilder("textColor")
-                        .addModifiers(Modifier.PUBLIC)
-                        .returns(colorCN)
-                        .addStatement("return this.textColor")
                         .build(),
                 MethodSpec.methodBuilder("fireworkColor")
                         .addModifiers(Modifier.PUBLIC)
@@ -101,9 +88,8 @@ record DyeColorGenerator(Codegen codegen) {
         for (JsonObject dyeColorObject : codegen.orderedObjects("dye_colors")) {
             String dyeColorName = dyeColorObject.get("name").getAsString();
             dyeColorEnum.addEnumConstant(codegen.constantName(dyeColorName), TypeSpec.anonymousClassBuilder(
-                            "new $T(0x$L), new $T(0x$L), new $T(0x$L), $L",
+                            "new $T(0x$L), new $T(0x$L), $L",
                             colorCN, Integer.toHexString(dyeColorObject.get("textureDiffuseColor").getAsInt()),
-                            colorCN, Integer.toHexString(TEXT_COLORS[dyeColorObject.get("id").getAsInt()]).substring(2),
                             colorCN, Integer.toHexString(dyeColorObject.get("fireworkColor").getAsInt()),
                             dyeColorObject.get("mapColorId").getAsInt()
                     ).build()
