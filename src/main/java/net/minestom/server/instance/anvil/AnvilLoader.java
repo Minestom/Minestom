@@ -258,7 +258,7 @@ public class AnvilLoader implements ChunkLoader {
 
             {   // Blocks
                 final CompoundBinaryTag blockStatesTag = sectionData.getCompound("block_states");
-                final ListBinaryTag blockPaletteTag = blockStatesTag.getList("palette", BinaryTagTypes.COMPOUND);
+                final ListBinaryTag blockPaletteTag = blockStatesTag.getList("palette").unwrapHeterogeneity();
                 final int[] convertedPalette = loadBlockPalette(blockPaletteTag);
                 if (blockPaletteTag.size() == 1) {
                     // One solid block, no need to check the data
@@ -276,16 +276,23 @@ public class AnvilLoader implements ChunkLoader {
         final int length = paletteTag.size();
         int[] convertedPalette = new int[length];
         for (int i = 0; i < length; i++) {
-            CompoundBinaryTag paletteEntry = paletteTag.getCompound(i);
-            // TODO: Drop the Name and Properties fallbacks, worlds saved before data version 5006 use them.
-            final String blockName = paletteEntry.getString("id", paletteEntry.getString("Name"));
+            final String blockName;
+            CompoundBinaryTag propertiesNBT = CompoundBinaryTag.empty();
+            switch (paletteTag.get(i)) {
+                case StringBinaryTag nameTag -> blockName = nameTag.value();
+                case CompoundBinaryTag paletteEntry -> {
+                    // TODO: Drop the Name and Properties fallbacks with 26.2 world support.
+                    blockName = paletteEntry.getString("id", paletteEntry.getString("Name"));
+                    propertiesNBT = paletteEntry.getCompound("properties");
+                    if (propertiesNBT.isEmpty()) propertiesNBT = paletteEntry.getCompound("Properties");
+                }
+                case BinaryTag tag -> throw new IllegalStateException("Invalid block state " + tag);
+            }
             if (blockName.equals("minecraft:air")) {
                 convertedPalette[i] = Block.AIR.stateId();
             } else {
                 Block block = Objects.requireNonNull(Block.fromKey(blockName), "Unknown block " + blockName);
                 // Properties
-                CompoundBinaryTag propertiesNBT = paletteEntry.getCompound("properties");
-                if (propertiesNBT.isEmpty()) propertiesNBT = paletteEntry.getCompound("Properties");
                 if (!propertiesNBT.isEmpty()) {
                     final Map<String, String> properties = HashMap.newHashMap(propertiesNBT.size());
                     for (var property : propertiesNBT) {
