@@ -125,13 +125,22 @@
       "type": "jdk.internal.misc.Unsafe"
     },
     {
+      "type": "net.kyori.adventure.text.serializer.gson.impl.GsonDataComponentValueConverterProvider"
+    },
+    {
       "type": "net.minestom.server.adventure.provider.MinestomAnsiComponentSerializerProvider"
     },
     {
       "type": "net.minestom.server.adventure.provider.MinestomComponentLoggerProvider"
     },
     {
+      "type": "net.minestom.server.adventure.provider.MinestomDataComponentValueConverterProvider"
+    },
+    {
       "type": "net.minestom.server.adventure.provider.MinestomGsonComponentSerializerProvider"
+    },
+    {
+      "type": "net.minestom.server.adventure.provider.MinestomLegacyComponentSerializerProvider"
     },
     {
       "type": "net.minestom.server.coordinate.Vec",
@@ -259,6 +268,9 @@
         },
         {
           "name": "CREEPER"
+        },
+        {
+          "name": "CUSHION"
         },
         {
           "name": "DARK_OAK_BOAT"
@@ -486,6 +498,12 @@
           "name": "POLAR_BEAR"
         },
         {
+          "name": "POPLAR_BOAT"
+        },
+        {
+          "name": "POPLAR_CHEST_BOAT"
+        },
+        {
           "name": "PUFFERFISH"
         },
         {
@@ -696,7 +714,7 @@
       "type": "net.minestom.server.network.packet.server.CachedPacket",
       "fields": [
         {
-          "name": "packet"
+          "name": "cache"
         }
       ]
     },
@@ -805,39 +823,68 @@
       ]
     },
     {
-      "type": "org.graalvm.nativeimage.VMRuntime"
+      "type": "org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueColdProducerFields",
+      "fields": [
+        {
+          "name": "producerLimit"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueColdProducerFields"
+      "type": "org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueConsumerFields",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueConsumerFields"
+      "type": "org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueProducerFields",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueProducerFields"
+      "type": "org.jctools.queues.varhandle.MpmcVarHandleArrayQueueConsumerIndexField",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpmcAtomicArrayQueueConsumerIndexField"
+      "type": "org.jctools.queues.varhandle.MpmcVarHandleArrayQueueProducerIndexField",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpmcAtomicArrayQueueProducerIndexField"
+      "type": "org.jctools.queues.varhandle.MpscVarHandleArrayQueueConsumerIndexField",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpscAtomicArrayQueueConsumerIndexField"
+      "type": "org.jctools.queues.varhandle.MpscVarHandleArrayQueueProducerIndexField",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpscAtomicArrayQueueProducerIndexField"
-    },
-    {
-      "type": "org.jctools.queues.atomic.MpscAtomicArrayQueueProducerLimitField"
-    },
-    {
-      "type": "org.opentest4j.IncompleteExecutionException",
-      "serializable": true
-    },
-    {
-      "type": "org.opentest4j.TestAbortedException",
-      "serializable": true
+      "type": "org.jctools.queues.varhandle.MpscVarHandleArrayQueueProducerLimitField",
+      "fields": [
+        {
+          "name": "producerLimit"
+        }
+      ]
     },
     {
       "type": "space.vectrix.flare.fastutil.Int2ObjectSyncMapImpl$ExpungingEntryImpl"
@@ -904,6 +951,9 @@
       "glob": "META-INF/services/net.kyori.adventure.internal.properties.AdventureProperties$DefaultOverrideProvider"
     },
     {
+      "glob": "META-INF/services/net.kyori.adventure.text.event.DataComponentValueConverterRegistry$Provider"
+    },
+    {
       "glob": "META-INF/services/net.kyori.adventure.text.logger.slf4j.ComponentLoggerProvider"
     },
     {
@@ -911,6 +961,9 @@
     },
     {
       "glob": "META-INF/services/net.kyori.adventure.text.serializer.gson.GsonComponentSerializer$Provider"
+    },
+    {
+      "glob": "META-INF/services/net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer$Provider"
     },
     {
       "glob": "META-INF/services/org.junit.platform.commons.support.scanning.ClasspathScanner"
@@ -952,6 +1005,9 @@
       "glob": "net/minestom/data/block_sound_type.json"
     },
     {
+      "glob": "net/minestom/data/block_transformer.json"
+    },
+    {
       "glob": "net/minestom/data/cat_sound_variant.json"
     },
     {
@@ -974,6 +1030,9 @@
     },
     {
       "glob": "net/minestom/data/damage_type.json"
+    },
+    {
+      "glob": "net/minestom/data/decorated_pot_pattern.json"
     },
     {
       "glob": "net/minestom/data/dialog.json"
@@ -1051,6 +1110,9 @@
       "glob": "net/minestom/data/tags/block_sound_type.json"
     },
     {
+      "glob": "net/minestom/data/tags/block_transformer.json"
+    },
+    {
       "glob": "net/minestom/data/tags/cat_sound_variant.json"
     },
     {
@@ -1073,6 +1135,9 @@
     },
     {
       "glob": "net/minestom/data/tags/damage_type.json"
+    },
+    {
+      "glob": "net/minestom/data/tags/decorated_pot_pattern.json"
     },
     {
       "glob": "net/minestom/data/tags/dialog.json"
@@ -1159,6 +1224,9 @@
       "glob": "net/minestom/data/tags/worldgen/biome.json"
     },
     {
+      "glob": "net/minestom/data/tags/worldgen/block_state_provider.json"
+    },
+    {
       "glob": "net/minestom/data/tags/zombie_nautilus_variant.json"
     },
     {
@@ -1184,6 +1252,9 @@
     },
     {
       "glob": "net/minestom/data/worldgen/biome.json"
+    },
+    {
+      "glob": "net/minestom/data/worldgen/block_state_provider.json"
     },
     {
       "glob": "net/minestom/data/zombie_nautilus_variant.json"
