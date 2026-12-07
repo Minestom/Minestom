@@ -108,7 +108,7 @@ public final class SnapshotImpl {
         public RegistryKey<Biome> getBiome(int x, int y, int z) {
             final Section section = sections[globalToChunk(y) - minSection];
             final int id = section.biomePalette()
-                    .get(globalToSectionRelative(x) / 4, globalToSectionRelative(y) / 4, globalToSectionRelative(z) / 4);
+                    .get(globalToSectionRelative(x), globalToSectionRelative(y), globalToSectionRelative(z));
             RegistryKey<Biome> key = biomeRegistry.getKey(id);
             Check.notNull(key, "Biome with id {0} is not registered", id);
             return key;

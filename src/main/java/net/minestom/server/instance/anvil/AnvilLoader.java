@@ -243,7 +243,16 @@ public class AnvilLoader implements ChunkLoader {
                 } else if (convertedBiomePalette.length > 1) {
                     final long[] packedIndices = biomesTag.getLongArray("data");
                     Check.stateCondition(packedIndices.length == 0, "Missing packed biomes data");
-                    section.biomePalette().load(convertedBiomePalette, packedIndices);
+                    final int bitsPerEntry = MathUtils.bitsToRepresent(convertedBiomePalette.length - 1);
+                    if (packedIndices.length == Palettes.arrayLength(4, bitsPerEntry)) {
+                        // TODO remove with 26.3 world support, those sections store one biome per 4x4x4 cell
+                        final int[] cellIndices = new int[64];
+                        Palettes.unpack(cellIndices, packedIndices, bitsPerEntry);
+                        section.biomePalette().setAll((x, y, z) ->
+                                convertedBiomePalette[cellIndices[(y >> 2) << 4 | (z >> 2) << 2 | x >> 2]]);
+                    } else {
+                        section.biomePalette().load(convertedBiomePalette, packedIndices);
+                    }
                 }
             }
 
@@ -426,7 +435,8 @@ public class AnvilLoader implements ChunkLoader {
 
         // Block & Biome arrays reused for each chunk
         List<BinaryTag> biomePalette = new ArrayList<>();
-        int[] biomeIndices = new int[64];
+        IntList biomePaletteIndices = new IntArrayList();
+        int[] biomeIndices = new int[SECTION_BLOCK_COUNT];
 
         List<BinaryTag> blockPaletteEntries = new ArrayList<>();
         IntList blockPaletteIndices = new IntArrayList(); // Map block indices by state id to avoid doing a deep comparison on every block tag
@@ -492,15 +502,15 @@ public class AnvilLoader implements ChunkLoader {
                     biomePalette.add(biomeName);
                 } else {
                     section.biomePalette().getAll((x, y, z, value) -> {
-                        int biomeIndex = x + y * 4 * 4 + z * 4;
-                        final RegistryKey<Biome> biomeKey = biomeRegistry.getKey(value);
-                        assert biomeKey != null;
-                        final BinaryTag biomeName = StringBinaryTag.stringBinaryTag(biomeKey.key().asString());
-                        int biomePaletteIndex = biomePalette.indexOf(biomeName);
+                        int biomePaletteIndex = biomePaletteIndices.indexOf(value);
                         if (biomePaletteIndex == -1) {
+                            final RegistryKey<Biome> biomeKey = biomeRegistry.getKey(value);
+                            assert biomeKey != null;
                             biomePaletteIndex = biomePalette.size();
-                            biomePalette.add(biomeName);
+                            biomePalette.add(StringBinaryTag.stringBinaryTag(biomeKey.key().asString()));
+                            biomePaletteIndices.add(value);
                         }
+                        final int biomeIndex = x + y * 16 * 16 + z * 16;
                         biomeIndices[biomeIndex] = biomePaletteIndex;
                     });
                 }
@@ -525,6 +535,7 @@ public class AnvilLoader implements ChunkLoader {
                 sectionData.put("biomes", biomes.build());
 
                 biomePalette.clear();
+                biomePaletteIndices.clear();
                 blockPaletteEntries.clear();
                 blockPaletteIndices.clear();
 

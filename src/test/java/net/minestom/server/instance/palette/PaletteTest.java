@@ -696,7 +696,7 @@ public class PaletteTest {
 
     @Test
     public void serializationBiomeDirect() {
-        final var serializer = Palette.biomeSerializer(128);
+        final var serializer = Palette.biomeSerializer(2048);
         NetworkBuffer buffer = NetworkBuffer.resizableBuffer();
         Palette palette = Palette.biomes();
         Random random = new Random(12345);

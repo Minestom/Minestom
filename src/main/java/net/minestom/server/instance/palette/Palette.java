@@ -36,11 +36,11 @@ public sealed interface Palette permits PaletteImpl {
     int BLOCK_PALETTE_MAX_BITS = 8;
     int BLOCK_PALETTE_DIRECT_BITS = 16;
 
-    int BIOME_DIMENSION = 4;
+    int BIOME_DIMENSION = 16;
     int BIOME_PALETTE_MIN_BITS = 1;
-    int BIOME_PALETTE_MAX_BITS = 3;
+    int BIOME_PALETTE_MAX_BITS = 8;
     @ApiStatus.Internal
-    int BIOME_PALETTE_DIRECT_BITS = 6; // Vary based on biome count, this is just a sensible default
+    int BIOME_PALETTE_DIRECT_BITS = 16; // Vary based on biome count, this is just a sensible default
 
     static Palette blocks(int bitsPerEntry) {
         return sized(BLOCK_DIMENSION, BLOCK_PALETTE_MIN_BITS, BLOCK_PALETTE_MAX_BITS, BLOCK_PALETTE_DIRECT_BITS, bitsPerEntry);
