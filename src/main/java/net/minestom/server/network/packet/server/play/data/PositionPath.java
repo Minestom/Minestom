@@ -7,6 +7,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
 
+import static net.minestom.server.network.NetworkBuffer.BOOLEAN;
 import static net.minestom.server.network.NetworkBuffer.VAR_INT;
 import static net.minestom.server.network.NetworkBuffer.VECTOR3D;
 
@@ -47,28 +48,34 @@ public sealed interface PositionPath {
      * A path visiting every waypoint in order.
      * <p>
      * Only the steps are written, the receiver takes the last step as the destination. The end position
-     * must therefore match the position of the last step, {@link #Stepped(List)} derives it. Construction
+     * must therefore match the position of the last step, {@link #Stepped(List, boolean)} derives it. Construction
      * fails with an {@link IllegalArgumentException} when the steps are empty, exceed the number the protocol
      * allows, or end somewhere other than {@code endPosition}.
      *
-     * @param endPosition where the path ends, always the position of the last step
-     * @param steps       the waypoints in the order they are reached, must not be empty
+     * @param endPosition      where the path ends, always the position of the last step
+     * @param steps            the waypoints in the order they are reached, must not be empty
+     * @param startImmediately whether the receiver cancels its current interpolation and starts this path
+     *                         from where the entity is, instead of queuing it
      */
-    record Stepped(Point endPosition, List<Step> steps) implements PositionPath {
+    record Stepped(Point endPosition, List<Step> steps, boolean startImmediately) implements PositionPath {
         private static final int MAX_STEPS = 256;
 
-        static final NetworkBuffer.Type<PositionPath> NETWORK_TYPE = Step.NETWORK_TYPE.list(MAX_STEPS)
-                .transform(Stepped::new, path -> ((Stepped) path).steps());
+        static final NetworkBuffer.Type<Stepped> NETWORK_TYPE = NetworkBufferTemplate.template(
+                Step.NETWORK_TYPE.list(MAX_STEPS), Stepped::steps,
+                BOOLEAN, Stepped::startImmediately,
+                Stepped::new);
 
         /**
          * Creates a path ending at the position of the last step.
          *
-         * @param steps the waypoints in the order they are reached, must not be empty
+         * @param steps            the waypoints in the order they are reached, must not be empty
+         * @param startImmediately whether the receiver cancels its current interpolation and starts this path
+         *                         from where the entity is, instead of queuing it
          * @throws IllegalArgumentException if {@code steps} is empty or has more entries than the protocol allows
          */
-        public Stepped(List<Step> steps) {
+        public Stepped(List<Step> steps, boolean startImmediately) {
             if (steps.isEmpty()) throw new IllegalArgumentException("A stepped path must have at least one step");
-            this(steps.getLast().position(), steps);
+            this(steps.getLast().position(), steps, startImmediately);
         }
 
         public Stepped {
@@ -105,7 +112,7 @@ public sealed interface PositionPath {
     enum Type {
         LINEAR, STEPPED;
 
-        private NetworkBuffer.Type<PositionPath> networkType() {
+        private NetworkBuffer.Type<? extends PositionPath> networkType() {
             return switch (this) {
                 case LINEAR -> Linear.NETWORK_TYPE;
                 case STEPPED -> Stepped.NETWORK_TYPE;

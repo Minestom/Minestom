@@ -1734,7 +1734,7 @@ public class Entity implements Viewable, Tickable, Schedulable, Snapshotable, Ev
     protected void synchronizePosition() {
         final Pos posCache = this.position;
         PacketViewableUtils.prepareViewablePacket(currentChunk, new EntityPositionSyncPacket(getEntityId(),
-                new PositionPath.Linear(posCache), posCache.yaw(), posCache.pitch(), isOnGround()), this);
+                new PositionPath.Linear(posCache), posCache.yaw(), posCache.pitch(), headRotation, isOnGround()), this);
         nextSynchronizationTick = ticks + synchronizationTicks;
         this.lastSyncedPosition = posCache;
     }

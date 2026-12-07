@@ -357,7 +357,7 @@ public class PacketWriteReadRegistriesTest {
     private static final VecDelta VEC_DELTA = new VecDelta.Linear((short) 0, (short) 0, (short) 0);
     private static final VecDelta STEPPED_VEC_DELTA = new VecDelta.Stepped(List.of(
             new VecDelta.Step(0, (short) 1, (short) 2, (short) 3),
-            new VecDelta.Step(2, (short) -1, (short) -2, (short) -3)));
+            new VecDelta.Step(2, (short) -1, (short) -2, (short) -3)), true);
     private static final Vec BLOCK_VEC = new Vec(5, 5, 5);
 
     @SafeVarargs
@@ -712,8 +712,8 @@ public class PacketWriteReadRegistriesTest {
         addServerPackets(new DebugSamplePacket(new long[0], DebugSamplePacket.Type.TICK_TIME)); // Legacy debug wrapper, maybe it will change.
         addServerPackets(new DeleteChatPacket(new MessageSignature(new byte[256])), new DeleteChatPacket(new MessageSignature.Packed(5, null)));
         addServerPackets(new DisguisedChatPacket(Component.text("Hey"), 0, Component.text("Message"), null));
-        addServerPackets(new EntityPositionSyncPacket(1, new PositionPath.Linear(VEC), 1f, 1f, false),
-                new EntityPositionSyncPacket(1, new PositionPath.Stepped(List.of(new PositionPath.Step(VEC, 1), new PositionPath.Step(Vec.ONE, 3))), 1f, 1f, true));
+        addServerPackets(new EntityPositionSyncPacket(1, new PositionPath.Linear(VEC), 1f, 1f, 2f, false),
+                new EntityPositionSyncPacket(1, new PositionPath.Stepped(List.of(new PositionPath.Step(VEC, 1), new PositionPath.Step(Vec.ONE, 3)), true), 1f, 1f, 2f, true));
         addServerPackets(new GameTestHighlightPosPacket(BLOCK_VEC, BLOCK_VEC));
         addServerPackets(new UpdateLightPacket(0, 0, new LightData(new BitSet(), new BitSet(), new BitSet(), new BitSet(), List.of(), List.of())));
         addServerPackets(new MoveMinecartPacket(1, List.of(new MoveMinecartPacket.LerpStep(VEC, Vec.ZERO, 90f, -45f, 1f))));
