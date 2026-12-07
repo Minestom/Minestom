@@ -16,6 +16,7 @@ import net.minestom.server.network.packet.server.configuration.FinishConfigurati
 import net.minestom.server.network.packet.server.configuration.ResetChatPacket;
 import net.minestom.server.network.packet.server.configuration.SelectKnownPacksPacket;
 import net.minestom.server.network.packet.server.configuration.UpdateEnabledFeaturesPacket;
+import net.minestom.server.network.packet.server.login.ApplyOptionsPacket;
 import net.minestom.server.network.packet.server.login.LoginSuccessPacket;
 import net.minestom.server.network.packet.server.play.StartConfigurationPacket;
 import net.minestom.server.network.player.GameProfile;
@@ -206,9 +207,10 @@ public final class ConnectionManager {
     public GameProfile transitionLoginToConfig(PlayerConnection connection, GameProfile gameProfile) {
         assert ServerProperties.INSIDE_TEST.get() || Thread.currentThread().isVirtual();
         // Compression
-        if (connection instanceof PlayerSocketConnection socketConnection) {
-            final int threshold = MinecraftServer.getCompressionThreshold();
-            if (threshold > 0) socketConnection.startCompression();
+        boolean compression = false;
+        if (connection instanceof PlayerSocketConnection socketConnection && MinecraftServer.getCompressionThreshold() > 0) {
+            socketConnection.startCompression();
+            compression = true;
         }
         // Call pre login event
         LoginPluginMessageProcessor pluginMessageProcessor = connection.loginPluginMessageProcessor();
@@ -229,7 +231,8 @@ public final class ConnectionManager {
             socketConnection.UNSAFE_setProfile(gameProfile);
         }
         // Send login success packet (and switch to configuration phase)
-        connection.sendPacket(new LoginSuccessPacket(gameProfile, new UUID(0L, 0L)));
+        connection.sendPacket(new LoginSuccessPacket(gameProfile, new UUID(0L, 0L),
+                compression ? ApplyOptionsPacket.OPTION_COMPRESSION : 0));
         return gameProfile;
     }
 

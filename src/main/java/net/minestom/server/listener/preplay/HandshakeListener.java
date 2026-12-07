@@ -42,8 +42,8 @@ public final class HandshakeListener {
     private static final Component TRANSFERS_DISABLED_TEXT = Component.translatable("multiplayer.disconnect.transfers_disabled");
 
     private static int maxHandshakeLength() {
-        // BungeeGuard limits handshake length to 2500 characters, while vanilla limits it to 255
-        return MinecraftServer.process().auth() instanceof Auth.Bungee bungee ? (bungee.guard() ? 2500 : Short.MAX_VALUE) : 255;
+        // BungeeGuard limits handshake length to 2500 characters, while vanilla limits it to 1024
+        return MinecraftServer.process().auth() instanceof Auth.Bungee bungee ? (bungee.guard() ? 2500 : Short.MAX_VALUE) : 1024;
     }
 
     @SuppressWarnings("fallthrough") // transfers deliberately continue with the regular login flow

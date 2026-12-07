@@ -19,6 +19,7 @@ import net.minestom.server.network.packet.client.login.ClientEncryptionResponseP
 import net.minestom.server.network.packet.client.login.ClientLoginAcknowledgedPacket;
 import net.minestom.server.network.packet.client.login.ClientLoginPluginResponsePacket;
 import net.minestom.server.network.packet.client.login.ClientLoginStartPacket;
+import net.minestom.server.network.packet.client.login.ClientOptionsAppliedPacket;
 import net.minestom.server.network.packet.client.play.ClientAdvancementTabPacket;
 import net.minestom.server.network.packet.client.play.ClientAttackPacket;
 import net.minestom.server.network.packet.client.play.ClientChangeDifficultyPacket;
@@ -104,6 +105,7 @@ import net.minestom.server.network.packet.server.configuration.RegistryDataPacke
 import net.minestom.server.network.packet.server.configuration.ResetChatPacket;
 import net.minestom.server.network.packet.server.configuration.SelectKnownPacksPacket;
 import net.minestom.server.network.packet.server.configuration.UpdateEnabledFeaturesPacket;
+import net.minestom.server.network.packet.server.login.ApplyOptionsPacket;
 import net.minestom.server.network.packet.server.login.EncryptionRequestPacket;
 import net.minestom.server.network.packet.server.login.LoginDisconnectPacket;
 import net.minestom.server.network.packet.server.login.LoginPluginRequestPacket;
@@ -304,7 +306,8 @@ public final class PacketVanilla {
             entry(ClientEncryptionResponsePacket.class, ClientEncryptionResponsePacket.SERIALIZER),
             entry(ClientLoginPluginResponsePacket.class, ClientLoginPluginResponsePacket.SERIALIZER),
             entry(ClientLoginAcknowledgedPacket.class, ClientLoginAcknowledgedPacket.SERIALIZER),
-            entry(ClientCookieResponsePacket.class, ClientCookieResponsePacket.SERIALIZER)
+            entry(ClientCookieResponsePacket.class, ClientCookieResponsePacket.SERIALIZER),
+            entry(ClientOptionsAppliedPacket.class, ClientOptionsAppliedPacket.SERIALIZER)
     );
 
     static final PacketRegistry<ClientPacket.Configuration> CLIENT_CONFIGURATION = registry(ConnectionState.CONFIGURATION, PacketRegistry.ConnectionSide.CLIENT,
@@ -405,7 +408,8 @@ public final class PacketVanilla {
             entry(LoginSuccessPacket.class, LoginSuccessPacket.SERIALIZER),
             entry(SetCompressionPacket.class, SetCompressionPacket.SERIALIZER),
             entry(LoginPluginRequestPacket.class, LoginPluginRequestPacket.SERIALIZER),
-            entry(CookieRequestPacket.class, CookieRequestPacket.SERIALIZER)
+            entry(CookieRequestPacket.class, CookieRequestPacket.SERIALIZER),
+            entry(ApplyOptionsPacket.class, ApplyOptionsPacket.SERIALIZER)
     );
 
     static final PacketRegistry<ServerPacket.Configuration> SERVER_CONFIGURATION = registry(ConnectionState.CONFIGURATION, PacketRegistry.ConnectionSide.SERVER,

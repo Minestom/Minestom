@@ -70,6 +70,7 @@ import net.minestom.server.network.packet.client.login.ClientEncryptionResponseP
 import net.minestom.server.network.packet.client.login.ClientLoginAcknowledgedPacket;
 import net.minestom.server.network.packet.client.login.ClientLoginPluginResponsePacket;
 import net.minestom.server.network.packet.client.login.ClientLoginStartPacket;
+import net.minestom.server.network.packet.client.login.ClientOptionsAppliedPacket;
 import net.minestom.server.network.packet.client.play.ClientAdvancementTabPacket;
 import net.minestom.server.network.packet.client.play.ClientAttackPacket;
 import net.minestom.server.network.packet.client.play.ClientChangeDifficultyPacket;
@@ -155,6 +156,7 @@ import net.minestom.server.network.packet.server.configuration.RegistryDataPacke
 import net.minestom.server.network.packet.server.configuration.ResetChatPacket;
 import net.minestom.server.network.packet.server.configuration.SelectKnownPacksPacket;
 import net.minestom.server.network.packet.server.configuration.UpdateEnabledFeaturesPacket;
+import net.minestom.server.network.packet.server.login.ApplyOptionsPacket;
 import net.minestom.server.network.packet.server.login.EncryptionRequestPacket;
 import net.minestom.server.network.packet.server.login.LoginDisconnectPacket;
 import net.minestom.server.network.packet.server.login.LoginPluginRequestPacket;
@@ -387,19 +389,23 @@ public class PacketWriteReadRegistriesTest {
                 new LoginDisconnectPacket(COMPONENT.appendNewline().appendSpace().append(Component.text("Disconnected!", NamedTextColor.RED)))
         );
         addServerPackets(
-                new EncryptionRequestPacket("abvcr3ujt324joi32aaa", new byte[124], new byte[65], true), // max test
-                new EncryptionRequestPacket("server", new byte[64], new byte[235], false),
-                new EncryptionRequestPacket("", new byte[54], new byte[23], true) // default
+                new EncryptionRequestPacket(Long.MAX_VALUE, "abvcr3ujt324joi32aaa", new byte[128], true), // max test
+                new EncryptionRequestPacket(-5L, "server", new byte[44], false),
+                new EncryptionRequestPacket(0L, "", new byte[44], true) // default
         );
         addServerPackets(
-                new LoginSuccessPacket(new GameProfile(UUID.randomUUID(), OG), UUID.randomUUID()),
-                new LoginSuccessPacket(new GameProfile(UUID.randomUUID(), "APlrWith_LongNam"), UUID.randomUUID()),
+                new LoginSuccessPacket(new GameProfile(UUID.randomUUID(), OG), UUID.randomUUID(), (byte) 0),
+                new LoginSuccessPacket(new GameProfile(UUID.randomUUID(), "APlrWith_LongNam"), UUID.randomUUID(), ApplyOptionsPacket.OPTION_COMPRESSION),
                 new LoginSuccessPacket(new GameProfile(new UUID(0, 0), "8", List.of(
                         new GameProfile.Property("textures", "randomtexturethatprobablyshouldbevalidated"),
                         new GameProfile.Property("signature", "supersigned")
-                )), UUID.randomUUID())
+                )), UUID.randomUUID(), (byte) 0)
         );
         addServerPackets(new SetCompressionPacket(256), new SetCompressionPacket(0), new SetCompressionPacket(1024));
+        addServerPackets(
+                new ApplyOptionsPacket(ApplyOptionsPacket.OPTION_ENCRYPTION),
+                new ApplyOptionsPacket((byte) (ApplyOptionsPacket.OPTION_ENCRYPTION | ApplyOptionsPacket.OPTION_COMPRESSION))
+        );
         addServerPackets(
                 new LoginPluginRequestPacket(5, "id", new byte[16]),
                 new LoginPluginRequestPacket(0, "", new byte[]{1, 2, 23, 123}),
@@ -754,10 +760,11 @@ public class PacketWriteReadRegistriesTest {
                 new ClientLoginStartPacket(OG, new UUID(0, 0))
         );
         addClientPackets(
-                new ClientEncryptionResponsePacket(new byte[123], new byte[123]),
-                new ClientEncryptionResponsePacket(new byte[0], new byte[0]),
-                new ClientEncryptionResponsePacket(new byte[]{1, 21, 3, 0x04}, new byte[]{1, 2, 74, 4})
+                new ClientEncryptionResponsePacket(new byte[128], new byte[32]),
+                new ClientEncryptionResponsePacket(new byte[0], new byte[32]),
+                new ClientEncryptionResponsePacket(new byte[]{1, 21, 3, 0x04}, new byte[32])
         );
+        addClientPackets(new ClientOptionsAppliedPacket());
         addClientPackets(
                 new ClientLoginPluginResponsePacket(1, new byte[]{1, 2, 3, 4}),
                 new ClientLoginPluginResponsePacket(0, new byte[0]),

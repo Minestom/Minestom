@@ -7,7 +7,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.Auth;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.Player;
-import net.minestom.server.extras.mojangAuth.MojangCrypt;
 import net.minestom.server.network.ConnectionState;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.packet.client.configuration.ClientFinishConfigurationPacket;
@@ -16,7 +15,9 @@ import net.minestom.server.network.packet.client.login.ClientEncryptionResponseP
 import net.minestom.server.network.packet.client.login.ClientLoginAcknowledgedPacket;
 import net.minestom.server.network.packet.client.login.ClientLoginPluginResponsePacket;
 import net.minestom.server.network.packet.client.login.ClientLoginStartPacket;
+import net.minestom.server.network.packet.client.login.ClientOptionsAppliedPacket;
 import net.minestom.server.network.packet.client.play.ClientConfigurationAckPacket;
+import net.minestom.server.network.packet.server.login.ApplyOptionsPacket;
 import net.minestom.server.network.packet.server.login.EncryptionRequestPacket;
 import net.minestom.server.network.player.GameProfile;
 import net.minestom.server.network.player.PlayerConnection;
@@ -26,24 +27,24 @@ import net.minestom.server.network.plugin.LoginPluginMessageProcessor;
 import net.minestom.server.utils.StringUtils;
 import net.minestom.server.utils.mojang.MojangUtils;
 
-import javax.crypto.SecretKey;
 import java.io.IOException;
-import java.math.BigInteger;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.net.UnknownHostException;
+import java.security.GeneralSecurityException;
 import java.security.KeyPair;
+import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
 import static net.minestom.server.network.NetworkBuffer.STRING;
 
 public final class LoginListener {
-    private static final SecureRandom NONCE_RANDOM = new SecureRandom();
+    private static final SecureRandom SALT_RANDOM = new SecureRandom();
+    private static final String SERVER_NAME = "";
 
     private static final Component ALREADY_CONNECTED = Component.text("You are already on this server", NamedTextColor.RED);
     private static final Component ERROR_DURING_LOGIN = Component.text("Error during login!", NamedTextColor.RED);
@@ -83,11 +84,9 @@ public final class LoginListener {
             }
             final PlayerSocketConnection socketConnection = (PlayerSocketConnection) connection;
 
-            final byte[] publicKey = keyPair.getPublic().getEncoded();
-            byte[] nonce = new byte[4];
-            NONCE_RANDOM.nextBytes(nonce);
-            socketConnection.setNonce(nonce);
-            socketConnection.sendPacket(new EncryptionRequestPacket("", publicKey, nonce, true));
+            final long salt = SALT_RANDOM.nextLong();
+            socketConnection.setKeyExchangeSalt(salt);
+            socketConnection.sendPacket(new EncryptionRequestPacket(salt, SERVER_NAME, keyPair.getPublic().getEncoded(), true));
         } else {
             // Offline
             final GameProfile gameProfile;
@@ -120,32 +119,25 @@ public final class LoginListener {
             return;
         }
 
-        final boolean hasPublicKey = connection.playerPublicKey() != null;
-        final boolean verificationFailed = hasPublicKey || !Arrays.equals(socketConnection.getNonce(),
-                MojangCrypt.decryptUsingKey(keyPair.getPrivate(), packet.encryptedVerifyToken()));
-
-        if (verificationFailed) {
+        final SessionKeyExchange.Keys keys;
+        try { //TODO rotate keys here every 60s for example like vanilla
+            keys = SessionKeyExchange.derive(keyPair, SERVER_NAME, loginUsername, packet.publicKey(),
+                    MinecraftServer.PROTOCOL_VERSION, socketConnection.getKeyExchangeSalt(), true);
+        } catch (GeneralSecurityException e) {
+            MinecraftServer.LOGGER.error("Connection {} failed initializing encryption.", socketConnection.getRemoteAddress(), e);
+            connection.kick(ENCRYPTION_FAILED);
+            return;
+        }
+        if (!MessageDigest.isEqual(keys.signature(), packet.signature())) {
             MinecraftServer.LOGGER.error("Encryption failed for {}", loginUsername);
             connection.kick(ENCRYPTION_FAILED);
             return;
         }
 
-        final SecretKey secretKey = MojangCrypt.decryptByteToSecretKey(keyPair.getPrivate(), packet.sharedSecret());
-        final byte[] digestedData = MojangCrypt.digestData("", keyPair.getPublic(), secretKey);
-        if (digestedData == null) {
-            // Incorrect key, probably because of the client
-            MinecraftServer.LOGGER.error("Connection {} failed initializing encryption.", socketConnection.getRemoteAddress());
-            connection.kick(ENCRYPTION_FAILED);
-            return;
-        }
-        // Query Mojang's session server.
-        final String serverId = new BigInteger(digestedData).toString(16);
-
         try {
-            final JsonObject gameProfileJson = MojangUtils.authenticateSession(loginUsername, serverId, socketConnection.getRemoteAddress());
+            final JsonObject gameProfileJson = MojangUtils.authenticateSession(loginUsername, keys.authenticationDigest(), socketConnection.getRemoteAddress());
 
             // We have verified the session, parse response.
-            socketConnection.setEncryptionKey(secretKey);
             final UUID profileUUID = UUID.fromString(gameProfileJson.get("id").getAsString()
                     .replaceFirst("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5"));
             final String profileName = gameProfileJson.get("name").getAsString();
@@ -156,7 +148,9 @@ public final class LoginListener {
                 JsonObject object = element.getAsJsonObject();
                 propertyList.add(new GameProfile.Property(object.get("name").getAsString(), object.get("value").getAsString(), object.get("signature").getAsString()));
             }
-            enterConfig(connection, new GameProfile(profileUUID, profileName, propertyList));
+            socketConnection.UNSAFE_setProfile(new GameProfile(profileUUID, profileName, propertyList));
+            socketConnection.setPendingEncryption(keys.encrypt(), keys.decrypt());
+            socketConnection.sendPacket(new ApplyOptionsPacket(ApplyOptionsPacket.OPTION_ENCRYPTION));
         } catch (IOException e) {
             socketConnection.kick(ERROR_MOJANG_RESPONSE);
             MinecraftServer.getExceptionManager().handleException(e);
@@ -164,6 +158,16 @@ public final class LoginListener {
             socketConnection.kick(ERROR_DURING_LOGIN);
             MinecraftServer.getExceptionManager().handleException(e);
         }
+    }
+
+    public static void optionsAppliedListener(ClientOptionsAppliedPacket ignored, PlayerConnection connection) {
+        if (!(connection instanceof PlayerSocketConnection socketConnection)) return;
+        final GameProfile gameProfile = socketConnection.gameProfile();
+        if (gameProfile == null || !socketConnection.enablePendingEncryption()) {
+            connection.kick(ENCRYPTION_FAILED);
+            return;
+        }
+        enterConfig(connection, gameProfile);
     }
 
     private static void handleVelocityProxyResponse(PlayerSocketConnection socketConnection, LoginPlugin.Response response) {

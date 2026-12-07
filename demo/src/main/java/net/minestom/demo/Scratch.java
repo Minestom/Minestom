@@ -137,7 +137,7 @@ public final class Scratch {
                                         connection.send(new PingResponsePacket(ping.number()));
                                 case ClientLoginStartPacket login -> connection.send(new LoginSuccessPacket(
                                         new GameProfile(login.profileId(), login.username()),
-                                        new UUID(0L, 0L)));
+                                        new UUID(0L, 0L), (byte) 0));
                                 case ClientLoginAcknowledgedPacket _ -> sendConfigurationStart(connection);
                                 case ClientSelectKnownPacksPacket _ -> sendConfigurationData(connection, registries);
                                 case ClientFinishConfigurationPacket _ ->

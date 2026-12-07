@@ -5,10 +5,12 @@ import net.minestom.server.network.packet.PacketVanilla;
 import net.minestom.server.network.packet.PacketWriting;
 import net.minestom.server.network.packet.client.ClientPacket;
 import net.minestom.server.network.packet.client.common.ClientPluginMessagePacket;
+import net.minestom.server.network.packet.client.login.ClientLoginAcknowledgedPacket;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -42,6 +44,24 @@ public class SocketReadIntegrationTest {
         }
         List<ClientPacket> packets = packets1.stream().map(PacketReading.ParsedPacket::packet).toList();
         assertEquals(List.of(packet), packets);
+    }
+
+    @Test
+    public void loginFramesAreUncompressed() throws DataFormatException {
+        var acknowledged = new ClientLoginAcknowledgedPacket();
+        var packet = new ClientPluginMessagePacket("channel", new byte[2000]);
+
+        var buffer = PacketVanilla.PACKET_POOL.get();
+        PacketWriting.writeFramedPacket(buffer, ConnectionState.LOGIN, acknowledged, 0);
+        PacketWriting.writeFramedPacket(buffer, ConnectionState.CONFIGURATION, packet, 256);
+
+        var readResult = PacketReading.readClients(buffer, ConnectionState.LOGIN, true);
+        if (!(readResult instanceof PacketReading.Result.Success<ClientPacket>(
+                List<PacketReading.ParsedPacket<ClientPacket>> parsed
+        ))) {
+            throw new AssertionError("Expected a success result, got " + readResult);
+        }
+        assertEquals(List.of(acknowledged, packet), parsed.stream().map(PacketReading.ParsedPacket::packet).toList());
     }
 
     @ParameterizedTest
