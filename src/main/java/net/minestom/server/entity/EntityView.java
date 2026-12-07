@@ -62,7 +62,8 @@ final class EntityView {
         // Send passenger packets (in reverse order)
         for (int i = visibleChain.size() - 1; i >= 0; i--) {
             Entity e = visibleChain.get(i);
-            if (e.hasPassenger() && e.getPassengers().stream().anyMatch(visibleChain::contains)) {
+            // Passengers already visible to the player are not part of the chain, so check their viewer state instead
+            if (e.hasPassenger() && e.getPassengers().stream().anyMatch(passenger -> passenger.isViewer(player))) {
                 player.sendPacket(e.getPassengersPacket());
             }
         }

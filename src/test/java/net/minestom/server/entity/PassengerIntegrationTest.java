@@ -94,6 +94,29 @@ public class PassengerIntegrationTest {
     }
 
     @Test
+    public void passengerPacketSentWhenVehicleShownAfterPassenger(Env env) {
+        var instance = env.createFlatInstance();
+        var vehicle = new Entity(EntityType.ZOMBIE);
+        var passenger = new Entity(EntityType.ZOMBIE);
+        vehicle.setInstance(instance, new Pos(0, 40, 0)).join();
+        passenger.setInstance(instance, new Pos(0, 40, 0)).join();
+        vehicle.addPassenger(passenger);
+        // Hide the vehicle so that the joining player only sees the passenger first
+        vehicle.updateViewableRule(_ -> false);
+
+        var connection = env.createConnection();
+        var passengerTracker = connection.trackIncoming(SetPassengersPacket.class);
+        connection.connect(instance, new Pos(0, 40, 0));
+        // Reveal the vehicle: the passenger is already a viewer, so only the vehicle is spawned
+        vehicle.updateViewableRule(null);
+
+        var passengerPackets = passengerTracker.collect();
+        assertEquals(1, passengerPackets.size());
+        assertEquals(vehicle.getEntityId(), passengerPackets.getFirst().vehicleEntityId());
+        assertEquals(List.of(passenger.getEntityId()), passengerPackets.getFirst().passengersId());
+    }
+
+    @Test
     public void passengersOnCamelsAtDifferentHeights(Env env) {
         var instance = env.createFlatInstance();
         var camel1 = new Entity(EntityType.CAMEL);
