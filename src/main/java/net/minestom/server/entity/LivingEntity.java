@@ -17,6 +17,7 @@ import net.minestom.server.entity.damage.Damage;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.entity.metadata.EntityMeta;
 import net.minestom.server.entity.metadata.LivingEntityMeta;
+import net.minestom.server.entity.metadata.avatar.PlayerMeta;
 import net.minestom.server.event.EventDispatcher;
 import net.minestom.server.event.entity.EntityDamageEvent;
 import net.minestom.server.event.entity.EntityDeathEvent;
@@ -362,7 +363,8 @@ public class LivingEntity extends Entity implements EquipmentHandler {
             }
 
             // Additional hearts support
-            if (this instanceof Player player) {
+            // Skip when the player's entity type was switched, as their meta is no longer a PlayerMeta
+            if (this instanceof Player player && player.getEntityMeta() instanceof PlayerMeta) {
                 final float additionalHearts = player.getAdditionalHearts();
                 if (additionalHearts > 0) {
                     if (remainingDamage > additionalHearts) {
