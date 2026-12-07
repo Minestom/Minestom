@@ -262,7 +262,7 @@ public abstract class Argument<T> {
      *
      * @param mapper The mapper to use (this argument's input = desired output)
      * @param <O>    The type of output expected.
-     * @return A new ArgumentMap that can get this complex object type.
+     * @return a new mapped argument
      */
     public <O> Argument<O> map(Function<T, O> mapper) {
         return new ArgumentMap<>(this, (_, i) -> mapper.apply(i));
@@ -273,14 +273,33 @@ public abstract class Argument<T> {
     }
 
     /**
-     * Maps this argument's output to another result.
+     * Filters this argument's parsed result. The predicate is not applied to completions.
      *
      * @param predicate the argument predicate
-     * @return A new ArgumentMap that filters using this filterer.
+     * @return a new filtered argument
      */
     @ApiStatus.Experimental
     public Argument<T> filter(Predicate<T> predicate) {
         return new ArgumentFilter<>(this, predicate);
+    }
+
+    /**
+     * Strips any {@link #map(Function)} and {@link #filter(Predicate)} wrappers from an argument.
+     *
+     * @param argument the possibly wrapped argument
+     * @return the innermost wrapped argument, or {@code argument} if it isn't wrapped
+     */
+    @ApiStatus.Internal
+    public static Argument<?> unwrap(Argument<?> argument) {
+        while (true) {
+            if (argument instanceof ArgumentMap<?, ?> map) {
+                argument = map.argument;
+            } else if (argument instanceof ArgumentFilter<?> filter) {
+                argument = filter.argument;
+            } else {
+                return argument;
+            }
+        }
     }
 
     // getClass is required: arguments of different types sharing an id must stay distinct,
@@ -308,10 +327,13 @@ public abstract class Argument<T> {
 
         private ArgumentMap(Argument<I> argument, BiFunction<CommandSender, I, O> mapper) {
             super(argument.getId(), argument.allowSpace(), argument.useRemaining());
-            if (argument.getSuggestionCallback() != null)
-                this.setSuggestionCallback(argument.getSuggestionCallback());
-            if (argument.getDefaultValue() != null)
-                this.setDefaultValue(sender -> mapper.apply(sender, argument.getDefaultValue().apply(sender)));
+            this.suggestionType = argument.suggestionType();
+            var suggestionCallback = argument.getSuggestionCallback();
+            if (suggestionCallback != null)
+                this.setSuggestionCallback(suggestionCallback);
+            var defaultValue = argument.getDefaultValue();
+            if (defaultValue != null)
+                this.setDefaultValue(sender -> mapper.apply(sender, defaultValue.apply(sender)));
             this.argument = argument;
             this.mapper = mapper;
         }
@@ -348,10 +370,13 @@ public abstract class Argument<T> {
 
         private ArgumentFilter(Argument<T> argument, Predicate<T> predicate) {
             super(argument.getId(), argument.allowSpace(), argument.useRemaining());
-            if (argument.getSuggestionCallback() != null)
-                this.setSuggestionCallback(argument.getSuggestionCallback());
-            if (argument.getDefaultValue() != null)
-                this.setDefaultValue(argument.getDefaultValue());
+            this.suggestionType = argument.suggestionType();
+            var suggestionCallback = argument.getSuggestionCallback();
+            if (suggestionCallback != null)
+                this.setSuggestionCallback(suggestionCallback);
+            var defaultValue = argument.getDefaultValue();
+            if (defaultValue != null)
+                this.setDefaultValue(defaultValue);
             this.argument = argument;
             this.predicate = predicate;
         }
