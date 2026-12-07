@@ -20,6 +20,7 @@ import static net.minestom.server.network.NetworkBuffer.DOUBLE;
 import static net.minestom.server.network.NetworkBuffer.FLOAT;
 import static net.minestom.server.network.NetworkBuffer.INT;
 import static net.minestom.server.network.NetworkBuffer.LONG;
+import static net.minestom.server.network.NetworkBuffer.OPT_CHAT;
 import static net.minestom.server.network.NetworkBuffer.RAW_BYTES;
 import static net.minestom.server.network.NetworkBuffer.STRING;
 import static net.minestom.server.network.NetworkBuffer.VAR_INT;
@@ -152,6 +153,10 @@ public record DeclareCommandsPacket(List<Node> nodes,
                 case ENTITY -> reader.extractBytes(b -> b.read(BYTE));
                 case SCORE_HOLDER, VEC2, VEC3 -> reader.extractBytes(b -> b.read(BOOLEAN));
                 case RESOURCE_OR_TAG, RESOURCE, RESOURCE_SELECTOR -> reader.extractBytes(b -> b.read(STRING));
+                case PATTERN -> reader.extractBytes(b -> {
+                    b.read(STRING);
+                    b.read(OPT_CHAT);
+                });
                 default -> new byte[0]; // unknown
             };
         }
