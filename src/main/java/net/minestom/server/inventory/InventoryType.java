@@ -13,6 +13,7 @@ public enum InventoryType {
     CHEST_6_ROW(54),
     WINDOW_3X3(9),
     CRAFTER_3X3(9),
+    JUKEBOX(27),
     ANVIL(3),
     BEACON(1),
     BLAST_FURNACE(3),

@@ -357,6 +357,8 @@ public interface MaterialKeys {
 
     RegistryKey<Material> BRICKS = RegistryKey.of("bricks");
 
+    RegistryKey<Material> BRITTLE_ICE = RegistryKey.of("brittle_ice");
+
     RegistryKey<Material> BROWN_BANNER = RegistryKey.of("brown_banner");
 
     RegistryKey<Material> BROWN_BED = RegistryKey.of("brown_bed");
@@ -436,6 +438,14 @@ public interface MaterialKeys {
     RegistryKey<Material> CAKE = RegistryKey.of("cake");
 
     RegistryKey<Material> CALCITE = RegistryKey.of("calcite");
+
+    RegistryKey<Material> CALCITE_PILLAR = RegistryKey.of("calcite_pillar");
+
+    RegistryKey<Material> CALCITE_SLAB = RegistryKey.of("calcite_slab");
+
+    RegistryKey<Material> CALCITE_STAIRS = RegistryKey.of("calcite_stairs");
+
+    RegistryKey<Material> CALCITE_WALL = RegistryKey.of("calcite_wall");
 
     RegistryKey<Material> CALIBRATED_SCULK_SENSOR = RegistryKey.of("calibrated_sculk_sensor");
 
@@ -529,6 +539,8 @@ public interface MaterialKeys {
 
     RegistryKey<Material> CHISELED_NETHER_BRICKS = RegistryKey.of("chiseled_nether_bricks");
 
+    RegistryKey<Material> CHISELED_PACKED_ICE = RegistryKey.of("chiseled_packed_ice");
+
     RegistryKey<Material> CHISELED_POLISHED_BLACKSTONE = RegistryKey.of("chiseled_polished_blackstone");
 
     RegistryKey<Material> CHISELED_QUARTZ_BLOCK = RegistryKey.of("chiseled_quartz_block");
@@ -538,6 +550,8 @@ public interface MaterialKeys {
     RegistryKey<Material> CHISELED_RESIN_BRICKS = RegistryKey.of("chiseled_resin_bricks");
 
     RegistryKey<Material> CHISELED_SANDSTONE = RegistryKey.of("chiseled_sandstone");
+
+    RegistryKey<Material> CHISELED_SOULSHALE = RegistryKey.of("chiseled_soulshale");
 
     RegistryKey<Material> CHISELED_STONE_BRICKS = RegistryKey.of("chiseled_stone_bricks");
 
@@ -1153,6 +1167,8 @@ public interface MaterialKeys {
 
     RegistryKey<Material> FROGSPAWN = RegistryKey.of("frogspawn");
 
+    RegistryKey<Material> FROSTBITE_SPAWN_EGG = RegistryKey.of("frostbite_spawn_egg");
+
     RegistryKey<Material> FURNACE = RegistryKey.of("furnace");
 
     RegistryKey<Material> FURNACE_MINECART = RegistryKey.of("furnace_minecart");
@@ -1376,6 +1392,12 @@ public interface MaterialKeys {
     RegistryKey<Material> HUSK_SPAWN_EGG = RegistryKey.of("husk_spawn_egg");
 
     RegistryKey<Material> ICE = RegistryKey.of("ice");
+
+    RegistryKey<Material> ICE_BALL = RegistryKey.of("ice_ball");
+
+    RegistryKey<Material> ICE_CRYSTAL = RegistryKey.of("ice_crystal");
+
+    RegistryKey<Material> ICICLE = RegistryKey.of("icicle");
 
     RegistryKey<Material> INFESTED_CHISELED_STONE_BRICKS = RegistryKey.of("infested_chiseled_stone_bricks");
 
@@ -1827,6 +1849,8 @@ public interface MaterialKeys {
 
     RegistryKey<Material> MUSIC_DISC_FAR = RegistryKey.of("music_disc_far");
 
+    RegistryKey<Material> MUSIC_DISC_FLURRY = RegistryKey.of("music_disc_flurry");
+
     RegistryKey<Material> MUSIC_DISC_LAVA_CHICKEN = RegistryKey.of("music_disc_lava_chicken");
 
     RegistryKey<Material> MUSIC_DISC_MALL = RegistryKey.of("music_disc_mall");
@@ -2051,6 +2075,14 @@ public interface MaterialKeys {
 
     RegistryKey<Material> PACKED_ICE = RegistryKey.of("packed_ice");
 
+    RegistryKey<Material> PACKED_ICE_BRICK_SLAB = RegistryKey.of("packed_ice_brick_slab");
+
+    RegistryKey<Material> PACKED_ICE_BRICK_STAIRS = RegistryKey.of("packed_ice_brick_stairs");
+
+    RegistryKey<Material> PACKED_ICE_BRICK_WALL = RegistryKey.of("packed_ice_brick_wall");
+
+    RegistryKey<Material> PACKED_ICE_BRICKS = RegistryKey.of("packed_ice_bricks");
+
     RegistryKey<Material> PACKED_MUD = RegistryKey.of("packed_mud");
 
     RegistryKey<Material> PAINTING = RegistryKey.of("painting");
@@ -2218,6 +2250,22 @@ public interface MaterialKeys {
     RegistryKey<Material> POLISHED_BLACKSTONE_STAIRS = RegistryKey.of("polished_blackstone_stairs");
 
     RegistryKey<Material> POLISHED_BLACKSTONE_WALL = RegistryKey.of("polished_blackstone_wall");
+
+    RegistryKey<Material> POLISHED_CALCITE = RegistryKey.of("polished_calcite");
+
+    RegistryKey<Material> POLISHED_CALCITE_BRICK_SLAB = RegistryKey.of("polished_calcite_brick_slab");
+
+    RegistryKey<Material> POLISHED_CALCITE_BRICK_STAIRS = RegistryKey.of("polished_calcite_brick_stairs");
+
+    RegistryKey<Material> POLISHED_CALCITE_BRICK_WALL = RegistryKey.of("polished_calcite_brick_wall");
+
+    RegistryKey<Material> POLISHED_CALCITE_BRICKS = RegistryKey.of("polished_calcite_bricks");
+
+    RegistryKey<Material> POLISHED_CALCITE_SLAB = RegistryKey.of("polished_calcite_slab");
+
+    RegistryKey<Material> POLISHED_CALCITE_STAIRS = RegistryKey.of("polished_calcite_stairs");
+
+    RegistryKey<Material> POLISHED_CALCITE_WALL = RegistryKey.of("polished_calcite_wall");
 
     RegistryKey<Material> POLISHED_CINNABAR = RegistryKey.of("polished_cinnabar");
 
@@ -2674,6 +2722,14 @@ public interface MaterialKeys {
     RegistryKey<Material> SNOW = RegistryKey.of("snow");
 
     RegistryKey<Material> SNOW_BLOCK = RegistryKey.of("snow_block");
+
+    RegistryKey<Material> SNOW_BRICK_SLAB = RegistryKey.of("snow_brick_slab");
+
+    RegistryKey<Material> SNOW_BRICK_STAIRS = RegistryKey.of("snow_brick_stairs");
+
+    RegistryKey<Material> SNOW_BRICK_WALL = RegistryKey.of("snow_brick_wall");
+
+    RegistryKey<Material> SNOW_BRICKS = RegistryKey.of("snow_bricks");
 
     RegistryKey<Material> SNOW_GOLEM_SPAWN_EGG = RegistryKey.of("snow_golem_spawn_egg");
 

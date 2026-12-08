@@ -1,7 +1,7 @@
 package net.minestom.server;
 
-import net.minestom.server.extras.mojangAuth.MojangCrypt;
 import net.minestom.server.network.NetworkBuffer;
+import net.minestom.server.utils.validate.Check;
 import org.jetbrains.annotations.Nullable;
 
 import javax.crypto.Mac;
@@ -10,9 +10,11 @@ import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.security.Key;
 import java.security.KeyPair;
+import java.security.KeyPairGenerator;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.Objects;
+import java.security.interfaces.XECPublicKey;
+import java.security.spec.NamedParameterSpec;
 import java.util.Set;
 
 import static net.minestom.server.network.NetworkBuffer.BYTE;
@@ -23,9 +25,27 @@ public sealed interface Auth {
     record Offline() implements Auth {
     }
 
+    /**
+     * Authenticates players with Mojang and encrypts their connection.
+     *
+     * @param keyPair the X25519 key pair of the server, used in the key exchange with every client
+     */
     record Online(KeyPair keyPair) implements Auth {
+        public Online {
+            Check.argCondition(!(keyPair.getPublic() instanceof XECPublicKey key)
+                            || !(key.getParams() instanceof NamedParameterSpec spec)
+                            || !spec.getName().equals(NamedParameterSpec.X25519.getName()),
+                    "The key pair must use the X25519 curve");
+        }
+
         public Online() {
-            this(Objects.requireNonNull(MojangCrypt.generateKeyPair()));
+            final KeyPair keyPair;
+            try {
+                keyPair = KeyPairGenerator.getInstance("X25519").generateKeyPair();
+            } catch (NoSuchAlgorithmException e) {
+                throw new IllegalStateException(e);
+            }
+            this(keyPair);
         }
     }
 

@@ -1,6 +1,7 @@
 package net.minestom.server.instance.anvil;
 
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.nbt.BinaryTagTypes;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Point;
@@ -9,6 +10,8 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.Section;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockHandler;
+import net.minestom.server.instance.palette.Palette;
+import net.minestom.server.instance.palette.Palettes;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.packet.server.play.data.ChunkData;
 import net.minestom.server.registry.RegistryKey;
@@ -33,6 +36,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 @EnvTest
@@ -218,6 +222,58 @@ public class AnvilLoaderIntegrationTest {
             var reloaded = NetworkBuffer.makeArray(buffer ->
                     buffer.write(sectionSerializer, new ChunkData.Section((short) reloadedSection.blockPalette().count(), (short) 0, reloadedSection.blockPalette(), reloadedSection.biomePalette())));
             Assertions.assertArrayEquals(original, reloaded);
+        }
+    }
+
+    @Test
+    public void saveAndLoadMixedBiomes(Env env) throws IOException {
+        var worldFolder = Files.createTempDirectory("minestom-test-world-biomes");
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder) {
+            // Force loads inside current thread
+            @Override
+            public boolean supportsParallelLoading() {
+                return false;
+            }
+
+            @Override
+            public boolean supportsParallelSaving() {
+                return false;
+            }
+        });
+        Chunk chunk = instance.loadChunk(0, 0).join();
+        instance.setBiome(4, 0, 0, Biome.BADLANDS);
+        instance.setBiome(12, 8, 4, Biome.DESERT);
+        instance.saveChunkToStorage(chunk).join();
+        instance.unloadChunk(chunk);
+
+        final Path regionPath;
+        try (var files = Files.walk(worldFolder)) {
+            regionPath = files.filter(path -> path.toString().endsWith(".mca")).findFirst().orElseThrow();
+        }
+        final CompoundBinaryTag chunkData;
+        try (RegionFile regionFile = new RegionFile(regionPath)) {
+            chunkData = regionFile.readChunkData(0, 0);
+        }
+        assertNotNull(chunkData);
+        final CompoundBinaryTag biomes = chunkData.getList("sections", BinaryTagTypes.COMPOUND).stream()
+                .map(CompoundBinaryTag.class::cast)
+                .filter(section -> section.getByte("Y") == 0)
+                .findFirst().orElseThrow()
+                .getCompound("biomes");
+        assertEquals(3, biomes.getList("palette").size());
+        assertEquals(Palettes.arrayLength(Palette.BIOME_DIMENSION, 2), biomes.getLongArray("data").length);
+
+        instance.loadChunk(0, 0).join();
+        for (int y = 0; y < 16; y++) {
+            for (int z = 0; z < 16; z++) {
+                for (int x = 0; x < 16; x++) {
+                    final RegistryKey<Biome> expected;
+                    if (x == 4 && y == 0 && z == 0) expected = Biome.BADLANDS;
+                    else if (x == 12 && y == 8 && z == 4) expected = Biome.DESERT;
+                    else expected = Biome.PLAINS;
+                    assertEquals(expected, instance.getBiome(x, y, z));
+                }
+            }
         }
     }
 

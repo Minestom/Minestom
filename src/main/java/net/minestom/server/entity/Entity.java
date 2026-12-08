@@ -431,7 +431,6 @@ public class Entity implements Viewable, Tickable, Schedulable, Snapshotable, Ev
         final Vec globalVelocity = PositionUtils.getVelocityWithRelativeFlags(this.velocity, velocity, flags);
 
         final Runnable endCallback = () -> {
-            final float previousHeadRotation = this.headRotation;
             this.previousPosition = this.position;
             setPositionInternal(globalPosition, globalPosition.yaw());
             this.velocity = globalVelocity;
@@ -439,8 +438,6 @@ public class Entity implements Viewable, Tickable, Schedulable, Snapshotable, Ev
             if (this instanceof Player player)
                 player.synchronizePositionAfterTeleport(position, velocity, flags, shouldConfirm);
             else synchronizePosition();
-            if (headRotation != previousHeadRotation)
-                sendPacketToViewers(new EntityHeadLookPacket(getEntityId(), headRotation));
         };
 
         if (chunks != null && chunks.length > 0) {
@@ -1734,7 +1731,7 @@ public class Entity implements Viewable, Tickable, Schedulable, Snapshotable, Ev
     protected void synchronizePosition() {
         final Pos posCache = this.position;
         PacketViewableUtils.prepareViewablePacket(currentChunk, new EntityPositionSyncPacket(getEntityId(),
-                new PositionPath.Linear(posCache), posCache.yaw(), posCache.pitch(), isOnGround()), this);
+                new PositionPath.Linear(posCache), posCache.yaw(), posCache.pitch(), headRotation, isOnGround()), this);
         nextSynchronizationTick = ticks + synchronizationTicks;
         this.lastSyncedPosition = posCache;
     }

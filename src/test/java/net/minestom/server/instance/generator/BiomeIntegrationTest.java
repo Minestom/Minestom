@@ -39,10 +39,10 @@ public class BiomeIntegrationTest {
         };
         generator.generate(chunkUnits);
 
-        // Reminder because I (matt) forgot: biome palettes are 4x4x4 sections, so x=2 is really x=8 in the chunk.
         assertEquals(badlandsId, sections[0].biomes().get(0, 0, 0));
-        assertEquals(plainsId, sections[1].biomes().get(1, 0, 0));
-        assertEquals(badlandsId, sections[1].biomes().get(2, 0, 0));
+        assertEquals(plainsId, sections[1].biomes().get(7, 0, 0));
+        assertEquals(badlandsId, sections[1].biomes().get(8, 0, 0));
+        assertEquals(plainsId, sections[1].biomes().get(9, 0, 0));
     }
 
     @Test

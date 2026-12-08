@@ -155,9 +155,9 @@ public class DynamicChunk extends Chunk {
         if (id == -1) throw new IllegalStateException("Biome has not been registered: " + biome.key());
 
         section.biomePalette().set(
-                globalToSectionRelative(x) / 4,
-                globalToSectionRelative(y) / 4,
-                globalToSectionRelative(z) / 4, id);
+                globalToSectionRelative(x),
+                globalToSectionRelative(y),
+                globalToSectionRelative(z), id);
     }
 
     @Override
@@ -231,7 +231,7 @@ public class DynamicChunk extends Chunk {
         assertReadLock();
         final Section section = getSectionAt(y);
         final int id = section.biomePalette()
-                .get(globalToSectionRelative(x) / 4, globalToSectionRelative(y) / 4, globalToSectionRelative(z) / 4);
+                .get(globalToSectionRelative(x), globalToSectionRelative(y), globalToSectionRelative(z));
 
         RegistryKey<Biome> biome = instance.registries().biome().getKey(id);
         Check.notNull(biome, "Biome with id {0} is not registered", id);

@@ -19,6 +19,7 @@ import net.minestom.server.network.packet.client.login.ClientEncryptionResponseP
 import net.minestom.server.network.packet.client.login.ClientLoginAcknowledgedPacket;
 import net.minestom.server.network.packet.client.login.ClientLoginPluginResponsePacket;
 import net.minestom.server.network.packet.client.login.ClientLoginStartPacket;
+import net.minestom.server.network.packet.client.login.ClientOptionsAppliedPacket;
 import net.minestom.server.network.packet.client.play.ClientAdvancementTabPacket;
 import net.minestom.server.network.packet.client.play.ClientAttackPacket;
 import net.minestom.server.network.packet.client.play.ClientChangeDifficultyPacket;
@@ -104,6 +105,7 @@ import net.minestom.server.network.packet.server.configuration.RegistryDataPacke
 import net.minestom.server.network.packet.server.configuration.ResetChatPacket;
 import net.minestom.server.network.packet.server.configuration.SelectKnownPacksPacket;
 import net.minestom.server.network.packet.server.configuration.UpdateEnabledFeaturesPacket;
+import net.minestom.server.network.packet.server.login.ApplyOptionsPacket;
 import net.minestom.server.network.packet.server.login.EncryptionRequestPacket;
 import net.minestom.server.network.packet.server.login.LoginDisconnectPacket;
 import net.minestom.server.network.packet.server.login.LoginPluginRequestPacket;
@@ -149,6 +151,7 @@ import net.minestom.server.network.packet.server.play.EntityAttributesPacket;
 import net.minestom.server.network.packet.server.play.EntityEffectPacket;
 import net.minestom.server.network.packet.server.play.EntityEquipmentPacket;
 import net.minestom.server.network.packet.server.play.EntityHeadLookPacket;
+import net.minestom.server.network.packet.server.play.EntityImpulsePacket;
 import net.minestom.server.network.packet.server.play.EntityMetaDataPacket;
 import net.minestom.server.network.packet.server.play.EntityPositionAndRotationPacket;
 import net.minestom.server.network.packet.server.play.EntityPositionPacket;
@@ -304,7 +307,8 @@ public final class PacketVanilla {
             entry(ClientEncryptionResponsePacket.class, ClientEncryptionResponsePacket.SERIALIZER),
             entry(ClientLoginPluginResponsePacket.class, ClientLoginPluginResponsePacket.SERIALIZER),
             entry(ClientLoginAcknowledgedPacket.class, ClientLoginAcknowledgedPacket.SERIALIZER),
-            entry(ClientCookieResponsePacket.class, ClientCookieResponsePacket.SERIALIZER)
+            entry(ClientCookieResponsePacket.class, ClientCookieResponsePacket.SERIALIZER),
+            entry(ClientOptionsAppliedPacket.class, ClientOptionsAppliedPacket.SERIALIZER)
     );
 
     static final PacketRegistry<ClientPacket.Configuration> CLIENT_CONFIGURATION = registry(ConnectionState.CONFIGURATION, PacketRegistry.ConnectionSide.CLIENT,
@@ -405,7 +409,8 @@ public final class PacketVanilla {
             entry(LoginSuccessPacket.class, LoginSuccessPacket.SERIALIZER),
             entry(SetCompressionPacket.class, SetCompressionPacket.SERIALIZER),
             entry(LoginPluginRequestPacket.class, LoginPluginRequestPacket.SERIALIZER),
-            entry(CookieRequestPacket.class, CookieRequestPacket.SERIALIZER)
+            entry(CookieRequestPacket.class, CookieRequestPacket.SERIALIZER),
+            entry(ApplyOptionsPacket.class, ApplyOptionsPacket.SERIALIZER)
     );
 
     static final PacketRegistry<ServerPacket.Configuration> SERVER_CONFIGURATION = registry(ConnectionState.CONFIGURATION, PacketRegistry.ConnectionSide.SERVER,
@@ -429,12 +434,14 @@ public final class PacketVanilla {
             entry(ServerLinksPacket.class, ServerLinksPacket.SERIALIZER),
             entry(ClearDialogPacket.class, ClearDialogPacket.SERIALIZER),
             entry(ShowDialogPacket.class, ShowDialogPacket.INLINE_SERIALIZER),
-            entry(CodeOfConductPacket.class, CodeOfConductPacket.SERIALIZER)
+            entry(CodeOfConductPacket.class, CodeOfConductPacket.SERIALIZER),
+            entry(DeclareCommandsPacket.class, DeclareCommandsPacket.SERIALIZER)
     );
 
     static final PacketRegistry<ServerPacket.Play> SERVER_PLAY = PacketRegistry.<ServerPacket.Play>registry(ConnectionState.PLAY, PacketRegistry.ConnectionSide.SERVER,
             entry(BundlePacket.class, BundlePacket.SERIALIZER),
             entry(SpawnEntityPacket.class, SpawnEntityPacket.SERIALIZER),
+            entry(EntityImpulsePacket.class, EntityImpulsePacket.SERIALIZER),
             entry(EntityAnimationPacket.class, EntityAnimationPacket.SERIALIZER),
             entry(StatisticsPacket.class, StatisticsPacket.SERIALIZER),
             entry(AcknowledgeBlockChangePacket.class, AcknowledgeBlockChangePacket.SERIALIZER),

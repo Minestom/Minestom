@@ -226,7 +226,7 @@ public final class PacketReading {
         final PacketRegistry<? extends T> registry = parser.stateRegistry(state);
         final long offset = buffer.advanceRead(packetLength); // ensureReadable checked above
         final NetworkBuffer slice = buffer.slice(offset, packetLength, 0, packetLength).readOnly();
-        final @Nullable T packet = readFramedPacket(slice, registry, compressed, maxPacketSize, packetReader);
+        final @Nullable T packet = readFramedPacket(slice, registry, compressed && state != ConnectionState.LOGIN, maxPacketSize, packetReader);
         if (packet == null) return skippedResult();
         final ConnectionState nextState = stateUpdater.apply(packet, state);
         return new Result.Success<>(new ParsedPacket<>(nextState, packet));

@@ -57,7 +57,7 @@ public class CommandPacketTest {
                 at->atEnt
                 as->asEnt
                 in->overworld the_nether the_end
-                pos=! VEC3
+                pos=! VEC3 0
                 facing->pos
                 pos atEnt asEnt overworld the_nether the_end+>execute
                 run+>0
@@ -214,7 +214,7 @@ public class CommandPacketTest {
                 .build();
         var expected = """
                 foo=%
-                bar=! STRING 0 minecraft:ask_server
+                bar=! WORD minecraft:ask_server
                 0->foo
                 foo->bar
                 """;
@@ -229,7 +229,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo=%
-                bar=! STRING 0
+                bar=! WORD
                 0->foo
                 foo->bar
                 """, graph);
@@ -242,7 +242,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo bar=%
-                baz=! STRING 0
+                baz=! WORD
                 0->foo
                 foo->bar
                 bar->baz
@@ -256,7 +256,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo bar=%
-                baz=! STRING 0
+                baz=! WORD
                 0->foo
                 foo->bar
                 bar->baz
@@ -288,7 +288,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo=%
-                word=! STRING 0
+                word=! WORD
                 0->foo
                 foo->word
                 word+>foo
@@ -302,7 +302,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo=%
-                word=! STRING 0
+                word=! WORD
                 0->foo
                 foo->word
                 word+>foo
@@ -457,7 +457,7 @@ public class CommandPacketTest {
                 bar->cmd
                 cmd+>foo
                 foo->msg
-                msg=! STRING 1
+                msg=! QUOTED_STRING
                 """, foo, bar);
     }
 
@@ -475,7 +475,7 @@ public class CommandPacketTest {
                 bar->cmd
                 cmd+>foo
                 foo->msg
-                msg=! STRING 1
+                msg=! QUOTED_STRING
                 """, foo, bar);
     }
 

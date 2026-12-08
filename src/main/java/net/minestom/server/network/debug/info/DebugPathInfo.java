@@ -7,10 +7,11 @@ import net.minestom.server.network.NetworkBufferTemplate;
 import java.util.List;
 import java.util.Set;
 
-public record DebugPathInfo(Path path, float maxNodeDistance) {
+public record DebugPathInfo(Path path, float maxNodeDistance, int stuckCountdown) {
     public static final NetworkBuffer.Type<DebugPathInfo> SERIALIZER = NetworkBufferTemplate.template(
             Path.SERIALIZER, DebugPathInfo::path,
             NetworkBuffer.FLOAT, DebugPathInfo::maxNodeDistance,
+            NetworkBuffer.VAR_INT, DebugPathInfo::stuckCountdown,
             DebugPathInfo::new);
 
     public record Path(boolean reached, int nextNodeIndex, Point target, List<Node> nodes, Data data) {

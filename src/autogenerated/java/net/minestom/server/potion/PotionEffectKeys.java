@@ -27,6 +27,8 @@ public interface PotionEffectKeys {
 
     RegistryKey<PotionEffect> FIRE_RESISTANCE = RegistryKey.of("fire_resistance");
 
+    RegistryKey<PotionEffect> FREEZING = RegistryKey.of("freezing");
+
     RegistryKey<PotionEffect> GLOWING = RegistryKey.of("glowing");
 
     RegistryKey<PotionEffect> HASTE = RegistryKey.of("haste");

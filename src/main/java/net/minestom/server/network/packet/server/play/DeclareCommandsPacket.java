@@ -14,18 +14,20 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+import static net.minestom.server.network.NetworkBuffer.BOOLEAN;
 import static net.minestom.server.network.NetworkBuffer.BYTE;
 import static net.minestom.server.network.NetworkBuffer.DOUBLE;
 import static net.minestom.server.network.NetworkBuffer.FLOAT;
 import static net.minestom.server.network.NetworkBuffer.INT;
 import static net.minestom.server.network.NetworkBuffer.LONG;
+import static net.minestom.server.network.NetworkBuffer.OPT_CHAT;
 import static net.minestom.server.network.NetworkBuffer.RAW_BYTES;
 import static net.minestom.server.network.NetworkBuffer.STRING;
 import static net.minestom.server.network.NetworkBuffer.VAR_INT;
 import static net.minestom.server.network.NetworkBuffer.VAR_INT_ARRAY;
 
 public record DeclareCommandsPacket(List<Node> nodes,
-                                    int rootIndex) implements ServerPacket.Play {
+                                    int rootIndex) implements ServerPacket.Configuration, ServerPacket.Play {
     public static final int MAX_NODES = Short.MAX_VALUE;
 
     public DeclareCommandsPacket {
@@ -36,6 +38,13 @@ public record DeclareCommandsPacket(List<Node> nodes,
             Node.SERIALIZER.list(MAX_NODES), DeclareCommandsPacket::nodes,
             VAR_INT, DeclareCommandsPacket::rootIndex,
             DeclareCommandsPacket::new
+    );
+
+    private static final List<String> SUGGESTION_TYPES = List.of(
+            "minecraft:ask_server",
+            "minecraft:available_sounds",
+            "minecraft:summonable_entities",
+            "minecraft:post_effects"
     );
 
     public static final int TYPE_ROOT = 0x00;
@@ -95,7 +104,7 @@ public record DeclareCommandsPacket(List<Node> nodes,
                 }
 
                 if ((value.flags & HAS_SUGGESTION_TYPE) != 0) {
-                    writer.write(STRING, value.suggestionsType);
+                    writer.write(VAR_INT, Math.max(SUGGESTION_TYPES.indexOf(value.suggestionsType), 0));
                 }
             }
 
@@ -113,7 +122,13 @@ public record DeclareCommandsPacket(List<Node> nodes,
                     properties = getProperties(reader, parser);
                 }
 
-                final String suggestionsType = (flags & HAS_SUGGESTION_TYPE) != 0 ? reader.read(STRING) : "";
+                String suggestionsType = "";
+                if ((flags & HAS_SUGGESTION_TYPE) != 0) {
+                    final int suggestionType = reader.read(VAR_INT);
+                    if (suggestionType < 0 || suggestionType >= SUGGESTION_TYPES.size())
+                        throw new IllegalArgumentException("Unsupported suggestion type id: " + suggestionType);
+                    suggestionsType = SUGGESTION_TYPES.get(suggestionType);
+                }
                 //noinspection MagicConstant
                 return new Node(flags, children, redirectedNode, name, parser, properties, suggestionsType);
             }
@@ -134,10 +149,14 @@ public record DeclareCommandsPacket(List<Node> nodes,
                 case INTEGER -> minMaxExtractor.apply(b -> b.read(INT));
                 case FLOAT -> minMaxExtractor.apply(b -> b.read(FLOAT));
                 case LONG -> minMaxExtractor.apply(b -> b.read(LONG));
-                case STRING -> reader.extractBytes(b -> b.read(VAR_INT));
-                case ENTITY, SCORE_HOLDER -> reader.extractBytes(b -> b.read(BYTE));
-                case TIME -> reader.extractBytes(b -> b.read(INT));
-                case RESOURCE_OR_TAG, RESOURCE_OR_TAG_KEY, RESOURCE, RESOURCE_KEY, RESOURCE_SELECTOR -> reader.extractBytes(b -> b.read(STRING));
+                case TIME -> minMaxExtractor.apply(b -> b.read(INT));
+                case ENTITY -> reader.extractBytes(b -> b.read(BYTE));
+                case SCORE_HOLDER, VEC2, VEC3 -> reader.extractBytes(b -> b.read(BOOLEAN));
+                case RESOURCE_OR_TAG, RESOURCE, RESOURCE_SELECTOR -> reader.extractBytes(b -> b.read(STRING));
+                case PATTERN -> reader.extractBytes(b -> {
+                    b.read(STRING);
+                    b.read(OPT_CHAT);
+                });
                 default -> new byte[0]; // unknown
             };
         }

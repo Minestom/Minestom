@@ -233,9 +233,9 @@ public final class GeneratorImpl {
             final int id = biomeRegistry.getId(biome);
             Check.argCondition(id == -1, "Biome has not been registered: {0}", biome);
             this.genSection.biomes.set(
-                    globalToSectionRelative(x) / 4,
-                    globalToSectionRelative(y) / 4,
-                    globalToSectionRelative(z) / 4, id);
+                    globalToSectionRelative(x),
+                    globalToSectionRelative(y),
+                    globalToSectionRelative(z), id);
         }
 
         @Override

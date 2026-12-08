@@ -57,7 +57,9 @@ final class RegistriesImpl {
                 registries.sulfurCubeArchetype(),
                 registries.decoratedPotPattern(),
                 registries.blockTransformer(),
-                registries.blockStateProvider()
+                registries.blockStateProvider(),
+                registries.blockSoundSet(),
+                registries.dispenseBehavior()
         );
     }
 

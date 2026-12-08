@@ -73,6 +73,8 @@ public interface ParticleKeys {
 
     RegistryKey<Particle> EXPLOSION = RegistryKey.of("explosion");
 
+    RegistryKey<Particle> FREEZING = RegistryKey.of("freezing");
+
     RegistryKey<Particle> GUST = RegistryKey.of("gust");
 
     RegistryKey<Particle> SMALL_GUST = RegistryKey.of("small_gust");
@@ -139,8 +141,6 @@ public interface ParticleKeys {
 
     RegistryKey<Particle> ITEM_COBWEB = RegistryKey.of("item_cobweb");
 
-    RegistryKey<Particle> ITEM_SNOWBALL = RegistryKey.of("item_snowball");
-
     RegistryKey<Particle> LARGE_SMOKE = RegistryKey.of("large_smoke");
 
     RegistryKey<Particle> LAVA = RegistryKey.of("lava");
@@ -177,9 +177,9 @@ public interface ParticleKeys {
 
     RegistryKey<Particle> BUBBLE_POP = RegistryKey.of("bubble_pop");
 
-    RegistryKey<Particle> CURRENT_DOWN = RegistryKey.of("current_down");
+    RegistryKey<Particle.CurrentDown> CURRENT_DOWN = RegistryKey.of("current_down");
 
-    RegistryKey<Particle> BUBBLE_COLUMN_UP = RegistryKey.of("bubble_column_up");
+    RegistryKey<Particle.BubbleColumnUp> BUBBLE_COLUMN_UP = RegistryKey.of("bubble_column_up");
 
     RegistryKey<Particle> NAUTILUS = RegistryKey.of("nautilus");
 

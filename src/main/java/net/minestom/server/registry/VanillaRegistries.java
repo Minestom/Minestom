@@ -19,6 +19,7 @@ import net.minestom.server.entity.metadata.animal.tameable.WolfSoundVariant;
 import net.minestom.server.entity.metadata.animal.tameable.WolfVariant;
 import net.minestom.server.entity.metadata.cube.SulfurCubeArchetype;
 import net.minestom.server.entity.metadata.other.PaintingVariant;
+import net.minestom.server.instance.block.BlockSoundSet;
 import net.minestom.server.instance.block.banner.BannerPattern;
 import net.minestom.server.instance.block.jukebox.JukeboxSong;
 import net.minestom.server.instance.block.pot.DecoratedPotPattern;
@@ -26,6 +27,7 @@ import net.minestom.server.instance.block.predicate.DataComponentPredicate;
 import net.minestom.server.instance.block.transformer.BlockTransformer;
 import net.minestom.server.item.armor.TrimMaterial;
 import net.minestom.server.item.armor.TrimPattern;
+import net.minestom.server.item.dispense.DispenseBehavior;
 import net.minestom.server.item.enchant.Enchantment;
 import net.minestom.server.item.enchant.EntityEffect;
 import net.minestom.server.item.enchant.LevelBasedValue;
@@ -76,6 +78,8 @@ final class VanillaRegistries implements Registries {
     private final DynamicRegistry<DecoratedPotPattern> decoratedPotPattern;
     private final DynamicRegistry<BlockTransformer> blockTransformer;
     private final DynamicRegistry<BlockStateProvider> blockStateProvider;
+    private final DynamicRegistry<BlockSoundSet> blockSoundSet;
+    private final DynamicRegistry<DispenseBehavior> dispenseBehavior;
 
     @SuppressWarnings("removal")
     VanillaRegistries() {
@@ -118,6 +122,8 @@ final class VanillaRegistries implements Registries {
         this.decoratedPotPattern = DecoratedPotPattern.createDefaultRegistry();
         this.blockStateProvider = BlockStateProvider.createDefaultRegistry(this);
         this.blockTransformer = BlockTransformer.createDefaultRegistry(this); // depends on block state providers
+        this.blockSoundSet = BlockSoundSet.createDefaultRegistry();
+        this.dispenseBehavior = DispenseBehavior.createDefaultRegistry(this); // depends on block transformers
 
         // Quite a hack because materials are a static registry, and can be loaded before but are cyclic on components.
         // So we break the loop and bind them here
@@ -274,6 +280,16 @@ final class VanillaRegistries implements Registries {
     @Override
     public DynamicRegistry<BlockStateProvider> blockStateProvider() {
         return blockStateProvider;
+    }
+
+    @Override
+    public DynamicRegistry<BlockSoundSet> blockSoundSet() {
+        return blockSoundSet;
+    }
+
+    @Override
+    public DynamicRegistry<DispenseBehavior> dispenseBehavior() {
+        return dispenseBehavior;
     }
 
     @Override

@@ -36,7 +36,9 @@ public enum InventoryProperty {
 
     LOOM_SELECTED_PATTERN((short) 0),
 
-    LECTERN_PAGE_NUMBER((short) 0);
+    LECTERN_PAGE_NUMBER((short) 0),
+
+    JUKEBOX_PLAYLIST_POSITION((short) 0);
 
 
     private final short property;

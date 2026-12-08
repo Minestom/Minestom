@@ -21,7 +21,7 @@ import net.minestom.server.entity.EquipmentSlot;
 import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockEntityType;
-import net.minestom.server.instance.block.BlockSoundType;
+import net.minestom.server.instance.block.BlockSoundSet;
 import net.minestom.server.item.Material;
 import net.minestom.server.item.component.Equippable;
 import net.minestom.server.item.component.TypedCustomData;
@@ -109,10 +109,6 @@ public final class RegistryData {
 
     public static GameEventEntry gameEventEntry(String namespace, Properties properties) {
         return new GameEventEntry(namespace, properties);
-    }
-
-    public static BlockSoundTypeEntry blockSoundTypeEntry(String namespace, Properties properties) {
-        return new BlockSoundTypeEntry(namespace, properties);
     }
 
     /**
@@ -242,7 +238,7 @@ public final class RegistryData {
         private final byte lightBlocked;
         private final @Nullable BlockEntityType blockEntityType;
         private final @Nullable Material material;
-        private final @Nullable BlockSoundType blockSoundType;
+        private final @Nullable RegistryKey<BlockSoundSet> blockSoundSet;
         private final Shape outlineShape;
         private final Shape interactionShape;
         private final Shape visualShape;
@@ -271,9 +267,9 @@ public final class RegistryData {
             this.lightBlocked = fromParent(parent, BlockEntry::lightBlocked, main, "lightBlock", Properties::getInt, 0).byteValue();
             boolean lightUsesShape = fromParent(parent, BlockEntry::lightUsesShape, main, "lightUsesShape", Properties::getBoolean, false);
             boolean replaceable = fromParent(parent, BlockEntry::isReplaceable, main, "replaceable", Properties::getBoolean, false);
-            this.blockSoundType = fromParent(parent, BlockEntry::getBlockSoundType, main, "soundType", (properties, string) -> {
-                final String soundTypeKey = properties.getString(string);
-                return soundTypeKey != null ? BlockSoundType.fromKey(soundTypeKey) : null;
+            this.blockSoundSet = fromParent(parent, BlockEntry::blockSoundSet, main, "soundType", (properties, string) -> {
+                final String soundSetKey = properties.getString(string);
+                return soundSetKey != null ? RegistryKey.<BlockSoundSet>of(soundSetKey) : null;
             }, null);
             {
                 final Properties blockEntity = main.section("blockEntity");
@@ -492,8 +488,8 @@ public final class RegistryData {
             return occlusionShape;
         }
 
-        public @Nullable BlockSoundType getBlockSoundType() {
-            return this.blockSoundType;
+        public @Nullable RegistryKey<BlockSoundSet> blockSoundSet() {
+            return this.blockSoundSet;
         }
     }
 
@@ -809,16 +805,6 @@ public final class RegistryData {
                     main.getBoolean("clientSync"),
                     main.getDouble("maxValue"),
                     main.getDouble("minValue"));
-        }
-    }
-
-    public record BlockSoundTypeEntry(Key key, float volume, float pitch,
-                                      SoundEvent breakSound, SoundEvent hitSound, SoundEvent fallSound,
-                                      SoundEvent placeSound, SoundEvent stepSound) {
-        public BlockSoundTypeEntry(String namespace, Properties main) {
-            this(Key.key(namespace), main.getFloat("volume"),
-                    main.getFloat("pitch"), SoundEvent.fromKey(main.getString("breakSound")), SoundEvent.fromKey(main.getString("hitSound")),
-                    SoundEvent.fromKey(main.getString("fallSound")), SoundEvent.fromKey(main.getString("placeSound")), SoundEvent.fromKey(main.getString("stepSound")));
         }
     }
 

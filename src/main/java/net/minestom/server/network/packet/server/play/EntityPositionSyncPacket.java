@@ -11,13 +11,14 @@ import static net.minestom.server.network.NetworkBuffer.VAR_INT;
 
 public record EntityPositionSyncPacket(
         int entityId, PositionPath position,
-        float yaw, float pitch, boolean onGround
+        float yaw, float pitch, float headYaw, boolean onGround
 ) implements ServerPacket.Play {
     public static final NetworkBuffer.Type<EntityPositionSyncPacket> SERIALIZER = NetworkBufferTemplate.template(
             VAR_INT, EntityPositionSyncPacket::entityId,
             PositionPath.NETWORK_TYPE, EntityPositionSyncPacket::position,
             FLOAT, EntityPositionSyncPacket::yaw,
             FLOAT, EntityPositionSyncPacket::pitch,
+            FLOAT, EntityPositionSyncPacket::headYaw,
             BOOLEAN, EntityPositionSyncPacket::onGround,
             EntityPositionSyncPacket::new);
 }

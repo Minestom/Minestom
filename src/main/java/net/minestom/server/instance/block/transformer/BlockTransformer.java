@@ -52,7 +52,7 @@ public record BlockTransformer(List<BlockTransformData> transforms) implements B
      * One transform an item may apply.
      *
      * @param blockStateProvider  the provider of the state the block is turned into, by key or inline
-     * @param sound               the sound played on use
+     * @param sound               the sound played on use, null to play none
      * @param particle            the particle effect played on use
      * @param disallowedFaces     the faces the block may not be used on
      * @param loot                the key of the loot table dropped by the transform, null to drop nothing
@@ -64,7 +64,7 @@ public record BlockTransformer(List<BlockTransformData> transforms) implements B
      */
     public record BlockTransformData(
             Holder<BlockStateProvider> blockStateProvider,
-            SoundEvent sound,
+            @Nullable SoundEvent sound,
             TransformParticle particle,
             List<Direction> disallowedFaces,
             @Nullable Key loot,
@@ -76,7 +76,7 @@ public record BlockTransformer(List<BlockTransformData> transforms) implements B
     ) {
         public static final Codec<BlockTransformData> CODEC = StructCodec.struct(
                 "block_state_provider", BlockStateProvider.CODEC, BlockTransformData::blockStateProvider,
-                "sound", SoundEvent.CODEC.optional(SoundEvent.INTENTIONALLY_EMPTY), BlockTransformData::sound,
+                "sound", SoundEvent.CODEC.optional(), BlockTransformData::sound,
                 "particle", TransformParticle.CODEC.optional(TransformParticle.NONE), BlockTransformData::particle,
                 "disallowed_faces", Direction.CODEC.list(Direction.values().length).optional(List.of()), BlockTransformData::disallowedFaces,
                 "loot", Codec.KEY.optional(), BlockTransformData::loot,

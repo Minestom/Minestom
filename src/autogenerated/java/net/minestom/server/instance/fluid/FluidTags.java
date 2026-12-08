@@ -29,5 +29,7 @@ public interface FluidTags {
 
     TagKey<Fluid> SUPPORTS_SUGAR_CANE_ADJACENTLY = TagKey.of("supports_sugar_cane_adjacently");
 
+    TagKey<Fluid> SWIMMABLE = TagKey.of("swimmable");
+
     TagKey<Fluid> WATER = TagKey.of("water");
 }

@@ -7,7 +7,6 @@ import net.minestom.server.entity.Player;
 import net.minestom.server.event.EventDispatcher;
 import net.minestom.server.event.ListenerHandle;
 import net.minestom.server.event.player.PlayerPacketOutEvent;
-import net.minestom.server.extras.mojangAuth.MojangCrypt;
 import net.minestom.server.network.ConnectionState;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.packet.PacketParser;
@@ -26,6 +25,7 @@ import net.minestom.server.network.packet.client.login.ClientEncryptionResponseP
 import net.minestom.server.network.packet.client.login.ClientLoginAcknowledgedPacket;
 import net.minestom.server.network.packet.client.login.ClientLoginPluginResponsePacket;
 import net.minestom.server.network.packet.client.login.ClientLoginStartPacket;
+import net.minestom.server.network.packet.client.login.ClientOptionsAppliedPacket;
 import net.minestom.server.network.packet.client.play.ClientCreativeInventoryActionPacket;
 import net.minestom.server.network.packet.client.status.StatusRequestPacket;
 import net.minestom.server.network.packet.server.BufferedPacket;
@@ -40,18 +40,18 @@ import net.minestom.server.utils.validate.Check;
 import org.jctools.queues.MessagePassingQueue;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
 
 import javax.crypto.Cipher;
-import javax.crypto.SecretKey;
 import java.io.EOFException;
 import java.io.IOException;
 import java.net.SocketAddress;
 import java.nio.channels.SocketChannel;
 import java.util.Collection;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.LockSupport;
 
 /**
@@ -68,6 +68,7 @@ public class PlayerSocketConnection extends PlayerConnection {
             ClientKeepAlivePacket.class, // Used to calculate latency
             ClientLoginStartPacket.class,
             ClientEncryptionResponsePacket.class, // Auth request
+            ClientOptionsAppliedPacket.class,
             ClientLoginPluginResponsePacket.class,
             ClientSelectKnownPacksPacket.class, // Immediate answer to server request on config
             ClientLoginAcknowledgedPacket.class, // Handle config state
@@ -80,13 +81,15 @@ public class PlayerSocketConnection extends PlayerConnection {
 
     //Could be null. Only used for Mojang Auth
     private volatile @Nullable EncryptionContext encryptionContext;
-    private byte[] nonce = new byte[4];
+    private @Nullable EncryptionContext pendingEncryptionContext;
+    private long keyExchangeSalt;
 
     // Data from client packets
     private @Nullable String loginUsername;
     private volatile @Nullable GameProfile gameProfile;
     private @Nullable String serverAddress;
     private int serverPort;
+    private Map<String, String> connectionProperties = Map.of();
     private int protocolVersion;
 
     private final NetworkBuffer readBuffer = NetworkBuffer.resizableBuffer(
@@ -94,10 +97,7 @@ public class PlayerSocketConnection extends PlayerConnection {
     private final MessagePassingQueue<SendablePacket> packetQueue = ConcurrentMessageQueues.mpscUnboundedArrayQueue(1024);
     private final Thread readThread, writeThread;
 
-    private final AtomicLong sentPacketCounter = new AtomicLong();
-    // Index where compression starts, linked to `sentPacketCounter`
-    // Used instead of a simple boolean so we can get proper timing for serialization
-    private volatile long compressionStart = Long.MAX_VALUE;
+    private volatile boolean compression;
 
     // Write lock as the default behavior of the writing thread is to park itself
     // Requires ServerProperties.FASTER_SOCKET_WRITES to be enabled
@@ -138,10 +138,6 @@ public class PlayerSocketConnection extends PlayerConnection {
         processPackets(readBuffer, packetParser);
     }
 
-    private boolean compression() {
-        return compressionStart != Long.MAX_VALUE;
-    }
-
     private void processPackets(NetworkBuffer readBuffer, PacketParser<ClientPacket> packetParser) {
         final ConnectionState startingState = getClientState();
         final PacketReading.Result<ClientPacket> result;
@@ -150,7 +146,7 @@ public class PlayerSocketConnection extends PlayerConnection {
                     readBuffer,
                     packetParser,
                     startingState, PacketVanilla::nextClientState,
-                    compression(),
+                    compression,
                     this::readClientPacket
             );
         } catch (Throwable e) {
@@ -216,26 +212,51 @@ public class PlayerSocketConnection extends PlayerConnection {
     }
 
     /**
-     * Sets the encryption key and add the codecs to the pipeline.
+     * Prepares the ciphers that encrypt the connection once the client applied the encryption option.
      *
-     * @param secretKey the secret key to use in the encryption
-     * @throws IllegalStateException if encryption is already enabled for this connection
+     * @param encrypt the cipher for data sent to the client
+     * @param decrypt the cipher for data received from the client
      */
-    public void setEncryptionKey(SecretKey secretKey) {
-        Check.stateCondition(encryptionContext != null, "Encryption is already enabled!");
-        this.encryptionContext = new EncryptionContext(MojangCrypt.getCipher(1, secretKey), MojangCrypt.getCipher(2, secretKey));
+    @ApiStatus.Internal
+    public void setPendingEncryption(Cipher encrypt, Cipher decrypt) {
+        this.pendingEncryptionContext = new EncryptionContext(encrypt, decrypt);
     }
 
     /**
-     * Enables compression and add a new codec to the pipeline.
+     * Encrypts the connection with the ciphers of {@link #setPendingEncryption(Cipher, Cipher)}.
      *
-     * @throws IllegalStateException if encryption is already enabled for this connection
+     * @return true if the connection is now encrypted, false if no encryption was pending
+     */
+    @ApiStatus.Internal
+    public boolean enablePendingEncryption() {
+        final EncryptionContext pending = this.pendingEncryptionContext;
+        if (pending == null || encryptionContext != null) return false;
+        this.pendingEncryptionContext = null;
+        this.encryptionContext = pending;
+        return true;
+    }
+
+    @ApiStatus.Internal
+    public long getKeyExchangeSalt() {
+        return keyExchangeSalt;
+    }
+
+    @ApiStatus.Internal
+    public void setKeyExchangeSalt(long keyExchangeSalt) {
+        this.keyExchangeSalt = keyExchangeSalt;
+    }
+
+    /**
+     * Enables compression for every packet after the login, and sends the threshold to the client.
+     * The client enables compression once the login finishes.
+     *
+     * @throws IllegalStateException if compression is already enabled for this connection
      */
     public void startCompression() {
-        Check.stateCondition(compression(), "Compression is already enabled!");
-        this.compressionStart = sentPacketCounter.get();
+        Check.stateCondition(compression, "Compression is already enabled!");
         final int threshold = MinecraftServer.getCompressionThreshold();
         Check.stateCondition(threshold == 0, "Compression cannot be enabled because the threshold is equal to 0");
+        this.compression = true;
         sendPacket(new SetCompressionPacket(threshold));
     }
 
@@ -332,6 +353,11 @@ public class PlayerSocketConnection extends PlayerConnection {
         return serverPort;
     }
 
+    @Override
+    public @Unmodifiable Map<String, String> getConnectionProperties() {
+        return connectionProperties;
+    }
+
     /**
      * Gets the protocol version of a client.
      *
@@ -350,22 +376,28 @@ public class PlayerSocketConnection extends PlayerConnection {
      * @param protocolVersion the protocol version which the client used
      */
     public void refreshServerInformation(@Nullable String serverAddress, int serverPort, int protocolVersion) {
+        refreshServerInformation(serverAddress, serverPort, protocolVersion, Map.of());
+    }
+
+    /**
+     * Used in {@link ClientHandshakePacket} to change the internal fields.
+     *
+     * @param serverAddress        the server address which the client used, without its properties
+     * @param serverPort           the server port which the client used
+     * @param protocolVersion      the protocol version which the client used
+     * @param connectionProperties the properties the client appended to the server address
+     */
+    public void refreshServerInformation(@Nullable String serverAddress, int serverPort, int protocolVersion,
+                                         Map<String, String> connectionProperties) {
         this.serverAddress = serverAddress;
         this.serverPort = serverPort;
         this.protocolVersion = protocolVersion;
+        this.connectionProperties = Map.copyOf(connectionProperties);
     }
 
-    public byte[] getNonce() {
-        return nonce;
-    }
-
-    public void setNonce(byte[] nonce) {
-        this.nonce = nonce;
-    }
-
-    private boolean writeSendable(NetworkBuffer buffer, SendablePacket sendable, boolean compressed) {
+    private boolean writeSendable(NetworkBuffer buffer, SendablePacket sendable) {
         final long start = buffer.writeIndex();
-        final boolean result = writePacketSync(buffer, sendable, compressed);
+        final boolean result = writePacketSync(buffer, sendable);
         if (!result) return false;
         // Encrypt data
         final long length = buffer.writeIndex() - start;
@@ -376,7 +408,7 @@ public class PlayerSocketConnection extends PlayerConnection {
         return true;
     }
 
-    private boolean writePacketSync(NetworkBuffer buffer, SendablePacket packet, boolean compressed) {
+    private boolean writePacketSync(NetworkBuffer buffer, SendablePacket packet) {
         final Player player = getPlayer();
         final ConnectionState state = getServerState();
         if (player != null) {
@@ -397,7 +429,7 @@ public class PlayerSocketConnection extends PlayerConnection {
         }
         // Write packet
         final long start = buffer.writeIndex();
-        final int compressionThreshold = compressed ? MinecraftServer.getCompressionThreshold() : 0;
+        final int compressionThreshold = compression && state != ConnectionState.LOGIN ? MinecraftServer.getCompressionThreshold() : 0;
         try {
             return switch (packet) {
                 case ServerPacket serverPacket -> {
@@ -481,12 +513,7 @@ public class PlayerSocketConnection extends PlayerConnection {
         NetworkBuffer buffer = PacketVanilla.PACKET_POOL.get();
         buffer.registries(MinecraftServer.getRegistries());
         // Write to buffer
-        PacketWriting.writeQueue(buffer, packetQueue, 1, (b, packet) -> {
-            final boolean compressed = sentPacketCounter.get() > compressionStart;
-            final boolean success = writeSendable(b, packet, compressed);
-            if (success) sentPacketCounter.getAndIncrement();
-            return success;
-        });
+        PacketWriting.writeQueue(buffer, packetQueue, 1, this::writeSendable);
         // Write to channel
         final boolean success = buffer.writeChannel(channel);
         // Keep the buffer if not fully written

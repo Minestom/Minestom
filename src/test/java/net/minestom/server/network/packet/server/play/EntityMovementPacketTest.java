@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class EntityMovementPacketTest {
 
@@ -43,7 +45,7 @@ public class EntityMovementPacketTest {
     public void positionPacketSteppedWireLayout() {
         var delta = new VecDelta.Stepped(List.of(
                 new VecDelta.Step(0, (short) 1, (short) 2, (short) 3),
-                new VecDelta.Step(4, (short) 5, (short) 6, (short) 7)));
+                new VecDelta.Step(4, (short) 5, (short) 6, (short) 7)), true);
         var packet = new EntityPositionPacket(7, delta, false);
         var buffer = NetworkBuffer.resizableBuffer();
         EntityPositionPacket.SERIALIZER.write(buffer, packet);
@@ -51,6 +53,7 @@ public class EntityMovementPacketTest {
         // Two steps off the ground pack as 2 << 1.
         assertEquals(7, buffer.read(NetworkBuffer.VAR_INT));
         assertEquals(4, buffer.read(NetworkBuffer.VAR_INT));
+        assertTrue(buffer.read(NetworkBuffer.BOOLEAN));
         assertEquals(0, buffer.read(NetworkBuffer.VAR_INT));
         assertEquals((short) 1, buffer.read(NetworkBuffer.SHORT));
         assertEquals((short) 2, buffer.read(NetworkBuffer.SHORT));
@@ -64,7 +67,7 @@ public class EntityMovementPacketTest {
 
     @Test
     public void positionAndRotationPacketWireLayout() {
-        var delta = new VecDelta.Stepped(List.of(new VecDelta.Step(2, (short) 1, (short) 2, (short) 3)));
+        var delta = new VecDelta.Stepped(List.of(new VecDelta.Step(2, (short) 1, (short) 2, (short) 3)), false);
         var packet = new EntityPositionAndRotationPacket(7, delta, 90f, -45f, true);
         var buffer = NetworkBuffer.resizableBuffer();
         EntityPositionAndRotationPacket.SERIALIZER.write(buffer, packet);
@@ -72,6 +75,7 @@ public class EntityMovementPacketTest {
         // One step on the ground packs as 1 << 1 | 1, the angles trail the delta.
         assertEquals(7, buffer.read(NetworkBuffer.VAR_INT));
         assertEquals(3, buffer.read(NetworkBuffer.VAR_INT));
+        assertFalse(buffer.read(NetworkBuffer.BOOLEAN));
         assertEquals(2, buffer.read(NetworkBuffer.VAR_INT));
         assertEquals((short) 1, buffer.read(NetworkBuffer.SHORT));
         assertEquals((short) 2, buffer.read(NetworkBuffer.SHORT));

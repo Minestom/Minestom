@@ -9,6 +9,7 @@ import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.Objects;
@@ -48,23 +49,23 @@ public sealed interface WolfSoundVariant extends WolfSoundVariants permits WolfS
 
     sealed interface WolfSoundSet permits WolfSoundVariantImpl.WolfSoundSetImpl {
         Codec<WolfSoundSet> CODEC = StructCodec.struct(
-                "ambient_sound", SoundEvent.CODEC, WolfSoundSet::ambientSound,
-                "death_sound", SoundEvent.CODEC, WolfSoundSet::deathSound,
-                "growl_sound", SoundEvent.CODEC, WolfSoundSet::growlSound,
-                "hurt_sound", SoundEvent.CODEC, WolfSoundSet::hurtSound,
-                "pant_sound", SoundEvent.CODEC, WolfSoundSet::pantSound,
-                "whine_sound", SoundEvent.CODEC, WolfSoundSet::whineSound,
-                "step_sound", SoundEvent.CODEC, WolfSoundSet::stepSound,
+                "ambient_sound", SoundEvent.CODEC.optional(), WolfSoundSet::ambientSound,
+                "death_sound", SoundEvent.CODEC.optional(), WolfSoundSet::deathSound,
+                "growl_sound", SoundEvent.CODEC.optional(), WolfSoundSet::growlSound,
+                "hurt_sound", SoundEvent.CODEC.optional(), WolfSoundSet::hurtSound,
+                "pant_sound", SoundEvent.CODEC.optional(), WolfSoundSet::pantSound,
+                "whine_sound", SoundEvent.CODEC.optional(), WolfSoundSet::whineSound,
+                "step_sound", SoundEvent.CODEC.optional(), WolfSoundSet::stepSound,
                 WolfSoundSet::create);
 
         static WolfSoundSet create(
-                SoundEvent ambientSound,
-                SoundEvent deathSound,
-                SoundEvent growlSound,
-                SoundEvent hurtSound,
-                SoundEvent pantSound,
-                SoundEvent whineSound,
-                SoundEvent stepSound
+                @Nullable SoundEvent ambientSound,
+                @Nullable SoundEvent deathSound,
+                @Nullable SoundEvent growlSound,
+                @Nullable SoundEvent hurtSound,
+                @Nullable SoundEvent pantSound,
+                @Nullable SoundEvent whineSound,
+                @Nullable SoundEvent stepSound
         ) {
             return new WolfSoundVariantImpl.WolfSoundSetImpl(
                     ambientSound,
@@ -81,61 +82,61 @@ public sealed interface WolfSoundVariant extends WolfSoundVariants permits WolfS
             return new WolfSoundVariant.Builder();
         }
 
-        SoundEvent ambientSound();
+        @Nullable SoundEvent ambientSound();
 
-        SoundEvent deathSound();
+        @Nullable SoundEvent deathSound();
 
-        SoundEvent growlSound();
+        @Nullable SoundEvent growlSound();
 
-        SoundEvent hurtSound();
+        @Nullable SoundEvent hurtSound();
 
-        SoundEvent pantSound();
+        @Nullable SoundEvent pantSound();
 
-        SoundEvent whineSound();
+        @Nullable SoundEvent whineSound();
 
-        SoundEvent stepSound();
+        @Nullable SoundEvent stepSound();
 
         final class Builder {
-            private @UnknownNullability SoundEvent ambientSound;
-            private @UnknownNullability SoundEvent deathSound;
-            private @UnknownNullability SoundEvent growlSound;
-            private @UnknownNullability SoundEvent hurtSound;
-            private @UnknownNullability SoundEvent pantSound;
-            private @UnknownNullability SoundEvent whineSound;
-            private @UnknownNullability SoundEvent stepSound;
+            private @Nullable SoundEvent ambientSound;
+            private @Nullable SoundEvent deathSound;
+            private @Nullable SoundEvent growlSound;
+            private @Nullable SoundEvent hurtSound;
+            private @Nullable SoundEvent pantSound;
+            private @Nullable SoundEvent whineSound;
+            private @Nullable SoundEvent stepSound;
 
-            public WolfSoundSet.Builder ambientSound(SoundEvent ambientSound) {
-                this.ambientSound = Objects.requireNonNull(ambientSound, "ambientSound");
+            public WolfSoundSet.Builder ambientSound(@Nullable SoundEvent ambientSound) {
+                this.ambientSound = ambientSound;
                 return this;
             }
 
-            public WolfSoundSet.Builder deathSound(SoundEvent deathSound) {
-                this.deathSound = Objects.requireNonNull(deathSound, "deathSound");
+            public WolfSoundSet.Builder deathSound(@Nullable SoundEvent deathSound) {
+                this.deathSound = deathSound;
                 return this;
             }
 
-            public WolfSoundSet.Builder growlSound(SoundEvent growlSound) {
-                this.growlSound = Objects.requireNonNull(growlSound, "growlSound");
+            public WolfSoundSet.Builder growlSound(@Nullable SoundEvent growlSound) {
+                this.growlSound = growlSound;
                 return this;
             }
 
-            public WolfSoundSet.Builder hurtSound(SoundEvent hurtSound) {
-                this.hurtSound = Objects.requireNonNull(hurtSound, "hurtSound");
+            public WolfSoundSet.Builder hurtSound(@Nullable SoundEvent hurtSound) {
+                this.hurtSound = hurtSound;
                 return this;
             }
 
-            public WolfSoundSet.Builder pantSound(SoundEvent pantSound) {
-                this.pantSound = Objects.requireNonNull(pantSound, "pantSound");
+            public WolfSoundSet.Builder pantSound(@Nullable SoundEvent pantSound) {
+                this.pantSound = pantSound;
                 return this;
             }
 
-            public WolfSoundSet.Builder whineSound(SoundEvent whineSound) {
-                this.whineSound = Objects.requireNonNull(whineSound, "whineSound");
+            public WolfSoundSet.Builder whineSound(@Nullable SoundEvent whineSound) {
+                this.whineSound = whineSound;
                 return this;
             }
 
-            public WolfSoundSet.Builder stepSound(SoundEvent stepSound) {
-                this.stepSound = Objects.requireNonNull(stepSound, "stepSound");
+            public WolfSoundSet.Builder stepSound(@Nullable SoundEvent stepSound) {
+                this.stepSound = stepSound;
                 return this;
             }
 

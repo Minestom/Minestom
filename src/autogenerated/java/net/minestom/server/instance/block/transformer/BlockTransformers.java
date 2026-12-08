@@ -13,5 +13,7 @@ sealed interface BlockTransformers permits BlockTransformer {
 
     RegistryKey<BlockTransformer> HOE = RegistryKey.of("hoe");
 
+    RegistryKey<BlockTransformer> HONEYCOMB = RegistryKey.of("honeycomb");
+
     RegistryKey<BlockTransformer> SHOVEL = RegistryKey.of("shovel");
 }

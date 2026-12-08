@@ -2,7 +2,6 @@ package net.minestom.server.entity;
 
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.network.packet.server.ServerPacket;
-import net.minestom.server.network.packet.server.play.EntityHeadLookPacket;
 import net.minestom.server.network.packet.server.play.EntityPositionSyncPacket;
 import net.minestom.server.network.packet.server.play.PlayerPositionAndLookPacket;
 import net.minestom.testing.Env;
@@ -65,19 +64,11 @@ public class EntityTeleportIntegrationTest {
                 packet -> assertEquals(teleportPosition, packet.position()));
         // Verify broadcast packet(s)
 
-        viewerTracker.assertCount(2);
-        viewerTracker.assertAnyMatch(packet -> {
-            if (!(packet instanceof EntityPositionSyncPacket syncPacket)) return false;
+        viewerTracker.assertSingle(EntityPositionSyncPacket.class, syncPacket -> {
             assertEquals(player.getEntityId(), syncPacket.entityId());
             assertEquals(teleportPosition, syncPacket.position().endPosition());
             assertEquals(teleportPosition.yaw(), syncPacket.yaw());
-            return true;
-        });
-        viewerTracker.assertAnyMatch(packet -> {
-            if (!(packet instanceof EntityHeadLookPacket headLookPacket)) return false;
-            assertEquals(player.getEntityId(), headLookPacket.entityId());
-            assertEquals(teleportPosition.yaw(), headLookPacket.yaw());
-            return true;
+            assertEquals(teleportPosition.yaw(), syncPacket.headYaw());
         });
     }
 
@@ -94,14 +85,9 @@ public class EntityTeleportIntegrationTest {
         var tracker = connection.trackIncoming(ServerPacket.class);
         entity.teleport(new Pos(1, 42, 1)).join();
 
-        tracker.assertCount(2);
-        tracker.assertCount(1, EntityPositionSyncPacket.class::isInstance);
-        tracker.assertCount(1, EntityHeadLookPacket.class::isInstance);
-        tracker.assertAnyMatch(packet -> {
-            if (!(packet instanceof EntityHeadLookPacket headLookPacket)) return false;
-            assertEquals(entity.getEntityId(), headLookPacket.entityId());
-            assertEquals(0, headLookPacket.yaw());
-            return true;
+        tracker.assertSingle(EntityPositionSyncPacket.class, syncPacket -> {
+            assertEquals(entity.getEntityId(), syncPacket.entityId());
+            assertEquals(0, syncPacket.headYaw());
         });
     }
 

@@ -18,8 +18,12 @@ import org.slf4j.LoggerFactory;
 
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public final class HandshakeListener {
@@ -42,8 +46,8 @@ public final class HandshakeListener {
     private static final Component TRANSFERS_DISABLED_TEXT = Component.translatable("multiplayer.disconnect.transfers_disabled");
 
     private static int maxHandshakeLength() {
-        // BungeeGuard limits handshake length to 2500 characters, while vanilla limits it to 255
-        return MinecraftServer.process().auth() instanceof Auth.Bungee bungee ? (bungee.guard() ? 2500 : Short.MAX_VALUE) : 255;
+        // BungeeGuard limits handshake length to 2500 characters, while vanilla limits it to 1024
+        return MinecraftServer.process().auth() instanceof Auth.Bungee bungee ? (bungee.guard() ? 2500 : Short.MAX_VALUE) : 1024;
     }
 
     @SuppressWarnings("fallthrough") // transfers deliberately continue with the regular login flow
@@ -79,8 +83,36 @@ public final class HandshakeListener {
         }
 
         if (connection instanceof PlayerSocketConnection socketConnection) {
-            socketConnection.refreshServerInformation(address, packet.serverPort(), packet.protocolVersion());
+            // The client appends URL encoded properties after a question mark
+            Map<String, String> properties = Map.of();
+            final int queryStart = address.indexOf('?');
+            if (queryStart >= 0) {
+                try {
+                    properties = readProperties(address.substring(queryStart + 1));
+                } catch (IllegalArgumentException _) {
+                    // URLDecoder rejects malformed percent escapes
+                    connection.disconnect();
+                    return;
+                }
+                address = address.substring(0, queryStart);
+            }
+            socketConnection.refreshServerInformation(address, packet.serverPort(), packet.protocolVersion(), properties);
         }
+    }
+
+    private static Map<String, String> readProperties(String query) {
+        if (query.isEmpty()) return Map.of();
+        final Map<String, String> properties = new HashMap<>();
+        for (String property : query.split("&", -1)) {
+            final int separator = property.indexOf('=');
+            if (separator >= 0) {
+                properties.put(URLDecoder.decode(property.substring(0, separator), StandardCharsets.UTF_8),
+                        URLDecoder.decode(property.substring(separator + 1), StandardCharsets.UTF_8));
+            } else {
+                properties.put(URLDecoder.decode(property, StandardCharsets.UTF_8), "");
+            }
+        }
+        return Map.copyOf(properties);
     }
 
     private static String handleBungeeForwarding(String address,

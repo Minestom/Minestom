@@ -15,6 +15,8 @@ public interface BiomeTags {
 
     TagKey<Biome> ALLOWS_TROPICAL_FISH_SPAWNS_AT_ANY_HEIGHT = TagKey.of("allows_tropical_fish_spawns_at_any_height");
 
+    TagKey<Biome> GENERATED_IN_BELOW_ZERO_RETROGEN = TagKey.of("generated_in_below_zero_retrogen");
+
     TagKey<Biome> HAS_STRUCTURE_ABANDONED_CAMP_BAMBOO_JUNGLE = TagKey.of("has_structure/abandoned_camp_bamboo_jungle");
 
     TagKey<Biome> HAS_STRUCTURE_ABANDONED_CAMP_BIRCH_FOREST = TagKey.of("has_structure/abandoned_camp_birch_forest");
@@ -123,6 +125,8 @@ public interface BiomeTags {
 
     TagKey<Biome> IS_BEACH = TagKey.of("is_beach");
 
+    TagKey<Biome> IS_CAVE = TagKey.of("is_cave");
+
     TagKey<Biome> IS_DEEP_OCEAN = TagKey.of("is_deep_ocean");
 
     TagKey<Biome> IS_END = TagKey.of("is_end");
@@ -162,6 +166,8 @@ public interface BiomeTags {
     TagKey<Biome> SPAWNS_COLD_VARIANT_FARM_ANIMALS = TagKey.of("spawns_cold_variant_farm_animals");
 
     TagKey<Biome> SPAWNS_COLD_VARIANT_FROGS = TagKey.of("spawns_cold_variant_frogs");
+
+    TagKey<Biome> SPAWNS_COLD_VARIANTS_UNDERGROUND = TagKey.of("spawns_cold_variants_underground");
 
     TagKey<Biome> SPAWNS_CORAL_VARIANT_ZOMBIE_NAUTILUS = TagKey.of("spawns_coral_variant_zombie_nautilus");
 

@@ -101,7 +101,6 @@ module net.minestom.server {
     exports net.minestom.server.event.trait;
     exports net.minestom.server.exception;
     exports net.minestom.server.extras.lan;
-    exports net.minestom.server.extras.mojangAuth;
     exports net.minestom.server.game;
     exports net.minestom.server.gamedata;
     exports net.minestom.server.instance;
@@ -128,6 +127,7 @@ module net.minestom.server {
     exports net.minestom.server.item.book;
     exports net.minestom.server.item.component;
     exports net.minestom.server.item.crossbow;
+    exports net.minestom.server.item.dispense;
     exports net.minestom.server.item.enchant;
     exports net.minestom.server.item.instrument;
     exports net.minestom.server.item.predicate;

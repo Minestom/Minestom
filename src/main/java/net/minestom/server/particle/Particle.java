@@ -892,4 +892,58 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
             return CODEC;
         }
     }
+
+    record CurrentDown(Key key, int id, float radius) implements Particle {
+        public static final StructCodec<CurrentDown> CODEC = StructCodec.struct(
+                "type", Codec.KEY, CurrentDown::key,
+                "radius", Codec.FLOAT, CurrentDown::radius,
+                (key, radius) -> ParticleImpl.<CurrentDown>get(key).withRadius(radius));
+
+        @Contract(pure = true)
+        public CurrentDown withRadius(float radius) {
+            return new CurrentDown(key(), id(), radius);
+        }
+
+        @Override
+        public CurrentDown readData(NetworkBuffer reader) {
+            return withRadius(reader.read(NetworkBuffer.FLOAT));
+        }
+
+        @Override
+        public void writeData(NetworkBuffer writer) {
+            writer.write(NetworkBuffer.FLOAT, radius);
+        }
+
+        @Override
+        public StructCodec<CurrentDown> codec() {
+            return CODEC;
+        }
+    }
+
+    record BubbleColumnUp(Key key, int id, float popChance) implements Particle {
+        public static final StructCodec<BubbleColumnUp> CODEC = StructCodec.struct(
+                "type", Codec.KEY, BubbleColumnUp::key,
+                "pop_chance", Codec.FLOAT.optional(0f), BubbleColumnUp::popChance,
+                (key, popChance) -> ParticleImpl.<BubbleColumnUp>get(key).withPopChance(popChance));
+
+        @Contract(pure = true)
+        public BubbleColumnUp withPopChance(float popChance) {
+            return new BubbleColumnUp(key(), id(), popChance);
+        }
+
+        @Override
+        public BubbleColumnUp readData(NetworkBuffer reader) {
+            return withPopChance(reader.read(NetworkBuffer.FLOAT));
+        }
+
+        @Override
+        public void writeData(NetworkBuffer writer) {
+            writer.write(NetworkBuffer.FLOAT, popChance);
+        }
+
+        @Override
+        public StructCodec<BubbleColumnUp> codec() {
+            return CODEC;
+        }
+    }
 }

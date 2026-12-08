@@ -43,6 +43,8 @@ public interface DamageTypeTags {
 
     TagKey<DamageType> CAN_BREAK_ARMOR_STAND = TagKey.of("can_break_armor_stand");
 
+    TagKey<DamageType> CANNOT_HURT_PERCHING_ENDER_DRAGON = TagKey.of("cannot_hurt_perching_ender_dragon");
+
     TagKey<DamageType> DAMAGES_HELMET = TagKey.of("damages_helmet");
 
     TagKey<DamageType> IGNITES_ARMOR_STANDS = TagKey.of("ignites_armor_stands");
@@ -66,6 +68,8 @@ public interface DamageTypeTags {
     TagKey<DamageType> MACE_SMASH = TagKey.of("mace_smash");
 
     TagKey<DamageType> NO_ANGER = TagKey.of("no_anger");
+
+    TagKey<DamageType> NO_HURT_SOUND = TagKey.of("no_hurt_sound");
 
     TagKey<DamageType> NO_IMPACT = TagKey.of("no_impact");
 

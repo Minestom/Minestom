@@ -137,7 +137,7 @@ public final class Scratch {
                                         connection.send(new PingResponsePacket(ping.number()));
                                 case ClientLoginStartPacket login -> connection.send(new LoginSuccessPacket(
                                         new GameProfile(login.profileId(), login.username()),
-                                        new UUID(0L, 0L)));
+                                        new UUID(0L, 0L), (byte) 0));
                                 case ClientLoginAcknowledgedPacket _ -> sendConfigurationStart(connection);
                                 case ClientSelectKnownPacksPacket _ -> sendConfigurationData(connection, registries);
                                 case ClientFinishConfigurationPacket _ ->
@@ -184,8 +184,8 @@ public final class Scratch {
         connection.send(new JoinGamePacket(
                 ENTITY_ID, false, List.of(WORLD), 1,
                 VIEW_DISTANCE, VIEW_DISTANCE, false, true, false,
-                new PlayerSpawnInfo(dimensionTypeId, WORLD, 0L, GameMode.CREATIVE, null,
-                                    false, true, null, 0, SEA_LEVEL),
+                new PlayerSpawnInfo(dimensionTypeId, WORLD, GameMode.CREATIVE, null,
+                                    true, null, 0, SEA_LEVEL),
                 true, true
         ));
         connection.send(new ServerDifficultyPacket(Difficulty.PEACEFUL, true));

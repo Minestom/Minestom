@@ -663,6 +663,14 @@ sealed interface Blocks permits Block {
 
     Block SNOW_BLOCK = BlockImpl.get(BlockKeys.SNOW_BLOCK);
 
+    Block SNOW_BRICKS = BlockImpl.get(BlockKeys.SNOW_BRICKS);
+
+    Block SNOW_BRICK_SLAB = BlockImpl.get(BlockKeys.SNOW_BRICK_SLAB);
+
+    Block SNOW_BRICK_STAIRS = BlockImpl.get(BlockKeys.SNOW_BRICK_STAIRS);
+
+    Block SNOW_BRICK_WALL = BlockImpl.get(BlockKeys.SNOW_BRICK_WALL);
+
     Block CACTUS = BlockImpl.get(BlockKeys.CACTUS);
 
     Block CACTUS_FLOWER = BlockImpl.get(BlockKeys.CACTUS_FLOWER);
@@ -1229,6 +1237,16 @@ sealed interface Blocks permits Block {
 
     Block PACKED_ICE = BlockImpl.get(BlockKeys.PACKED_ICE);
 
+    Block PACKED_ICE_BRICKS = BlockImpl.get(BlockKeys.PACKED_ICE_BRICKS);
+
+    Block PACKED_ICE_BRICK_SLAB = BlockImpl.get(BlockKeys.PACKED_ICE_BRICK_SLAB);
+
+    Block PACKED_ICE_BRICK_STAIRS = BlockImpl.get(BlockKeys.PACKED_ICE_BRICK_STAIRS);
+
+    Block PACKED_ICE_BRICK_WALL = BlockImpl.get(BlockKeys.PACKED_ICE_BRICK_WALL);
+
+    Block CHISELED_PACKED_ICE = BlockImpl.get(BlockKeys.CHISELED_PACKED_ICE);
+
     Block SUNFLOWER = BlockImpl.get(BlockKeys.SUNFLOWER);
 
     Block LILAC = BlockImpl.get(BlockKeys.LILAC);
@@ -1464,6 +1482,8 @@ sealed interface Blocks permits Block {
     Block CHAIN_COMMAND_BLOCK = BlockImpl.get(BlockKeys.CHAIN_COMMAND_BLOCK);
 
     Block FROSTED_ICE = BlockImpl.get(BlockKeys.FROSTED_ICE);
+
+    Block BRITTLE_ICE = BlockImpl.get(BlockKeys.BRITTLE_ICE);
 
     Block MAGMA_BLOCK = BlockImpl.get(BlockKeys.MAGMA_BLOCK);
 
@@ -2145,6 +2165,8 @@ sealed interface Blocks permits Block {
 
     Block AMETHYST_BLOCK = BlockImpl.get(BlockKeys.AMETHYST_BLOCK);
 
+    Block ICE_CRYSTAL = BlockImpl.get(BlockKeys.ICE_CRYSTAL);
+
     Block BUDDING_AMETHYST = BlockImpl.get(BlockKeys.BUDDING_AMETHYST);
 
     Block AMETHYST_CLUSTER = BlockImpl.get(BlockKeys.AMETHYST_CLUSTER);
@@ -2239,6 +2261,30 @@ sealed interface Blocks permits Block {
 
     Block CALCITE = BlockImpl.get(BlockKeys.CALCITE);
 
+    Block CALCITE_PILLAR = BlockImpl.get(BlockKeys.CALCITE_PILLAR);
+
+    Block CALCITE_SLAB = BlockImpl.get(BlockKeys.CALCITE_SLAB);
+
+    Block CALCITE_STAIRS = BlockImpl.get(BlockKeys.CALCITE_STAIRS);
+
+    Block CALCITE_WALL = BlockImpl.get(BlockKeys.CALCITE_WALL);
+
+    Block POLISHED_CALCITE = BlockImpl.get(BlockKeys.POLISHED_CALCITE);
+
+    Block POLISHED_CALCITE_SLAB = BlockImpl.get(BlockKeys.POLISHED_CALCITE_SLAB);
+
+    Block POLISHED_CALCITE_STAIRS = BlockImpl.get(BlockKeys.POLISHED_CALCITE_STAIRS);
+
+    Block POLISHED_CALCITE_WALL = BlockImpl.get(BlockKeys.POLISHED_CALCITE_WALL);
+
+    Block POLISHED_CALCITE_BRICKS = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICKS);
+
+    Block POLISHED_CALCITE_BRICK_SLAB = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICK_SLAB);
+
+    Block POLISHED_CALCITE_BRICK_STAIRS = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICK_STAIRS);
+
+    Block POLISHED_CALCITE_BRICK_WALL = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICK_WALL);
+
     Block TINTED_GLASS = BlockImpl.get(BlockKeys.TINTED_GLASS);
 
     Block POWDER_SNOW = BlockImpl.get(BlockKeys.POWDER_SNOW);
@@ -2254,6 +2300,8 @@ sealed interface Blocks permits Block {
     Block SCULK_CATALYST = BlockImpl.get(BlockKeys.SCULK_CATALYST);
 
     Block SCULK_SHRIEKER = BlockImpl.get(BlockKeys.SCULK_SHRIEKER);
+
+    Block CHISELED_SOULSHALE = BlockImpl.get(BlockKeys.CHISELED_SOULSHALE);
 
     Block COPPER_BLOCK = BlockImpl.get(BlockKeys.COPPER_BLOCK);
 
@@ -2452,6 +2500,8 @@ sealed interface Blocks permits Block {
     Block WAXED_OXIDIZED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_LIGHTNING_ROD);
 
     Block DRIPSTONE_BLOCK = BlockImpl.get(BlockKeys.DRIPSTONE_BLOCK);
+
+    Block ICICLE = BlockImpl.get(BlockKeys.ICICLE);
 
     Block POINTED_DRIPSTONE = BlockImpl.get(BlockKeys.POINTED_DRIPSTONE);
 

@@ -10,9 +10,9 @@ public class PaletteCompareTest {
     @Test
     public void singleValueAgainstEqualIndirect() {
         Palette indirect = Palette.biomes(1);
-        for (int x = 0; x < 4; x++)
-            for (int y = 0; y < 4; y++)
-                for (int z = 0; z < 4; z++)
+        for (int x = 0; x < Palette.BIOME_DIMENSION; x++)
+            for (int y = 0; y < Palette.BIOME_DIMENSION; y++)
+                for (int z = 0; z < Palette.BIOME_DIMENSION; z++)
                     indirect.set(x, y, z, 1);
         Palette single = Palette.biomes();
         single.fill(1);
@@ -24,9 +24,9 @@ public class PaletteCompareTest {
     @Test
     public void singleValueAgainstDifferentIndirect() {
         Palette indirect = Palette.biomes(1);
-        for (int x = 0; x < 4; x++)
-            for (int y = 0; y < 4; y++)
-                for (int z = 0; z < 4; z++)
+        for (int x = 0; x < Palette.BIOME_DIMENSION; x++)
+            for (int y = 0; y < Palette.BIOME_DIMENSION; y++)
+                for (int z = 0; z < Palette.BIOME_DIMENSION; z++)
                     indirect.set(x, y, z, 2);
         Palette single = Palette.biomes();
         single.fill(1);
@@ -38,9 +38,9 @@ public class PaletteCompareTest {
     @Test
     public void partiallyFilledSingleValue() {
         Palette partial = Palette.biomes(1);
-        for (int x = 0; x < 4; x++)
-            for (int y = 0; y < 4; y++)
-                for (int z = 0; z < 2; z++)
+        for (int x = 0; x < Palette.BIOME_DIMENSION; x++)
+            for (int y = 0; y < Palette.BIOME_DIMENSION; y++)
+                for (int z = 0; z < Palette.BIOME_DIMENSION / 2; z++)
                     partial.set(x, y, z, 1);
         Palette single = Palette.biomes();
         single.fill(1);

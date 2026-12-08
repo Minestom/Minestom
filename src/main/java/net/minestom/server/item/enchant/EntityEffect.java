@@ -122,9 +122,9 @@ public non-sealed interface EntityEffect extends Enchantment.Effect {
             LevelBasedValue radius,
             boolean createFire,
             Codec.RawValue blockInteraction,
-            Codec.RawValue smallParticle,
-            Codec.RawValue largeParticle,
-            SoundEvent sound
+            @Nullable Codec.RawValue smallParticle,
+            @Nullable Codec.RawValue largeParticle,
+            @Nullable SoundEvent sound
     ) implements EntityEffect, LocationEffect {
         public static final StructCodec<Explode> CODEC = StructCodec.struct(
                 "attribute_to_user", Codec.BOOLEAN.optional(false), Explode::attributeToUser,
@@ -135,9 +135,9 @@ public non-sealed interface EntityEffect extends Enchantment.Effect {
                 "radius", LevelBasedValue.CODEC, Explode::radius,
                 "create_fire", Codec.BOOLEAN.optional(false), Explode::createFire,
                 "block_interaction", Codec.RAW_VALUE, Explode::blockInteraction,
-                "small_particle", Codec.RAW_VALUE, Explode::smallParticle,
-                "large_particle", Codec.RAW_VALUE, Explode::largeParticle,
-                "sound", SoundEvent.CODEC, Explode::sound,
+                "small_particle", Codec.RAW_VALUE.optional(), Explode::smallParticle,
+                "large_particle", Codec.RAW_VALUE.optional(), Explode::largeParticle,
+                "sound", SoundEvent.CODEC.optional(), Explode::sound,
                 Explode::new);
 
         @Override

@@ -63,6 +63,8 @@ sealed interface Biomes permits Biome {
 
     RegistryKey<Biome> GROVE = RegistryKey.of("grove");
 
+    RegistryKey<Biome> ICE_CAVES = RegistryKey.of("ice_caves");
+
     RegistryKey<Biome> ICE_SPIKES = RegistryKey.of("ice_spikes");
 
     RegistryKey<Biome> JAGGED_PEAKS = RegistryKey.of("jagged_peaks");

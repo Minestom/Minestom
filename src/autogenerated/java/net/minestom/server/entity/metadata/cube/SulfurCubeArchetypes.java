@@ -11,6 +11,8 @@ import net.minestom.server.registry.RegistryKey;
 sealed interface SulfurCubeArchetypes permits SulfurCubeArchetype {
     RegistryKey<SulfurCubeArchetype> BOUNCY = RegistryKey.of("bouncy");
 
+    RegistryKey<SulfurCubeArchetype> COLD = RegistryKey.of("cold");
+
     RegistryKey<SulfurCubeArchetype> EXPLOSIVE = RegistryKey.of("explosive");
 
     RegistryKey<SulfurCubeArchetype> FAST_FLAT = RegistryKey.of("fast_flat");

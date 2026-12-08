@@ -9,6 +9,7 @@ import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.Objects;
@@ -52,27 +53,27 @@ public sealed interface CatSoundVariant extends CatSoundVariants permits CatSoun
 
     sealed interface CatSoundSet permits CatSoundVariantImpl.CatSoundSetImpl {
         Codec<CatSoundSet> CODEC = StructCodec.struct(
-                "ambient_sound", SoundEvent.CODEC, CatSoundSet::ambientSound,
-                "stray_ambient_sound", SoundEvent.CODEC, CatSoundSet::deathSound,
-                "hiss_sound", SoundEvent.CODEC, CatSoundSet::hissSound,
-                "hurt_sound", SoundEvent.CODEC, CatSoundSet::hurtSound,
-                "death_sound", SoundEvent.CODEC, CatSoundSet::deathSound,
-                "eat_sound", SoundEvent.CODEC, CatSoundSet::eatSound,
-                "beg_for_food_sound", SoundEvent.CODEC, CatSoundSet::begForFoodSound,
-                "purr_sound", SoundEvent.CODEC, CatSoundSet::purrSound,
-                "purreow_sound", SoundEvent.CODEC, CatSoundSet::purreowSound,
+                "ambient_sound", SoundEvent.CODEC.optional(), CatSoundSet::ambientSound,
+                "stray_ambient_sound", SoundEvent.CODEC.optional(), CatSoundSet::deathSound,
+                "hiss_sound", SoundEvent.CODEC.optional(), CatSoundSet::hissSound,
+                "hurt_sound", SoundEvent.CODEC.optional(), CatSoundSet::hurtSound,
+                "death_sound", SoundEvent.CODEC.optional(), CatSoundSet::deathSound,
+                "eat_sound", SoundEvent.CODEC.optional(), CatSoundSet::eatSound,
+                "beg_for_food_sound", SoundEvent.CODEC.optional(), CatSoundSet::begForFoodSound,
+                "purr_sound", SoundEvent.CODEC.optional(), CatSoundSet::purrSound,
+                "purreow_sound", SoundEvent.CODEC.optional(), CatSoundSet::purreowSound,
                 CatSoundSet::create);
 
         static CatSoundSet create(
-                SoundEvent ambientSound,
-                SoundEvent strayAmbientSound,
-                SoundEvent hissSound,
-                SoundEvent hurtSound,
-                SoundEvent deathSound,
-                SoundEvent eatSound,
-                SoundEvent begForFoodSound,
-                SoundEvent purrSound,
-                SoundEvent purreowSound
+                @Nullable SoundEvent ambientSound,
+                @Nullable SoundEvent strayAmbientSound,
+                @Nullable SoundEvent hissSound,
+                @Nullable SoundEvent hurtSound,
+                @Nullable SoundEvent deathSound,
+                @Nullable SoundEvent eatSound,
+                @Nullable SoundEvent begForFoodSound,
+                @Nullable SoundEvent purrSound,
+                @Nullable SoundEvent purreowSound
         ) {
             return new CatSoundVariantImpl.CatSoundSetImpl(
                     ambientSound,
@@ -91,77 +92,77 @@ public sealed interface CatSoundVariant extends CatSoundVariants permits CatSoun
             return new CatSoundVariant.Builder();
         }
 
-        SoundEvent ambientSound();
+        @Nullable SoundEvent ambientSound();
 
-        SoundEvent strayAmbientSound();
+        @Nullable SoundEvent strayAmbientSound();
 
-        SoundEvent hissSound();
+        @Nullable SoundEvent hissSound();
 
-        SoundEvent hurtSound();
+        @Nullable SoundEvent hurtSound();
 
-        SoundEvent deathSound();
+        @Nullable SoundEvent deathSound();
 
-        SoundEvent eatSound();
+        @Nullable SoundEvent eatSound();
 
-        SoundEvent begForFoodSound();
+        @Nullable SoundEvent begForFoodSound();
 
-        SoundEvent purrSound();
+        @Nullable SoundEvent purrSound();
 
-        SoundEvent purreowSound();
+        @Nullable SoundEvent purreowSound();
 
         final class Builder {
-            private @UnknownNullability SoundEvent ambientSound;
-            private @UnknownNullability SoundEvent strayAmbientSound;
-            private @UnknownNullability SoundEvent hissSound;
-            private @UnknownNullability SoundEvent hurtSound;
-            private @UnknownNullability SoundEvent deathSound;
-            private @UnknownNullability SoundEvent eatSound;
-            private @UnknownNullability SoundEvent begForFoodSound;
-            private @UnknownNullability SoundEvent purrSound;
-            private @UnknownNullability SoundEvent purreowSound;
+            private @Nullable SoundEvent ambientSound;
+            private @Nullable SoundEvent strayAmbientSound;
+            private @Nullable SoundEvent hissSound;
+            private @Nullable SoundEvent hurtSound;
+            private @Nullable SoundEvent deathSound;
+            private @Nullable SoundEvent eatSound;
+            private @Nullable SoundEvent begForFoodSound;
+            private @Nullable SoundEvent purrSound;
+            private @Nullable SoundEvent purreowSound;
 
-            public CatSoundSet.Builder ambientSound(SoundEvent ambientSound) {
-                this.ambientSound = Objects.requireNonNull(ambientSound, "ambientSound");
+            public CatSoundSet.Builder ambientSound(@Nullable SoundEvent ambientSound) {
+                this.ambientSound = ambientSound;
                 return this;
             }
 
-            public CatSoundSet.Builder strayAmbientSound(SoundEvent strayAmbientSound) {
-                this.strayAmbientSound = Objects.requireNonNull(strayAmbientSound, "strayAmbientSound");
+            public CatSoundSet.Builder strayAmbientSound(@Nullable SoundEvent strayAmbientSound) {
+                this.strayAmbientSound = strayAmbientSound;
                 return this;
             }
 
-            public CatSoundSet.Builder hissSound(SoundEvent hissSound) {
-                this.hissSound = Objects.requireNonNull(hissSound, "hissSound");
+            public CatSoundSet.Builder hissSound(@Nullable SoundEvent hissSound) {
+                this.hissSound = hissSound;
                 return this;
             }
 
-            public CatSoundSet.Builder hurtSound(SoundEvent hurtSound) {
-                this.hurtSound = Objects.requireNonNull(hurtSound, "hurtSound");
+            public CatSoundSet.Builder hurtSound(@Nullable SoundEvent hurtSound) {
+                this.hurtSound = hurtSound;
                 return this;
             }
 
-            public CatSoundSet.Builder deathSound(SoundEvent deathSound) {
-                this.deathSound = Objects.requireNonNull(deathSound, "deathSound");
+            public CatSoundSet.Builder deathSound(@Nullable SoundEvent deathSound) {
+                this.deathSound = deathSound;
                 return this;
             }
 
-            public CatSoundSet.Builder eatSound(SoundEvent eatSound) {
-                this.eatSound = Objects.requireNonNull(eatSound, "eatSound");
+            public CatSoundSet.Builder eatSound(@Nullable SoundEvent eatSound) {
+                this.eatSound = eatSound;
                 return this;
             }
 
-            public CatSoundSet.Builder begForFoodSound(SoundEvent begForFoodSound) {
-                this.begForFoodSound = Objects.requireNonNull(begForFoodSound, "begForFoodSound");
+            public CatSoundSet.Builder begForFoodSound(@Nullable SoundEvent begForFoodSound) {
+                this.begForFoodSound = begForFoodSound;
                 return this;
             }
 
-            public CatSoundSet.Builder purrSound(SoundEvent purrSound) {
-                this.purrSound = Objects.requireNonNull(purrSound, "purrSound");
+            public CatSoundSet.Builder purrSound(@Nullable SoundEvent purrSound) {
+                this.purrSound = purrSound;
                 return this;
             }
 
-            public CatSoundSet.Builder purreowSound(SoundEvent purreowSound) {
-                this.purreowSound = Objects.requireNonNull(purreowSound, "purreowSound");
+            public CatSoundSet.Builder purreowSound(@Nullable SoundEvent purreowSound) {
+                this.purreowSound = purreowSound;
                 return this;
             }
 

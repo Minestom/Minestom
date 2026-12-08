@@ -31,6 +31,30 @@ sealed interface Materials permits Material {
 
     Material CALCITE = MaterialImpl.get(MaterialKeys.CALCITE);
 
+    Material CALCITE_PILLAR = MaterialImpl.get(MaterialKeys.CALCITE_PILLAR);
+
+    Material CALCITE_SLAB = MaterialImpl.get(MaterialKeys.CALCITE_SLAB);
+
+    Material CALCITE_STAIRS = MaterialImpl.get(MaterialKeys.CALCITE_STAIRS);
+
+    Material CALCITE_WALL = MaterialImpl.get(MaterialKeys.CALCITE_WALL);
+
+    Material POLISHED_CALCITE = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE);
+
+    Material POLISHED_CALCITE_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_SLAB);
+
+    Material POLISHED_CALCITE_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_STAIRS);
+
+    Material POLISHED_CALCITE_WALL = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_WALL);
+
+    Material POLISHED_CALCITE_BRICKS = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICKS);
+
+    Material POLISHED_CALCITE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICK_SLAB);
+
+    Material POLISHED_CALCITE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICK_STAIRS);
+
+    Material POLISHED_CALCITE_BRICK_WALL = MaterialImpl.get(MaterialKeys.POLISHED_CALCITE_BRICK_WALL);
+
     Material TUFF = MaterialImpl.get(MaterialKeys.TUFF);
 
     Material TUFF_SLAB = MaterialImpl.get(MaterialKeys.TUFF_SLAB);
@@ -833,6 +857,14 @@ sealed interface Materials permits Material {
 
     Material SNOW_BLOCK = MaterialImpl.get(MaterialKeys.SNOW_BLOCK);
 
+    Material SNOW_BRICKS = MaterialImpl.get(MaterialKeys.SNOW_BRICKS);
+
+    Material SNOW_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.SNOW_BRICK_STAIRS);
+
+    Material SNOW_BRICK_SLAB = MaterialImpl.get(MaterialKeys.SNOW_BRICK_SLAB);
+
+    Material SNOW_BRICK_WALL = MaterialImpl.get(MaterialKeys.SNOW_BRICK_WALL);
+
     Material CACTUS = MaterialImpl.get(MaterialKeys.CACTUS);
 
     Material CACTUS_FLOWER = MaterialImpl.get(MaterialKeys.CACTUS_FLOWER);
@@ -1021,6 +1053,8 @@ sealed interface Materials permits Material {
 
     Material SCULK_SHRIEKER = MaterialImpl.get(MaterialKeys.SCULK_SHRIEKER);
 
+    Material CHISELED_SOULSHALE = MaterialImpl.get(MaterialKeys.CHISELED_SOULSHALE);
+
     Material ENCHANTING_TABLE = MaterialImpl.get(MaterialKeys.ENCHANTING_TABLE);
 
     Material END_PORTAL_FRAME = MaterialImpl.get(MaterialKeys.END_PORTAL_FRAME);
@@ -1202,6 +1236,16 @@ sealed interface Materials permits Material {
     Material TERRACOTTA = MaterialImpl.get(MaterialKeys.TERRACOTTA);
 
     Material PACKED_ICE = MaterialImpl.get(MaterialKeys.PACKED_ICE);
+
+    Material PACKED_ICE_BRICKS = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICKS);
+
+    Material PACKED_ICE_BRICK_SLAB = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICK_SLAB);
+
+    Material PACKED_ICE_BRICK_STAIRS = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICK_STAIRS);
+
+    Material PACKED_ICE_BRICK_WALL = MaterialImpl.get(MaterialKeys.PACKED_ICE_BRICK_WALL);
+
+    Material CHISELED_PACKED_ICE = MaterialImpl.get(MaterialKeys.CHISELED_PACKED_ICE);
 
     Material DIRT_PATH = MaterialImpl.get(MaterialKeys.DIRT_PATH);
 
@@ -1580,6 +1624,8 @@ sealed interface Materials permits Material {
     Material DEAD_HORN_CORAL_FAN = MaterialImpl.get(MaterialKeys.DEAD_HORN_CORAL_FAN);
 
     Material BLUE_ICE = MaterialImpl.get(MaterialKeys.BLUE_ICE);
+
+    Material BRITTLE_ICE = MaterialImpl.get(MaterialKeys.BRITTLE_ICE);
 
     Material CONDUIT = MaterialImpl.get(MaterialKeys.CONDUIT);
 
@@ -2273,6 +2319,8 @@ sealed interface Materials permits Material {
 
     Material SNOWBALL = MaterialImpl.get(MaterialKeys.SNOWBALL);
 
+    Material ICE_BALL = MaterialImpl.get(MaterialKeys.ICE_BALL);
+
     Material LEATHER = MaterialImpl.get(MaterialKeys.LEATHER);
 
     Material MILK_BUCKET = MaterialImpl.get(MaterialKeys.MILK_BUCKET);
@@ -2659,6 +2707,8 @@ sealed interface Materials permits Material {
 
     Material DROWNED_SPAWN_EGG = MaterialImpl.get(MaterialKeys.DROWNED_SPAWN_EGG);
 
+    Material FROSTBITE_SPAWN_EGG = MaterialImpl.get(MaterialKeys.FROSTBITE_SPAWN_EGG);
+
     Material HUSK_SPAWN_EGG = MaterialImpl.get(MaterialKeys.HUSK_SPAWN_EGG);
 
     Material PARCHED_SPAWN_EGG = MaterialImpl.get(MaterialKeys.PARCHED_SPAWN_EGG);
@@ -2943,6 +2993,8 @@ sealed interface Materials permits Material {
 
     Material MUSIC_DISC_FAR = MaterialImpl.get(MaterialKeys.MUSIC_DISC_FAR);
 
+    Material MUSIC_DISC_FLURRY = MaterialImpl.get(MaterialKeys.MUSIC_DISC_FLURRY);
+
     Material MUSIC_DISC_LAVA_CHICKEN = MaterialImpl.get(MaterialKeys.MUSIC_DISC_LAVA_CHICKEN);
 
     Material MUSIC_DISC_MALL = MaterialImpl.get(MaterialKeys.MUSIC_DISC_MALL);
@@ -3148,6 +3200,10 @@ sealed interface Materials permits Material {
     Material LARGE_AMETHYST_BUD = MaterialImpl.get(MaterialKeys.LARGE_AMETHYST_BUD);
 
     Material AMETHYST_CLUSTER = MaterialImpl.get(MaterialKeys.AMETHYST_CLUSTER);
+
+    Material ICE_CRYSTAL = MaterialImpl.get(MaterialKeys.ICE_CRYSTAL);
+
+    Material ICICLE = MaterialImpl.get(MaterialKeys.ICICLE);
 
     Material POINTED_DRIPSTONE = MaterialImpl.get(MaterialKeys.POINTED_DRIPSTONE);
 

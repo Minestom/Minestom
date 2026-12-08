@@ -27,6 +27,8 @@ import net.minestom.server.command.builder.arguments.relative.ArgumentRelativeVe
 import net.minestom.server.command.builder.parser.ArgumentParser;
 import org.jetbrains.annotations.ApiStatus;
 
+import java.util.regex.Pattern;
+
 /**
  * Convenient class listing all the basics {@link Argument}.
  * <p>
@@ -124,6 +126,15 @@ public class ArgumentType {
      */
     public static ArgumentStringArray StringArray(String id) {
         return new ArgumentStringArray(id);
+    }
+
+    /**
+     * Creates a new {@link ArgumentPattern}.
+     *
+     * @see ArgumentPattern
+     */
+    public static ArgumentPattern Pattern(String id, Pattern pattern) {
+        return new ArgumentPattern(id, pattern);
     }
 
     /**

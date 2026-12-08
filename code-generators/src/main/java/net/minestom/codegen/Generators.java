@@ -30,7 +30,6 @@ public final class Generators {
             new StaticRegistrySpec("fluid", "net.minestom.server.instance.fluid", "Fluid", "FluidImpl", "Fluids"),
             new StaticRegistrySpec("villager_profession", "net.minestom.server.entity", "VillagerProfession", "VillagerProfessionImpl", "VillagerProfessions"),
             new StaticRegistrySpec("game_event", "net.minestom.server.game", "GameEvent", "GameEventImpl", "GameEvents"),
-            new StaticRegistrySpec("block_sound_type", "net.minestom.server.instance.block", "BlockSoundType", "BlockSoundImpl", "BlockSoundTypes"),
             new StaticRegistrySpec("block_entity_type", "net.minestom.server.instance.block", "BlockEntityType", "BlockEntityTypeImpl", "BlockEntityTypes")
     );
 
@@ -65,7 +64,9 @@ public final class Generators {
             new DynamicRegistrySpec("sulfur_cube_archetype", "net.minestom.server.entity.metadata.cube", "SulfurCubeArchetype"),
             new DynamicRegistrySpec("decorated_pot_pattern", "net.minestom.server.instance.block.pot", "DecoratedPotPattern"),
             new DynamicRegistrySpec("block_transformer", "net.minestom.server.instance.block.transformer", "BlockTransformer"),
-            new DynamicRegistrySpec("worldgen/block_state_provider", "net.minestom.server.world.generation", "BlockStateProvider")
+            new DynamicRegistrySpec("worldgen/block_state_provider", "net.minestom.server.world.generation", "BlockStateProvider"),
+            new DynamicRegistrySpec("block_sound_set", "net.minestom.server.instance.block", "BlockSoundSet"),
+            new DynamicRegistrySpec("dispense_behavior", "net.minestom.server.item.dispense", "DispenseBehavior")
     );
 
     static void main(String[] args) {

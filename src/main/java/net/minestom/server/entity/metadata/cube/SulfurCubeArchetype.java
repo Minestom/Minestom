@@ -6,6 +6,8 @@ import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.attribute.AttributeModifier;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.item.Material;
+import net.minestom.server.item.enchant.ConditionalEffect;
+import net.minestom.server.item.enchant.LocationEffect;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.registry.BuiltinRegistries;
 import net.minestom.server.registry.DynamicRegistry;
@@ -32,6 +34,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
             "contact_damage", ContactDamage.CODEC.optional(), SulfurCubeArchetype::contactDamage,
             "knockback_modifiers", KnockbackModifiers.CODEC, SulfurCubeArchetype::knockbackModifiers,
             "sound_settings", SoundSettings.CODEC, SulfurCubeArchetype::soundSettings,
+            "location_based_effects", ConditionalEffect.codec(LocationEffect.CODEC).list().optional(List.of()), SulfurCubeArchetype::locationBasedEffects,
             SulfurCubeArchetype::create);
 
     /**
@@ -52,7 +55,8 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
             @Nullable Explosion explosion,
             @Nullable ContactDamage contactDamage,
             KnockbackModifiers knockbackModifiers,
-            SoundSettings soundSettings
+            SoundSettings soundSettings,
+            List<ConditionalEffect<LocationEffect>> locationBasedEffects
     ) {
         return new SulfurCubeArchetypeImpl(
                 items,
@@ -61,8 +65,25 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
                 explosion,
                 contactDamage,
                 knockbackModifiers,
-                soundSettings
+                soundSettings,
+                locationBasedEffects
         );
+    }
+
+    /**
+     * @deprecated use {@link #create(HolderSet, List, boolean, Explosion, ContactDamage, KnockbackModifiers, SoundSettings, List)}
+     */
+    @Deprecated
+    static SulfurCubeArchetype create(
+            HolderSet<Material> items,
+            List<AttributeEntry> attributeModifiers,
+            boolean buoyant,
+            @Nullable Explosion explosion,
+            @Nullable ContactDamage contactDamage,
+            KnockbackModifiers knockbackModifiers,
+            SoundSettings soundSettings
+    ) {
+        return create(items, attributeModifiers, buoyant, explosion, contactDamage, knockbackModifiers, soundSettings, List.of());
     }
 
     static Builder builder() {
@@ -83,6 +104,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
 
     SoundSettings soundSettings();
 
+    List<ConditionalEffect<LocationEffect>> locationBasedEffects();
 
     record AttributeEntry(Attribute attribute, AttributeModifier modifier) {
         public static final Codec<AttributeEntry> CODEC = StructCodec.struct(
@@ -129,14 +151,14 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     }
 
     record SoundSettings(
-            SoundEvent hitSound,
-            SoundEvent pushSound,
+            @Nullable SoundEvent hitSound,
+            @Nullable SoundEvent pushSound,
             float pushSoundImpulseThreshold,
             float pushSoundCooldown
     ) {
         public static final Codec<SoundSettings> CODEC = StructCodec.struct(
-                "hit_sound", SoundEvent.CODEC, SoundSettings::hitSound,
-                "push_sound", SoundEvent.CODEC, SoundSettings::pushSound,
+                "hit_sound", SoundEvent.CODEC.optional(), SoundSettings::hitSound,
+                "push_sound", SoundEvent.CODEC.optional(), SoundSettings::pushSound,
                 "push_sound_impulse_threshold", Codec.FLOAT, SoundSettings::pushSoundImpulseThreshold,
                 "push_sound_cooldown", Codec.FLOAT, SoundSettings::pushSoundCooldown,
                 SoundSettings::new
@@ -159,6 +181,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
         private @Nullable ContactDamage contactDamage = null;
         private KnockbackModifiers knockbackModifiers = KnockbackModifiers.DEFAULT;
         private SoundSettings soundSettings = SoundSettings.DEFAULT;
+        private List<ConditionalEffect<LocationEffect>> locationBasedEffects = List.of();
 
         private Builder() {
         }
@@ -198,6 +221,11 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
             return this;
         }
 
+        public Builder locationBasedEffects(List<ConditionalEffect<LocationEffect>> locationBasedEffects) {
+            this.locationBasedEffects = Objects.requireNonNull(locationBasedEffects, "locationBasedEffects");
+            return this;
+        }
+
         public SulfurCubeArchetype build() {
             return new SulfurCubeArchetypeImpl(
                     items,
@@ -206,7 +234,8 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
                     explosion,
                     contactDamage,
                     knockbackModifiers,
-                    soundSettings
+                    soundSettings,
+                    locationBasedEffects
             );
         }
     }

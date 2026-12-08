@@ -652,6 +652,7 @@ public sealed class MetadataDef {
         public static final Entry<Boolean> IS_BABY = index(0, Metadata::Boolean, false);
         public static final Entry<Integer> SPECIAL_TYPE = index(1, Metadata::VarInt, 0);
         public static final Entry<Boolean> IS_BECOMING_DROWNED = index(2, Metadata::Boolean, false);
+        public static final Entry<Boolean> IS_BECOMING_FROSTBITE = index(3, Metadata::Boolean, false);
     }
 
     public static final class ZombieVillager extends Zombie {
