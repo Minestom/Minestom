@@ -214,7 +214,7 @@ public class CommandPacketTest {
                 .build();
         var expected = """
                 foo=%
-                bar=! STRING 0 minecraft:ask_server
+                bar=! WORD minecraft:ask_server
                 0->foo
                 foo->bar
                 """;
@@ -242,7 +242,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo bar=%
-                baz=! STRING 0
+                baz=! WORD
                 0->foo
                 foo->bar
                 bar->baz
@@ -256,7 +256,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo bar=%
-                baz=! STRING 0
+                baz=! WORD
                 0->foo
                 foo->bar
                 bar->baz
@@ -288,7 +288,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo=%
-                word=! STRING 0
+                word=! WORD
                 0->foo
                 foo->word
                 word+>foo
@@ -302,7 +302,7 @@ public class CommandPacketTest {
                 .build();
         assertPacketGraph("""
                 foo=%
-                word=! STRING 0
+                word=! WORD
                 0->foo
                 foo->word
                 word+>foo
