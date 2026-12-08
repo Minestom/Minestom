@@ -14,6 +14,35 @@
       ]
     },
     {
+      "type": "com.sun.crypto.provider.AESCipher$General",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.HKDFKeyDerivation$HKDFSHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "javax.crypto.KDFParameters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.HmacCore$HmacSHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "java.lang.Boolean",
       "jniAccessible": true,
       "methods": [
@@ -345,6 +374,9 @@
           "name": "FROG"
         },
         {
+          "name": "FROSTBITE"
+        },
+        {
           "name": "FURNACE_MINECART"
         },
         {
@@ -379,6 +411,9 @@
         },
         {
           "name": "HUSK"
+        },
+        {
+          "name": "ICE_BALL"
         },
         {
           "name": "ILLUSIONER"
@@ -913,6 +948,15 @@
       ]
     },
     {
+      "type": "sun.security.provider.SHA2$SHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "sun.security.rsa.RSAKeyFactory$Legacy",
       "methods": [
         {
@@ -943,6 +987,9 @@
   "resources": [
     {
       "glob": "META-INF/services/java.net.spi.InetAddressResolverProvider"
+    },
+    {
+      "glob": "META-INF/services/java.net.spi.URLStreamHandlerProvider"
     },
     {
       "glob": "META-INF/services/java.nio.channels.spi.SelectorProvider"
@@ -1002,7 +1049,7 @@
       "glob": "net/minestom/data/block_entity_type.json"
     },
     {
-      "glob": "net/minestom/data/block_sound_type.json"
+      "glob": "net/minestom/data/block_sound_set.json"
     },
     {
       "glob": "net/minestom/data/block_transformer.json"
@@ -1039,6 +1086,9 @@
     },
     {
       "glob": "net/minestom/data/dimension_type.json"
+    },
+    {
+      "glob": "net/minestom/data/dispense_behavior.json"
     },
     {
       "glob": "net/minestom/data/enchantment.json"
@@ -1107,7 +1157,7 @@
       "glob": "net/minestom/data/tags/block_entity_type.json"
     },
     {
-      "glob": "net/minestom/data/tags/block_sound_type.json"
+      "glob": "net/minestom/data/tags/block_sound_set.json"
     },
     {
       "glob": "net/minestom/data/tags/block_transformer.json"
@@ -1144,6 +1194,9 @@
     },
     {
       "glob": "net/minestom/data/tags/dimension_type.json"
+    },
+    {
+      "glob": "net/minestom/data/tags/dispense_behavior.json"
     },
     {
       "glob": "net/minestom/data/tags/enchantment.json"
