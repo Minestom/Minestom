@@ -709,6 +709,19 @@ public class PaletteTest {
     }
 
     @Test
+    public void serializationBiomeDirectFewBiomes() {
+        final var serializer = Palette.biomeSerializer(68);
+        Palette palette = Palette.biomes();
+        palette.setAll((x, y, z) -> (x + z * 16 + y * 256) % 68);
+
+        byte[] bytes = NetworkBuffer.makeArray(buffer -> buffer.write(serializer, palette));
+        assertTrue(bytes[0] <= Palette.BIOME_PALETTE_MAX_BITS);
+
+        Palette deserialized = NetworkBuffer.wrap(bytes, 0, bytes.length).read(serializer);
+        assertTrue(palette.compare(deserialized));
+    }
+
+    @Test
     public void loadBelowMinBitsPerEntry() {
         // Test loading with bpe below minBitsPerEntry - should resize to minBitsPerEntry
         Palette palette = Palette.sized(4, 4, 8, 15, 4); // min=4, max=8, direct=15
