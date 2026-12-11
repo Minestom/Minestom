@@ -63,6 +63,7 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.inventory.AbstractInventory;
 import net.minestom.server.inventory.Inventory;
 import net.minestom.server.inventory.PlayerInventory;
+import net.minestom.server.inventory.TransactionOption;
 import net.minestom.server.inventory.click.ClickPreprocessor;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.Material;
@@ -1947,7 +1948,11 @@ public class Player extends LivingEntity implements CommandSender, HoverEventSou
         }
 
         this.openInventory = null;
-        if (openInventory != inventory) openInventory.removeViewer(this);
+        if (openInventory != inventory) {
+            openInventory.removeViewer(this);
+        } else {
+            returnCursorItemToInventory();
+        }
         inventory.update();
 
         didCloseInventory = false;
@@ -1955,6 +1960,17 @@ public class Player extends LivingEntity implements CommandSender, HoverEventSou
         Inventory newInventory = inventoryCloseEvent.getNewInventory();
         if (newInventory != null)
             openInventory(newInventory);
+    }
+
+    private void returnCursorItemToInventory() {
+        final ItemStack cursorItem = inventory.getCursorItem();
+        if (cursorItem.isAir()) return;
+        inventory.setCursorItem(ItemStack.AIR);
+
+        final ItemStack remaining = inventory.addItemStack(cursorItem, TransactionOption.ALL);
+        if (!remaining.isAir() && !dropItem(remaining)) {
+            inventory.setCursorItem(remaining);
+        }
     }
 
     /**
