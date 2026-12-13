@@ -240,8 +240,8 @@ public sealed interface Palette permits PaletteImpl {
                 // Temporary fix for biome direct bits depending on the number of registered biomes
                 // TODO remove this horrible hack in favor of passing directBits for biomes
                 if (directBits != value.directBits && !value.hasPalette()) {
-                    // The client treats any bits-per-entry up to maxIndirect as indirect,
-                    // so a direct palette narrower than that can't be sent. Re-encode as indirect whenever the values fit.
+                    // The client reads any bitsPerEntry <= maxIndirect as indirect so a direct
+                    // palette can't be sent at that width. Try re-encoding as indirect first.
                     PaletteImpl tmp = (PaletteImpl) value.clone();
                     tmp.optimize(Optimization.SIZE);
                     if (!tmp.hasPalette()) {
