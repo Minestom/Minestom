@@ -6,6 +6,8 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.utils.MathUtils;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.HashSet;
 import java.util.Random;
@@ -708,9 +710,10 @@ public class PaletteTest {
         assertTrue(palette.compare(deserialized));
     }
 
-    @Test
-    public void serializationBiomeDirectFewBiomes() {
-        final var serializer = Palette.biomeSerializer(68);
+    @ParameterizedTest
+    @ValueSource(ints = {68, 256})
+    public void serializationBiomeDirectFewBiomes(int biomeCount) {
+        final var serializer = Palette.biomeSerializer(biomeCount);
         Palette palette = Palette.biomes();
         palette.setAll((x, y, z) -> (x + z * 16 + y * 256) % 68);
 
