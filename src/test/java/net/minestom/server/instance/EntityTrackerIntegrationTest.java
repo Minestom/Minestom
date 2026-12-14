@@ -95,6 +95,22 @@ public class EntityTrackerIntegrationTest {
     }
 
     @Test
+    public void viewableRangeEdges(Env env) {
+        final Instance instance = env.createFlatInstance();
+        final int range = ServerProperties.CHUNK_VIEW_DISTANCE.get();
+        final int chunkX = 2, chunkZ = -3; // away from the origin so x and z differ
+        var viewable = instance.getEntityTracker().viewable(chunkX, chunkZ);
+        final Player player = env.createPlayer(instance, new Pos(0, 41, 0));
+        for (int x : new int[]{-range - 1, -range, 0, range, range + 1}) { // just outside, edge, centre, edge, just outside
+            for (int z : new int[]{-range - 1, -range, 0, range, range + 1}) {
+                player.teleport(new Pos((chunkX + x) * 16 + 8, 41, (chunkZ + z) * 16 + 8)).join(); // middle of the chunk
+                final boolean inRange = Math.abs(x) <= range && Math.abs(z) <= range;
+                assertEquals(inRange ? 1 : 0, viewable.getViewers().size(), x + ", " + z); // player views the chunk only when within view distance
+            }
+        }
+    }
+
+    @Test
     public void viewableShared(Env env) {
         final InstanceContainer instance = (InstanceContainer) env.createFlatInstance();
         var shared = env.process().instance().createSharedInstance(instance);

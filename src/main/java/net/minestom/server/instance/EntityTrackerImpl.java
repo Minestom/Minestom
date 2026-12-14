@@ -172,6 +172,24 @@ final class EntityTrackerImpl implements EntityTracker {
         }
     }
 
+    private void playersInChunkRange(Point point, int range, Consumer<Player> query) {
+        final Set<Player> players = entities(Target.PLAYERS);
+        if (players.size() >= ChunkRange.chunksCount(range)) {
+            nearbyEntitiesByChunkRange(point, range, Target.PLAYERS, query);
+            return;
+        }
+        // There are usually far fewer players than chunks in view, so check each player instead
+        final int chunkX = point.chunkX(), chunkZ = point.chunkZ();
+        for (Player player : players) {
+            final EntityTrackerEntry entry = entriesByEntityId.get(player.getEntityId());
+            final Point position = entry == null ? null : entry.getLastPosition();
+            if (position != null && Math.abs(position.chunkX() - chunkX) <= range &&
+                    Math.abs(position.chunkZ() - chunkZ) <= range) {
+                query.accept(player);
+            }
+        }
+    }
+
     @Override
     public <T extends Entity> void nearbyEntities(Point point, double range, Target<T> target, Consumer<T> query) {
         final Long2ObjectSyncMap<List<Entity>> entities = targetEntries[target.ordinal()].chunkEntities;
@@ -329,19 +347,19 @@ final class EntityTrackerImpl implements EntityTracker {
 
         private Collection<Player> references() {
             Int2ObjectOpenHashMap<Player> entityMap = new Int2ObjectOpenHashMap<>(lastReferenceCount);
-            collectPlayers(EntityTrackerImpl.this, entityMap);
+            final int range = ServerProperties.CHUNK_VIEW_DISTANCE.get();
+            collectPlayers(EntityTrackerImpl.this, range, entityMap);
             if (!key.sharedInstances.isEmpty()) {
                 for (SharedInstance instance : key.sharedInstances) {
-                    collectPlayers(instance.getEntityTracker(), entityMap);
+                    collectPlayers((EntityTrackerImpl) instance.getEntityTracker(), range, entityMap);
                 }
             }
             this.lastReferenceCount = entityMap.size();
             return entityMap.values();
         }
 
-        private void collectPlayers(EntityTracker tracker, Int2ObjectOpenHashMap<Player> map) {
-            tracker.nearbyEntitiesByChunkRange(point, ServerProperties.CHUNK_VIEW_DISTANCE.get(),
-                    EntityTracker.Target.PLAYERS, (player) -> map.putIfAbsent(player.getEntityId(), player));
+        private void collectPlayers(EntityTrackerImpl tracker, int range, Int2ObjectOpenHashMap<Player> map) {
+            tracker.playersInChunkRange(point, range, player -> map.putIfAbsent(player.getEntityId(), player));
         }
 
         final class SetImpl extends AbstractSet<Player> {
