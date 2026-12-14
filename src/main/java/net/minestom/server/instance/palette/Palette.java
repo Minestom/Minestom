@@ -227,7 +227,8 @@ public sealed interface Palette permits PaletteImpl {
     NetworkBuffer.Type<Palette> BLOCK_SERIALIZER = serializer(BLOCK_DIMENSION, BLOCK_PALETTE_MIN_BITS, BLOCK_PALETTE_MAX_BITS, BLOCK_PALETTE_DIRECT_BITS);
 
     static NetworkBuffer.Type<Palette> biomeSerializer(int biomeCount) {
-        final int directBits = MathUtils.bitsToRepresent(biomeCount);
+        // Matches vanilla's Mth.ceillog2(registrySize)
+        final int directBits = MathUtils.bitsToRepresent(Math.max(1, biomeCount - 1));
         return serializer(BIOME_DIMENSION, BIOME_PALETTE_MIN_BITS, BIOME_PALETTE_MAX_BITS, directBits);
     }
 
@@ -236,6 +237,12 @@ public sealed interface Palette permits PaletteImpl {
             @Override
             public void write(NetworkBuffer buffer, Palette palette) {
                 PaletteImpl value = (PaletteImpl) palette;
+                // Clients read 8 or fewer bits as an indirect palette, so direct mode needs more than 256 biomes
+                if (directBits <= maxIndirect && !value.hasPalette()) {
+                    PaletteImpl tmp = new PaletteImpl((byte) dimension, (byte) minIndirect, (byte) maxIndirect, (byte) directBits);
+                    value.getAll(tmp::set);
+                    value = tmp;
+                }
                 // Temporary fix for biome direct bits depending on the number of registered biomes
                 // TODO remove this horrible hack in favor of passing directBits for biomes
                 if (directBits != value.directBits && !value.hasPalette()) {
