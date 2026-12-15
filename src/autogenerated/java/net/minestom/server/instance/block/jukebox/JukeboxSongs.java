@@ -9,47 +9,49 @@ import net.minestom.server.registry.RegistryKey;
  */
 @SuppressWarnings("unused")
 sealed interface JukeboxSongs permits JukeboxSong {
-    RegistryKey<JukeboxSong> STAL = RegistryKey.unsafeOf("stal");
+    RegistryKey<JukeboxSong> _11 = RegistryKey.of("11");
 
-    RegistryKey<JukeboxSong> PRECIPICE = RegistryKey.unsafeOf("precipice");
+    RegistryKey<JukeboxSong> _13 = RegistryKey.of("13");
 
-    RegistryKey<JukeboxSong> STRAD = RegistryKey.unsafeOf("strad");
+    RegistryKey<JukeboxSong> _5 = RegistryKey.of("5");
 
-    RegistryKey<JukeboxSong> CREATOR_MUSIC_BOX = RegistryKey.unsafeOf("creator_music_box");
+    RegistryKey<JukeboxSong> BLOCKS = RegistryKey.of("blocks");
 
-    RegistryKey<JukeboxSong> _13 = RegistryKey.unsafeOf("13");
+    RegistryKey<JukeboxSong> BOUNCE = RegistryKey.of("bounce");
 
-    RegistryKey<JukeboxSong> BOUNCE = RegistryKey.unsafeOf("bounce");
+    RegistryKey<JukeboxSong> CAT = RegistryKey.of("cat");
 
-    RegistryKey<JukeboxSong> RELIC = RegistryKey.unsafeOf("relic");
+    RegistryKey<JukeboxSong> CHIRP = RegistryKey.of("chirp");
 
-    RegistryKey<JukeboxSong> FAR = RegistryKey.unsafeOf("far");
+    RegistryKey<JukeboxSong> CREATOR = RegistryKey.of("creator");
 
-    RegistryKey<JukeboxSong> BLOCKS = RegistryKey.unsafeOf("blocks");
+    RegistryKey<JukeboxSong> CREATOR_MUSIC_BOX = RegistryKey.of("creator_music_box");
 
-    RegistryKey<JukeboxSong> _5 = RegistryKey.unsafeOf("5");
+    RegistryKey<JukeboxSong> FAR = RegistryKey.of("far");
 
-    RegistryKey<JukeboxSong> LAVA_CHICKEN = RegistryKey.unsafeOf("lava_chicken");
+    RegistryKey<JukeboxSong> FLURRY = RegistryKey.of("flurry");
 
-    RegistryKey<JukeboxSong> OTHERSIDE = RegistryKey.unsafeOf("otherside");
+    RegistryKey<JukeboxSong> LAVA_CHICKEN = RegistryKey.of("lava_chicken");
 
-    RegistryKey<JukeboxSong> TEARS = RegistryKey.unsafeOf("tears");
+    RegistryKey<JukeboxSong> MALL = RegistryKey.of("mall");
 
-    RegistryKey<JukeboxSong> MELLOHI = RegistryKey.unsafeOf("mellohi");
+    RegistryKey<JukeboxSong> MELLOHI = RegistryKey.of("mellohi");
 
-    RegistryKey<JukeboxSong> MALL = RegistryKey.unsafeOf("mall");
+    RegistryKey<JukeboxSong> OTHERSIDE = RegistryKey.of("otherside");
 
-    RegistryKey<JukeboxSong> PIGSTEP = RegistryKey.unsafeOf("pigstep");
+    RegistryKey<JukeboxSong> PIGSTEP = RegistryKey.of("pigstep");
 
-    RegistryKey<JukeboxSong> CREATOR = RegistryKey.unsafeOf("creator");
+    RegistryKey<JukeboxSong> PRECIPICE = RegistryKey.of("precipice");
 
-    RegistryKey<JukeboxSong> CHIRP = RegistryKey.unsafeOf("chirp");
+    RegistryKey<JukeboxSong> RELIC = RegistryKey.of("relic");
 
-    RegistryKey<JukeboxSong> WARD = RegistryKey.unsafeOf("ward");
+    RegistryKey<JukeboxSong> STAL = RegistryKey.of("stal");
 
-    RegistryKey<JukeboxSong> WAIT = RegistryKey.unsafeOf("wait");
+    RegistryKey<JukeboxSong> STRAD = RegistryKey.of("strad");
 
-    RegistryKey<JukeboxSong> CAT = RegistryKey.unsafeOf("cat");
+    RegistryKey<JukeboxSong> TEARS = RegistryKey.of("tears");
 
-    RegistryKey<JukeboxSong> _11 = RegistryKey.unsafeOf("11");
+    RegistryKey<JukeboxSong> WAIT = RegistryKey.of("wait");
+
+    RegistryKey<JukeboxSong> WARD = RegistryKey.of("ward");
 }

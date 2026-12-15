@@ -1,5 +1,6 @@
 package net.minestom.server.utils;
 
+import net.minestom.server.codec.Codec;
 import net.minestom.server.coordinate.Vec;
 
 public enum Direction {
@@ -10,6 +11,9 @@ public enum Direction {
     WEST(-1, 0, 0),
     EAST(1, 0, 0);
 
+    public static final Codec<Direction> CODEC = Codec.Enum(Direction.class);
+
+    @SuppressWarnings("MutablePublicArray")
     public static final Direction[] HORIZONTAL = {SOUTH, WEST, NORTH, EAST};
 
     private final int normalX;

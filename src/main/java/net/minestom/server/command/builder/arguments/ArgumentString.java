@@ -3,9 +3,7 @@ package net.minestom.server.command.builder.arguments;
 import net.minestom.server.command.ArgumentParserType;
 import net.minestom.server.command.CommandSender;
 import net.minestom.server.command.builder.exception.ArgumentSyntaxException;
-import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.utils.StringUtils;
-import org.jetbrains.annotations.Nullable;
 
 /**
  * Argument which will take a quoted string.
@@ -31,12 +29,7 @@ public class ArgumentString extends Argument<String> {
 
     @Override
     public ArgumentParserType parser() {
-        return ArgumentParserType.STRING;
-    }
-
-    @Override
-    public byte @Nullable [] nodeProperties() {
-        return NetworkBuffer.makeArray(NetworkBuffer.VAR_INT, 1); // Quotable phrase
+        return ArgumentParserType.QUOTED_STRING;
     }
 
     /**

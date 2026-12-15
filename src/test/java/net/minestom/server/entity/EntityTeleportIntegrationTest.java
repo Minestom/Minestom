@@ -64,11 +64,30 @@ public class EntityTeleportIntegrationTest {
                 packet -> assertEquals(teleportPosition, packet.position()));
         // Verify broadcast packet(s)
 
-        viewerTracker.assertCount(1);
-        viewerTracker.assertSingle(EntityPositionSyncPacket.class, packet -> {
-            assertEquals(player.getEntityId(), packet.entityId());
-            assertEquals(teleportPosition, packet.position());
-            assertEquals(teleportPosition.yaw(), packet.yaw());
+        viewerTracker.assertSingle(EntityPositionSyncPacket.class, syncPacket -> {
+            assertEquals(player.getEntityId(), syncPacket.entityId());
+            assertEquals(teleportPosition, syncPacket.position().endPosition());
+            assertEquals(teleportPosition.yaw(), syncPacket.yaw());
+            assertEquals(teleportPosition.yaw(), syncPacket.headYaw());
+        });
+    }
+
+    @Test
+    public void teleportResetsIndependentHeadRotation(Env env) {
+        var instance = env.createFlatInstance();
+        var entity = new Entity(EntityTypes.ZOMBIE);
+        entity.setInstance(instance, new Pos(0, 42, 0)).join();
+
+        var connection = env.createConnection();
+        connection.connect(instance, new Pos(0, 42, 0));
+        entity.setView(0, 0, 90);
+
+        var tracker = connection.trackIncoming(ServerPacket.class);
+        entity.teleport(new Pos(1, 42, 1)).join();
+
+        tracker.assertSingle(EntityPositionSyncPacket.class, syncPacket -> {
+            assertEquals(entity.getEntityId(), syncPacket.entityId());
+            assertEquals(0, syncPacket.headYaw());
         });
     }
 

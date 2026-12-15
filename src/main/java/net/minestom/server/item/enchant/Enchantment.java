@@ -1,6 +1,5 @@
 package net.minestom.server.item.enchant;
 
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.StructCodec;
@@ -9,7 +8,11 @@ import net.minestom.server.component.DataComponentMap;
 import net.minestom.server.entity.EquipmentSlotGroup;
 import net.minestom.server.item.Material;
 import net.minestom.server.network.NetworkBuffer;
-import net.minestom.server.registry.*;
+import net.minestom.server.registry.BuiltinRegistries;
+import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
+import net.minestom.server.registry.Registries;
+import net.minestom.server.registry.RegistryKey;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,9 +24,9 @@ public sealed interface Enchantment extends Enchantments permits EnchantmentImpl
 
     Codec<Enchantment> REGISTRY_CODEC = StructCodec.struct(
             "description", Codec.COMPONENT, Enchantment::description,
-            "exclusive_set", RegistryTag.codec(Registries::enchantment).optional(RegistryTag.empty()), Enchantment::exclusiveSet,
-            "supported_items", RegistryTag.codec(Registries::material), Enchantment::supportedItems,
-            "primary_items", RegistryTag.codec(Registries::material).optional(), Enchantment::primaryItems,
+            "exclusive_set", HolderSet.codec(Registries::enchantment).optional(HolderSet.empty()), Enchantment::exclusiveSet,
+            "supported_items", HolderSet.codec(Registries::material), Enchantment::supportedItems,
+            "primary_items", HolderSet.codec(Registries::material).optional(), Enchantment::primaryItems,
             "weight", Codec.INT, Enchantment::weight,
             "max_level", Codec.INT, Enchantment::maxLevel,
             "min_cost", Cost.CODEC, Enchantment::minCost,
@@ -44,18 +47,27 @@ public sealed interface Enchantment extends Enchantments permits EnchantmentImpl
      */
     @ApiStatus.Internal
     static DynamicRegistry<Enchantment> createDefaultRegistry(Registries registries) {
-        return DynamicRegistry.createForEnchantmentsWithSelfReferentialLoadingNightmare(
-                Key.key("enchantment"), REGISTRY_CODEC, RegistryData.Resource.ENCHANTMENTS, registries
-        );
+        return DynamicRegistry.create(BuiltinRegistries.ENCHANTMENT, REGISTRY_CODEC,
+                registries, (delegate, registry) -> new Registries.Delegating() {
+                    @Override
+                    public Registries registries() {
+                        return delegate;
+                    }
+
+                    @Override
+                    public DynamicRegistry<Enchantment> enchantment() {
+                        return registry;
+                    }
+                });
     }
 
     Component description();
 
-    RegistryTag<Enchantment> exclusiveSet();
+    HolderSet<Enchantment> exclusiveSet();
 
-    RegistryTag<Material> supportedItems();
+    HolderSet<Material> supportedItems();
 
-    @Nullable RegistryTag<Material> primaryItems();
+    @Nullable HolderSet<Material> primaryItems();
 
     int weight();
 
@@ -94,9 +106,9 @@ public sealed interface Enchantment extends Enchantments permits EnchantmentImpl
 
     class Builder {
         private Component description = Component.empty();
-        private RegistryTag<Enchantment> exclusiveSet = RegistryTag.empty();
-        private RegistryTag<Material> supportedItems = RegistryTag.empty();
-        private RegistryTag<Material> primaryItems = RegistryTag.empty();
+        private HolderSet<Enchantment> exclusiveSet = HolderSet.empty();
+        private HolderSet<Material> supportedItems = HolderSet.empty();
+        private HolderSet<Material> primaryItems = HolderSet.empty();
         private int weight = 1;
         private int maxLevel = 1;
         private Cost minCost = Cost.DEFAULT;
@@ -113,17 +125,17 @@ public sealed interface Enchantment extends Enchantments permits EnchantmentImpl
             return this;
         }
 
-        public Builder exclusiveSet(RegistryTag<Enchantment> exclusiveSet) {
+        public Builder exclusiveSet(HolderSet<Enchantment> exclusiveSet) {
             this.exclusiveSet = exclusiveSet;
             return this;
         }
 
-        public Builder supportedItems(RegistryTag<Material> supportedItems) {
+        public Builder supportedItems(HolderSet<Material> supportedItems) {
             this.supportedItems = supportedItems;
             return this;
         }
 
-        public Builder primaryItems(RegistryTag<Material> primaryItems) {
+        public Builder primaryItems(HolderSet<Material> primaryItems) {
             this.primaryItems = primaryItems;
             return this;
         }

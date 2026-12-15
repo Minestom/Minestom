@@ -1,6 +1,7 @@
 package net.minestom.server.entity.metadata.animal;
 
 import net.minestom.server.sound.SoundEvent;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -15,17 +16,11 @@ record CowSoundVariantImpl(
     }
 
     record CowSoundSetImpl(
-            SoundEvent ambientSound,
-            SoundEvent hurtSound,
-            SoundEvent deathSound,
-            SoundEvent stepSound
+            @Nullable SoundEvent ambientSound,
+            @Nullable SoundEvent hurtSound,
+            @Nullable SoundEvent deathSound,
+            @Nullable SoundEvent stepSound
     ) implements CowSoundVariant.CowSoundSet {
-        public CowSoundSetImpl {
-            Objects.requireNonNull(ambientSound, "ambientSound");
-            Objects.requireNonNull(hurtSound, "hurtSound");
-            Objects.requireNonNull(deathSound, "deathSound");
-            Objects.requireNonNull(stepSound, "stepSound");
-        }
     }
 
 }

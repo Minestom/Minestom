@@ -9,39 +9,39 @@ import net.minestom.server.registry.RegistryKey;
  */
 @SuppressWarnings("unused")
 sealed interface TrimPatterns permits TrimPattern {
-    RegistryKey<TrimPattern> TIDE = RegistryKey.unsafeOf("tide");
+    RegistryKey<TrimPattern> BOLT = RegistryKey.of("bolt");
 
-    RegistryKey<TrimPattern> RIB = RegistryKey.unsafeOf("rib");
+    RegistryKey<TrimPattern> COAST = RegistryKey.of("coast");
 
-    RegistryKey<TrimPattern> BOLT = RegistryKey.unsafeOf("bolt");
+    RegistryKey<TrimPattern> DUNE = RegistryKey.of("dune");
 
-    RegistryKey<TrimPattern> WILD = RegistryKey.unsafeOf("wild");
+    RegistryKey<TrimPattern> EYE = RegistryKey.of("eye");
 
-    RegistryKey<TrimPattern> SILENCE = RegistryKey.unsafeOf("silence");
+    RegistryKey<TrimPattern> FLOW = RegistryKey.of("flow");
 
-    RegistryKey<TrimPattern> HOST = RegistryKey.unsafeOf("host");
+    RegistryKey<TrimPattern> HOST = RegistryKey.of("host");
 
-    RegistryKey<TrimPattern> WAYFINDER = RegistryKey.unsafeOf("wayfinder");
+    RegistryKey<TrimPattern> RAISER = RegistryKey.of("raiser");
 
-    RegistryKey<TrimPattern> FLOW = RegistryKey.unsafeOf("flow");
+    RegistryKey<TrimPattern> RIB = RegistryKey.of("rib");
 
-    RegistryKey<TrimPattern> DUNE = RegistryKey.unsafeOf("dune");
+    RegistryKey<TrimPattern> SENTRY = RegistryKey.of("sentry");
 
-    RegistryKey<TrimPattern> RAISER = RegistryKey.unsafeOf("raiser");
+    RegistryKey<TrimPattern> SHAPER = RegistryKey.of("shaper");
 
-    RegistryKey<TrimPattern> SNOUT = RegistryKey.unsafeOf("snout");
+    RegistryKey<TrimPattern> SILENCE = RegistryKey.of("silence");
 
-    RegistryKey<TrimPattern> VEX = RegistryKey.unsafeOf("vex");
+    RegistryKey<TrimPattern> SNOUT = RegistryKey.of("snout");
 
-    RegistryKey<TrimPattern> SPIRE = RegistryKey.unsafeOf("spire");
+    RegistryKey<TrimPattern> SPIRE = RegistryKey.of("spire");
 
-    RegistryKey<TrimPattern> SENTRY = RegistryKey.unsafeOf("sentry");
+    RegistryKey<TrimPattern> TIDE = RegistryKey.of("tide");
 
-    RegistryKey<TrimPattern> EYE = RegistryKey.unsafeOf("eye");
+    RegistryKey<TrimPattern> VEX = RegistryKey.of("vex");
 
-    RegistryKey<TrimPattern> WARD = RegistryKey.unsafeOf("ward");
+    RegistryKey<TrimPattern> WARD = RegistryKey.of("ward");
 
-    RegistryKey<TrimPattern> COAST = RegistryKey.unsafeOf("coast");
+    RegistryKey<TrimPattern> WAYFINDER = RegistryKey.of("wayfinder");
 
-    RegistryKey<TrimPattern> SHAPER = RegistryKey.unsafeOf("shaper");
+    RegistryKey<TrimPattern> WILD = RegistryKey.of("wild");
 }

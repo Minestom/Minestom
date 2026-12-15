@@ -3,7 +3,6 @@ package net.minestom.server.command.builder.arguments;
 import net.minestom.server.command.ArgumentParserType;
 import net.minestom.server.command.CommandSender;
 import net.minestom.server.command.builder.exception.ArgumentSyntaxException;
-import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.utils.StringUtils;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,12 +67,7 @@ public class ArgumentWord extends Argument<String> {
 
     @Override
     public ArgumentParserType parser() {
-        return ArgumentParserType.STRING;
-    }
-
-    @Override
-    public byte @Nullable [] nodeProperties() {
-        return NetworkBuffer.makeArray(NetworkBuffer.VAR_INT, 0); // Single word
+        return ArgumentParserType.WORD;
     }
 
     /**

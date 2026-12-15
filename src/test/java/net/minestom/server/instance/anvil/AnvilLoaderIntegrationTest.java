@@ -1,6 +1,7 @@
 package net.minestom.server.instance.anvil;
 
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.nbt.BinaryTagTypes;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Point;
@@ -9,9 +10,12 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.Section;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockHandler;
+import net.minestom.server.instance.palette.Palette;
+import net.minestom.server.instance.palette.Palettes;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.packet.server.play.data.ChunkData;
 import net.minestom.server.registry.RegistryKey;
+import net.minestom.server.world.DimensionType;
 import net.minestom.server.world.biome.Biome;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
@@ -21,17 +25,23 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 @EnvTest
+// Deliberately keeps coverage of the deprecated legacy world layout until its removal
+@SuppressWarnings("removal")
 public class AnvilLoaderIntegrationTest {
     private static final Path WORLD_RESOURCES = Path.of("src", "test", "resources", "net", "minestom", "server", "instance");
 
@@ -39,7 +49,7 @@ public class AnvilLoaderIntegrationTest {
     public void loadVanillaRegion(Env env) throws IOException {
         // load a full vanilla region, not checking any content just making sure it loads without issues.
         var worldFolder = extractWorld("anvil_vanilla_sample");
-        AnvilLoader chunkLoader = new AnvilLoader(worldFolder) {
+        AnvilLoader chunkLoader = new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()) {
             // Force loads inside current thread
             @Override
             public boolean supportsParallelLoading() {
@@ -87,7 +97,7 @@ public class AnvilLoaderIntegrationTest {
         // load a world that contains only a basic house and make sure it is loaded properly
 
         var worldFolder = extractWorld("anvil_loader");
-        AnvilLoader chunkLoader = new AnvilLoader(worldFolder) {
+        AnvilLoader chunkLoader = new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()) {
             // Force loads inside current thread
             @Override
             public boolean supportsParallelLoading() {
@@ -182,7 +192,7 @@ public class AnvilLoaderIntegrationTest {
     @Test
     public void loadAndSaveChunk(Env env) throws IOException {
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder) {
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()) {
             // Force loads inside current thread
             @Override
             public boolean supportsParallelLoading() {
@@ -196,7 +206,7 @@ public class AnvilLoaderIntegrationTest {
         });
         Chunk originalChunk = instance.loadChunk(0, 0).join();
 
-        instance.saveChunkToStorage(originalChunk);
+        instance.saveChunkToStorage(originalChunk).join();
         instance.unloadChunk(originalChunk);
         assertNull(instance.getChunk(0, 0));
 
@@ -216,9 +226,61 @@ public class AnvilLoaderIntegrationTest {
     }
 
     @Test
+    public void saveAndLoadMixedBiomes(Env env) throws IOException {
+        var worldFolder = Files.createTempDirectory("minestom-test-world-biomes");
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder) {
+            // Force loads inside current thread
+            @Override
+            public boolean supportsParallelLoading() {
+                return false;
+            }
+
+            @Override
+            public boolean supportsParallelSaving() {
+                return false;
+            }
+        });
+        Chunk chunk = instance.loadChunk(0, 0).join();
+        instance.setBiome(4, 0, 0, Biome.BADLANDS);
+        instance.setBiome(12, 8, 4, Biome.DESERT);
+        instance.saveChunkToStorage(chunk).join();
+        instance.unloadChunk(chunk);
+
+        final Path regionPath;
+        try (var files = Files.walk(worldFolder)) {
+            regionPath = files.filter(path -> path.toString().endsWith(".mca")).findFirst().orElseThrow();
+        }
+        final CompoundBinaryTag chunkData;
+        try (RegionFile regionFile = new RegionFile(regionPath)) {
+            chunkData = regionFile.readChunkData(0, 0);
+        }
+        assertNotNull(chunkData);
+        final CompoundBinaryTag biomes = chunkData.getList("sections", BinaryTagTypes.COMPOUND).stream()
+                .map(CompoundBinaryTag.class::cast)
+                .filter(section -> section.getByte("Y") == 0)
+                .findFirst().orElseThrow()
+                .getCompound("biomes");
+        assertEquals(3, biomes.getList("palette").size());
+        assertEquals(Palettes.arrayLength(Palette.BIOME_DIMENSION, 2), biomes.getLongArray("data").length);
+
+        instance.loadChunk(0, 0).join();
+        for (int y = 0; y < 16; y++) {
+            for (int z = 0; z < 16; z++) {
+                for (int x = 0; x < 16; x++) {
+                    final RegistryKey<Biome> expected;
+                    if (x == 4 && y == 0 && z == 0) expected = Biome.BADLANDS;
+                    else if (x == 12 && y == 8 && z == 4) expected = Biome.DESERT;
+                    else expected = Biome.PLAINS;
+                    assertEquals(expected, instance.getBiome(x, y, z));
+                }
+            }
+        }
+    }
+
+    @Test
     public void loadAndSaveBlockNBT(Env env) throws IOException {
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder));
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()));
         Chunk originalChunk = instance.loadChunk(0, 0).join();
 
         var nbt = CompoundBinaryTag.builder()
@@ -235,7 +297,7 @@ public class AnvilLoaderIntegrationTest {
         assertEquals(block, instance.getBlock(BlockVec.ZERO));
     }
 
-    private static Collection<BlockVec> provideLocationsForLoadAndSaveBlockHandler() {
+    private static List<BlockVec> provideLocationsForLoadAndSaveBlockHandler() {
         return List.of(BlockVec.ZERO,
                 new BlockVec(0, 15, 0),
                 new BlockVec(0, 16, 0),
@@ -253,7 +315,7 @@ public class AnvilLoaderIntegrationTest {
     @MethodSource("provideLocationsForLoadAndSaveBlockHandler")
     public void loadAndSaveBlockHandler(Point point, Env env) throws IOException {
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder));
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()));
         Chunk originalChunk = instance.loadChunk(point).join();
 
         var handler = new BlockHandler() {
@@ -282,7 +344,7 @@ public class AnvilLoaderIntegrationTest {
     public void loadAndSaveBlockHandlerWithPlacement(Env env) throws IOException {
         final Point point = new BlockVec(100_000, 16, 100_000);
         var worldFolder = extractWorld("anvil_loader");
-        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder));
+        Instance instance = env.createFlatInstance(new AnvilLoader(worldFolder, DimensionType.OVERWORLD.key()));
         Chunk originalChunk = instance.loadChunk(point).join();
 
         var handler = new BlockHandler() {
@@ -352,14 +414,21 @@ public class AnvilLoaderIntegrationTest {
             for (int chunkZ = 0; chunkZ < 16; chunkZ++) {
                 final Chunk originalChunk = instance.loadChunk(chunkX, chunkZ).join();
                 final Chunk chunk = secondInstance.loadChunk(chunkX, chunkZ).join();
-                for (int x = 0; x < Chunk.CHUNK_SIZE_X; x++) {
-                    for (int y = secondInstance.getCachedDimensionType().minY(); y < secondInstance.getCachedDimensionType().maxY(); y++) {
-                        for (int z = 0; z < Chunk.CHUNK_SIZE_Z; z++) {
-                            final Block originalBlock = instance.getBlock(x, y, z);
-                            final Block block = secondInstance.getBlock(x, y, z);
-                            assertEquals(originalBlock, block);
+                originalChunk.lockReadLock();
+                chunk.lockReadLock();
+                try {
+                    for (int x = 0; x < Chunk.CHUNK_SIZE_X; x++) {
+                        for (int y = secondInstance.getCachedDimensionType().minY(); y < secondInstance.getCachedDimensionType().maxY(); y++) {
+                            for (int z = 0; z < Chunk.CHUNK_SIZE_Z; z++) {
+                                final Block originalBlock = originalChunk.getBlock(x, y, z);
+                                final Block block = chunk.getBlock(x, y, z);
+                                assertEquals(originalBlock, block);
+                            }
                         }
                     }
+                } finally {
+                    chunk.unlockReadLock();
+                    originalChunk.unlockReadLock();
                 }
             }
         }

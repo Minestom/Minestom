@@ -2,7 +2,6 @@ package net.minestom.server.listener;
 
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import net.minestom.server.component.DataComponents;
-import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Player;
@@ -10,7 +9,12 @@ import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.entity.metadata.LivingEntityMeta;
 import net.minestom.server.event.EventDispatcher;
 import net.minestom.server.event.item.PlayerCancelItemUseEvent;
-import net.minestom.server.event.player.*;
+import net.minestom.server.event.player.PlayerCancelDiggingEvent;
+import net.minestom.server.event.player.PlayerChangeDiggingDirectionEvent;
+import net.minestom.server.event.player.PlayerFinishDiggingEvent;
+import net.minestom.server.event.player.PlayerStabEvent;
+import net.minestom.server.event.player.PlayerStartDiggingEvent;
+import net.minestom.server.event.player.PlayerSwapItemEvent;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockFace;
@@ -32,32 +36,36 @@ public final class PlayerActionListener {
         if (instance == null) return;
 
         DiggingResult diggingResult = null;
-        if (status == ClientPlayerActionPacket.Status.STARTED_DIGGING) {
-            if (!instance.isChunkLoaded(blockPosition)) return;
-            diggingResult = startDigging(player, instance, blockPosition, packet.blockFace());
-        } else if (status == ClientPlayerActionPacket.Status.CANCELLED_DIGGING) {
-            if (!instance.isChunkLoaded(blockPosition)) return;
-            diggingResult = cancelDigging(player, instance, blockPosition);
-        } else if (status == ClientPlayerActionPacket.Status.FINISHED_DIGGING) {
-            if (!instance.isChunkLoaded(blockPosition)) return;
-            diggingResult = finishDigging(player, instance, blockPosition, packet.blockFace());
-        } else if (status == ClientPlayerActionPacket.Status.DROP_ITEM_STACK) {
-            dropStack(player);
-        } else if (status == ClientPlayerActionPacket.Status.DROP_ITEM) {
-            dropSingle(player);
-        } else if (status == ClientPlayerActionPacket.Status.UPDATE_ITEM_STATE) {
-            updateItemState(player);
-        } else if (status == ClientPlayerActionPacket.Status.SWAP_ITEM_HAND) {
-            swapItemHand(player);
-        } else if (status == ClientPlayerActionPacket.Status.STAB) {
-            stab(player);
+        switch (status) {
+            case STARTED_DIGGING -> {
+                if (!instance.isChunkLoaded(blockPosition)) return;
+                diggingResult = startDigging(player, instance, blockPosition, packet.blockFace());
+            }
+            case CHANGED_DIGGING_DIRECTION -> {
+                if (!instance.isChunkLoaded(blockPosition)) return;
+                diggingResult = changeDiggingDirection(player, instance, blockPosition, packet.blockFace());
+            }
+            case CANCELLED_DIGGING -> {
+                if (!instance.isChunkLoaded(blockPosition)) return;
+                diggingResult = cancelDigging(player, instance, blockPosition);
+            }
+            case FINISHED_DIGGING -> {
+                if (!instance.isChunkLoaded(blockPosition)) return;
+                diggingResult = finishDigging(player, instance, blockPosition, packet.blockFace());
+            }
+            case DROP_ITEM_STACK -> dropStack(player);
+            case DROP_ITEM -> dropSingle(player);
+            case UPDATE_ITEM_STATE -> updateItemState(player);
+            case CANCEL_USE_ITEM -> cancelItemUse(player);
+            case SWAP_ITEM_HAND -> swapItemHand(player);
+            case STAB -> stab(player);
         }
-        // Acknowledge start/cancel/finish digging status
+        // Acknowledge start/change/cancel/finish digging status
         if (diggingResult != null) {
             player.sendPacket(new AcknowledgeBlockChangePacket(packet.sequence()));
             if (!diggingResult.success()) {
                 // Refresh block on player screen in case it had special data (like a sign)
-                var blockEntityType = diggingResult.block().registry().blockEntityType();
+                var blockEntityType = diggingResult.block().blockEntityType();
                 if (blockEntityType != null) {
                     final CompoundBinaryTag data = BlockUtils.extractClientNbt(diggingResult.block());
                     player.sendPacketToViewersAndSelf(new BlockEntityDataPacket(blockPosition, blockEntityType, data));
@@ -83,6 +91,14 @@ public final class PlayerActionListener {
         }
         // Client only sends a single STARTED_DIGGING when insta-break is enabled
         return breakBlock(instance, player, blockPosition, block, blockFace);
+    }
+
+    private static DiggingResult changeDiggingDirection(Player player, Instance instance, Point blockPosition, BlockFace blockFace) {
+        final Block block = instance.getBlock(blockPosition);
+
+        PlayerChangeDiggingDirectionEvent event = new PlayerChangeDiggingDirectionEvent(player, instance, block, blockPosition.asBlockVec(), blockFace);
+        EventDispatcher.call(event);
+        return new DiggingResult(block, true);
     }
 
     private static DiggingResult cancelDigging(Player player, Instance instance, Point blockPosition) {
@@ -126,7 +142,7 @@ public final class PlayerActionListener {
             // Check if the currently held item can break the block
             case ADVENTURE -> !itemInMainHand
                     .get(DataComponents.CAN_BREAK, BlockPredicates.NEVER)
-                    .test(block);
+                    .test(block, player.getInstance().registries());
             // Certain tools (swords, tridents, maces) can't break blocks in creative
             case CREATIVE -> {
                 final Tool tool = itemInMainHand.get(DataComponents.TOOL);
@@ -169,6 +185,13 @@ public final class PlayerActionListener {
         player.clearItemUse();
     }
 
+    private static void cancelItemUse(Player player) {
+        LivingEntityMeta meta = player.getLivingEntityMeta();
+        if (meta == null || !meta.isHandActive()) return;
+        player.refreshActiveHand(false, meta.getActiveHand() == PlayerHand.OFF, false);
+        player.clearItemUse();
+    }
+
     private static void swapItemHand(Player player) {
         final ItemStack mainHand = player.getItemInMainHand();
         final ItemStack offHand = player.getItemInOffHand();
@@ -186,11 +209,11 @@ public final class PlayerActionListener {
         final boolean success = instance.breakBlock(player, blockPosition, blockFace);
         final Block updatedBlock = instance.getBlock(blockPosition);
         if (!success) {
-            if (previousBlock.isSolid()) {
+            if (previousBlock.solid()) {
                 final Pos playerPosition = player.getPosition();
                 // Teleport the player back if he broke a solid block just below him
                 if (playerPosition.sub(0, 1, 0).samePoint(blockPosition)) {
-                    player.teleport(playerPosition);
+                    var _ = player.teleport(playerPosition);
                 }
             }
         }

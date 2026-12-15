@@ -8,23 +8,18 @@ import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.fluid.Fluid;
+import net.minestom.server.instance.fluid.FluidTags;
 import net.minestom.server.item.ItemStack;
-import net.minestom.server.item.Material;
+import net.minestom.server.item.MaterialTags;
 import net.minestom.server.item.component.Tool;
 import net.minestom.server.potion.PotionEffect;
-import net.minestom.server.registry.RegistryData;
-import net.minestom.server.registry.RegistryTag;
-import net.minestom.server.registry.TagKey;
+import net.minestom.server.registry.Registries;
+import net.minestom.server.registry.Registry;
 import org.jetbrains.annotations.Nullable;
 
 public class BlockBreakCalculation {
 
     public static final int UNBREAKABLE = -1;
-    private static final RegistryTag<Fluid> WATER_TAG = Fluid.staticRegistry().getOrCreateTag(TagKey.ofHash("#minecraft:water"));
-    // The vanilla client checks for bamboo breaking speed with item instanceof SwordItem.
-    // We could either check all sword ID's, or the sword tag.
-    // Since tags are immutable, checking the tag seems easier to understand
-    private static final RegistryTag<Material> SWORD_TAG = Material.staticRegistry().getOrCreateTag(TagKey.ofHash("#minecraft:swords"));
 
     /**
      * Calculates the block break time in ticks
@@ -39,25 +34,26 @@ public class BlockBreakCalculation {
         // Taken from minecraft wiki Breaking#Calculation
         // https://minecraft.wiki/w/Breaking#Calculation
         // More information to mimic calculations taken from minecraft's source
-        RegistryData.BlockEntry registry = block.registry();
-        float blockHardness = registry.hardness();
+        float blockHardness = block.hardness();
         if (blockHardness == -1) {
             // Bedrock, barrier, and unbreakable blocks
             return UNBREAKABLE;
         }
         ItemStack item = player.getItemInMainHand();
+        final Registries registries = player.getInstance().registries();
         // Bamboo is hard-coded in client
         if (block.id() == Block.BAMBOO.id() || block.id() == Block.BAMBOO_SAPLING.id()) {
-            if (SWORD_TAG.contains(item.material())) {
+            // Swords break bamboo instantly, and the sword tag of the registry context decides which items are swords
+            if (MaterialTags.SWORDS.contains(registries.material(), item.material().registryKey())) {
                 return 0;
             }
         }
         Tool tool = item.get(DataComponents.TOOL);
-        boolean isBestTool = canBreakBlock(tool, block);
+        boolean isBestTool = canBreakBlock(tool, block, registries.blocks());
         float speedMultiplier;
 
         if (isBestTool) {
-            speedMultiplier = getMiningSpeed(tool, block);
+            speedMultiplier = getMiningSpeed(tool, block, registries.blocks());
 
             // wiki seems to be incorrect here, taken from minecraft's code
             if (speedMultiplier > 1F) {
@@ -124,7 +120,7 @@ public class BlockBreakCalculation {
         Block block = instance.getBlock(eye);
 
         final Fluid fluid = Fluid.fromKey(block.key());
-        if (fluid == null || !WATER_TAG.contains(fluid)) {
+        if (fluid == null || !FluidTags.WATER.contains(instance.registries().fluid(), fluid.registryKey())) {
             return false;
         }
         float fluidHeight = getFluidHeight(player.getInstance(), x, y, z, block);
@@ -147,7 +143,7 @@ public class BlockBreakCalculation {
         int level;
         try {
             level = Integer.parseInt(levelString);
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             return 1;
         }
         if (level >= 8) {
@@ -175,18 +171,18 @@ public class BlockBreakCalculation {
         return (1F + 0.2F * level);
     }
 
-    private static float getMiningSpeed(@Nullable Tool tool, Block block) {
+    private static float getMiningSpeed(@Nullable Tool tool, Block block, Registry<Block> blocks) {
         if (tool == null) {
             return 1;
         }
-        return tool.getSpeed(block);
+        return tool.getSpeed(block.registryKey(), blocks);
     }
 
-    private static boolean canBreakBlock(@Nullable Tool tool, Block block) {
-        return !block.registry().requiresTool() || isEffective(tool, block);
+    private static boolean canBreakBlock(@Nullable Tool tool, Block block, Registry<Block> blocks) {
+        return !block.requiresTool() || isEffective(tool, block, blocks);
     }
 
-    private static boolean isEffective(@Nullable Tool tool, Block block) {
-        return tool != null && tool.isCorrectForDrops(block);
+    private static boolean isEffective(@Nullable Tool tool, Block block, Registry<Block> blocks) {
+        return tool != null && tool.isCorrectForDrops(block.registryKey(), blocks);
     }
 }

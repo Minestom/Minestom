@@ -9,7 +9,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.IntUnaryOperator;
 
-import static net.minestom.server.network.NetworkBuffer.*;
+import static net.minestom.server.network.NetworkBuffer.BYTE;
+import static net.minestom.server.network.NetworkBuffer.FixedRawLongs;
+import static net.minestom.server.network.NetworkBuffer.RAW_LONGS;
+import static net.minestom.server.network.NetworkBuffer.VAR_INT;
+import static net.minestom.server.network.NetworkBuffer.VAR_INT_ARRAY;
 
 /**
  * Palette is a data storage with three storage models used to store blocks and biomes
@@ -30,13 +34,13 @@ public sealed interface Palette permits PaletteImpl {
     int BLOCK_DIMENSION = 16;
     int BLOCK_PALETTE_MIN_BITS = 4;
     int BLOCK_PALETTE_MAX_BITS = 8;
-    int BLOCK_PALETTE_DIRECT_BITS = 15;
+    int BLOCK_PALETTE_DIRECT_BITS = 16;
 
-    int BIOME_DIMENSION = 4;
+    int BIOME_DIMENSION = 16;
     int BIOME_PALETTE_MIN_BITS = 1;
-    int BIOME_PALETTE_MAX_BITS = 3;
+    int BIOME_PALETTE_MAX_BITS = 8;
     @ApiStatus.Internal
-    int BIOME_PALETTE_DIRECT_BITS = 6; // Vary based on biome count, this is just a sensible default
+    int BIOME_PALETTE_DIRECT_BITS = 16; // Vary based on biome count, this is just a sensible default
 
     static Palette blocks(int bitsPerEntry) {
         return sized(BLOCK_DIMENSION, BLOCK_PALETTE_MIN_BITS, BLOCK_PALETTE_MAX_BITS, BLOCK_PALETTE_DIRECT_BITS, bitsPerEntry);
@@ -153,6 +157,7 @@ public sealed interface Palette permits PaletteImpl {
      * Attempts to optimize the current {@link Palette}
      * <br>
      * If plausible the only optimization will be performed is converting to a single value regardless of {@link Optimization}
+     *
      * @param focus the optimization focus
      */
     void optimize(Optimization focus);
@@ -222,7 +227,8 @@ public sealed interface Palette permits PaletteImpl {
     NetworkBuffer.Type<Palette> BLOCK_SERIALIZER = serializer(BLOCK_DIMENSION, BLOCK_PALETTE_MIN_BITS, BLOCK_PALETTE_MAX_BITS, BLOCK_PALETTE_DIRECT_BITS);
 
     static NetworkBuffer.Type<Palette> biomeSerializer(int biomeCount) {
-        final int directBits = MathUtils.bitsToRepresent(biomeCount);
+        // Matches vanilla's Mth.ceillog2(registrySize)
+        final int directBits = MathUtils.bitsToRepresent(Math.max(1, biomeCount - 1));
         return serializer(BIOME_DIMENSION, BIOME_PALETTE_MIN_BITS, BIOME_PALETTE_MAX_BITS, directBits);
     }
 
@@ -231,7 +237,14 @@ public sealed interface Palette permits PaletteImpl {
             @Override
             public void write(NetworkBuffer buffer, Palette palette) {
                 PaletteImpl value = (PaletteImpl) palette;
+                // Clients read 8 or fewer bits as an indirect palette, so direct mode needs more than 256 biomes
+                if (directBits <= maxIndirect && !value.hasPalette()) {
+                    PaletteImpl tmp = new PaletteImpl((byte) dimension, (byte) minIndirect, (byte) maxIndirect, (byte) directBits);
+                    value.getAll(tmp::set);
+                    value = tmp;
+                }
                 // Temporary fix for biome direct bits depending on the number of registered biomes
+                // TODO remove this horrible hack in favor of passing directBits for biomes
                 if (directBits != value.directBits && !value.hasPalette()) {
                     PaletteImpl tmp = new PaletteImpl((byte) dimension, (byte) minIndirect, (byte) maxIndirect, (byte) directBits);
                     tmp.setAll(value::get);
@@ -245,7 +258,7 @@ public sealed interface Palette permits PaletteImpl {
                     if (value.hasPalette()) {
                         buffer.write(VAR_INT.list(), value.paletteToValueList);
                     }
-                    for (long l : value.values) buffer.write(LONG, l);
+                    buffer.write(RAW_LONGS, value.values);
                 }
             }
 
@@ -274,8 +287,7 @@ public sealed interface Palette permits PaletteImpl {
                         result.valueToPaletteMap.put(palette[i], i);
                     }
                 }
-                final long[] data = new long[Palettes.arrayLength(dimension, bitsPerEntry)];
-                for (int i = 0; i < data.length; i++) data[i] = buffer.read(LONG);
+                final long[] data = buffer.read(FixedRawLongs(Palettes.arrayLength(dimension, bitsPerEntry)));
                 result.values = data;
                 if (palette != null) Palettes.validateIndices(bitsPerEntry, dimension, data, palette.length);
                 result.recount();

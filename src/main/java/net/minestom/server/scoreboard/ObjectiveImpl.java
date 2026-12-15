@@ -80,21 +80,21 @@ final class ObjectiveImpl implements Objective {
 
     @Override
     public synchronized void updateScore(String holder, int score) {
-        final ScoreEntry entry = entries.compute(holder, (key, current) ->
+        final ScoreEntry entry = entries.compute(holder, (_, current) ->
                 (current != null ? current : ScoreEntry.DEFAULT).withScore(score));
         sendGroupedPacket(getUpdateScorePacket(holder, entry));
     }
 
     @Override
     public synchronized void updateDisplayName(String holder, @Nullable Component displayName) {
-        final ScoreEntry entry = entries.compute(holder, (key, current) ->
+        final ScoreEntry entry = entries.compute(holder, (_, current) ->
                 (current != null ? current : ScoreEntry.DEFAULT).withDisplayName(displayName));
         sendGroupedPacket(getUpdateScorePacket(holder, entry));
     }
 
     @Override
     public synchronized void updateNumberFormat(String holder, @Nullable NumberFormat numberFormat) {
-        final ScoreEntry entry = entries.compute(holder, (key, current) ->
+        final ScoreEntry entry = entries.compute(holder, (_, current) ->
                 (current != null ? current : ScoreEntry.DEFAULT).withNumberFormat(numberFormat));
         sendGroupedPacket(getUpdateScorePacket(holder, entry));
     }

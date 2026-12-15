@@ -29,7 +29,7 @@ public class BelowNameCommand extends Command {
             objective.updateScore(targetPlayer, context.get(value));
         }, Literal("set"), target, value);
 
-        addSyntax((sender, context) -> {
+        addSyntax((sender, _) -> {
             if (!(sender instanceof Player player)) return;
             player.setDisplayedObjective(DisplaySlot.BELOW_NAME, null);
         }, Literal("clear"));

@@ -5,7 +5,9 @@ import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.network.packet.client.ClientPacket;
 import net.minestom.server.utils.validate.Check;
 
-import static net.minestom.server.network.NetworkBuffer.*;
+import static net.minestom.server.network.NetworkBuffer.STRING;
+import static net.minestom.server.network.NetworkBuffer.UNSIGNED_SHORT;
+import static net.minestom.server.network.NetworkBuffer.VAR_INT;
 
 public record ClientHandshakePacket(int protocolVersion, String serverAddress,
                                     int serverPort, Intent intent) implements ClientPacket.Handshake {
@@ -17,7 +19,7 @@ public record ClientHandshakePacket(int protocolVersion, String serverAddress,
             ClientHandshakePacket::new);
 
     public ClientHandshakePacket {
-        //TODO, while this is dependent on Auth the max default is 255, bungee guard could be up to MAX_VALUE (we do check in the listener)
+        //TODO, while this is dependent on Auth the max default is 1024, bungee guard could be up to MAX_VALUE (we do check in the listener)
         Check.argCondition(serverAddress.length() > Short.MAX_VALUE, "Server address length cannot be greater than {0}", Short.MAX_VALUE);
     }
 

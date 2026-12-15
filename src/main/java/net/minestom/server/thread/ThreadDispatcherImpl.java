@@ -6,7 +6,12 @@ import org.jctools.queues.MessagePassingQueue;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Unmodifiable;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.function.IntFunction;
 
@@ -147,15 +152,17 @@ final class ThreadDispatcherImpl<P, E extends Tickable> implements ThreadDispatc
         if (partitionEntry != null) {
             TickThread thread = partitionEntry.thread;
             thread.entries.remove(partitionEntry);
+            for (Tickable tickable : partitionEntry.elements) {
+                elements.remove(tickable);
+            }
+            partitionEntry.elements.clear();
         }
         this.partitionUpdateQueue.remove(partition);
-        if (partition instanceof Tickable tickable) {
-            processRemovedElement(tickable);
-        }
+        elements.remove(partition);
     }
 
     private void processRemovedElement(Tickable tickable) {
-        Partition partition = elements.get(tickable);
+        Partition partition = elements.remove(tickable);
         if (partition != null) {
             partition.elements.remove(tickable);
         }

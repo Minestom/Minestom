@@ -1,10 +1,10 @@
 package net.minestom.server.instance;
 
-import net.minestom.server.ServerFlag;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.Player;
+import net.minestom.server.property.ServerProperties;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.Test;
@@ -21,7 +21,7 @@ public class EntityTrackerIntegrationTest {
     public void maxDistance(Env env) {
         final Instance instance = env.createFlatInstance();
         final Pos spawnPos = new Pos(0, 41, 0);
-        final int viewDistanceInChunks = ServerFlag.ENTITY_VIEW_DISTANCE;
+        final int viewDistanceInChunks = ServerProperties.ENTITY_VIEW_DISTANCE.get();
 
         final Player viewer = env.createPlayer(instance, spawnPos);
         final AtomicInteger viewersCount = new AtomicInteger();
@@ -51,7 +51,7 @@ public class EntityTrackerIntegrationTest {
         final Instance instance = env.createFlatInstance();
         final Instance anotherInstance = env.createFlatInstance();
         final Pos spawnPos = new Pos(0, 41, 0);
-        final int viewDistanceInChunks = ServerFlag.ENTITY_VIEW_DISTANCE;
+        final int viewDistanceInChunks = ServerProperties.ENTITY_VIEW_DISTANCE.get();
 
         final Player viewer = env.createPlayer(instance, spawnPos);
         final AtomicInteger viewersCount = new AtomicInteger();
@@ -92,6 +92,22 @@ public class EntityTrackerIntegrationTest {
 
         player.teleport(spawnPos).join();
         assertEquals(1, viewable.getViewers().size());
+    }
+
+    @Test
+    public void viewableRangeEdges(Env env) {
+        final Instance instance = env.createFlatInstance();
+        final int range = ServerProperties.CHUNK_VIEW_DISTANCE.get();
+        final int chunkX = 2, chunkZ = -3; // away from the origin so x and z differ
+        var viewable = instance.getEntityTracker().viewable(chunkX, chunkZ);
+        final Player player = env.createPlayer(instance, new Pos(0, 41, 0));
+        for (int x : new int[]{-range - 1, -range, 0, range, range + 1}) { // just outside, edge, centre, edge, just outside
+            for (int z : new int[]{-range - 1, -range, 0, range, range + 1}) {
+                player.teleport(new Pos((chunkX + x) * 16 + 8, 41, (chunkZ + z) * 16 + 8)).join(); // middle of the chunk
+                final boolean inRange = Math.abs(x) <= range && Math.abs(z) <= range;
+                assertEquals(inRange ? 1 : 0, viewable.getViewers().size(), x + ", " + z); // player views the chunk only when within view distance
+            }
+        }
     }
 
     @Test

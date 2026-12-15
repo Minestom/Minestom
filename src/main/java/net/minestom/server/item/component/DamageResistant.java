@@ -5,14 +5,14 @@ import net.minestom.server.codec.StructCodec;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
 
-public record DamageResistant(RegistryTag<DamageType> types) {
+public record DamageResistant(HolderSet<DamageType> types) {
     public static final NetworkBuffer.Type<DamageResistant> NETWORK_TYPE = NetworkBufferTemplate.template(
-            RegistryTag.networkType(Registries::damageType), DamageResistant::types,
+            HolderSet.networkType(Registries::damageType), DamageResistant::types,
             DamageResistant::new);
     public static final Codec<DamageResistant> CODEC = StructCodec.struct(
-            "types", RegistryTag.codec(Registries::damageType), DamageResistant::types,
+            "types", HolderSet.codec(Registries::damageType), DamageResistant::types,
             DamageResistant::new);
 }

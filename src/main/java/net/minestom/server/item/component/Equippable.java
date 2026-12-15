@@ -6,59 +6,59 @@ import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.EquipmentSlot;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.Nullable;
 
 public record Equippable(
         EquipmentSlot slot,
-        SoundEvent equipSound,
+        @Nullable SoundEvent equipSound,
         @Nullable String assetId,
         @Nullable String cameraOverlay,
-        @Nullable RegistryTag<EntityType> allowedEntities,
+        @Nullable HolderSet<EntityType> allowedEntities,
         boolean dispensable,
         boolean swappable,
         boolean damageOnHurt,
         boolean equipOnInteract,
         boolean canBeSheared,
-        SoundEvent shearingSound
+        @Nullable SoundEvent shearingSound
 ) {
     public static final SoundEvent DEFAULT_EQUIP_SOUND = SoundEvent.ITEM_ARMOR_EQUIP_GENERIC;
     public static final SoundEvent DEFAULT_SHEARING_SOUND = SoundEvent.ITEM_SHEARS_SNIP;
 
     public static final NetworkBuffer.Type<Equippable> NETWORK_TYPE = NetworkBufferTemplate.template(
             EquipmentSlot.NETWORK_TYPE, Equippable::slot,
-            SoundEvent.NETWORK_TYPE, Equippable::equipSound,
+            SoundEvent.NETWORK_TYPE.optional(), Equippable::equipSound,
             NetworkBuffer.STRING.optional(), Equippable::assetId,
             NetworkBuffer.STRING.optional(), Equippable::cameraOverlay,
-            RegistryTag.networkType(Registries::entityType).optional(), Equippable::allowedEntities,
+            HolderSet.networkType(Registries::entityType).optional(), Equippable::allowedEntities,
             NetworkBuffer.BOOLEAN, Equippable::dispensable,
             NetworkBuffer.BOOLEAN, Equippable::swappable,
             NetworkBuffer.BOOLEAN, Equippable::damageOnHurt,
             NetworkBuffer.BOOLEAN, Equippable::equipOnInteract,
             NetworkBuffer.BOOLEAN, Equippable::canBeSheared,
-            SoundEvent.NETWORK_TYPE, Equippable::shearingSound,
+            SoundEvent.NETWORK_TYPE.optional(), Equippable::shearingSound,
             Equippable::new);
     public static final Codec<Equippable> CODEC = StructCodec.struct(
             "slot", EquipmentSlot.CODEC, Equippable::slot,
-            "equip_sound", SoundEvent.CODEC.optional(DEFAULT_EQUIP_SOUND), Equippable::equipSound,
+            "equip_sound", SoundEvent.CODEC.optional(), Equippable::equipSound,
             "asset_id", Codec.STRING.optional(), Equippable::assetId,
             "camera_overlay", Codec.STRING.optional(), Equippable::cameraOverlay,
-            "allowed_entities", RegistryTag.codec(Registries::entityType).optional(), Equippable::allowedEntities,
+            "allowed_entities", HolderSet.codec(Registries::entityType).optional(), Equippable::allowedEntities,
             "dispensable", Codec.BOOLEAN.optional(true), Equippable::dispensable,
             "swappable", Codec.BOOLEAN.optional(true), Equippable::swappable,
             "damage_on_hurt", Codec.BOOLEAN.optional(true), Equippable::damageOnHurt,
             "equip_on_interact", Codec.BOOLEAN.optional(false), Equippable::equipOnInteract,
             "can_be_sheared", Codec.BOOLEAN.optional(false), Equippable::canBeSheared,
-            "shearing_sound", SoundEvent.CODEC.optional(DEFAULT_SHEARING_SOUND), Equippable::shearingSound,
+            "shearing_sound", SoundEvent.CODEC.optional(), Equippable::shearingSound,
             Equippable::new);
 
     public Equippable withSlot(EquipmentSlot slot) {
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 
-    public Equippable withEquipSound(SoundEvent equipSound) {
+    public Equippable withEquipSound(@Nullable SoundEvent equipSound) {
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 
@@ -70,7 +70,7 @@ public record Equippable(
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 
-    public Equippable withAllowedEntities(@Nullable RegistryTag<EntityType> allowedEntities) {
+    public Equippable withAllowedEntities(@Nullable HolderSet<EntityType> allowedEntities) {
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 
@@ -94,7 +94,7 @@ public record Equippable(
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 
-    public Equippable withShearingSound(SoundEvent shearingSound) {
+    public Equippable withShearingSound(@Nullable SoundEvent shearingSound) {
         return new Equippable(slot, equipSound, assetId, cameraOverlay, allowedEntities, dispensable, swappable, damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 }

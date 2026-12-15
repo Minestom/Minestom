@@ -14,6 +14,35 @@
       ]
     },
     {
+      "type": "com.sun.crypto.provider.AESCipher$General",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.HKDFKeyDerivation$HKDFSHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "javax.crypto.KDFParameters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.HmacCore$HmacSHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "java.lang.Boolean",
       "jniAccessible": true,
       "methods": [
@@ -75,17 +104,6 @@
       "type": "java.lang.reflect.RecordComponent"
     },
     {
-      "type": "java.nio.Buffer",
-      "fields": [
-        {
-          "name": "address"
-        },
-        {
-          "name": "capacity"
-        }
-      ]
-    },
-    {
       "type": "java.sql.Date"
     },
     {
@@ -136,13 +154,22 @@
       "type": "jdk.internal.misc.Unsafe"
     },
     {
+      "type": "net.kyori.adventure.text.serializer.gson.impl.GsonDataComponentValueConverterProvider"
+    },
+    {
       "type": "net.minestom.server.adventure.provider.MinestomAnsiComponentSerializerProvider"
     },
     {
       "type": "net.minestom.server.adventure.provider.MinestomComponentLoggerProvider"
     },
     {
+      "type": "net.minestom.server.adventure.provider.MinestomDataComponentValueConverterProvider"
+    },
+    {
       "type": "net.minestom.server.adventure.provider.MinestomGsonComponentSerializerProvider"
+    },
+    {
+      "type": "net.minestom.server.adventure.provider.MinestomLegacyComponentSerializerProvider"
     },
     {
       "type": "net.minestom.server.coordinate.Vec",
@@ -272,6 +299,9 @@
           "name": "CREEPER"
         },
         {
+          "name": "CUSHION"
+        },
+        {
           "name": "DARK_OAK_BOAT"
         },
         {
@@ -344,6 +374,9 @@
           "name": "FROG"
         },
         {
+          "name": "FROSTBITE"
+        },
+        {
           "name": "FURNACE_MINECART"
         },
         {
@@ -378,6 +411,9 @@
         },
         {
           "name": "HUSK"
+        },
+        {
+          "name": "ICE_BALL"
         },
         {
           "name": "ILLUSIONER"
@@ -495,6 +531,12 @@
         },
         {
           "name": "POLAR_BEAR"
+        },
+        {
+          "name": "POPLAR_BOAT"
+        },
+        {
+          "name": "POPLAR_CHEST_BOAT"
         },
         {
           "name": "PUFFERFISH"
@@ -688,9 +730,6 @@
       "type": "net.minestom.server.entity.MetadataDef$Player"
     },
     {
-      "type": "net.minestom.server.entity.MetadataDef$Slime"
-    },
-    {
       "type": "net.minestom.server.entity.MetadataHolder",
       "fields": [
         {
@@ -705,6 +744,17 @@
           "name": "mapped"
         }
       ]
+    },
+    {
+      "type": "net.minestom.server.network.packet.server.CachedPacket",
+      "fields": [
+        {
+          "name": "cache"
+        }
+      ]
+    },
+    {
+      "type": "net.minestom.server.tag.TagRecordTest$1ArrayRecord"
     },
     {
       "type": "net.minestom.server.tag.TagRecordTest$1CompoundRecord",
@@ -722,10 +772,22 @@
       ]
     },
     {
-      "type": "net.minestom.server.tag.TagRecordTest$1Test"
+      "type": "net.minestom.server.tag.TagRecordTest$1ListRecord"
     },
     {
-      "type": "net.minestom.server.tag.TagRecordTest$2Test"
+      "type": "net.minestom.server.tag.TagUpdateTest$1Coin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "coin",
+          "parameterTypes": []
+        }
+      ]
     },
     {
       "type": "net.minestom.server.tag.TagUpdateTest$1Structure",
@@ -733,7 +795,7 @@
         {
           "name": "<init>",
           "parameterTypes": [
-            "net.minestom.server.tag.TagUpdateTest$3Test"
+            "net.minestom.server.tag.TagUpdateTest$3Coin"
           ]
         },
         {
@@ -743,7 +805,7 @@
       ]
     },
     {
-      "type": "net.minestom.server.tag.TagUpdateTest$1Test",
+      "type": "net.minestom.server.tag.TagUpdateTest$2Coin",
       "methods": [
         {
           "name": "<init>",
@@ -758,7 +820,7 @@
       ]
     },
     {
-      "type": "net.minestom.server.tag.TagUpdateTest$2Test",
+      "type": "net.minestom.server.tag.TagUpdateTest$3Coin",
       "methods": [
         {
           "name": "<init>",
@@ -773,22 +835,7 @@
       ]
     },
     {
-      "type": "net.minestom.server.tag.TagUpdateTest$3Test",
-      "methods": [
-        {
-          "name": "<init>",
-          "parameterTypes": [
-            "int"
-          ]
-        },
-        {
-          "name": "coin",
-          "parameterTypes": []
-        }
-      ]
-    },
-    {
-      "type": "net.minestom.server.tag.TagUpdateTest$4Test",
+      "type": "net.minestom.server.tag.TagUpdateTest$4Coin",
       "methods": [
         {
           "name": "<init>",
@@ -811,83 +858,74 @@
       ]
     },
     {
-      "type": "org.graalvm.nativeimage.VMRuntime"
+      "type": "org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueColdProducerFields",
+      "fields": [
+        {
+          "name": "producerLimit"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueColdProducerFields"
+      "type": "org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueConsumerFields",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueConsumerFields"
+      "type": "org.jctools.queues.varhandle.BaseMpscLinkedVarHandleArrayQueueProducerFields",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueProducerFields"
+      "type": "org.jctools.queues.varhandle.MpmcVarHandleArrayQueueConsumerIndexField",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpmcAtomicArrayQueueConsumerIndexField"
+      "type": "org.jctools.queues.varhandle.MpmcVarHandleArrayQueueProducerIndexField",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpmcAtomicArrayQueueProducerIndexField"
+      "type": "org.jctools.queues.varhandle.MpscVarHandleArrayQueueConsumerIndexField",
+      "fields": [
+        {
+          "name": "consumerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpscAtomicArrayQueueConsumerIndexField"
+      "type": "org.jctools.queues.varhandle.MpscVarHandleArrayQueueProducerIndexField",
+      "fields": [
+        {
+          "name": "producerIndex"
+        }
+      ]
     },
     {
-      "type": "org.jctools.queues.atomic.MpscAtomicArrayQueueProducerIndexField"
-    },
-    {
-      "type": "org.jctools.queues.atomic.MpscAtomicArrayQueueProducerLimitField"
-    },
-    {
-      "type": "org.opentest4j.IncompleteExecutionException",
-      "serializable": true
-    },
-    {
-      "type": "org.opentest4j.TestAbortedException",
-      "serializable": true
+      "type": "org.jctools.queues.varhandle.MpscVarHandleArrayQueueProducerLimitField",
+      "fields": [
+        {
+          "name": "producerLimit"
+        }
+      ]
     },
     {
       "type": "space.vectrix.flare.fastutil.Int2ObjectSyncMapImpl$ExpungingEntryImpl"
     },
     {
       "type": "space.vectrix.flare.fastutil.Long2ObjectSyncMapImpl$ExpungingEntryImpl"
-    },
-    {
-      "type": "sun.management.VMManagementImpl",
-      "jniAccessible": true,
-      "fields": [
-        {
-          "name": "compTimeMonitoringSupport"
-        },
-        {
-          "name": "currentThreadCpuTimeSupport"
-        },
-        {
-          "name": "objectMonitorUsageSupport"
-        },
-        {
-          "name": "otherThreadCpuTimeSupport"
-        },
-        {
-          "name": "remoteDiagnosticCommandsSupport"
-        },
-        {
-          "name": "synchronizerUsageSupport"
-        },
-        {
-          "name": "threadAllocatedMemorySupport"
-        },
-        {
-          "name": "threadContentionMonitoringSupport"
-        }
-      ]
-    },
-    {
-      "type": "sun.misc.Unsafe",
-      "fields": [
-        {
-          "name": "theUnsafe"
-        }
-      ]
     },
     {
       "type": "sun.security.provider.NativePRNG",
@@ -901,18 +939,16 @@
       ]
     },
     {
-      "type": "sun.security.provider.NativePRNG$NonBlocking",
+      "type": "sun.security.provider.SHA",
       "methods": [
         {
           "name": "<init>",
-          "parameterTypes": [
-            "java.security.SecureRandomParameters"
-          ]
+          "parameterTypes": []
         }
       ]
     },
     {
-      "type": "sun.security.provider.SHA",
+      "type": "sun.security.provider.SHA2$SHA256",
       "methods": [
         {
           "name": "<init>",
@@ -945,9 +981,6 @@
       "type": "sun.text.resources.cldr.FormatData_en"
     },
     {
-      "type": "sun.text.resources.cldr.FormatData_en_US"
-    },
-    {
       "type": "sun.util.resources.cldr.CalendarData"
     }
   ],
@@ -956,10 +989,16 @@
       "glob": "META-INF/services/java.net.spi.InetAddressResolverProvider"
     },
     {
+      "glob": "META-INF/services/java.net.spi.URLStreamHandlerProvider"
+    },
+    {
       "glob": "META-INF/services/java.nio.channels.spi.SelectorProvider"
     },
     {
       "glob": "META-INF/services/net.kyori.adventure.internal.properties.AdventureProperties$DefaultOverrideProvider"
+    },
+    {
+      "glob": "META-INF/services/net.kyori.adventure.text.event.DataComponentValueConverterRegistry$Provider"
     },
     {
       "glob": "META-INF/services/net.kyori.adventure.text.logger.slf4j.ComponentLoggerProvider"
@@ -969,6 +1008,9 @@
     },
     {
       "glob": "META-INF/services/net.kyori.adventure.text.serializer.gson.GsonComponentSerializer$Provider"
+    },
+    {
+      "glob": "META-INF/services/net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer$Provider"
     },
     {
       "glob": "META-INF/services/org.junit.platform.commons.support.scanning.ClasspathScanner"
@@ -1004,10 +1046,13 @@
       "glob": "net/minestom/data/block.json"
     },
     {
-      "glob": "net/minestom/data/block_entity_types.json"
+      "glob": "net/minestom/data/block_entity_type.json"
     },
     {
-      "glob": "net/minestom/data/block_sound_type.json"
+      "glob": "net/minestom/data/block_sound_set.json"
+    },
+    {
+      "glob": "net/minestom/data/block_transformer.json"
     },
     {
       "glob": "net/minestom/data/cat_sound_variant.json"
@@ -1034,10 +1079,16 @@
       "glob": "net/minestom/data/damage_type.json"
     },
     {
+      "glob": "net/minestom/data/decorated_pot_pattern.json"
+    },
+    {
       "glob": "net/minestom/data/dialog.json"
     },
     {
       "glob": "net/minestom/data/dimension_type.json"
+    },
+    {
+      "glob": "net/minestom/data/dispense_behavior.json"
     },
     {
       "glob": "net/minestom/data/enchantment.json"
@@ -1070,10 +1121,13 @@
       "glob": "net/minestom/data/jukebox_song.json"
     },
     {
+      "glob": "net/minestom/data/mob_effect.json"
+    },
+    {
       "glob": "net/minestom/data/painting_variant.json"
     },
     {
-      "glob": "net/minestom/data/particle.json"
+      "glob": "net/minestom/data/particle_type.json"
     },
     {
       "glob": "net/minestom/data/pig_sound_variant.json"
@@ -1082,10 +1136,7 @@
       "glob": "net/minestom/data/pig_variant.json"
     },
     {
-      "glob": "net/minestom/data/potion_effect.json"
-    },
-    {
-      "glob": "net/minestom/data/potion_type.json"
+      "glob": "net/minestom/data/potion.json"
     },
     {
       "glob": "net/minestom/data/sound_event.json"
@@ -1103,10 +1154,13 @@
       "glob": "net/minestom/data/tags/block.json"
     },
     {
-      "glob": "net/minestom/data/tags/block_entity_types.json"
+      "glob": "net/minestom/data/tags/block_entity_type.json"
     },
     {
-      "glob": "net/minestom/data/tags/block_sound_type.json"
+      "glob": "net/minestom/data/tags/block_sound_set.json"
+    },
+    {
+      "glob": "net/minestom/data/tags/block_transformer.json"
     },
     {
       "glob": "net/minestom/data/tags/cat_sound_variant.json"
@@ -1133,10 +1187,16 @@
       "glob": "net/minestom/data/tags/damage_type.json"
     },
     {
+      "glob": "net/minestom/data/tags/decorated_pot_pattern.json"
+    },
+    {
       "glob": "net/minestom/data/tags/dialog.json"
     },
     {
       "glob": "net/minestom/data/tags/dimension_type.json"
+    },
+    {
+      "glob": "net/minestom/data/tags/dispense_behavior.json"
     },
     {
       "glob": "net/minestom/data/tags/enchantment.json"
@@ -1169,10 +1229,13 @@
       "glob": "net/minestom/data/tags/jukebox_song.json"
     },
     {
+      "glob": "net/minestom/data/tags/mob_effect.json"
+    },
+    {
       "glob": "net/minestom/data/tags/painting_variant.json"
     },
     {
-      "glob": "net/minestom/data/tags/particle.json"
+      "glob": "net/minestom/data/tags/particle_type.json"
     },
     {
       "glob": "net/minestom/data/tags/pig_sound_variant.json"
@@ -1181,10 +1244,7 @@
       "glob": "net/minestom/data/tags/pig_variant.json"
     },
     {
-      "glob": "net/minestom/data/tags/potion_effect.json"
-    },
-    {
-      "glob": "net/minestom/data/tags/potion_type.json"
+      "glob": "net/minestom/data/tags/potion.json"
     },
     {
       "glob": "net/minestom/data/tags/sound_event.json"
@@ -1217,6 +1277,9 @@
       "glob": "net/minestom/data/tags/worldgen/biome.json"
     },
     {
+      "glob": "net/minestom/data/tags/worldgen/block_state_provider.json"
+    },
+    {
       "glob": "net/minestom/data/tags/zombie_nautilus_variant.json"
     },
     {
@@ -1244,6 +1307,9 @@
       "glob": "net/minestom/data/worldgen/biome.json"
     },
     {
+      "glob": "net/minestom/data/worldgen/block_state_provider.json"
+    },
+    {
       "glob": "net/minestom/data/zombie_nautilus_variant.json"
     },
     {
@@ -1251,10 +1317,6 @@
     },
     {
       "glob": "org/slf4j/impl/StaticLoggerBinder.class"
-    },
-    {
-      "module": "jdk.jfr",
-      "glob": "jdk/jfr/internal/types/metadata.bin"
     }
   ]
 }

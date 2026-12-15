@@ -5,8 +5,10 @@ import net.minestom.server.codec.StructCodec;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.Registry;
+import net.minestom.server.registry.RegistryKey;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -33,24 +35,32 @@ public record Tool(List<Rule> rules, float defaultMiningSpeed, int damagePerBloc
         rules = List.copyOf(rules);
     }
 
-    public record Rule(RegistryTag<Block> blocks, @Nullable Float speed, @Nullable Boolean correctForDrops) {
+    public record Rule(HolderSet<Block> blocks, @Nullable Float speed, @Nullable Boolean correctForDrops) {
 
         public static final NetworkBuffer.Type<Rule> NETWORK_TYPE = NetworkBufferTemplate.template(
-                RegistryTag.networkType(Registries::blocks), Rule::blocks,
+                HolderSet.networkType(Registries::blocks), Rule::blocks,
                 NetworkBuffer.FLOAT.optional(), Rule::speed,
                 NetworkBuffer.BOOLEAN.optional(), Rule::correctForDrops,
                 Rule::new
         );
         public static final Codec<Rule> CODEC = StructCodec.struct(
-                "blocks", RegistryTag.codec(Registries::blocks), Rule::blocks,
+                "blocks", HolderSet.codec(Registries::blocks), Rule::blocks,
                 "speed", Codec.FLOAT.optional(), Rule::speed,
                 "correct_for_drops", Codec.BOOLEAN.optional(), Rule::correctForDrops,
                 Rule::new);
     }
 
-    public boolean isCorrectForDrops(Block block) {
+    /**
+     * Returns whether this tool is correct for drops from the given block key.
+     *
+     * @param block  the block key to test
+     * @param blocks the block registry used to resolve tag rules
+     * @return the {@code correct_for_drops} value of the first matching rule that sets it, or {@code false}
+     *         if none does
+     */
+    public boolean isCorrectForDrops(RegistryKey<Block> block, Registry<Block> blocks) {
         for (Rule rule : rules) {
-            if (rule.correctForDrops != null && rule.blocks.contains(block)) {
+            if (rule.correctForDrops != null && rule.blocks.contains(blocks, block)) {
                 // First matching rule is picked, other rules are ignored
                 return rule.correctForDrops;
             }
@@ -58,9 +68,16 @@ public record Tool(List<Rule> rules, float defaultMiningSpeed, int damagePerBloc
         return false;
     }
 
-    public float getSpeed(Block block) {
+    /**
+     * Returns this tool's mining speed for the given block key.
+     *
+     * @param block  the block key to test
+     * @param blocks the block registry used to resolve tag rules
+     * @return the speed of the first matching rule that sets one, or {@link #defaultMiningSpeed()} if none does
+     */
+    public float getSpeed(RegistryKey<Block> block, Registry<Block> blocks) {
         for (Rule rule : rules) {
-            if (rule.speed != null && rule.blocks.contains(block)) {
+            if (rule.speed != null && rule.blocks.contains(blocks, block)) {
                 // First matching rule is picked, other rules are ignored
                 return rule.speed;
             }

@@ -2,8 +2,12 @@ package net.minestom.server.instance.palette;
 
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Vec;
+import net.minestom.server.instance.block.Block;
 import net.minestom.server.network.NetworkBuffer;
+import net.minestom.server.utils.MathUtils;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.HashSet;
 import java.util.Random;
@@ -12,7 +16,15 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static net.minestom.server.instance.palette.PaletteAssertions.assertAllEquals;
 import static net.minestom.server.instance.palette.PaletteAssertions.testPalettes;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class PaletteTest {
 
@@ -434,7 +446,7 @@ public class PaletteTest {
 
             // Ensure that the lambda is called for every entry
             // even if the array is initialized
-            palette.getAll((x, y, z, value) -> count.incrementAndGet());
+            palette.getAll((_, _, _, _) -> count.incrementAndGet());
             assertEquals(count.get(), palette.maxSize());
 
             // Fill all entries
@@ -448,27 +460,27 @@ public class PaletteTest {
             assertEquals(palette.count(), count.get());
 
             count.set(0);
-            palette.getAll((x, y, z, value) -> assertEquals(count.incrementAndGet(), value));
+            palette.getAll((_, _, _, value) -> assertEquals(count.incrementAndGet(), value));
             assertEquals(count.get(), palette.count());
 
             // Replacing
             count.set(0);
-            palette.replaceAll((x, y, z, value) -> {
+            palette.replaceAll((_, _, _, value) -> {
                 assertEquals(count.incrementAndGet(), value);
                 return count.get();
             });
             assertEquals(count.get(), palette.count());
 
             count.set(0);
-            palette.getAll((x, y, z, value) -> assertEquals(count.incrementAndGet(), value));
+            palette.getAll((_, _, _, value) -> assertEquals(count.incrementAndGet(), value));
         }
     }
 
     @Test
     public void setAllConstant() {
         for (Palette palette : testPalettes()) {
-            palette.setAll((x, y, z) -> 1);
-            palette.getAll((x, y, z, value) -> assertEquals(1, value));
+            palette.setAll((_, _, _) -> 1);
+            palette.getAll((_, _, _, value) -> assertEquals(1, value));
         }
     }
 
@@ -488,14 +500,14 @@ public class PaletteTest {
     @Test
     public void getAllEmpty() {
         for (Palette palette : testPalettes()) {
-            palette.getAll((x, y, z, value) -> assertEquals(0, value));
+            palette.getAll((_, _, _, value) -> assertEquals(0, value));
         }
     }
 
     @Test
     public void getAllPresent() {
         for (Palette palette : testPalettes()) {
-            palette.getAllPresent((x, y, z, value) -> fail("The palette should be empty"));
+            palette.getAllPresent((_, _, _, _) -> fail("The palette should be empty"));
             palette.set(0, 0, 1, 1);
             palette.getAllPresent((x, y, z, value) -> {
                 assertEquals(0, x);
@@ -553,20 +565,20 @@ public class PaletteTest {
 
         for (Palette palette : testPalettes()) {
             palette.fill(0);
-            palette.replaceAll((x, y, z, value) -> {
+            palette.replaceAll((_, _, _, value) -> {
                 assertEquals(0, value);
                 return value + 1;
             });
-            palette.getAll((x, y, z, value) -> assertEquals(1, value));
+            palette.getAll((_, _, _, value) -> assertEquals(1, value));
         }
 
         for (Palette palette : testPalettes()) {
             palette.fill(1);
-            palette.replaceAll((x, y, z, value) -> {
+            palette.replaceAll((_, _, _, value) -> {
                 assertEquals(1, value);
                 return value + 1;
             });
-            palette.getAll((x, y, z, value) -> assertEquals(2, value));
+            palette.getAll((_, _, _, value) -> assertEquals(2, value));
         }
     }
 
@@ -652,7 +664,7 @@ public class PaletteTest {
         NetworkBuffer buffer = NetworkBuffer.resizableBuffer();
         Random random = new Random(12345);
         Palette palette = Palette.blocks();
-        palette.setAll((x, y, z) -> random.nextInt(2048));
+        palette.setAll((_, _, _) -> random.nextInt(2048));
 
         buffer.write(Palette.BLOCK_SERIALIZER, palette);
 
@@ -686,15 +698,29 @@ public class PaletteTest {
 
     @Test
     public void serializationBiomeDirect() {
-        final var serializer = Palette.biomeSerializer(128);
+        final var serializer = Palette.biomeSerializer(2048);
         NetworkBuffer buffer = NetworkBuffer.resizableBuffer();
         Palette palette = Palette.biomes();
         Random random = new Random(12345);
-        palette.setAll((x, y, z) -> random.nextInt(2048));
+        palette.setAll((_, _, _) -> random.nextInt(2048));
 
         buffer.write(serializer, palette);
 
         Palette deserialized = buffer.read(serializer);
+        assertTrue(palette.compare(deserialized));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {68, 256})
+    public void serializationBiomeDirectFewBiomes(int biomeCount) {
+        final var serializer = Palette.biomeSerializer(biomeCount);
+        Palette palette = Palette.biomes();
+        palette.setAll((x, y, z) -> (x + z * 16 + y * 256) % 68);
+
+        byte[] bytes = NetworkBuffer.makeArray(buffer -> buffer.write(serializer, palette));
+        assertTrue(bytes[0] <= Palette.BIOME_PALETTE_MAX_BITS);
+
+        Palette deserialized = NetworkBuffer.wrap(bytes, 0, bytes.length).read(serializer);
         assertTrue(palette.compare(deserialized));
     }
 
@@ -919,25 +945,25 @@ public class PaletteTest {
 
             // Test with empty palette - predicate that always returns true should find the
             // top
-            assertEquals(dimension - 1, palette.height(0, 0, (x, y, z, value) -> true));
+            assertEquals(dimension - 1, palette.height(0, 0, (_, _, _, _) -> true));
             // Predicate that always returns false should return -1
-            assertEquals(-1, palette.height(0, 0, (x, y, z, value) -> false));
+            assertEquals(-1, palette.height(0, 0, (_, _, _, _) -> false));
 
             // Set a block at the top
             palette.set(0, dimension - 1, 0, 1);
-            assertEquals(dimension - 1, palette.height(0, 0, (x, y, z, value) -> value != 0));
+            assertEquals(dimension - 1, palette.height(0, 0, (_, _, _, value) -> value != 0));
 
             // Set a block in the middle
             if (dimension > 1) {
                 palette.set(1, dimension / 2, 1, 2);
-                assertEquals(dimension / 2, palette.height(1, 1, (x, y, z, value) -> value != 0));
+                assertEquals(dimension / 2, palette.height(1, 1, (_, _, _, value) -> value != 0));
             }
 
             // Set blocks at multiple heights - should return the highest one
             if (dimension > 2) {
                 palette.set(2, 1, 2, 3);
                 palette.set(2, dimension - 2, 2, 4);
-                assertEquals(dimension - 2, palette.height(2, 2, (x, y, z, value) -> value != 0));
+                assertEquals(dimension - 2, palette.height(2, 2, (_, _, _, value) -> value != 0));
             }
 
             // Test with predicate that matches air (value 0)
@@ -945,12 +971,12 @@ public class PaletteTest {
             int testX = Math.min(1, dimension - 1);
             int testZ = Math.min(1, dimension - 1);
             palette.set(testX, dimension / 2, testZ, 0); // Set one block to air
-            assertEquals(dimension / 2, palette.height(testX, testZ, (x, y, z, value) -> value == 0));
+            assertEquals(dimension / 2, palette.height(testX, testZ, (_, _, _, value) -> value == 0));
 
             // Test edge cases - coordinates at boundaries
             palette.fill(0);
             palette.set(dimension - 1, dimension - 1, dimension - 1, 10);
-            assertEquals(dimension - 1, palette.height(dimension - 1, dimension - 1, (x, y, z, value) -> value != 0));
+            assertEquals(dimension - 1, palette.height(dimension - 1, dimension - 1, (_, _, _, value) -> value != 0));
 
             // Test with complex predicate
             palette.fill(0);
@@ -965,7 +991,7 @@ public class PaletteTest {
                     break;
                 }
             }
-            assertEquals(expectedHeight, palette.height(0, 0, (x, y, z, value) -> value > 5));
+            assertEquals(expectedHeight, palette.height(0, 0, (_, _, _, value) -> value > 5));
         }
     }
 
@@ -975,10 +1001,10 @@ public class PaletteTest {
         final int dimension = palette.dimension();
 
         // Test invalid coordinates
-        assertThrows(IllegalArgumentException.class, () -> palette.height(-1, 0, (x, y, z, value) -> true));
-        assertThrows(IllegalArgumentException.class, () -> palette.height(0, -1, (x, y, z, value) -> true));
-        assertThrows(IllegalArgumentException.class, () -> palette.height(dimension, 0, (x, y, z, value) -> true));
-        assertThrows(IllegalArgumentException.class, () -> palette.height(0, dimension, (x, y, z, value) -> true));
+        assertThrows(IllegalArgumentException.class, () -> palette.height(-1, 0, (_, _, _, _) -> true));
+        assertThrows(IllegalArgumentException.class, () -> palette.height(0, -1, (_, _, _, _) -> true));
+        assertThrows(IllegalArgumentException.class, () -> palette.height(dimension, 0, (_, _, _, _) -> true));
+        assertThrows(IllegalArgumentException.class, () -> palette.height(0, dimension, (_, _, _, _) -> true));
     }
 
     @Test
@@ -988,8 +1014,8 @@ public class PaletteTest {
         singleValuePalette.fill(42);
         
         // Should find the value at the top
-        assertEquals(15, singleValuePalette.height(0, 0, (x, y, z, value) -> value == 42));
-        assertEquals(-1, singleValuePalette.height(0, 0, (x, y, z, value) -> value == 0));
+        assertEquals(15, singleValuePalette.height(0, 0, (_, _, _, value) -> value == 42));
+        assertEquals(-1, singleValuePalette.height(0, 0, (_, _, _, value) -> value == 0));
         
         // Test multi-value palette optimization
         Palette multiValuePalette = Palette.blocks();
@@ -998,11 +1024,11 @@ public class PaletteTest {
         multiValuePalette.set(5, 12, 5, 300);
         
         // Should find the highest matching block
-        assertEquals(12, multiValuePalette.height(5, 5, (x, y, z, value) -> value != 0));
-        assertEquals(10, multiValuePalette.height(5, 5, (x, y, z, value) -> value == 100));
-        assertEquals(8, multiValuePalette.height(5, 5, (x, y, z, value) -> value == 200));
-        assertEquals(12, multiValuePalette.height(5, 5, (x, y, z, value) -> value == 300));
-        assertEquals(-1, multiValuePalette.height(5, 5, (x, y, z, value) -> value == 999));
+        assertEquals(12, multiValuePalette.height(5, 5, (_, _, _, value) -> value != 0));
+        assertEquals(10, multiValuePalette.height(5, 5, (_, _, _, value) -> value == 100));
+        assertEquals(8, multiValuePalette.height(5, 5, (_, _, _, value) -> value == 200));
+        assertEquals(12, multiValuePalette.height(5, 5, (_, _, _, value) -> value == 300));
+        assertEquals(-1, multiValuePalette.height(5, 5, (_, _, _, value) -> value == 999));
     }
 
     @Test
@@ -1033,6 +1059,13 @@ public class PaletteTest {
         long[] values = new long[] { 0x01230123, 0x00130013, 0x33333333, 0x22222222 };
         testPalette.load(palette, values);
         assertEquals(testPalette.maxSize() - 12, testPalette.count());
+    }
+
+    @Test
+    public void blockDirectBitsFitAllStates() {
+        //noinspection MisorderedAssertEqualsArguments
+        assertEquals(MathUtils.bitsToRepresent(Block.statesCount() - 1), Palette.BLOCK_PALETTE_DIRECT_BITS,
+                     "direct palette cannot fit all block states");
     }
 
 }

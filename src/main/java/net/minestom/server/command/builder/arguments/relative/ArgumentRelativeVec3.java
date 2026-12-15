@@ -2,6 +2,8 @@ package net.minestom.server.command.builder.arguments.relative;
 
 import net.minestom.server.command.ArgumentParserType;
 import net.minestom.server.coordinate.Vec;
+import net.minestom.server.network.NetworkBuffer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Function;
 
@@ -19,6 +21,11 @@ public class ArgumentRelativeVec3 extends ArgumentRelativeVec {
     @Override
     public ArgumentParserType parser() {
         return ArgumentParserType.VEC3;
+    }
+
+    @Override
+    public byte @Nullable [] nodeProperties() {
+        return NetworkBuffer.makeArray(NetworkBuffer.BOOLEAN, false);
     }
 
     @Override

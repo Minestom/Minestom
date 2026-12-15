@@ -7,13 +7,9 @@ package net.minestom.server.instance.fluid;
  */
 @SuppressWarnings("unused")
 sealed interface Fluids permits Fluid {
-    Fluid EMPTY = FluidImpl.get("empty");
+    Fluid EMPTY = FluidImpl.get(FluidKeys.EMPTY);
 
-    Fluid FLOWING_WATER = FluidImpl.get("flowing_water");
+    Fluid WATER = FluidImpl.get(FluidKeys.WATER);
 
-    Fluid WATER = FluidImpl.get("water");
-
-    Fluid FLOWING_LAVA = FluidImpl.get("flowing_lava");
-
-    Fluid LAVA = FluidImpl.get("lava");
+    Fluid LAVA = FluidImpl.get(FluidKeys.LAVA);
 }

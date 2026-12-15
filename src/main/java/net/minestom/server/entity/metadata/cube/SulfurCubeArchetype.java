@@ -1,14 +1,19 @@
 package net.minestom.server.entity.metadata.cube;
 
-import net.kyori.adventure.key.Key;
 import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.StructCodec;
 import net.minestom.server.entity.attribute.Attribute;
 import net.minestom.server.entity.attribute.AttributeModifier;
 import net.minestom.server.entity.damage.DamageType;
 import net.minestom.server.item.Material;
+import net.minestom.server.item.enchant.ConditionalEffect;
+import net.minestom.server.item.enchant.LocationEffect;
 import net.minestom.server.network.NetworkBuffer;
-import net.minestom.server.registry.*;
+import net.minestom.server.registry.BuiltinRegistries;
+import net.minestom.server.registry.DynamicRegistry;
+import net.minestom.server.registry.HolderSet;
+import net.minestom.server.registry.Registries;
+import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.sound.SoundEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
@@ -22,13 +27,14 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     Codec<RegistryKey<SulfurCubeArchetype>> CODEC = RegistryKey.codec(Registries::sulfurCubeArchetype);
 
     Codec<SulfurCubeArchetype> REGISTRY_CODEC = StructCodec.struct(
-            "items", RegistryTag.codec(Registries::material), SulfurCubeArchetype::items,
+            "items", HolderSet.codec(Registries::material), SulfurCubeArchetype::items,
             "attribute_modifiers", AttributeEntry.CODEC.list(), SulfurCubeArchetype::attributeModifiers,
             "buoyant", Codec.BOOLEAN.optional(false), SulfurCubeArchetype::buoyant,
             "explosion", Explosion.CODEC.optional(), SulfurCubeArchetype::explosion,
             "contact_damage", ContactDamage.CODEC.optional(), SulfurCubeArchetype::contactDamage,
             "knockback_modifiers", KnockbackModifiers.CODEC, SulfurCubeArchetype::knockbackModifiers,
             "sound_settings", SoundSettings.CODEC, SulfurCubeArchetype::soundSettings,
+            "location_based_effects", ConditionalEffect.codec(LocationEffect.CODEC).list().optional(List.of()), SulfurCubeArchetype::locationBasedEffects,
             SulfurCubeArchetype::create);
 
     /**
@@ -39,19 +45,18 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     @ApiStatus.Internal
     static DynamicRegistry<SulfurCubeArchetype> createDefaultRegistry(Registries registries) {
         return DynamicRegistry.create(
-                Key.key("sulfur_cube_archetype"),
-                REGISTRY_CODEC, registries,
-                RegistryData.Resource.SULFUR_CUBE_ARCHETYPES);
+                BuiltinRegistries.SULFUR_CUBE_ARCHETYPE, REGISTRY_CODEC, registries);
     }
 
     static SulfurCubeArchetype create(
-            RegistryTag<Material> items,
+            HolderSet<Material> items,
             List<AttributeEntry> attributeModifiers,
             boolean buoyant,
             @Nullable Explosion explosion,
             @Nullable ContactDamage contactDamage,
             KnockbackModifiers knockbackModifiers,
-            SoundSettings soundSettings
+            SoundSettings soundSettings,
+            List<ConditionalEffect<LocationEffect>> locationBasedEffects
     ) {
         return new SulfurCubeArchetypeImpl(
                 items,
@@ -60,15 +65,32 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
                 explosion,
                 contactDamage,
                 knockbackModifiers,
-                soundSettings
+                soundSettings,
+                locationBasedEffects
         );
+    }
+
+    /**
+     * @deprecated use {@link #create(HolderSet, List, boolean, Explosion, ContactDamage, KnockbackModifiers, SoundSettings, List)}
+     */
+    @Deprecated
+    static SulfurCubeArchetype create(
+            HolderSet<Material> items,
+            List<AttributeEntry> attributeModifiers,
+            boolean buoyant,
+            @Nullable Explosion explosion,
+            @Nullable ContactDamage contactDamage,
+            KnockbackModifiers knockbackModifiers,
+            SoundSettings soundSettings
+    ) {
+        return create(items, attributeModifiers, buoyant, explosion, contactDamage, knockbackModifiers, soundSettings, List.of());
     }
 
     static Builder builder() {
         return new Builder();
     }
 
-    RegistryTag<Material> items();
+    HolderSet<Material> items();
 
     List<AttributeEntry> attributeModifiers();
 
@@ -82,6 +104,7 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
 
     SoundSettings soundSettings();
 
+    List<ConditionalEffect<LocationEffect>> locationBasedEffects();
 
     record AttributeEntry(Attribute attribute, AttributeModifier modifier) {
         public static final Codec<AttributeEntry> CODEC = StructCodec.struct(
@@ -128,14 +151,14 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     }
 
     record SoundSettings(
-            SoundEvent hitSound,
-            SoundEvent pushSound,
+            @Nullable SoundEvent hitSound,
+            @Nullable SoundEvent pushSound,
             float pushSoundImpulseThreshold,
             float pushSoundCooldown
     ) {
         public static final Codec<SoundSettings> CODEC = StructCodec.struct(
-                "hit_sound", SoundEvent.CODEC, SoundSettings::hitSound,
-                "push_sound", SoundEvent.CODEC, SoundSettings::pushSound,
+                "hit_sound", SoundEvent.CODEC.optional(), SoundSettings::hitSound,
+                "push_sound", SoundEvent.CODEC.optional(), SoundSettings::pushSound,
                 "push_sound_impulse_threshold", Codec.FLOAT, SoundSettings::pushSoundImpulseThreshold,
                 "push_sound_cooldown", Codec.FLOAT, SoundSettings::pushSoundCooldown,
                 SoundSettings::new
@@ -151,17 +174,19 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
     }
 
     final class Builder {
-        private RegistryTag<Material> items = RegistryTag.empty();
+        private HolderSet<Material> items = HolderSet.empty();
         private List<AttributeEntry> attributeModifiers = List.of();
         private boolean buoyant = false;
-        private Explosion explosion = null;
-        private ContactDamage contactDamage = null;
+        private @Nullable Explosion explosion = null;
+        private @Nullable ContactDamage contactDamage = null;
         private KnockbackModifiers knockbackModifiers = KnockbackModifiers.DEFAULT;
         private SoundSettings soundSettings = SoundSettings.DEFAULT;
+        private List<ConditionalEffect<LocationEffect>> locationBasedEffects = List.of();
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        public Builder items(RegistryTag<Material> items) {
+        public Builder items(HolderSet<Material> items) {
             this.items = Objects.requireNonNull(items, "items");
             return this;
         }
@@ -196,6 +221,11 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
             return this;
         }
 
+        public Builder locationBasedEffects(List<ConditionalEffect<LocationEffect>> locationBasedEffects) {
+            this.locationBasedEffects = Objects.requireNonNull(locationBasedEffects, "locationBasedEffects");
+            return this;
+        }
+
         public SulfurCubeArchetype build() {
             return new SulfurCubeArchetypeImpl(
                     items,
@@ -204,7 +234,8 @@ public sealed interface SulfurCubeArchetype extends SulfurCubeArchetypes permits
                     explosion,
                     contactDamage,
                     knockbackModifiers,
-                    soundSettings
+                    soundSettings,
+                    locationBasedEffects
             );
         }
     }

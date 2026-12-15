@@ -28,9 +28,13 @@ import net.minestom.server.instance.EntityTracker;
 import net.minestom.server.inventory.EquipmentHandler;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.item.component.AttributeList;
+import net.minestom.server.item.component.SwingAnimation;
 import net.minestom.server.network.ConnectionState;
 import net.minestom.server.network.packet.server.ServerPacket;
-import net.minestom.server.network.packet.server.play.*;
+import net.minestom.server.network.packet.server.play.CollectItemPacket;
+import net.minestom.server.network.packet.server.play.DamageEventPacket;
+import net.minestom.server.network.packet.server.play.EntityAttributesPacket;
+import net.minestom.server.network.packet.server.play.SwingAnimationPacket;
 import net.minestom.server.network.player.PlayerConnection;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.scoreboard.Team;
@@ -44,12 +48,19 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
 
 import java.time.Duration;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class LivingEntity extends Entity implements EquipmentHandler {
 
-    private static final AttributeModifier SPRINTING_SPEED_MODIFIER = new AttributeModifier(Key.key("sprinting"), 0.3, AttributeOperation.ADD_MULTIPLIED_TOTAL);
+    private static final AttributeModifier SPRINTING_SPEED_MODIFIER = new AttributeModifier(Key.key("sprinting"), 0.3F, AttributeOperation.ADD_MULTIPLIED_TOTAL);
 
     /**
      * IDs of modifiers that are protected from removal by methods like {@link AttributeInstance#clearModifiers()}.
@@ -200,7 +211,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
         }
 
         // Items picking
-        if (canPickupItem() && itemPickupCooldown.isReady(time)) {
+        if (canPickupItem() && !isDead() && itemPickupCooldown.isReady(time)) {
             itemPickupCooldown.refreshLastUpdate(time);
             this.instance.getEntityTracker().nearbyEntities(position, expandedBoundingBox.width(),
                     EntityTracker.Target.ITEMS, itemEntity -> {
@@ -340,10 +351,12 @@ public class LivingEntity extends Entity implements EquipmentHandler {
             float remainingDamage = entityDamageEvent.getDamage().getAmount();
 
             if (entityDamageEvent.shouldAnimate()) {
+                final Entity attacker = damage.getAttacker();
+                final Entity source = damage.getSource();
                 sendPacketToViewersAndSelf(new DamageEventPacket(
-                        getEntityId(), damage.getTypeId(),
-                        damage.getAttacker() == null ? 0 : damage.getAttacker().getEntityId() + 1,
-                        damage.getSource() == null ? 0 : damage.getSource().getEntityId() + 1,
+                        getEntityId(), damage.getType(),
+                        attacker == null ? null : attacker.getEntityId(),
+                        source == null ? null : source.getEntityId(),
                         damage.getSourcePosition()
                 ));
             }
@@ -449,8 +462,9 @@ public class LivingEntity extends Entity implements EquipmentHandler {
      */
     public AttributeInstance getAttribute(Attribute attribute) {
         return attributeModifiers.computeIfAbsent(attribute.name(),
-                s -> {
-                    double defaultValue = entityType.registry().defaultAttributes().getOrDefault(attribute, attribute.defaultValue());
+                _ -> {
+                    double defaultValue = entityType.defaultAttributes()
+                            .getOrDefault(attribute, attribute.defaultValue());
                     return new AttributeInstance(attribute, defaultValue, new ArrayList<>(), this::onAttributeChanged);
                 });
     }
@@ -482,7 +496,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
                 new EntityAttributesPacket.Property(
                         attributeInstance.attribute(),
                         attributeInstance.getBaseValue(),
-                        attributeInstance.getModifiers())
+                        attributeInstance.modifiers())
         ));
         if (self) {
             sendPacketToViewersAndSelf(propertiesPacket);
@@ -500,7 +514,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
     public double getAttributeValue(Attribute attribute) {
         AttributeInstance instance = attributeModifiers.get(attribute.name());
         if (instance != null) return instance.getValue();
-        return entityType.registry().defaultAttributes().getOrDefault(attribute, attribute.defaultValue());
+        return entityType.defaultAttributes().getOrDefault(attribute, attribute.defaultValue());
     }
 
     /**
@@ -537,13 +551,14 @@ public class LivingEntity extends Entity implements EquipmentHandler {
      * @return true if this entity needs to send attributes, false otherwise
      */
     protected boolean shouldSendAttributes() {
-        return this.entityType.registry().shouldSendAttributes();
+        return this.entityType.shouldSendAttributes();
     }
 
     @Override
     public void updateNewViewer(Player player) {
         super.updateNewViewer(player);
-        player.sendPacket(this.getEquipmentsPacket());
+        final var equipmentsPacket = this.getEquipmentsPacket();
+        if (equipmentsPacket != null) player.sendPacket(equipmentsPacket);
 
         if (shouldSendAttributes())
             player.sendPacket(this.getPropertiesPacket());
@@ -556,50 +571,33 @@ public class LivingEntity extends Entity implements EquipmentHandler {
     }
 
     /**
-     * Sends a {@link EntityAnimationPacket} to swing the main hand
-     * (can be used for attack animation).
+     * Sends a {@link SwingAnimationPacket} to swing the main hand, using the attack animation of the
+     * item held in that hand.
      */
     public void swingMainHand() {
-        swingMainHand(false);
+        swingHand(PlayerHand.MAIN, attackAnimation(PlayerHand.MAIN));
     }
 
     /**
-     * Sends a {@link EntityAnimationPacket} to swing the off hand
-     * (can be used for attack animation).
+     * Sends a {@link SwingAnimationPacket} to swing the off hand, using the attack animation of the
+     * item held in that hand.
      */
     public void swingOffHand() {
-        swingOffHand(false);
+        swingHand(PlayerHand.OFF, attackAnimation(PlayerHand.OFF));
     }
 
     /**
-     * Sends a {@link EntityAnimationPacket} to swing the main hand
-     * (can be used for attack animation).
+     * Sends a {@link SwingAnimationPacket} to viewers and, if this entity is a player, to itself.
      *
-     * @param fromClient if true, broadcast only to viewers
+     * @param hand      the hand to swing
+     * @param animation the animation to play, {@link SwingAnimation#DEFAULT} for the bare hand swing
      */
-    @ApiStatus.Internal
-    public void swingMainHand(boolean fromClient) {
-        swingHand(fromClient, EntityAnimationPacket.Animation.SWING_MAIN_ARM);
+    public void swingHand(PlayerHand hand, SwingAnimation animation) {
+        sendPacketToViewersAndSelf(new SwingAnimationPacket(getEntityId(), hand, animation));
     }
 
-    /**
-     * Sends a {@link EntityAnimationPacket} to swing the off hand
-     * (can be used for attack animation).
-     *
-     * @param fromClient if true, broadcast only to viewers
-     */
-    @ApiStatus.Internal
-    public void swingOffHand(boolean fromClient) {
-        swingHand(fromClient, EntityAnimationPacket.Animation.SWING_OFF_HAND);
-    }
-
-    private void swingHand(boolean fromClient, EntityAnimationPacket.Animation animation) {
-        EntityAnimationPacket packet = new EntityAnimationPacket(getEntityId(), animation);
-        if (fromClient) {
-            sendPacketToViewers(packet);
-        } else {
-            sendPacketToViewersAndSelf(packet);
-        }
+    private SwingAnimation attackAnimation(PlayerHand hand) {
+        return getItemInHand(hand).get(DataComponents.ATTACK_ANIMATION, SwingAnimation.DEFAULT);
     }
 
     public void refreshActiveHand(boolean isHandActive, boolean offHand, boolean riptideSpinAttack) {
@@ -664,7 +662,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
     protected EntityAttributesPacket getPropertiesPacket() {
         List<EntityAttributesPacket.Property> properties = new ArrayList<>();
         for (AttributeInstance instance : attributeModifiers.values()) {
-            properties.add(new EntityAttributesPacket.Property(instance.attribute(), instance.getBaseValue(), instance.getModifiers()));
+            properties.add(new EntityAttributesPacket.Property(instance.attribute(), instance.getBaseValue(), instance.modifiers()));
         }
         return new EntityAttributesPacket(getEntityId(), properties);
     }
@@ -705,7 +703,7 @@ public class LivingEntity extends Entity implements EquipmentHandler {
         Iterator<Point> it = new BlockIterator(this, maxDistance);
         while (it.hasNext()) {
             final Point position = it.next();
-            if (!getInstance().getBlock(position).isAir()) return position;
+            if (!getInstance().getBlock(position).air()) return position;
         }
         return null;
     }

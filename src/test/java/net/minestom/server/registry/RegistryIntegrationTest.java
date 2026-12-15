@@ -7,7 +7,8 @@ import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 @EnvTest
@@ -25,6 +26,11 @@ public class RegistryIntegrationTest {
         assertDoesNotThrow(() -> {
             dimensionRegistry.registryDataPacket(env.process(), false);
         }, "Registry data packet should not throw for null pack");
+    }
+
+    @Test
+    void everyVanillaEntryEncodesWhenNoKnownPackMatches(Env env) {
+        assertDoesNotThrow(() -> Registries.registryDataPackets(env.process(), false));
     }
 
     @Test

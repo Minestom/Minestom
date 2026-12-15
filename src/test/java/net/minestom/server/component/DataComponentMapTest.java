@@ -1,11 +1,51 @@
 package net.minestom.server.component;
 
 import net.kyori.adventure.text.Component;
+import net.minestom.server.network.NetworkBuffer;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class DataComponentMapTest {
+
+    @Test
+    void networkPatchRejectsInvalidCountsAndRemovalIds() {
+        final NetworkBuffer negative = NetworkBuffer.resizableBuffer();
+        negative.write(NetworkBuffer.VAR_INT, -1);
+        negative.write(NetworkBuffer.VAR_INT, 0);
+        assertThrows(RuntimeException.class, () -> negative.read(DataComponent.PATCH_NETWORK_TYPE));
+
+        final NetworkBuffer tooManyAdded = NetworkBuffer.resizableBuffer();
+        tooManyAdded.write(NetworkBuffer.VAR_INT, 257);
+        tooManyAdded.write(NetworkBuffer.VAR_INT, 0);
+        assertThrows(RuntimeException.class, () -> tooManyAdded.read(DataComponent.PATCH_NETWORK_TYPE));
+
+        final NetworkBuffer tooManyRemoved = NetworkBuffer.resizableBuffer();
+        tooManyRemoved.write(NetworkBuffer.VAR_INT, 0);
+        tooManyRemoved.write(NetworkBuffer.VAR_INT, 257);
+        assertThrows(RuntimeException.class, () -> tooManyRemoved.read(DataComponent.PATCH_NETWORK_TYPE));
+
+        final NetworkBuffer unknownRemoval = NetworkBuffer.resizableBuffer();
+        unknownRemoval.write(NetworkBuffer.VAR_INT, 0);
+        unknownRemoval.write(NetworkBuffer.VAR_INT, 1);
+        unknownRemoval.write(NetworkBuffer.VAR_INT, Integer.MAX_VALUE);
+        assertThrows(RuntimeException.class, () -> unknownRemoval.read(DataComponent.PATCH_NETWORK_TYPE));
+    }
+
+    @Test
+    void networkPatchRejectsDuplicateEntries() {
+        final NetworkBuffer duplicateRemoval = NetworkBuffer.resizableBuffer();
+        duplicateRemoval.write(NetworkBuffer.VAR_INT, 0);
+        duplicateRemoval.write(NetworkBuffer.VAR_INT, 2);
+        duplicateRemoval.write(NetworkBuffer.VAR_INT, DataComponents.CUSTOM_NAME.id());
+        duplicateRemoval.write(NetworkBuffer.VAR_INT, DataComponents.CUSTOM_NAME.id());
+        assertThrows(RuntimeException.class, () -> duplicateRemoval.read(DataComponent.PATCH_NETWORK_TYPE));
+    }
 
     @Test
     void testBasicGet() {
@@ -96,5 +136,42 @@ public class DataComponentMapTest {
         var map2 = builder.build();
         assertEquals(42, map1.get(DataComponents.REPAIR_COST));
         assertEquals(24, map2.get(DataComponents.REPAIR_COST));
+    }
+
+    @Test
+    void testEmptyBuildsAreCanonical() {
+        assertSame(DataComponentMap.EMPTY, DataComponentMap.builder().build());
+        assertSame(DataComponentMap.EMPTY, DataComponentMap.patchBuilder().build());
+    }
+
+    @Test
+    void testReset() {
+        var map = DataComponentMap.patchBuilder()
+                .set(DataComponents.REPAIR_COST, 42)
+                .remove(DataComponents.CUSTOM_NAME)
+                .reset(DataComponents.REPAIR_COST)
+                .build();
+
+        assertNull(map.get(DataComponents.REPAIR_COST));
+        assertFalse(map.has(DataComponents.CUSTOM_NAME));
+        assertEquals(1, map.entrySet().size());
+    }
+
+    @Test
+    void testApplyPatch() {
+        var prototype = DataComponentMap.builder()
+                .set(DataComponents.REPAIR_COST, 42)
+                .set(DataComponents.CUSTOM_NAME, Component.text("Name"))
+                .build();
+        var patch = DataComponentMap.patchBuilder()
+                .set(DataComponents.REPAIR_COST, 24)
+                .remove(DataComponents.CUSTOM_NAME)
+                .set(DataComponents.ITEM_NAME, Component.text("Item"))
+                .build();
+        var resolved = DataComponentMap.applyPatch(prototype, patch);
+
+        assertEquals(24, resolved.get(DataComponents.REPAIR_COST));
+        assertNull(resolved.get(DataComponents.CUSTOM_NAME));
+        assertEquals(Component.text("Item"), resolved.get(DataComponents.ITEM_NAME));
     }
 }

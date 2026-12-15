@@ -1,11 +1,12 @@
 package net.minestom.server.network.packet;
 
-import net.minestom.server.ServerFlag;
 import net.minestom.server.network.ConnectionState;
 import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.packet.client.ClientPacket;
 import net.minestom.server.network.packet.server.ServerPacket;
+import net.minestom.server.property.ServerProperties;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,7 +28,18 @@ public final class PacketReading {
     private final static Logger LOGGER = LoggerFactory.getLogger(PacketReading.class);
 
     private static final int MAX_VAR_INT_SIZE = 5;
-    private static final Result.Empty EMPTY_CLIENT_PACKET = new Result.Empty<>();
+    private static final Result.Empty<?> EMPTY_CLIENT_PACKET = new Result.Empty<>();
+    private static final Result.Skipped<?> SKIPPED_CLIENT_PACKET = new Result.Skipped<>();
+
+    @SuppressWarnings("unchecked")
+    private static <T> Result<T> emptyResult() {
+        return (Result<T>) EMPTY_CLIENT_PACKET;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> Result<T> skippedResult() {
+        return (Result<T>) SKIPPED_CLIENT_PACKET;
+    }
 
     public sealed interface Result<T> {
 
@@ -57,6 +69,12 @@ public final class PacketReading {
         }
 
         /**
+         * Represents one or more complete packets that were intentionally skipped.
+         */
+        record Skipped<T>() implements Result<T> {
+        }
+
+        /**
          * Represents a failure to read a packet due to insufficient buffer capacity.
          * <p>
          * Buffer should be expanded to at least {@code requiredCapacity} bytes.
@@ -68,6 +86,16 @@ public final class PacketReading {
     }
 
     public record ParsedPacket<T>(ConnectionState nextState, T packet) {
+    }
+
+    @FunctionalInterface
+    public interface PacketReader<T> {
+        /**
+         * Reads or skips a packet payload.
+         *
+         * @return the decoded packet, or {@code null} to skip the remainder of the current packet
+         */
+        @Nullable T read(PacketRegistry.PacketInfo<? extends T> packetInfo, NetworkBuffer buffer);
     }
 
     public static Result<ClientPacket> readClients(
@@ -93,10 +121,22 @@ public final class PacketReading {
             BiFunction<T, ConnectionState, ConnectionState> stateUpdater,
             boolean compressed
     ) throws DataFormatException {
+        return readPackets(buffer, parser, state, stateUpdater, compressed, PacketReading::readPacketPayload);
+    }
+
+    public static <T> Result<T> readPackets(
+            NetworkBuffer buffer,
+            PacketParser<T> parser,
+            ConnectionState state,
+            BiFunction<T, ConnectionState, ConnectionState> stateUpdater,
+            boolean compressed,
+            PacketReader<T> packetReader
+    ) throws DataFormatException {
         List<ParsedPacket<T>> packets = new ArrayList<>();
+        boolean skipped = false;
         readLoop:
         while (buffer.readableBytes() > 0) {
-            final Result<T> result = readPacket(buffer, parser, state, stateUpdater, compressed);
+            final Result<T> result = readPacket(buffer, parser, state, stateUpdater, compressed, packetReader);
             if (buffer.readableBytes() == 0 && packets.isEmpty()) return result;
             switch (result) {
                 case Result.Success<T> success -> {
@@ -105,7 +145,8 @@ public final class PacketReading {
                     packets.add(parsedPacket);
                     state = parsedPacket.nextState();
                 }
-                case Result.Empty<T> ignored -> {
+                case Result.Skipped<T> _ -> skipped = true;
+                case Result.Empty<T> _ -> {
                     break readLoop;
                 }
                 case Result.Failure<T> failure -> {
@@ -113,7 +154,8 @@ public final class PacketReading {
                 }
             }
         }
-        return !packets.isEmpty() ? new Result.Success<>(packets) : EMPTY_CLIENT_PACKET;
+        if (!packets.isEmpty()) return new Result.Success<>(packets);
+        return skipped ? skippedResult() : emptyResult();
     }
 
     public static Result<ClientPacket> readClient(
@@ -139,12 +181,25 @@ public final class PacketReading {
             BiFunction<T, ConnectionState, ConnectionState> stateUpdater,
             boolean compressed
     ) throws DataFormatException {
+        return readPacket(buffer, parser, state, stateUpdater, compressed, PacketReading::readPacketPayload);
+    }
+
+    public static <T> Result<T> readPacket(
+            NetworkBuffer buffer,
+            PacketParser<T> parser,
+            ConnectionState state,
+            BiFunction<T, ConnectionState, ConnectionState> stateUpdater,
+            boolean compressed,
+            PacketReader<T> packetReader
+    ) throws DataFormatException {
         final long beginMark = buffer.readIndex();
         // READ PACKET LENGTH
         final int packetLength;
         try {
             packetLength = buffer.read(VAR_INT);
-        } catch (IndexOutOfBoundsException e) {
+        } catch (IndexOutOfBoundsException _) {
+            buffer.readIndex(beginMark);
+            if (buffer.readableBytes() >= MAX_VAR_INT_SIZE) throw new DataFormatException("Packet length too long");
             // Couldn't read a single var-int
             return new Result.Failure<>(MAX_VAR_INT_SIZE);
         }
@@ -152,7 +207,7 @@ public final class PacketReading {
         if (readerStart > buffer.writeIndex()) {
             // Can't read the packet length, buffer has enough capacity
             buffer.readIndex(beginMark);
-            return EMPTY_CLIENT_PACKET;
+            return emptyResult();
         }
         final int maxPacketSize = maxPacketSize(state);
         if (packetLength < 0) throw new DataFormatException("Packet length negative: " + packetLength);
@@ -166,29 +221,31 @@ public final class PacketReading {
             // Must return a failure if the buffer is too small
             // Otherwise do nothing, and hope to read the packet remains next time
             if (requiredCapacity > buffer.capacity()) return new Result.Failure<>(requiredCapacity);
-            else return EMPTY_CLIENT_PACKET;
+            else return emptyResult();
         }
         final PacketRegistry<? extends T> registry = parser.stateRegistry(state);
         final long offset = buffer.advanceRead(packetLength); // ensureReadable checked above
         final NetworkBuffer slice = buffer.slice(offset, packetLength, 0, packetLength).readOnly();
-        final T packet = readFramedPacket(slice, registry, compressed, maxPacketSize);
+        final @Nullable T packet = readFramedPacket(slice, registry, compressed && state != ConnectionState.LOGIN, maxPacketSize, packetReader);
+        if (packet == null) return skippedResult();
         final ConnectionState nextState = stateUpdater.apply(packet, state);
         return new Result.Success<>(new ParsedPacket<>(nextState, packet));
     }
 
-    private static <T> T readFramedPacket(NetworkBuffer buffer,
-                                          PacketRegistry<T> registry,
-                                          boolean compressed,
-                                          int maxPacketSize) throws DataFormatException {
+    private static <T> @Nullable T readFramedPacket(NetworkBuffer buffer,
+                                                    PacketRegistry<? extends T> registry,
+                                                    boolean compressed,
+                                                    int maxPacketSize,
+                                                    PacketReader<T> packetReader) throws DataFormatException {
         if (!compressed) {
             // No compression format
-            return readPayload(buffer, registry);
+            return readPayload(buffer, registry, packetReader);
         }
 
         final int dataLength = buffer.read(VAR_INT);
         if (dataLength == 0) {
             // Uncompressed packet
-            return readPayload(buffer, registry);
+            return readPayload(buffer, registry, packetReader);
         }
         if (dataLength < 0 || dataLength > maxPacketSize) {
             throw new DataFormatException("Invalid decompressed length: " + dataLength);
@@ -204,19 +261,23 @@ public final class PacketReading {
             if (written != dataLength) {
                 throw new DataFormatException("Decompressed length mismatch: expected " + dataLength + ", got " + written);
             }
-            return readPayload(slice.readOnly(), registry);
+            return readPayload(slice.readOnly(), registry, packetReader);
         } finally {
             PacketVanilla.PACKET_POOL.add(poolBuffer);
         }
     }
 
-    private static <T> T readPayload(NetworkBuffer buffer, PacketRegistry<T> registry) {
+    private static <T> @Nullable T readPayload(NetworkBuffer buffer, PacketRegistry<? extends T> registry,
+                                               PacketReader<T> packetReader) {
         final int packetId = buffer.read(VAR_INT);
-        final PacketRegistry.PacketInfo<T> packetInfo = registry.packetInfo(packetId);
-        final NetworkBuffer.Type<T> serializer = packetInfo.serializer();
+        final PacketRegistry.PacketInfo<? extends T> packetInfo = registry.packetInfo(packetId);
         try {
-            final T packet = serializer.read(buffer);
-            if (buffer.readableBytes() != 0) {
+            final @Nullable T packet = packetReader.read(packetInfo, buffer);
+            if (packet == null) {
+                buffer.readIndex(buffer.writeIndex());
+                return null;
+            }
+            if (ServerProperties.WARN_PACKET_UNREAD_BYTES.get() && buffer.readableBytes() != 0) {
                 LOGGER.warn("WARNING: Packet ({}) 0x{} not fully read ({})",
                         packetInfo.packetClass().getSimpleName(), Integer.toHexString(packetId), buffer);
             }
@@ -226,10 +287,14 @@ public final class PacketReading {
         }
     }
 
+    private static <T> T readPacketPayload(PacketRegistry.PacketInfo<? extends T> packetInfo, NetworkBuffer buffer) {
+        return packetInfo.serializer().read(buffer);
+    }
+
     public static int maxPacketSize(ConnectionState state) {
         return switch (state) {
-            case HANDSHAKE, LOGIN -> ServerFlag.MAX_PACKET_SIZE_PRE_AUTH;
-            default -> ServerFlag.MAX_PACKET_SIZE;
+            case HANDSHAKE, STATUS, LOGIN -> ServerProperties.MAX_PACKET_SIZE_PRE_AUTH.get();
+            default -> ServerProperties.MAX_PACKET_SIZE.get();
         };
     }
 }

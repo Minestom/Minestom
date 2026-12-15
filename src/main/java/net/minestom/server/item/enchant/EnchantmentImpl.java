@@ -4,16 +4,16 @@ import net.kyori.adventure.text.Component;
 import net.minestom.server.component.DataComponentMap;
 import net.minestom.server.entity.EquipmentSlotGroup;
 import net.minestom.server.item.Material;
-import net.minestom.server.registry.RegistryTag;
+import net.minestom.server.registry.HolderSet;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 record EnchantmentImpl(
         Component description,
-        RegistryTag<Enchantment> exclusiveSet,
-        RegistryTag<Material> supportedItems,
-        @Nullable RegistryTag<Material> primaryItems,
+        HolderSet<Enchantment> exclusiveSet,
+        HolderSet<Material> supportedItems,
+        @Nullable HolderSet<Material> primaryItems,
         int weight,
         int maxLevel,
         Cost minCost,

@@ -1,26 +1,44 @@
 package net.minestom.server.registry;
 
+import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.StructCodec;
 import net.minestom.server.component.DataComponents;
 import net.minestom.server.dialog.Dialog;
 import net.minestom.server.entity.damage.DamageType;
-import net.minestom.server.entity.metadata.animal.*;
+import net.minestom.server.entity.metadata.animal.ChickenSoundVariant;
+import net.minestom.server.entity.metadata.animal.ChickenVariant;
+import net.minestom.server.entity.metadata.animal.CowSoundVariant;
+import net.minestom.server.entity.metadata.animal.CowVariant;
+import net.minestom.server.entity.metadata.animal.FrogVariant;
+import net.minestom.server.entity.metadata.animal.PigSoundVariant;
+import net.minestom.server.entity.metadata.animal.PigVariant;
+import net.minestom.server.entity.metadata.animal.ZombieNautilusVariant;
 import net.minestom.server.entity.metadata.animal.tameable.CatSoundVariant;
 import net.minestom.server.entity.metadata.animal.tameable.CatVariant;
 import net.minestom.server.entity.metadata.animal.tameable.WolfSoundVariant;
 import net.minestom.server.entity.metadata.animal.tameable.WolfVariant;
 import net.minestom.server.entity.metadata.cube.SulfurCubeArchetype;
 import net.minestom.server.entity.metadata.other.PaintingVariant;
+import net.minestom.server.instance.block.BlockSoundSet;
 import net.minestom.server.instance.block.banner.BannerPattern;
 import net.minestom.server.instance.block.jukebox.JukeboxSong;
+import net.minestom.server.instance.block.pot.DecoratedPotPattern;
+import net.minestom.server.instance.block.predicate.DataComponentPredicate;
+import net.minestom.server.instance.block.transformer.BlockTransformer;
 import net.minestom.server.item.armor.TrimMaterial;
 import net.minestom.server.item.armor.TrimPattern;
-import net.minestom.server.item.enchant.*;
+import net.minestom.server.item.dispense.DispenseBehavior;
+import net.minestom.server.item.enchant.Enchantment;
+import net.minestom.server.item.enchant.EntityEffect;
+import net.minestom.server.item.enchant.LevelBasedValue;
+import net.minestom.server.item.enchant.LocationEffect;
+import net.minestom.server.item.enchant.ValueEffect;
 import net.minestom.server.item.instrument.Instrument;
 import net.minestom.server.message.ChatType;
 import net.minestom.server.world.DimensionType;
 import net.minestom.server.world.biome.Biome;
 import net.minestom.server.world.clock.WorldClock;
+import net.minestom.server.world.generation.BlockStateProvider;
 import net.minestom.server.world.timeline.Timeline;
 
 final class VanillaRegistries implements Registries {
@@ -28,6 +46,7 @@ final class VanillaRegistries implements Registries {
     private final DynamicRegistry<StructCodec<? extends ValueEffect>> enchantmentValueEffects;
     private final DynamicRegistry<StructCodec<? extends EntityEffect>> enchantmentEntityEffects;
     private final DynamicRegistry<StructCodec<? extends LocationEffect>> enchantmentLocationEffects;
+    private final DynamicRegistry<Codec<? extends DataComponentPredicate>> componentPredicateTypes;
 
     private final DynamicRegistry<ChatType> chatType;
     private final DynamicRegistry<Dialog> dialog;
@@ -56,19 +75,26 @@ final class VanillaRegistries implements Registries {
     private final DynamicRegistry<WorldClock> worldClock;
     private final DynamicRegistry<Timeline> timeline;
     private final DynamicRegistry<SulfurCubeArchetype> sulfurCubeArchetype;
+    private final DynamicRegistry<DecoratedPotPattern> decoratedPotPattern;
+    private final DynamicRegistry<BlockTransformer> blockTransformer;
+    private final DynamicRegistry<BlockStateProvider> blockStateProvider;
+    private final DynamicRegistry<BlockSoundSet> blockSoundSet;
+    private final DynamicRegistry<DispenseBehavior> dispenseBehavior;
 
+    @SuppressWarnings("removal")
     VanillaRegistries() {
         // The order of initialization here is relevant, we must load the enchantment util registries before the vanilla data is loaded.
-        var ignoredForInit = DataComponents.ITEM_NAME;
+        var _ = DataComponents.ITEM_NAME;
 
         this.enchantmentLevelBasedValues = LevelBasedValue.createDefaultRegistry();
         this.enchantmentValueEffects = ValueEffect.createDefaultRegistry();
         this.enchantmentEntityEffects = EntityEffect.createDefaultRegistry();
         this.enchantmentLocationEffects = LocationEffect.createDefaultRegistry();
+        this.componentPredicateTypes = DataComponentPredicate.createDefaultRegistry();
 
         this.chatType = ChatType.createDefaultRegistry();
         this.dialog = Dialog.createDefaultRegistry(this);
-        this.biome = Biome.createDefaultRegistry();
+        this.biome = Biome.createDefaultRegistry(this);
         this.damageType = DamageType.createDefaultRegistry();
         this.trimMaterial = TrimMaterial.createDefaultRegistry();
         this.trimPattern = TrimPattern.createDefaultRegistry();
@@ -93,6 +119,11 @@ final class VanillaRegistries implements Registries {
         this.timeline = Timeline.createDefaultRegistry(this);
         this.dimensionType = DimensionType.createDefaultRegistry(this); // depends on timelines
         this.sulfurCubeArchetype = SulfurCubeArchetype.createDefaultRegistry(this);
+        this.decoratedPotPattern = DecoratedPotPattern.createDefaultRegistry();
+        this.blockStateProvider = BlockStateProvider.createDefaultRegistry(this);
+        this.blockTransformer = BlockTransformer.createDefaultRegistry(this); // depends on block state providers
+        this.blockSoundSet = BlockSoundSet.createDefaultRegistry();
+        this.dispenseBehavior = DispenseBehavior.createDefaultRegistry(this); // depends on block transformers
 
         // Quite a hack because materials are a static registry, and can be loaded before but are cyclic on components.
         // So we break the loop and bind them here
@@ -237,6 +268,31 @@ final class VanillaRegistries implements Registries {
     }
 
     @Override
+    public DynamicRegistry<DecoratedPotPattern> decoratedPotPattern() {
+        return decoratedPotPattern;
+    }
+
+    @Override
+    public DynamicRegistry<BlockTransformer> blockTransformer() {
+        return blockTransformer;
+    }
+
+    @Override
+    public DynamicRegistry<BlockStateProvider> blockStateProvider() {
+        return blockStateProvider;
+    }
+
+    @Override
+    public DynamicRegistry<BlockSoundSet> blockSoundSet() {
+        return blockSoundSet;
+    }
+
+    @Override
+    public DynamicRegistry<DispenseBehavior> dispenseBehavior() {
+        return dispenseBehavior;
+    }
+
+    @Override
     public DynamicRegistry<StructCodec<? extends LevelBasedValue>> enchantmentLevelBasedValues() {
         return enchantmentLevelBasedValues;
     }
@@ -254,5 +310,10 @@ final class VanillaRegistries implements Registries {
     @Override
     public DynamicRegistry<StructCodec<? extends LocationEffect>> enchantmentLocationEffects() {
         return enchantmentLocationEffects;
+    }
+
+    @Override
+    public DynamicRegistry<Codec<? extends DataComponentPredicate>> componentPredicateTypes() {
+        return componentPredicateTypes;
     }
 }

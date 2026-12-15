@@ -7,319 +7,329 @@ package net.minestom.server.entity;
  */
 @SuppressWarnings("unused")
 sealed interface EntityTypes permits EntityType {
-    EntityType ACACIA_BOAT = EntityTypeImpl.get("acacia_boat");
+    EntityType ACACIA_BOAT = EntityTypeImpl.get(EntityTypeKeys.ACACIA_BOAT);
 
-    EntityType ACACIA_CHEST_BOAT = EntityTypeImpl.get("acacia_chest_boat");
+    EntityType ACACIA_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.ACACIA_CHEST_BOAT);
 
-    EntityType ALLAY = EntityTypeImpl.get("allay");
+    EntityType ALLAY = EntityTypeImpl.get(EntityTypeKeys.ALLAY);
 
-    EntityType AREA_EFFECT_CLOUD = EntityTypeImpl.get("area_effect_cloud");
+    EntityType AREA_EFFECT_CLOUD = EntityTypeImpl.get(EntityTypeKeys.AREA_EFFECT_CLOUD);
 
-    EntityType ARMADILLO = EntityTypeImpl.get("armadillo");
+    EntityType ARMADILLO = EntityTypeImpl.get(EntityTypeKeys.ARMADILLO);
 
-    EntityType ARMOR_STAND = EntityTypeImpl.get("armor_stand");
+    EntityType ARMOR_STAND = EntityTypeImpl.get(EntityTypeKeys.ARMOR_STAND);
 
-    EntityType ARROW = EntityTypeImpl.get("arrow");
+    EntityType ARROW = EntityTypeImpl.get(EntityTypeKeys.ARROW);
 
-    EntityType AXOLOTL = EntityTypeImpl.get("axolotl");
+    EntityType AXOLOTL = EntityTypeImpl.get(EntityTypeKeys.AXOLOTL);
 
-    EntityType BAMBOO_CHEST_RAFT = EntityTypeImpl.get("bamboo_chest_raft");
+    EntityType BAMBOO_CHEST_RAFT = EntityTypeImpl.get(EntityTypeKeys.BAMBOO_CHEST_RAFT);
 
-    EntityType BAMBOO_RAFT = EntityTypeImpl.get("bamboo_raft");
+    EntityType BAMBOO_RAFT = EntityTypeImpl.get(EntityTypeKeys.BAMBOO_RAFT);
 
-    EntityType BAT = EntityTypeImpl.get("bat");
+    EntityType BAT = EntityTypeImpl.get(EntityTypeKeys.BAT);
 
-    EntityType BEE = EntityTypeImpl.get("bee");
+    EntityType BEE = EntityTypeImpl.get(EntityTypeKeys.BEE);
 
-    EntityType BIRCH_BOAT = EntityTypeImpl.get("birch_boat");
+    EntityType BIRCH_BOAT = EntityTypeImpl.get(EntityTypeKeys.BIRCH_BOAT);
 
-    EntityType BIRCH_CHEST_BOAT = EntityTypeImpl.get("birch_chest_boat");
+    EntityType BIRCH_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.BIRCH_CHEST_BOAT);
 
-    EntityType BLAZE = EntityTypeImpl.get("blaze");
+    EntityType BLAZE = EntityTypeImpl.get(EntityTypeKeys.BLAZE);
 
-    EntityType BLOCK_DISPLAY = EntityTypeImpl.get("block_display");
+    EntityType BLOCK_DISPLAY = EntityTypeImpl.get(EntityTypeKeys.BLOCK_DISPLAY);
 
-    EntityType BOGGED = EntityTypeImpl.get("bogged");
+    EntityType BOGGED = EntityTypeImpl.get(EntityTypeKeys.BOGGED);
 
-    EntityType BREEZE = EntityTypeImpl.get("breeze");
+    EntityType BREEZE = EntityTypeImpl.get(EntityTypeKeys.BREEZE);
 
-    EntityType BREEZE_WIND_CHARGE = EntityTypeImpl.get("breeze_wind_charge");
+    EntityType BREEZE_WIND_CHARGE = EntityTypeImpl.get(EntityTypeKeys.BREEZE_WIND_CHARGE);
 
-    EntityType CAMEL = EntityTypeImpl.get("camel");
+    EntityType CAMEL = EntityTypeImpl.get(EntityTypeKeys.CAMEL);
 
-    EntityType CAMEL_HUSK = EntityTypeImpl.get("camel_husk");
+    EntityType CAMEL_HUSK = EntityTypeImpl.get(EntityTypeKeys.CAMEL_HUSK);
 
-    EntityType CAT = EntityTypeImpl.get("cat");
+    EntityType CAT = EntityTypeImpl.get(EntityTypeKeys.CAT);
 
-    EntityType CAVE_SPIDER = EntityTypeImpl.get("cave_spider");
+    EntityType CAVE_SPIDER = EntityTypeImpl.get(EntityTypeKeys.CAVE_SPIDER);
 
-    EntityType CHERRY_BOAT = EntityTypeImpl.get("cherry_boat");
+    EntityType CHERRY_BOAT = EntityTypeImpl.get(EntityTypeKeys.CHERRY_BOAT);
 
-    EntityType CHERRY_CHEST_BOAT = EntityTypeImpl.get("cherry_chest_boat");
+    EntityType CHERRY_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.CHERRY_CHEST_BOAT);
 
-    EntityType CHEST_MINECART = EntityTypeImpl.get("chest_minecart");
+    EntityType CHEST_MINECART = EntityTypeImpl.get(EntityTypeKeys.CHEST_MINECART);
 
-    EntityType CHICKEN = EntityTypeImpl.get("chicken");
+    EntityType CHICKEN = EntityTypeImpl.get(EntityTypeKeys.CHICKEN);
 
-    EntityType COD = EntityTypeImpl.get("cod");
+    EntityType COD = EntityTypeImpl.get(EntityTypeKeys.COD);
 
-    EntityType COPPER_GOLEM = EntityTypeImpl.get("copper_golem");
+    EntityType COPPER_GOLEM = EntityTypeImpl.get(EntityTypeKeys.COPPER_GOLEM);
 
-    EntityType COMMAND_BLOCK_MINECART = EntityTypeImpl.get("command_block_minecart");
+    EntityType COMMAND_BLOCK_MINECART = EntityTypeImpl.get(EntityTypeKeys.COMMAND_BLOCK_MINECART);
 
-    EntityType COW = EntityTypeImpl.get("cow");
+    EntityType COW = EntityTypeImpl.get(EntityTypeKeys.COW);
 
-    EntityType CREAKING = EntityTypeImpl.get("creaking");
+    EntityType CREAKING = EntityTypeImpl.get(EntityTypeKeys.CREAKING);
 
-    EntityType CREEPER = EntityTypeImpl.get("creeper");
+    EntityType CREEPER = EntityTypeImpl.get(EntityTypeKeys.CREEPER);
 
-    EntityType DARK_OAK_BOAT = EntityTypeImpl.get("dark_oak_boat");
+    EntityType CUSHION = EntityTypeImpl.get(EntityTypeKeys.CUSHION);
 
-    EntityType DARK_OAK_CHEST_BOAT = EntityTypeImpl.get("dark_oak_chest_boat");
+    EntityType DARK_OAK_BOAT = EntityTypeImpl.get(EntityTypeKeys.DARK_OAK_BOAT);
 
-    EntityType DOLPHIN = EntityTypeImpl.get("dolphin");
+    EntityType DARK_OAK_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.DARK_OAK_CHEST_BOAT);
 
-    EntityType DONKEY = EntityTypeImpl.get("donkey");
+    EntityType DOLPHIN = EntityTypeImpl.get(EntityTypeKeys.DOLPHIN);
 
-    EntityType DRAGON_FIREBALL = EntityTypeImpl.get("dragon_fireball");
+    EntityType DONKEY = EntityTypeImpl.get(EntityTypeKeys.DONKEY);
 
-    EntityType DROWNED = EntityTypeImpl.get("drowned");
+    EntityType DRAGON_FIREBALL = EntityTypeImpl.get(EntityTypeKeys.DRAGON_FIREBALL);
 
-    EntityType EGG = EntityTypeImpl.get("egg");
+    EntityType DROWNED = EntityTypeImpl.get(EntityTypeKeys.DROWNED);
 
-    EntityType ELDER_GUARDIAN = EntityTypeImpl.get("elder_guardian");
+    EntityType EGG = EntityTypeImpl.get(EntityTypeKeys.EGG);
 
-    EntityType ENDERMAN = EntityTypeImpl.get("enderman");
+    EntityType ELDER_GUARDIAN = EntityTypeImpl.get(EntityTypeKeys.ELDER_GUARDIAN);
 
-    EntityType ENDERMITE = EntityTypeImpl.get("endermite");
+    EntityType ENDERMAN = EntityTypeImpl.get(EntityTypeKeys.ENDERMAN);
 
-    EntityType ENDER_DRAGON = EntityTypeImpl.get("ender_dragon");
+    EntityType ENDERMITE = EntityTypeImpl.get(EntityTypeKeys.ENDERMITE);
 
-    EntityType ENDER_PEARL = EntityTypeImpl.get("ender_pearl");
+    EntityType ENDER_DRAGON = EntityTypeImpl.get(EntityTypeKeys.ENDER_DRAGON);
 
-    EntityType END_CRYSTAL = EntityTypeImpl.get("end_crystal");
+    EntityType ENDER_PEARL = EntityTypeImpl.get(EntityTypeKeys.ENDER_PEARL);
 
-    EntityType EVOKER = EntityTypeImpl.get("evoker");
+    EntityType END_CRYSTAL = EntityTypeImpl.get(EntityTypeKeys.END_CRYSTAL);
 
-    EntityType EVOKER_FANGS = EntityTypeImpl.get("evoker_fangs");
+    EntityType EVOKER = EntityTypeImpl.get(EntityTypeKeys.EVOKER);
 
-    EntityType EXPERIENCE_BOTTLE = EntityTypeImpl.get("experience_bottle");
+    EntityType EVOKER_FANGS = EntityTypeImpl.get(EntityTypeKeys.EVOKER_FANGS);
 
-    EntityType EXPERIENCE_ORB = EntityTypeImpl.get("experience_orb");
+    EntityType EXPERIENCE_BOTTLE = EntityTypeImpl.get(EntityTypeKeys.EXPERIENCE_BOTTLE);
 
-    EntityType EYE_OF_ENDER = EntityTypeImpl.get("eye_of_ender");
+    EntityType EXPERIENCE_ORB = EntityTypeImpl.get(EntityTypeKeys.EXPERIENCE_ORB);
 
-    EntityType FALLING_BLOCK = EntityTypeImpl.get("falling_block");
+    EntityType EYE_OF_ENDER = EntityTypeImpl.get(EntityTypeKeys.EYE_OF_ENDER);
 
-    EntityType FIREBALL = EntityTypeImpl.get("fireball");
+    EntityType FALLING_BLOCK = EntityTypeImpl.get(EntityTypeKeys.FALLING_BLOCK);
 
-    EntityType FIREWORK_ROCKET = EntityTypeImpl.get("firework_rocket");
+    EntityType FIREBALL = EntityTypeImpl.get(EntityTypeKeys.FIREBALL);
 
-    EntityType FOX = EntityTypeImpl.get("fox");
+    EntityType FIREWORK_ROCKET = EntityTypeImpl.get(EntityTypeKeys.FIREWORK_ROCKET);
 
-    EntityType FROG = EntityTypeImpl.get("frog");
+    EntityType FOX = EntityTypeImpl.get(EntityTypeKeys.FOX);
 
-    EntityType FURNACE_MINECART = EntityTypeImpl.get("furnace_minecart");
+    EntityType FROG = EntityTypeImpl.get(EntityTypeKeys.FROG);
 
-    EntityType GHAST = EntityTypeImpl.get("ghast");
+    EntityType FROSTBITE = EntityTypeImpl.get(EntityTypeKeys.FROSTBITE);
 
-    EntityType HAPPY_GHAST = EntityTypeImpl.get("happy_ghast");
+    EntityType FURNACE_MINECART = EntityTypeImpl.get(EntityTypeKeys.FURNACE_MINECART);
 
-    EntityType GIANT = EntityTypeImpl.get("giant");
+    EntityType GHAST = EntityTypeImpl.get(EntityTypeKeys.GHAST);
 
-    EntityType GLOW_ITEM_FRAME = EntityTypeImpl.get("glow_item_frame");
+    EntityType HAPPY_GHAST = EntityTypeImpl.get(EntityTypeKeys.HAPPY_GHAST);
 
-    EntityType GLOW_SQUID = EntityTypeImpl.get("glow_squid");
+    EntityType GIANT = EntityTypeImpl.get(EntityTypeKeys.GIANT);
 
-    EntityType GOAT = EntityTypeImpl.get("goat");
+    EntityType GLOW_ITEM_FRAME = EntityTypeImpl.get(EntityTypeKeys.GLOW_ITEM_FRAME);
 
-    EntityType GUARDIAN = EntityTypeImpl.get("guardian");
+    EntityType GLOW_SQUID = EntityTypeImpl.get(EntityTypeKeys.GLOW_SQUID);
 
-    EntityType HOGLIN = EntityTypeImpl.get("hoglin");
+    EntityType GOAT = EntityTypeImpl.get(EntityTypeKeys.GOAT);
 
-    EntityType HOPPER_MINECART = EntityTypeImpl.get("hopper_minecart");
+    EntityType GUARDIAN = EntityTypeImpl.get(EntityTypeKeys.GUARDIAN);
 
-    EntityType HORSE = EntityTypeImpl.get("horse");
+    EntityType HOGLIN = EntityTypeImpl.get(EntityTypeKeys.HOGLIN);
 
-    EntityType HUSK = EntityTypeImpl.get("husk");
+    EntityType HOPPER_MINECART = EntityTypeImpl.get(EntityTypeKeys.HOPPER_MINECART);
 
-    EntityType ILLUSIONER = EntityTypeImpl.get("illusioner");
+    EntityType HORSE = EntityTypeImpl.get(EntityTypeKeys.HORSE);
 
-    EntityType INTERACTION = EntityTypeImpl.get("interaction");
+    EntityType HUSK = EntityTypeImpl.get(EntityTypeKeys.HUSK);
 
-    EntityType IRON_GOLEM = EntityTypeImpl.get("iron_golem");
+    EntityType ICE_BALL = EntityTypeImpl.get(EntityTypeKeys.ICE_BALL);
 
-    EntityType ITEM = EntityTypeImpl.get("item");
+    EntityType ILLUSIONER = EntityTypeImpl.get(EntityTypeKeys.ILLUSIONER);
 
-    EntityType ITEM_DISPLAY = EntityTypeImpl.get("item_display");
+    EntityType INTERACTION = EntityTypeImpl.get(EntityTypeKeys.INTERACTION);
 
-    EntityType ITEM_FRAME = EntityTypeImpl.get("item_frame");
+    EntityType IRON_GOLEM = EntityTypeImpl.get(EntityTypeKeys.IRON_GOLEM);
 
-    EntityType JUNGLE_BOAT = EntityTypeImpl.get("jungle_boat");
+    EntityType ITEM = EntityTypeImpl.get(EntityTypeKeys.ITEM);
 
-    EntityType JUNGLE_CHEST_BOAT = EntityTypeImpl.get("jungle_chest_boat");
+    EntityType ITEM_DISPLAY = EntityTypeImpl.get(EntityTypeKeys.ITEM_DISPLAY);
 
-    EntityType LEASH_KNOT = EntityTypeImpl.get("leash_knot");
+    EntityType ITEM_FRAME = EntityTypeImpl.get(EntityTypeKeys.ITEM_FRAME);
 
-    EntityType LIGHTNING_BOLT = EntityTypeImpl.get("lightning_bolt");
+    EntityType JUNGLE_BOAT = EntityTypeImpl.get(EntityTypeKeys.JUNGLE_BOAT);
 
-    EntityType LLAMA = EntityTypeImpl.get("llama");
+    EntityType JUNGLE_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.JUNGLE_CHEST_BOAT);
 
-    EntityType LLAMA_SPIT = EntityTypeImpl.get("llama_spit");
+    EntityType LEASH_KNOT = EntityTypeImpl.get(EntityTypeKeys.LEASH_KNOT);
 
-    EntityType MAGMA_CUBE = EntityTypeImpl.get("magma_cube");
+    EntityType LIGHTNING_BOLT = EntityTypeImpl.get(EntityTypeKeys.LIGHTNING_BOLT);
 
-    EntityType MANGROVE_BOAT = EntityTypeImpl.get("mangrove_boat");
+    EntityType LLAMA = EntityTypeImpl.get(EntityTypeKeys.LLAMA);
 
-    EntityType MANGROVE_CHEST_BOAT = EntityTypeImpl.get("mangrove_chest_boat");
+    EntityType LLAMA_SPIT = EntityTypeImpl.get(EntityTypeKeys.LLAMA_SPIT);
 
-    EntityType MANNEQUIN = EntityTypeImpl.get("mannequin");
+    EntityType MAGMA_CUBE = EntityTypeImpl.get(EntityTypeKeys.MAGMA_CUBE);
 
-    EntityType MARKER = EntityTypeImpl.get("marker");
+    EntityType MANGROVE_BOAT = EntityTypeImpl.get(EntityTypeKeys.MANGROVE_BOAT);
 
-    EntityType MINECART = EntityTypeImpl.get("minecart");
+    EntityType MANGROVE_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.MANGROVE_CHEST_BOAT);
 
-    EntityType MOOSHROOM = EntityTypeImpl.get("mooshroom");
+    EntityType MANNEQUIN = EntityTypeImpl.get(EntityTypeKeys.MANNEQUIN);
 
-    EntityType MULE = EntityTypeImpl.get("mule");
+    EntityType MARKER = EntityTypeImpl.get(EntityTypeKeys.MARKER);
 
-    EntityType NAUTILUS = EntityTypeImpl.get("nautilus");
+    EntityType MINECART = EntityTypeImpl.get(EntityTypeKeys.MINECART);
 
-    EntityType OAK_BOAT = EntityTypeImpl.get("oak_boat");
+    EntityType MOOSHROOM = EntityTypeImpl.get(EntityTypeKeys.MOOSHROOM);
 
-    EntityType OAK_CHEST_BOAT = EntityTypeImpl.get("oak_chest_boat");
+    EntityType MULE = EntityTypeImpl.get(EntityTypeKeys.MULE);
 
-    EntityType OCELOT = EntityTypeImpl.get("ocelot");
+    EntityType NAUTILUS = EntityTypeImpl.get(EntityTypeKeys.NAUTILUS);
 
-    EntityType OMINOUS_ITEM_SPAWNER = EntityTypeImpl.get("ominous_item_spawner");
+    EntityType OAK_BOAT = EntityTypeImpl.get(EntityTypeKeys.OAK_BOAT);
 
-    EntityType PAINTING = EntityTypeImpl.get("painting");
+    EntityType OAK_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.OAK_CHEST_BOAT);
 
-    EntityType PALE_OAK_BOAT = EntityTypeImpl.get("pale_oak_boat");
+    EntityType OCELOT = EntityTypeImpl.get(EntityTypeKeys.OCELOT);
 
-    EntityType PALE_OAK_CHEST_BOAT = EntityTypeImpl.get("pale_oak_chest_boat");
+    EntityType OMINOUS_ITEM_SPAWNER = EntityTypeImpl.get(EntityTypeKeys.OMINOUS_ITEM_SPAWNER);
 
-    EntityType PANDA = EntityTypeImpl.get("panda");
+    EntityType PAINTING = EntityTypeImpl.get(EntityTypeKeys.PAINTING);
 
-    EntityType PARCHED = EntityTypeImpl.get("parched");
+    EntityType PALE_OAK_BOAT = EntityTypeImpl.get(EntityTypeKeys.PALE_OAK_BOAT);
 
-    EntityType PARROT = EntityTypeImpl.get("parrot");
+    EntityType PALE_OAK_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.PALE_OAK_CHEST_BOAT);
 
-    EntityType PHANTOM = EntityTypeImpl.get("phantom");
+    EntityType PANDA = EntityTypeImpl.get(EntityTypeKeys.PANDA);
 
-    EntityType PIG = EntityTypeImpl.get("pig");
+    EntityType PARCHED = EntityTypeImpl.get(EntityTypeKeys.PARCHED);
 
-    EntityType PIGLIN = EntityTypeImpl.get("piglin");
+    EntityType PARROT = EntityTypeImpl.get(EntityTypeKeys.PARROT);
 
-    EntityType PIGLIN_BRUTE = EntityTypeImpl.get("piglin_brute");
+    EntityType PHANTOM = EntityTypeImpl.get(EntityTypeKeys.PHANTOM);
 
-    EntityType PILLAGER = EntityTypeImpl.get("pillager");
+    EntityType PIG = EntityTypeImpl.get(EntityTypeKeys.PIG);
 
-    EntityType POLAR_BEAR = EntityTypeImpl.get("polar_bear");
+    EntityType PIGLIN = EntityTypeImpl.get(EntityTypeKeys.PIGLIN);
 
-    EntityType SPLASH_POTION = EntityTypeImpl.get("splash_potion");
+    EntityType PIGLIN_BRUTE = EntityTypeImpl.get(EntityTypeKeys.PIGLIN_BRUTE);
 
-    EntityType LINGERING_POTION = EntityTypeImpl.get("lingering_potion");
+    EntityType PILLAGER = EntityTypeImpl.get(EntityTypeKeys.PILLAGER);
 
-    EntityType PUFFERFISH = EntityTypeImpl.get("pufferfish");
+    EntityType POLAR_BEAR = EntityTypeImpl.get(EntityTypeKeys.POLAR_BEAR);
 
-    EntityType RABBIT = EntityTypeImpl.get("rabbit");
+    EntityType POPLAR_BOAT = EntityTypeImpl.get(EntityTypeKeys.POPLAR_BOAT);
 
-    EntityType RAVAGER = EntityTypeImpl.get("ravager");
+    EntityType POPLAR_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.POPLAR_CHEST_BOAT);
 
-    EntityType SALMON = EntityTypeImpl.get("salmon");
+    EntityType SPLASH_POTION = EntityTypeImpl.get(EntityTypeKeys.SPLASH_POTION);
 
-    EntityType SHEEP = EntityTypeImpl.get("sheep");
+    EntityType LINGERING_POTION = EntityTypeImpl.get(EntityTypeKeys.LINGERING_POTION);
 
-    EntityType SHULKER = EntityTypeImpl.get("shulker");
+    EntityType PUFFERFISH = EntityTypeImpl.get(EntityTypeKeys.PUFFERFISH);
 
-    EntityType SHULKER_BULLET = EntityTypeImpl.get("shulker_bullet");
+    EntityType RABBIT = EntityTypeImpl.get(EntityTypeKeys.RABBIT);
 
-    EntityType SILVERFISH = EntityTypeImpl.get("silverfish");
+    EntityType RAVAGER = EntityTypeImpl.get(EntityTypeKeys.RAVAGER);
 
-    EntityType SKELETON = EntityTypeImpl.get("skeleton");
+    EntityType SALMON = EntityTypeImpl.get(EntityTypeKeys.SALMON);
 
-    EntityType SKELETON_HORSE = EntityTypeImpl.get("skeleton_horse");
+    EntityType SHEEP = EntityTypeImpl.get(EntityTypeKeys.SHEEP);
 
-    EntityType SLIME = EntityTypeImpl.get("slime");
+    EntityType SHULKER = EntityTypeImpl.get(EntityTypeKeys.SHULKER);
 
-    EntityType SMALL_FIREBALL = EntityTypeImpl.get("small_fireball");
+    EntityType SHULKER_BULLET = EntityTypeImpl.get(EntityTypeKeys.SHULKER_BULLET);
 
-    EntityType SNIFFER = EntityTypeImpl.get("sniffer");
+    EntityType SILVERFISH = EntityTypeImpl.get(EntityTypeKeys.SILVERFISH);
 
-    EntityType SNOWBALL = EntityTypeImpl.get("snowball");
+    EntityType SKELETON = EntityTypeImpl.get(EntityTypeKeys.SKELETON);
 
-    EntityType SNOW_GOLEM = EntityTypeImpl.get("snow_golem");
+    EntityType SKELETON_HORSE = EntityTypeImpl.get(EntityTypeKeys.SKELETON_HORSE);
 
-    EntityType SPAWNER_MINECART = EntityTypeImpl.get("spawner_minecart");
+    EntityType SLIME = EntityTypeImpl.get(EntityTypeKeys.SLIME);
 
-    EntityType SPECTRAL_ARROW = EntityTypeImpl.get("spectral_arrow");
+    EntityType SMALL_FIREBALL = EntityTypeImpl.get(EntityTypeKeys.SMALL_FIREBALL);
 
-    EntityType SPIDER = EntityTypeImpl.get("spider");
+    EntityType SNIFFER = EntityTypeImpl.get(EntityTypeKeys.SNIFFER);
 
-    EntityType SPRUCE_BOAT = EntityTypeImpl.get("spruce_boat");
+    EntityType SNOWBALL = EntityTypeImpl.get(EntityTypeKeys.SNOWBALL);
 
-    EntityType SPRUCE_CHEST_BOAT = EntityTypeImpl.get("spruce_chest_boat");
+    EntityType SNOW_GOLEM = EntityTypeImpl.get(EntityTypeKeys.SNOW_GOLEM);
 
-    EntityType SQUID = EntityTypeImpl.get("squid");
+    EntityType SPAWNER_MINECART = EntityTypeImpl.get(EntityTypeKeys.SPAWNER_MINECART);
 
-    EntityType STRAY = EntityTypeImpl.get("stray");
+    EntityType SPECTRAL_ARROW = EntityTypeImpl.get(EntityTypeKeys.SPECTRAL_ARROW);
 
-    EntityType STRIDER = EntityTypeImpl.get("strider");
+    EntityType SPIDER = EntityTypeImpl.get(EntityTypeKeys.SPIDER);
 
-    EntityType SULFUR_CUBE = EntityTypeImpl.get("sulfur_cube");
+    EntityType SPRUCE_BOAT = EntityTypeImpl.get(EntityTypeKeys.SPRUCE_BOAT);
 
-    EntityType TADPOLE = EntityTypeImpl.get("tadpole");
+    EntityType SPRUCE_CHEST_BOAT = EntityTypeImpl.get(EntityTypeKeys.SPRUCE_CHEST_BOAT);
 
-    EntityType TEXT_DISPLAY = EntityTypeImpl.get("text_display");
+    EntityType SQUID = EntityTypeImpl.get(EntityTypeKeys.SQUID);
 
-    EntityType TNT = EntityTypeImpl.get("tnt");
+    EntityType STRAY = EntityTypeImpl.get(EntityTypeKeys.STRAY);
 
-    EntityType TNT_MINECART = EntityTypeImpl.get("tnt_minecart");
+    EntityType STRIDER = EntityTypeImpl.get(EntityTypeKeys.STRIDER);
 
-    EntityType TRADER_LLAMA = EntityTypeImpl.get("trader_llama");
+    EntityType SULFUR_CUBE = EntityTypeImpl.get(EntityTypeKeys.SULFUR_CUBE);
 
-    EntityType TRIDENT = EntityTypeImpl.get("trident");
+    EntityType TADPOLE = EntityTypeImpl.get(EntityTypeKeys.TADPOLE);
 
-    EntityType TROPICAL_FISH = EntityTypeImpl.get("tropical_fish");
+    EntityType TEXT_DISPLAY = EntityTypeImpl.get(EntityTypeKeys.TEXT_DISPLAY);
 
-    EntityType TURTLE = EntityTypeImpl.get("turtle");
+    EntityType TNT = EntityTypeImpl.get(EntityTypeKeys.TNT);
 
-    EntityType VEX = EntityTypeImpl.get("vex");
+    EntityType TNT_MINECART = EntityTypeImpl.get(EntityTypeKeys.TNT_MINECART);
 
-    EntityType VILLAGER = EntityTypeImpl.get("villager");
+    EntityType TRADER_LLAMA = EntityTypeImpl.get(EntityTypeKeys.TRADER_LLAMA);
 
-    EntityType VINDICATOR = EntityTypeImpl.get("vindicator");
+    EntityType TRIDENT = EntityTypeImpl.get(EntityTypeKeys.TRIDENT);
 
-    EntityType WANDERING_TRADER = EntityTypeImpl.get("wandering_trader");
+    EntityType TROPICAL_FISH = EntityTypeImpl.get(EntityTypeKeys.TROPICAL_FISH);
 
-    EntityType WARDEN = EntityTypeImpl.get("warden");
+    EntityType TURTLE = EntityTypeImpl.get(EntityTypeKeys.TURTLE);
 
-    EntityType WIND_CHARGE = EntityTypeImpl.get("wind_charge");
+    EntityType VEX = EntityTypeImpl.get(EntityTypeKeys.VEX);
 
-    EntityType WITCH = EntityTypeImpl.get("witch");
+    EntityType VILLAGER = EntityTypeImpl.get(EntityTypeKeys.VILLAGER);
 
-    EntityType WITHER = EntityTypeImpl.get("wither");
+    EntityType VINDICATOR = EntityTypeImpl.get(EntityTypeKeys.VINDICATOR);
 
-    EntityType WITHER_SKELETON = EntityTypeImpl.get("wither_skeleton");
+    EntityType WANDERING_TRADER = EntityTypeImpl.get(EntityTypeKeys.WANDERING_TRADER);
 
-    EntityType WITHER_SKULL = EntityTypeImpl.get("wither_skull");
+    EntityType WARDEN = EntityTypeImpl.get(EntityTypeKeys.WARDEN);
 
-    EntityType WOLF = EntityTypeImpl.get("wolf");
+    EntityType WIND_CHARGE = EntityTypeImpl.get(EntityTypeKeys.WIND_CHARGE);
 
-    EntityType ZOGLIN = EntityTypeImpl.get("zoglin");
+    EntityType WITCH = EntityTypeImpl.get(EntityTypeKeys.WITCH);
 
-    EntityType ZOMBIE = EntityTypeImpl.get("zombie");
+    EntityType WITHER = EntityTypeImpl.get(EntityTypeKeys.WITHER);
 
-    EntityType ZOMBIE_HORSE = EntityTypeImpl.get("zombie_horse");
+    EntityType WITHER_SKELETON = EntityTypeImpl.get(EntityTypeKeys.WITHER_SKELETON);
 
-    EntityType ZOMBIE_NAUTILUS = EntityTypeImpl.get("zombie_nautilus");
+    EntityType WITHER_SKULL = EntityTypeImpl.get(EntityTypeKeys.WITHER_SKULL);
 
-    EntityType ZOMBIE_VILLAGER = EntityTypeImpl.get("zombie_villager");
+    EntityType WOLF = EntityTypeImpl.get(EntityTypeKeys.WOLF);
 
-    EntityType ZOMBIFIED_PIGLIN = EntityTypeImpl.get("zombified_piglin");
+    EntityType ZOGLIN = EntityTypeImpl.get(EntityTypeKeys.ZOGLIN);
 
-    EntityType PLAYER = EntityTypeImpl.get("player");
+    EntityType ZOMBIE = EntityTypeImpl.get(EntityTypeKeys.ZOMBIE);
 
-    EntityType FISHING_BOBBER = EntityTypeImpl.get("fishing_bobber");
+    EntityType ZOMBIE_HORSE = EntityTypeImpl.get(EntityTypeKeys.ZOMBIE_HORSE);
+
+    EntityType ZOMBIE_NAUTILUS = EntityTypeImpl.get(EntityTypeKeys.ZOMBIE_NAUTILUS);
+
+    EntityType ZOMBIE_VILLAGER = EntityTypeImpl.get(EntityTypeKeys.ZOMBIE_VILLAGER);
+
+    EntityType ZOMBIFIED_PIGLIN = EntityTypeImpl.get(EntityTypeKeys.ZOMBIFIED_PIGLIN);
+
+    EntityType PLAYER = EntityTypeImpl.get(EntityTypeKeys.PLAYER);
+
+    EntityType FISHING_BOBBER = EntityTypeImpl.get(EntityTypeKeys.FISHING_BOBBER);
 }

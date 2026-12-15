@@ -6,8 +6,8 @@ import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.potion.CustomPotionEffect;
 import net.minestom.server.potion.PotionEffect;
+import net.minestom.server.registry.HolderSet;
 import net.minestom.server.registry.Registries;
-import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.utils.validate.Check;
 
@@ -41,12 +41,12 @@ public sealed interface ConsumeEffect {
         }
     }
 
-    record RemoveEffects(RegistryTag<PotionEffect> effects) implements ConsumeEffect {
+    record RemoveEffects(HolderSet<PotionEffect> effects) implements ConsumeEffect {
         public static final NetworkBuffer.Type<RemoveEffects> NETWORK_TYPE = NetworkBufferTemplate.template(
-                RegistryTag.networkType(Registries::potionEffect), RemoveEffects::effects,
+                HolderSet.networkType(Registries::potionEffect), RemoveEffects::effects,
                 RemoveEffects::new);
         public static final StructCodec<RemoveEffects> CODEC = StructCodec.struct(
-                "effects", RegistryTag.codec(Registries::potionEffect), RemoveEffects::effects,
+                "effects", HolderSet.codec(Registries::potionEffect), RemoveEffects::effects,
                 RemoveEffects::new);
     }
 
@@ -60,15 +60,21 @@ public sealed interface ConsumeEffect {
         }
     }
 
-    record TeleportRandomly(float diameter) implements ConsumeEffect {
+    record TeleportRandomly(float diameter, boolean directionalParticles) implements ConsumeEffect {
         public static final float DEFAULT_DIAMETER = 16.0f;
 
         public static final NetworkBuffer.Type<TeleportRandomly> NETWORK_TYPE = NetworkBufferTemplate.template(
                 NetworkBuffer.FLOAT, TeleportRandomly::diameter,
+                NetworkBuffer.BOOLEAN, TeleportRandomly::directionalParticles,
                 TeleportRandomly::new);
         public static final StructCodec<TeleportRandomly> CODEC = StructCodec.struct(
                 "diameter", Codec.FLOAT.optional(DEFAULT_DIAMETER), TeleportRandomly::diameter,
+                "directional_particles", Codec.BOOLEAN.optional(true), TeleportRandomly::directionalParticles,
                 TeleportRandomly::new);
+
+        public TeleportRandomly(float diameter) {
+            this(diameter, true);
+        }
 
         public TeleportRandomly() {
             this(DEFAULT_DIAMETER);
@@ -106,11 +112,11 @@ public sealed interface ConsumeEffect {
 
     private static ConsumeEffectType consumeEffectToType(ConsumeEffect consumeEffect) {
         return switch (consumeEffect) {
-            case ApplyEffects ignored -> ConsumeEffectType.APPLY_EFFECTS;
-            case RemoveEffects ignored -> ConsumeEffectType.REMOVE_EFFECTS;
-            case ClearAllEffects ignored -> ConsumeEffectType.CLEAR_ALL_EFFECTS;
-            case TeleportRandomly ignored -> ConsumeEffectType.TELEPORT_RANDOMLY;
-            case PlaySound ignored -> ConsumeEffectType.PLAY_SOUND;
+            case ApplyEffects _ -> ConsumeEffectType.APPLY_EFFECTS;
+            case RemoveEffects _ -> ConsumeEffectType.REMOVE_EFFECTS;
+            case ClearAllEffects _ -> ConsumeEffectType.CLEAR_ALL_EFFECTS;
+            case TeleportRandomly _ -> ConsumeEffectType.TELEPORT_RANDOMLY;
+            case PlaySound _ -> ConsumeEffectType.PLAY_SOUND;
         };
     }
 

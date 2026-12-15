@@ -1,10 +1,18 @@
 package net.minestom.server.registry;
 
+import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.StructCodec;
 import net.minestom.server.dialog.Dialog;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.damage.DamageType;
-import net.minestom.server.entity.metadata.animal.*;
+import net.minestom.server.entity.metadata.animal.ChickenSoundVariant;
+import net.minestom.server.entity.metadata.animal.ChickenVariant;
+import net.minestom.server.entity.metadata.animal.CowSoundVariant;
+import net.minestom.server.entity.metadata.animal.CowVariant;
+import net.minestom.server.entity.metadata.animal.FrogVariant;
+import net.minestom.server.entity.metadata.animal.PigSoundVariant;
+import net.minestom.server.entity.metadata.animal.PigVariant;
+import net.minestom.server.entity.metadata.animal.ZombieNautilusVariant;
 import net.minestom.server.entity.metadata.animal.tameable.CatSoundVariant;
 import net.minestom.server.entity.metadata.animal.tameable.CatVariant;
 import net.minestom.server.entity.metadata.animal.tameable.WolfSoundVariant;
@@ -13,22 +21,33 @@ import net.minestom.server.entity.metadata.cube.SulfurCubeArchetype;
 import net.minestom.server.entity.metadata.other.PaintingVariant;
 import net.minestom.server.game.GameEvent;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.instance.block.BlockSoundSet;
 import net.minestom.server.instance.block.banner.BannerPattern;
 import net.minestom.server.instance.block.jukebox.JukeboxSong;
+import net.minestom.server.instance.block.pot.DecoratedPotPattern;
+import net.minestom.server.instance.block.predicate.DataComponentPredicate;
+import net.minestom.server.instance.block.transformer.BlockTransformer;
 import net.minestom.server.instance.fluid.Fluid;
 import net.minestom.server.instance.gamerule.GameRule;
 import net.minestom.server.item.Material;
 import net.minestom.server.item.armor.TrimMaterial;
 import net.minestom.server.item.armor.TrimPattern;
-import net.minestom.server.item.enchant.*;
+import net.minestom.server.item.dispense.DispenseBehavior;
+import net.minestom.server.item.enchant.Enchantment;
+import net.minestom.server.item.enchant.EntityEffect;
+import net.minestom.server.item.enchant.LevelBasedValue;
+import net.minestom.server.item.enchant.LocationEffect;
+import net.minestom.server.item.enchant.ValueEffect;
 import net.minestom.server.item.instrument.Instrument;
 import net.minestom.server.message.ChatType;
 import net.minestom.server.network.packet.server.SendablePacket;
 import net.minestom.server.network.packet.server.common.TagsPacket;
 import net.minestom.server.potion.PotionEffect;
+import net.minestom.server.potion.PotionType;
 import net.minestom.server.world.DimensionType;
 import net.minestom.server.world.biome.Biome;
 import net.minestom.server.world.clock.WorldClock;
+import net.minestom.server.world.generation.BlockStateProvider;
 import net.minestom.server.world.timeline.Timeline;
 
 import java.util.List;
@@ -65,6 +84,10 @@ public interface Registries {
 
     default Registry<PotionEffect> potionEffect() {
         return PotionEffect.staticRegistry();
+    }
+
+    default Registry<PotionType> potionType() {
+        return PotionType.staticRegistry();
     }
 
     default Registry<EntityType> entityType() {
@@ -139,6 +162,16 @@ public interface Registries {
 
     DynamicRegistry<SulfurCubeArchetype> sulfurCubeArchetype();
 
+    DynamicRegistry<DecoratedPotPattern> decoratedPotPattern();
+
+    DynamicRegistry<BlockTransformer> blockTransformer();
+
+    DynamicRegistry<BlockStateProvider> blockStateProvider();
+
+    DynamicRegistry<BlockSoundSet> blockSoundSet();
+
+    DynamicRegistry<DispenseBehavior> dispenseBehavior();
+
     // The following are _not_ sent to the client.
 
     DynamicRegistry<StructCodec<? extends LevelBasedValue>> enchantmentLevelBasedValues();
@@ -148,6 +181,8 @@ public interface Registries {
     DynamicRegistry<StructCodec<? extends EntityEffect>> enchantmentEntityEffects();
 
     DynamicRegistry<StructCodec<? extends LocationEffect>> enchantmentLocationEffects();
+
+    DynamicRegistry<Codec<? extends DataComponentPredicate>> componentPredicateTypes();
 
     @FunctionalInterface
     interface Selector<T> {
@@ -176,6 +211,11 @@ public interface Registries {
         @Override
         default Registry<EntityType> entityType() {
             return registries().entityType();
+        }
+
+        @Override
+        default Registry<PotionType> potionType() {
+            return registries().potionType();
         }
 
         @Override
@@ -324,6 +364,31 @@ public interface Registries {
         }
 
         @Override
+        default DynamicRegistry<DecoratedPotPattern> decoratedPotPattern() {
+            return registries().decoratedPotPattern();
+        }
+
+        @Override
+        default DynamicRegistry<BlockTransformer> blockTransformer() {
+            return registries().blockTransformer();
+        }
+
+        @Override
+        default DynamicRegistry<BlockStateProvider> blockStateProvider() {
+            return registries().blockStateProvider();
+        }
+
+        @Override
+        default DynamicRegistry<BlockSoundSet> blockSoundSet() {
+            return registries().blockSoundSet();
+        }
+
+        @Override
+        default DynamicRegistry<DispenseBehavior> dispenseBehavior() {
+            return registries().dispenseBehavior();
+        }
+
+        @Override
         default DynamicRegistry<StructCodec<? extends LevelBasedValue>> enchantmentLevelBasedValues() {
             return registries().enchantmentLevelBasedValues();
         }
@@ -341,6 +406,11 @@ public interface Registries {
         @Override
         default DynamicRegistry<StructCodec<? extends LocationEffect>> enchantmentLocationEffects() {
             return registries().enchantmentLocationEffects();
+        }
+
+        @Override
+        default DynamicRegistry<Codec<? extends DataComponentPredicate>> componentPredicateTypes() {
+            return registries().componentPredicateTypes();
         }
     }
 }

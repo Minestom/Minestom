@@ -1,14 +1,21 @@
 package net.minestom.server.command;
 
+import net.minestom.server.command.builder.Command;
 import net.minestom.server.command.builder.arguments.ArgumentType;
+import net.minestom.server.command.builder.suggestion.Suggestion;
+import net.minestom.server.command.builder.suggestion.SuggestionEntry;
 import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
+import static net.minestom.server.command.builder.arguments.ArgumentType.Enum;
 import static net.minestom.server.command.builder.arguments.ArgumentType.Literal;
 import static net.minestom.server.command.builder.arguments.ArgumentType.Word;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CommandParseTest {
 
@@ -77,6 +84,67 @@ public class CommandParseTest {
     }
 
     @Test
+    public void mappedLiteralTakesPriorityOverWord() {
+        final AtomicBoolean wordExecutor = new AtomicBoolean();
+        final AtomicBoolean literalExecutor = new AtomicBoolean();
+        var graph = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Word("value"), createExecutor(wordExecutor))
+                .append(Literal("bar").map(String::length), createExecutor(literalExecutor))
+                .build());
+
+        assertValid(graph, "foo baz", wordExecutor);
+        assertValid(graph, "foo bar", literalExecutor);
+    }
+
+    @Test
+    public void filteredLiteralTakesPriorityOverWord() {
+        final AtomicBoolean wordExecutor = new AtomicBoolean();
+        final AtomicBoolean literalExecutor = new AtomicBoolean();
+        var graph = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Word("value"), createExecutor(wordExecutor))
+                .append(Literal("bar").filter(_ -> true), createExecutor(literalExecutor))
+                .build());
+
+        assertValid(graph, "foo baz", wordExecutor);
+        assertValid(graph, "foo bar", literalExecutor);
+    }
+
+    @Test
+    public void rejectedFilteredLiteralFallsBackToWord() {
+        final AtomicBoolean wordExecutor = new AtomicBoolean();
+        final AtomicBoolean literalExecutor = new AtomicBoolean();
+        var graph = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Word("value"), createExecutor(wordExecutor))
+                .append(Literal("bar").filter(_ -> false), createExecutor(literalExecutor))
+                .build());
+
+        assertValid(graph, "foo bar", wordExecutor);
+    }
+
+    @Test
+    public void filteredEnumRejectsFilteredValue() {
+        enum Letter {A, B, C}
+        final AtomicBoolean b = new AtomicBoolean();
+        var graph = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Enum("letter", Letter.class).filter(letter -> letter != Letter.B), createExecutor(b))
+                .build());
+
+        assertValid(graph, "foo A", b);
+        assertSyntaxError(graph, "foo B");
+    }
+
+    @Test
+    public void filteredRestrictedWordRejectsFilteredValue() {
+        final AtomicBoolean b = new AtomicBoolean();
+        var graph = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Word("value").from("a", "b", "c").filter(word -> !word.equals("b")), createExecutor(b))
+                .build());
+
+        assertValid(graph, "foo a", b);
+        assertSyntaxError(graph, "foo b");
+    }
+
+    @Test
     public void singleCommandOptionalArgs() {
         final AtomicBoolean b = new AtomicBoolean();
         final AtomicReference<String> expectedFirstArg = new AtomicReference<>("T");
@@ -86,7 +154,7 @@ public class CommandParseTest {
                                 x1 -> x1.append(Word("c").setDefaultValue("C"),
                                         x2 -> x2.append(Word("d").setDefaultValue("D"),
                                                 new GraphImpl.ExecutionImpl(null, null, null,
-                                                        (sender, context) -> {
+                                                        (_, context) -> {
                                                             b.set(true);
                                                             assertEquals(expectedFirstArg.get(), context.get("a"));
                                                             assertEquals("B", context.get("b"));
@@ -135,6 +203,113 @@ public class CommandParseTest {
         assertSyntaxError(foo, "bar");
     }
 
+    @Test
+    public void trailingSpaceUsesFirstMatchingSyntax() {
+        final AtomicReference<String> suggestionType = new AtomicReference<>();
+        final var sharedArg = Word("shared");
+
+        var command = new Command("prefix");
+        command.addSyntax((_, _) -> {}, sharedArg, Word("first").setSuggestionCallback((_, _, suggestion) -> {
+            suggestionType.set("first");
+            suggestion.addEntry(new SuggestionEntry("first"));
+        }));
+        command.addSyntax((_, _) -> {}, sharedArg, Word("second").setSuggestionCallback((_, _, suggestion) -> {
+            suggestionType.set("second");
+            suggestion.addEntry(new SuggestionEntry("second"));
+        }));
+
+        final CommandParser.Result result = parseCommand(Graph.merge(Graph.fromCommand(command)), "prefix value ");
+        assertInstanceOf(CommandParser.Result.KnownCommand.Invalid.class, result);
+        assertNotNull(result.suggestion(new ServerSender()));
+        assertEquals("first", suggestionType.get());
+    }
+
+    @Test
+    public void consecutiveTrailingSpacesSuggestNextArgument() {
+        final AtomicReference<String> suggestionInput = new AtomicReference<>();
+        var foo = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Word("a"), builder -> builder.append(
+                        Word("b").setSuggestionCallback((_, _, suggestion) -> suggestionInput.set(suggestion.getInput())),
+                        createExecutor(new AtomicBoolean())))
+                .build());
+
+        final Suggestion suggestion = parseCommand(foo, "foo  ").suggestion(new ServerSender());
+        assertNotNull(suggestion);
+        assertEquals("foo  ", suggestion.getInput());
+        assertEquals("foo  ", suggestionInput.get());
+        assertEquals(0, suggestion.getLength());
+    }
+
+    @Test
+    public void trailingSpaceTreatsOptionalArgumentAsTyped() {
+        final AtomicReference<String> suggestionInput = new AtomicReference<>();
+
+        var command = new Command("opt");
+        command.addSyntax((_, _) -> {}, Word("arg").setDefaultValue("default").setSuggestionCallback((_, _, suggestion) ->
+                suggestionInput.set(suggestion.getInput())));
+
+        final CommandParser.Result result = parseCommand(Graph.merge(Graph.fromCommand(command)), "opt ");
+        // the optional argument has no value yet, so it is left out of the parsed arguments
+        assertInstanceOf(CommandParser.Result.KnownCommand.Valid.class, result);
+        assertTrue(result.args().stream().noneMatch(arg -> arg.getId().equals("arg")));
+
+        final Suggestion suggestion = result.suggestion(new ServerSender());
+        assertNotNull(suggestion);
+        assertEquals("opt ", suggestion.getInput());
+        assertEquals("opt ", suggestionInput.get());
+        assertEquals(0, suggestion.getLength());
+    }
+
+    @Test
+    public void trailingSpaceSuggestsGreedyArgument() {
+        final AtomicReference<String> suggestionInput = new AtomicReference<>();
+        var say = Graph.merge(Graph.builder(Literal("say"))
+                .append(ArgumentType.StringArray("message").setSuggestionCallback((_, _, suggestion) ->
+                        suggestionInput.set(suggestion.getInput())))
+                .build());
+
+        final CommandParser.Result result = parseCommand(say, "say ");
+        assertInstanceOf(CommandParser.Result.KnownCommand.Invalid.class, result);
+
+        final Suggestion suggestion = result.suggestion(new ServerSender());
+        assertNotNull(suggestion);
+        assertEquals("say ", suggestion.getInput());
+        assertEquals("say ", suggestionInput.get());
+    }
+
+    @Test
+    public void trailingSpaceKeepsCompletedCommandValid() {
+        final AtomicBoolean b = new AtomicBoolean();
+        var foo = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Word("arg"), createExecutor(b))
+                .build());
+        assertValid(foo, "foo bar ", b);
+    }
+
+    @Test
+    public void trailingSpaceSuggestsNextArgument() {
+        final AtomicReference<String> suggestionInput = new AtomicReference<>();
+        var foo = Graph.merge(Graph.builder(Literal("foo"))
+                .append(Word("arg").setSuggestionCallback((_, _, suggestion) ->
+                        suggestionInput.set(suggestion.getInput())), createExecutor(new AtomicBoolean()))
+                .build());
+
+        final Suggestion suggestion = parseCommand(foo, "foo ").suggestion(new ServerSender());
+        assertNotNull(suggestion);
+        assertEquals("foo ", suggestion.getInput());
+        assertEquals("foo ", suggestionInput.get());
+        assertEquals(0, suggestion.getLength());
+    }
+
+    @Test
+    public void missingArgumentAfterRelativeVec() {
+        var foo = Graph.merge(Graph.builder(Literal("foo"))
+                .append(ArgumentType.RelativeVec3("pos"),
+                        x -> x.append(Word("name"), createExecutor(new AtomicBoolean())))
+                .build());
+        assertSyntaxError(foo, "foo 1 2 3");
+    }
+
     private static void assertSyntaxError(Graph graph, String input) {
         assertInstanceOf(CommandParser.Result.KnownCommand.Invalid.class, parseCommand(graph, input));
     }
@@ -156,6 +331,6 @@ public class CommandParseTest {
     }
 
     private static Graph.Execution createExecutor(AtomicBoolean atomicBoolean) {
-        return new GraphImpl.ExecutionImpl(null, null, null, (sender, context) -> atomicBoolean.set(true), null);
+        return new GraphImpl.ExecutionImpl(_ -> true, null, null, (_, _) -> atomicBoolean.set(true), null);
     }
 }

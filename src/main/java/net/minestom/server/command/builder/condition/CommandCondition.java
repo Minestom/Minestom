@@ -10,21 +10,20 @@ import org.jetbrains.annotations.Nullable;
 public interface CommandCondition {
 
     /**
-     * Called when the sender permission needs to be checked.
+     * Checks whether the sender can use the command or syntax.
      * <p>
-     * The first time will be during player connection in order to know
-     * if the command/syntax should be displayed as tab-completion suggestion,
-     * {@code commandString} will be null in this case. (It is also possible for the command string
-     * to be null if a new command packet is built)
+     * A null {@code commandString} means this is an access check, which decides whether the command or
+     * syntax appears in the sender's command tree and tab completion. Access checks run whenever a commands
+     * packet is built for a player and whenever the sender requests suggestions, so they should not warn
+     * the sender.
      * <p>
-     * Otherwise, {@code commandString} will never be null
-     * but will instead be the raw command string given by the sender.
-     * You should in this case warn the sender (eg by sending a message) if the condition is unsuccessful.
+     * A non-null {@code commandString} means the sender is executing the command, and it holds the command
+     * input being executed. You should warn the sender (for example by sending a message) when the
+     * condition fails.
      *
      * @param sender        the sender of the command
-     * @param commandString the raw command string,
-     *                      null if this is an access request
-     * @return true if the sender has the right to use the command, false otherwise
+     * @param commandString the command input being executed, or null for an access check
+     * @return true if the sender can use the command, false otherwise
      */
     boolean canUse(CommandSender sender, @Nullable String commandString);
 }

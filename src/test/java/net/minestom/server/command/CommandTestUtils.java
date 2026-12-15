@@ -4,11 +4,25 @@ import net.minestom.server.network.packet.server.play.DeclareCommandsPacket;
 import org.opentest4j.AssertionFailedError;
 
 import java.math.BigInteger;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static net.minestom.server.network.packet.server.play.DeclareCommandsPacket.HAS_REDIRECT;
+import static net.minestom.server.network.packet.server.play.DeclareCommandsPacket.HAS_SUGGESTION_TYPE;
+import static net.minestom.server.network.packet.server.play.DeclareCommandsPacket.IS_EXECUTABLE;
+import static net.minestom.server.network.packet.server.play.DeclareCommandsPacket.NODE_TYPE;
+import static net.minestom.server.network.packet.server.play.DeclareCommandsPacket.TYPE_LITERAL;
+import static net.minestom.server.network.packet.server.play.DeclareCommandsPacket.TYPE_ROOT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -41,24 +55,24 @@ public class CommandTestUtils {
                 '!', s -> {
                     final String[] strings = splitDeclaration(s);
                     final ArrayList<String> result = new ArrayList<>();
-                    for (String s1 : strings[0].split(" ")) {
-                        result.add(s1 + "=" + (strings[1].replaceAll("!", s1)));
+                    for (String s1 : strings[0].split(" ", 0)) {
+                        result.add(s1 + "=" + strings[1].replaceAll("!", s1));
                     }
                     return result;
                 },
                 '%', s -> {
                     final String[] strings = splitDeclaration(s);
                     final ArrayList<String> result = new ArrayList<>();
-                    for (String s1 : strings[0].split(" ")) {
-                        result.add(s1 + "=" + (strings[1].replaceAll("%", "'" + s1 + "'")));
+                    for (String s1 : strings[0].split(" ", 0)) {
+                        result.add(s1 + "=" + strings[1].replaceAll("%", "'" + s1 + "'"));
                     }
                     return result;
                 },
                 '§', s -> {
                     final String[] strings = splitDeclaration(s);
                     final ArrayList<String> result = new ArrayList<>();
-                    for (String s1 : strings[0].split(" ")) {
-                        result.add(s1 + "=" + (strings[1].replaceAll("§", "'" + (s1.toUpperCase(Locale.ROOT)) + "'")));
+                    for (String s1 : strings[0].split(" ", 0)) {
+                        result.add(s1 + "=" + strings[1].replaceAll("§", "'" + s1.toUpperCase(Locale.ROOT) + "'"));
                     }
                     return result;
                 }
@@ -76,42 +90,42 @@ public class CommandTestUtils {
                 builder.append(i);
                 builder.append('=');
                 // Meta
-                if ((node.flags & 0x3) == 0) {
+                if ((node.flags() & NODE_TYPE) == TYPE_ROOT) {
                     builder.append("$root$");
                 } else {
-                    if ((node.flags & 0x3) == 1) {
+                    if ((node.flags() & NODE_TYPE) == TYPE_LITERAL) {
                         builder.append("'");
-                        builder.append(node.name);
+                        builder.append(node.name());
                         builder.append("'");
                     } else {
-                        builder.append(node.name);
+                        builder.append(node.name());
                         builder.append(' ');
-                        builder.append(node.parser);
+                        builder.append(node.parser());
 
-                        if (node.properties != null) {
+                        if (node.properties() != null) {
                             builder.append(' ');
-                            builder.append(new BigInteger(node.properties).toString(16));
+                            builder.append(new BigInteger(node.properties()).toString(16));
                         }
                     }
                 }
-                if ((node.flags & 0x4) == 0x4) {
+                if ((node.flags() & IS_EXECUTABLE) != 0) {
                     builder.append(" executable");
                 }
-                if ((node.flags & 0x10) == 0x10) {
+                if ((node.flags() & HAS_SUGGESTION_TYPE) != 0) {
                     builder.append(' ');
-                    builder.append(node.suggestionsType);
+                    builder.append(node.suggestionsType());
                 }
                 builder.append(lineSeparator);
-                if (node.children.length > 0) {
+                if (node.children().length > 0) {
                     builder.append(i);
                     builder.append("->");
-                    builder.append(Arrays.stream(node.children).mapToObj(String::valueOf).collect(Collectors.joining(" ")));
+                    builder.append(Arrays.stream(node.children()).mapToObj(String::valueOf).collect(Collectors.joining(" ")));
                     builder.append(lineSeparator);
                 }
-                if ((node.flags & 0x8) == 0x8) {
+                if ((node.flags() & HAS_REDIRECT) != 0) {
                     builder.append(i);
                     builder.append("+>");
-                    builder.append(node.redirectedNode);
+                    builder.append(node.redirectedNode());
                     builder.append(lineSeparator);
                 }
             }
@@ -139,7 +153,7 @@ public class CommandTestUtils {
                         final int spaceIndex = s.indexOf(" ");
                         if (spaceIndex > -1 && spaceIndex < s.indexOf('=')) {
                             final String[] split = s.split("=", 2);
-                            for (String s1 : split[0].split(" ")) {
+                            for (String s1 : split[0].split(" ", 0)) {
                                 result.add(s1 + "=" + split[1]);
                             }
                         } else {
@@ -150,12 +164,12 @@ public class CommandTestUtils {
                     final int spaceIndex = s.indexOf(" ");
                     if (spaceIndex > -1 && spaceIndex < s.indexOf('-')) {
                         final String[] split = s.split("-", 2);
-                        for (String s1 : split[0].split(" ")) {
+                        for (String s1 : split[0].split(" ", 0)) {
                             result.add(s1 + "-" + split[1]);
                         }
                     } else if (spaceIndex > -1 && spaceIndex < s.indexOf('+')) {
                         final String[] split = s.split("\\+", 2);
-                        for (String s1 : split[0].split(" ")) {
+                        for (String s1 : split[0].split(" ", 0)) {
                             result.add(s1 + "+" + split[1]);
                         }
                     } else {
@@ -197,7 +211,7 @@ public class CommandTestUtils {
         }
 
         private static String resolveNode(String id, Map<String, String[]> references,
-                                          Map<String, TestNode> nodes, ArrayList<TestNode> result,
+                                          Map<String, TestNode> nodes, List<TestNode> result,
                                           Map<String, String> nameToMetaPath,
                                           List<Runnable> redirectSetters, String metaPath) {
             final TestNode node = nodes.get(id);
@@ -244,33 +258,33 @@ public class CommandTestUtils {
         List<DeclareCommandsPacket.Node> nodes = packet.nodes();
         for (int i = 0; i < nodes.size(); i++) {
             DeclareCommandsPacket.Node node = nodes.get(i);
-            if ((node.flags & 0x3) != 0) {
+            if ((node.flags() & NODE_TYPE) != TYPE_ROOT) {
                 builder.append(i);
                 builder.append(" [label=");
                 builder.append('"');
-                if ((node.flags & 0x3) == 1) {
+                if ((node.flags() & NODE_TYPE) == TYPE_LITERAL) {
                     builder.append("'");
-                    builder.append(node.name);
+                    builder.append(node.name());
                     builder.append("'");
                 } else {
-                    builder.append(node.name);
+                    builder.append(node.name());
                 }
                 builder.append('"');
-                if ((node.flags & 0x4) == 0x4) {
+                if ((node.flags() & IS_EXECUTABLE) != 0) {
                     builder.append(",bgcolor=gray,style=filled");
                 }
                 builder.append("]");
                 builder.append(statementSeparator);
             }
-            if (node.children.length == 0 && (node.flags & 0x8) == 0) continue;
+            if (node.children().length == 0 && (node.flags() & HAS_REDIRECT) == 0) continue;
             builder.append(i);
             builder.append(" -> { ");
-            if ((node.flags & 0x8) == 0) {
-                builder.append(Arrays.stream(node.children).mapToObj(Integer::toString).collect(Collectors.joining(" ")));
+            if ((node.flags() & HAS_REDIRECT) == 0) {
+                builder.append(Arrays.stream(node.children()).mapToObj(Integer::toString).collect(Collectors.joining(" ")));
                 builder.append(" }");
                 builder.append(statementSeparator);
             } else {
-                builder.append(node.redirectedNode);
+                builder.append(node.redirectedNode());
                 builder.append(" } [style = dotted]");
                 builder.append(statementSeparator);
             }

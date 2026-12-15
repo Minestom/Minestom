@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Random;
 
 import static net.minestom.server.instance.palette.PaletteAssertions.assertAllEquals;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PaletteCopyTest {
 
@@ -155,11 +158,11 @@ public class PaletteCopyTest {
         @DisplayName("Copy from palette with dimension mismatch throws exception")
         void copyDimensionMismatchThrowsException() {
             Palette blockPalette = Palette.blocks(); // 16x16x16
-            Palette biomePalette = Palette.biomes();  // 4x4x4
+            Palette smallPalette = Palette.empty(4, 1, 3, 6); // 4x4x4
 
             IllegalArgumentException exception = assertThrows(
                     IllegalArgumentException.class,
-                    () -> blockPalette.copyFrom(biomePalette)
+                    () -> blockPalette.copyFrom(smallPalette)
             );
 
             assertTrue(exception.getMessage().contains("dimension"));

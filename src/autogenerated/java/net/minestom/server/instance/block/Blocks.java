@@ -7,2395 +7,2625 @@ package net.minestom.server.instance.block;
  */
 @SuppressWarnings("unused")
 sealed interface Blocks permits Block {
-    Block AIR = BlockImpl.get("air");
+    Block AIR = BlockImpl.get(BlockKeys.AIR);
 
-    Block STONE = BlockImpl.get("stone");
+    Block STONE = BlockImpl.get(BlockKeys.STONE);
 
-    Block GRANITE = BlockImpl.get("granite");
+    Block GRANITE = BlockImpl.get(BlockKeys.GRANITE);
 
-    Block POLISHED_GRANITE = BlockImpl.get("polished_granite");
+    Block POLISHED_GRANITE = BlockImpl.get(BlockKeys.POLISHED_GRANITE);
 
-    Block DIORITE = BlockImpl.get("diorite");
+    Block DIORITE = BlockImpl.get(BlockKeys.DIORITE);
 
-    Block POLISHED_DIORITE = BlockImpl.get("polished_diorite");
+    Block POLISHED_DIORITE = BlockImpl.get(BlockKeys.POLISHED_DIORITE);
 
-    Block ANDESITE = BlockImpl.get("andesite");
+    Block ANDESITE = BlockImpl.get(BlockKeys.ANDESITE);
 
-    Block POLISHED_ANDESITE = BlockImpl.get("polished_andesite");
+    Block POLISHED_ANDESITE = BlockImpl.get(BlockKeys.POLISHED_ANDESITE);
 
-    Block GRASS_BLOCK = BlockImpl.get("grass_block");
+    Block GRASS_BLOCK = BlockImpl.get(BlockKeys.GRASS_BLOCK);
 
-    Block DIRT = BlockImpl.get("dirt");
+    Block DIRT = BlockImpl.get(BlockKeys.DIRT);
 
-    Block COARSE_DIRT = BlockImpl.get("coarse_dirt");
+    Block COARSE_DIRT = BlockImpl.get(BlockKeys.COARSE_DIRT);
 
-    Block PODZOL = BlockImpl.get("podzol");
+    Block PODZOL = BlockImpl.get(BlockKeys.PODZOL);
 
-    Block COBBLESTONE = BlockImpl.get("cobblestone");
+    Block COBBLESTONE = BlockImpl.get(BlockKeys.COBBLESTONE);
 
-    Block OAK_PLANKS = BlockImpl.get("oak_planks");
+    Block OAK_PLANKS = BlockImpl.get(BlockKeys.OAK_PLANKS);
 
-    Block SPRUCE_PLANKS = BlockImpl.get("spruce_planks");
+    Block SPRUCE_PLANKS = BlockImpl.get(BlockKeys.SPRUCE_PLANKS);
 
-    Block BIRCH_PLANKS = BlockImpl.get("birch_planks");
+    Block BIRCH_PLANKS = BlockImpl.get(BlockKeys.BIRCH_PLANKS);
 
-    Block JUNGLE_PLANKS = BlockImpl.get("jungle_planks");
+    Block JUNGLE_PLANKS = BlockImpl.get(BlockKeys.JUNGLE_PLANKS);
 
-    Block ACACIA_PLANKS = BlockImpl.get("acacia_planks");
+    Block ACACIA_PLANKS = BlockImpl.get(BlockKeys.ACACIA_PLANKS);
 
-    Block CHERRY_PLANKS = BlockImpl.get("cherry_planks");
+    Block CHERRY_PLANKS = BlockImpl.get(BlockKeys.CHERRY_PLANKS);
 
-    Block DARK_OAK_PLANKS = BlockImpl.get("dark_oak_planks");
+    Block DARK_OAK_PLANKS = BlockImpl.get(BlockKeys.DARK_OAK_PLANKS);
 
-    Block PALE_OAK_WOOD = BlockImpl.get("pale_oak_wood");
+    Block PALE_OAK_WOOD = BlockImpl.get(BlockKeys.PALE_OAK_WOOD);
 
-    Block PALE_OAK_PLANKS = BlockImpl.get("pale_oak_planks");
+    Block PALE_OAK_PLANKS = BlockImpl.get(BlockKeys.PALE_OAK_PLANKS);
 
-    Block MANGROVE_PLANKS = BlockImpl.get("mangrove_planks");
+    Block MANGROVE_PLANKS = BlockImpl.get(BlockKeys.MANGROVE_PLANKS);
 
-    Block BAMBOO_PLANKS = BlockImpl.get("bamboo_planks");
+    Block POPLAR_PLANKS = BlockImpl.get(BlockKeys.POPLAR_PLANKS);
 
-    Block BAMBOO_MOSAIC = BlockImpl.get("bamboo_mosaic");
+    Block BAMBOO_PLANKS = BlockImpl.get(BlockKeys.BAMBOO_PLANKS);
 
-    Block OAK_SAPLING = BlockImpl.get("oak_sapling");
+    Block BAMBOO_MOSAIC = BlockImpl.get(BlockKeys.BAMBOO_MOSAIC);
 
-    Block SPRUCE_SAPLING = BlockImpl.get("spruce_sapling");
+    Block OAK_SAPLING = BlockImpl.get(BlockKeys.OAK_SAPLING);
 
-    Block BIRCH_SAPLING = BlockImpl.get("birch_sapling");
+    Block SPRUCE_SAPLING = BlockImpl.get(BlockKeys.SPRUCE_SAPLING);
 
-    Block JUNGLE_SAPLING = BlockImpl.get("jungle_sapling");
+    Block BIRCH_SAPLING = BlockImpl.get(BlockKeys.BIRCH_SAPLING);
 
-    Block ACACIA_SAPLING = BlockImpl.get("acacia_sapling");
+    Block JUNGLE_SAPLING = BlockImpl.get(BlockKeys.JUNGLE_SAPLING);
 
-    Block CHERRY_SAPLING = BlockImpl.get("cherry_sapling");
+    Block ACACIA_SAPLING = BlockImpl.get(BlockKeys.ACACIA_SAPLING);
 
-    Block DARK_OAK_SAPLING = BlockImpl.get("dark_oak_sapling");
+    Block CHERRY_SAPLING = BlockImpl.get(BlockKeys.CHERRY_SAPLING);
 
-    Block PALE_OAK_SAPLING = BlockImpl.get("pale_oak_sapling");
+    Block DARK_OAK_SAPLING = BlockImpl.get(BlockKeys.DARK_OAK_SAPLING);
 
-    Block MANGROVE_PROPAGULE = BlockImpl.get("mangrove_propagule");
+    Block PALE_OAK_SAPLING = BlockImpl.get(BlockKeys.PALE_OAK_SAPLING);
 
-    Block BEDROCK = BlockImpl.get("bedrock");
+    Block MANGROVE_PROPAGULE = BlockImpl.get(BlockKeys.MANGROVE_PROPAGULE);
 
-    Block WATER = BlockImpl.get("water");
+    Block POPLAR_SAPLING = BlockImpl.get(BlockKeys.POPLAR_SAPLING);
 
-    Block LAVA = BlockImpl.get("lava");
+    Block BEDROCK = BlockImpl.get(BlockKeys.BEDROCK);
 
-    Block SAND = BlockImpl.get("sand");
+    Block WATER = BlockImpl.get(BlockKeys.WATER);
 
-    Block SUSPICIOUS_SAND = BlockImpl.get("suspicious_sand");
+    Block LAVA = BlockImpl.get(BlockKeys.LAVA);
 
-    Block RED_SAND = BlockImpl.get("red_sand");
+    Block SAND = BlockImpl.get(BlockKeys.SAND);
 
-    Block GRAVEL = BlockImpl.get("gravel");
+    Block SUSPICIOUS_SAND = BlockImpl.get(BlockKeys.SUSPICIOUS_SAND);
 
-    Block SUSPICIOUS_GRAVEL = BlockImpl.get("suspicious_gravel");
+    Block RED_SAND = BlockImpl.get(BlockKeys.RED_SAND);
 
-    Block GOLD_ORE = BlockImpl.get("gold_ore");
+    Block GRAVEL = BlockImpl.get(BlockKeys.GRAVEL);
 
-    Block DEEPSLATE_GOLD_ORE = BlockImpl.get("deepslate_gold_ore");
+    Block SUSPICIOUS_GRAVEL = BlockImpl.get(BlockKeys.SUSPICIOUS_GRAVEL);
 
-    Block IRON_ORE = BlockImpl.get("iron_ore");
+    Block GOLD_ORE = BlockImpl.get(BlockKeys.GOLD_ORE);
 
-    Block DEEPSLATE_IRON_ORE = BlockImpl.get("deepslate_iron_ore");
+    Block DEEPSLATE_GOLD_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_GOLD_ORE);
 
-    Block COAL_ORE = BlockImpl.get("coal_ore");
+    Block IRON_ORE = BlockImpl.get(BlockKeys.IRON_ORE);
 
-    Block DEEPSLATE_COAL_ORE = BlockImpl.get("deepslate_coal_ore");
+    Block DEEPSLATE_IRON_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_IRON_ORE);
 
-    Block NETHER_GOLD_ORE = BlockImpl.get("nether_gold_ore");
+    Block COAL_ORE = BlockImpl.get(BlockKeys.COAL_ORE);
 
-    Block OAK_LOG = BlockImpl.get("oak_log");
+    Block DEEPSLATE_COAL_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_COAL_ORE);
 
-    Block SPRUCE_LOG = BlockImpl.get("spruce_log");
+    Block NETHER_GOLD_ORE = BlockImpl.get(BlockKeys.NETHER_GOLD_ORE);
 
-    Block BIRCH_LOG = BlockImpl.get("birch_log");
+    Block OAK_LOG = BlockImpl.get(BlockKeys.OAK_LOG);
 
-    Block JUNGLE_LOG = BlockImpl.get("jungle_log");
+    Block SPRUCE_LOG = BlockImpl.get(BlockKeys.SPRUCE_LOG);
 
-    Block ACACIA_LOG = BlockImpl.get("acacia_log");
+    Block BIRCH_LOG = BlockImpl.get(BlockKeys.BIRCH_LOG);
 
-    Block CHERRY_LOG = BlockImpl.get("cherry_log");
+    Block JUNGLE_LOG = BlockImpl.get(BlockKeys.JUNGLE_LOG);
 
-    Block DARK_OAK_LOG = BlockImpl.get("dark_oak_log");
+    Block ACACIA_LOG = BlockImpl.get(BlockKeys.ACACIA_LOG);
 
-    Block PALE_OAK_LOG = BlockImpl.get("pale_oak_log");
+    Block CHERRY_LOG = BlockImpl.get(BlockKeys.CHERRY_LOG);
 
-    Block MANGROVE_LOG = BlockImpl.get("mangrove_log");
+    Block DARK_OAK_LOG = BlockImpl.get(BlockKeys.DARK_OAK_LOG);
 
-    Block MANGROVE_ROOTS = BlockImpl.get("mangrove_roots");
+    Block PALE_OAK_LOG = BlockImpl.get(BlockKeys.PALE_OAK_LOG);
 
-    Block MUDDY_MANGROVE_ROOTS = BlockImpl.get("muddy_mangrove_roots");
+    Block MANGROVE_LOG = BlockImpl.get(BlockKeys.MANGROVE_LOG);
 
-    Block BAMBOO_BLOCK = BlockImpl.get("bamboo_block");
+    Block POPLAR_LOG = BlockImpl.get(BlockKeys.POPLAR_LOG);
 
-    Block STRIPPED_SPRUCE_LOG = BlockImpl.get("stripped_spruce_log");
+    Block MANGROVE_ROOTS = BlockImpl.get(BlockKeys.MANGROVE_ROOTS);
 
-    Block STRIPPED_BIRCH_LOG = BlockImpl.get("stripped_birch_log");
+    Block MUDDY_MANGROVE_ROOTS = BlockImpl.get(BlockKeys.MUDDY_MANGROVE_ROOTS);
 
-    Block STRIPPED_JUNGLE_LOG = BlockImpl.get("stripped_jungle_log");
+    Block BAMBOO_BLOCK = BlockImpl.get(BlockKeys.BAMBOO_BLOCK);
 
-    Block STRIPPED_ACACIA_LOG = BlockImpl.get("stripped_acacia_log");
+    Block STRIPPED_SPRUCE_LOG = BlockImpl.get(BlockKeys.STRIPPED_SPRUCE_LOG);
 
-    Block STRIPPED_CHERRY_LOG = BlockImpl.get("stripped_cherry_log");
+    Block STRIPPED_BIRCH_LOG = BlockImpl.get(BlockKeys.STRIPPED_BIRCH_LOG);
 
-    Block STRIPPED_DARK_OAK_LOG = BlockImpl.get("stripped_dark_oak_log");
+    Block STRIPPED_JUNGLE_LOG = BlockImpl.get(BlockKeys.STRIPPED_JUNGLE_LOG);
 
-    Block STRIPPED_PALE_OAK_LOG = BlockImpl.get("stripped_pale_oak_log");
+    Block STRIPPED_ACACIA_LOG = BlockImpl.get(BlockKeys.STRIPPED_ACACIA_LOG);
 
-    Block STRIPPED_OAK_LOG = BlockImpl.get("stripped_oak_log");
+    Block STRIPPED_CHERRY_LOG = BlockImpl.get(BlockKeys.STRIPPED_CHERRY_LOG);
 
-    Block STRIPPED_MANGROVE_LOG = BlockImpl.get("stripped_mangrove_log");
+    Block STRIPPED_DARK_OAK_LOG = BlockImpl.get(BlockKeys.STRIPPED_DARK_OAK_LOG);
 
-    Block STRIPPED_BAMBOO_BLOCK = BlockImpl.get("stripped_bamboo_block");
+    Block STRIPPED_PALE_OAK_LOG = BlockImpl.get(BlockKeys.STRIPPED_PALE_OAK_LOG);
 
-    Block OAK_WOOD = BlockImpl.get("oak_wood");
+    Block STRIPPED_OAK_LOG = BlockImpl.get(BlockKeys.STRIPPED_OAK_LOG);
 
-    Block SPRUCE_WOOD = BlockImpl.get("spruce_wood");
+    Block STRIPPED_MANGROVE_LOG = BlockImpl.get(BlockKeys.STRIPPED_MANGROVE_LOG);
 
-    Block BIRCH_WOOD = BlockImpl.get("birch_wood");
+    Block STRIPPED_POPLAR_LOG = BlockImpl.get(BlockKeys.STRIPPED_POPLAR_LOG);
 
-    Block JUNGLE_WOOD = BlockImpl.get("jungle_wood");
+    Block STRIPPED_BAMBOO_BLOCK = BlockImpl.get(BlockKeys.STRIPPED_BAMBOO_BLOCK);
 
-    Block ACACIA_WOOD = BlockImpl.get("acacia_wood");
+    Block OAK_WOOD = BlockImpl.get(BlockKeys.OAK_WOOD);
 
-    Block CHERRY_WOOD = BlockImpl.get("cherry_wood");
+    Block SPRUCE_WOOD = BlockImpl.get(BlockKeys.SPRUCE_WOOD);
 
-    Block DARK_OAK_WOOD = BlockImpl.get("dark_oak_wood");
+    Block BIRCH_WOOD = BlockImpl.get(BlockKeys.BIRCH_WOOD);
 
-    Block MANGROVE_WOOD = BlockImpl.get("mangrove_wood");
+    Block JUNGLE_WOOD = BlockImpl.get(BlockKeys.JUNGLE_WOOD);
 
-    Block STRIPPED_OAK_WOOD = BlockImpl.get("stripped_oak_wood");
+    Block ACACIA_WOOD = BlockImpl.get(BlockKeys.ACACIA_WOOD);
 
-    Block STRIPPED_SPRUCE_WOOD = BlockImpl.get("stripped_spruce_wood");
+    Block CHERRY_WOOD = BlockImpl.get(BlockKeys.CHERRY_WOOD);
 
-    Block STRIPPED_BIRCH_WOOD = BlockImpl.get("stripped_birch_wood");
+    Block DARK_OAK_WOOD = BlockImpl.get(BlockKeys.DARK_OAK_WOOD);
 
-    Block STRIPPED_JUNGLE_WOOD = BlockImpl.get("stripped_jungle_wood");
+    Block MANGROVE_WOOD = BlockImpl.get(BlockKeys.MANGROVE_WOOD);
 
-    Block STRIPPED_ACACIA_WOOD = BlockImpl.get("stripped_acacia_wood");
+    Block POPLAR_WOOD = BlockImpl.get(BlockKeys.POPLAR_WOOD);
 
-    Block STRIPPED_CHERRY_WOOD = BlockImpl.get("stripped_cherry_wood");
+    Block STRIPPED_OAK_WOOD = BlockImpl.get(BlockKeys.STRIPPED_OAK_WOOD);
 
-    Block STRIPPED_DARK_OAK_WOOD = BlockImpl.get("stripped_dark_oak_wood");
+    Block STRIPPED_SPRUCE_WOOD = BlockImpl.get(BlockKeys.STRIPPED_SPRUCE_WOOD);
 
-    Block STRIPPED_PALE_OAK_WOOD = BlockImpl.get("stripped_pale_oak_wood");
+    Block STRIPPED_BIRCH_WOOD = BlockImpl.get(BlockKeys.STRIPPED_BIRCH_WOOD);
 
-    Block STRIPPED_MANGROVE_WOOD = BlockImpl.get("stripped_mangrove_wood");
+    Block STRIPPED_JUNGLE_WOOD = BlockImpl.get(BlockKeys.STRIPPED_JUNGLE_WOOD);
 
-    Block OAK_LEAVES = BlockImpl.get("oak_leaves");
+    Block STRIPPED_ACACIA_WOOD = BlockImpl.get(BlockKeys.STRIPPED_ACACIA_WOOD);
 
-    Block SPRUCE_LEAVES = BlockImpl.get("spruce_leaves");
+    Block STRIPPED_CHERRY_WOOD = BlockImpl.get(BlockKeys.STRIPPED_CHERRY_WOOD);
 
-    Block BIRCH_LEAVES = BlockImpl.get("birch_leaves");
+    Block STRIPPED_DARK_OAK_WOOD = BlockImpl.get(BlockKeys.STRIPPED_DARK_OAK_WOOD);
 
-    Block JUNGLE_LEAVES = BlockImpl.get("jungle_leaves");
+    Block STRIPPED_PALE_OAK_WOOD = BlockImpl.get(BlockKeys.STRIPPED_PALE_OAK_WOOD);
 
-    Block ACACIA_LEAVES = BlockImpl.get("acacia_leaves");
+    Block STRIPPED_MANGROVE_WOOD = BlockImpl.get(BlockKeys.STRIPPED_MANGROVE_WOOD);
 
-    Block CHERRY_LEAVES = BlockImpl.get("cherry_leaves");
+    Block STRIPPED_POPLAR_WOOD = BlockImpl.get(BlockKeys.STRIPPED_POPLAR_WOOD);
 
-    Block DARK_OAK_LEAVES = BlockImpl.get("dark_oak_leaves");
+    Block OAK_LEAVES = BlockImpl.get(BlockKeys.OAK_LEAVES);
 
-    Block PALE_OAK_LEAVES = BlockImpl.get("pale_oak_leaves");
+    Block SPRUCE_LEAVES = BlockImpl.get(BlockKeys.SPRUCE_LEAVES);
 
-    Block MANGROVE_LEAVES = BlockImpl.get("mangrove_leaves");
+    Block BIRCH_LEAVES = BlockImpl.get(BlockKeys.BIRCH_LEAVES);
 
-    Block AZALEA_LEAVES = BlockImpl.get("azalea_leaves");
+    Block JUNGLE_LEAVES = BlockImpl.get(BlockKeys.JUNGLE_LEAVES);
 
-    Block FLOWERING_AZALEA_LEAVES = BlockImpl.get("flowering_azalea_leaves");
+    Block ACACIA_LEAVES = BlockImpl.get(BlockKeys.ACACIA_LEAVES);
 
-    Block SPONGE = BlockImpl.get("sponge");
+    Block CHERRY_LEAVES = BlockImpl.get(BlockKeys.CHERRY_LEAVES);
 
-    Block WET_SPONGE = BlockImpl.get("wet_sponge");
+    Block DARK_OAK_LEAVES = BlockImpl.get(BlockKeys.DARK_OAK_LEAVES);
 
-    Block GLASS = BlockImpl.get("glass");
+    Block PALE_OAK_LEAVES = BlockImpl.get(BlockKeys.PALE_OAK_LEAVES);
 
-    Block LAPIS_ORE = BlockImpl.get("lapis_ore");
+    Block MANGROVE_LEAVES = BlockImpl.get(BlockKeys.MANGROVE_LEAVES);
 
-    Block DEEPSLATE_LAPIS_ORE = BlockImpl.get("deepslate_lapis_ore");
+    Block RED_POPLAR_LEAVES = BlockImpl.get(BlockKeys.RED_POPLAR_LEAVES);
 
-    Block LAPIS_BLOCK = BlockImpl.get("lapis_block");
+    Block ORANGE_POPLAR_LEAVES = BlockImpl.get(BlockKeys.ORANGE_POPLAR_LEAVES);
 
-    Block DISPENSER = BlockImpl.get("dispenser");
+    Block YELLOW_POPLAR_LEAVES = BlockImpl.get(BlockKeys.YELLOW_POPLAR_LEAVES);
 
-    Block SANDSTONE = BlockImpl.get("sandstone");
+    Block AZALEA_LEAVES = BlockImpl.get(BlockKeys.AZALEA_LEAVES);
 
-    Block CHISELED_SANDSTONE = BlockImpl.get("chiseled_sandstone");
+    Block FLOWERING_AZALEA_LEAVES = BlockImpl.get(BlockKeys.FLOWERING_AZALEA_LEAVES);
 
-    Block CUT_SANDSTONE = BlockImpl.get("cut_sandstone");
+    Block SPONGE = BlockImpl.get(BlockKeys.SPONGE);
 
-    Block NOTE_BLOCK = BlockImpl.get("note_block");
+    Block WET_SPONGE = BlockImpl.get(BlockKeys.WET_SPONGE);
 
-    Block WHITE_BED = BlockImpl.get("white_bed");
+    Block GLASS = BlockImpl.get(BlockKeys.GLASS);
 
-    Block ORANGE_BED = BlockImpl.get("orange_bed");
+    Block LAPIS_ORE = BlockImpl.get(BlockKeys.LAPIS_ORE);
 
-    Block MAGENTA_BED = BlockImpl.get("magenta_bed");
+    Block DEEPSLATE_LAPIS_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_LAPIS_ORE);
 
-    Block LIGHT_BLUE_BED = BlockImpl.get("light_blue_bed");
+    Block LAPIS_BLOCK = BlockImpl.get(BlockKeys.LAPIS_BLOCK);
 
-    Block YELLOW_BED = BlockImpl.get("yellow_bed");
+    Block DISPENSER = BlockImpl.get(BlockKeys.DISPENSER);
 
-    Block LIME_BED = BlockImpl.get("lime_bed");
+    Block SANDSTONE = BlockImpl.get(BlockKeys.SANDSTONE);
 
-    Block PINK_BED = BlockImpl.get("pink_bed");
+    Block CHISELED_SANDSTONE = BlockImpl.get(BlockKeys.CHISELED_SANDSTONE);
 
-    Block GRAY_BED = BlockImpl.get("gray_bed");
+    Block CUT_SANDSTONE = BlockImpl.get(BlockKeys.CUT_SANDSTONE);
 
-    Block LIGHT_GRAY_BED = BlockImpl.get("light_gray_bed");
+    Block NOTE_BLOCK = BlockImpl.get(BlockKeys.NOTE_BLOCK);
 
-    Block CYAN_BED = BlockImpl.get("cyan_bed");
+    Block WHITE_BED = BlockImpl.get(BlockKeys.WHITE_BED);
 
-    Block PURPLE_BED = BlockImpl.get("purple_bed");
+    Block ORANGE_BED = BlockImpl.get(BlockKeys.ORANGE_BED);
 
-    Block BLUE_BED = BlockImpl.get("blue_bed");
+    Block MAGENTA_BED = BlockImpl.get(BlockKeys.MAGENTA_BED);
 
-    Block BROWN_BED = BlockImpl.get("brown_bed");
+    Block LIGHT_BLUE_BED = BlockImpl.get(BlockKeys.LIGHT_BLUE_BED);
 
-    Block GREEN_BED = BlockImpl.get("green_bed");
+    Block YELLOW_BED = BlockImpl.get(BlockKeys.YELLOW_BED);
 
-    Block RED_BED = BlockImpl.get("red_bed");
+    Block LIME_BED = BlockImpl.get(BlockKeys.LIME_BED);
 
-    Block BLACK_BED = BlockImpl.get("black_bed");
+    Block PINK_BED = BlockImpl.get(BlockKeys.PINK_BED);
 
-    Block POWERED_RAIL = BlockImpl.get("powered_rail");
+    Block GRAY_BED = BlockImpl.get(BlockKeys.GRAY_BED);
 
-    Block DETECTOR_RAIL = BlockImpl.get("detector_rail");
+    Block LIGHT_GRAY_BED = BlockImpl.get(BlockKeys.LIGHT_GRAY_BED);
 
-    Block STICKY_PISTON = BlockImpl.get("sticky_piston");
+    Block CYAN_BED = BlockImpl.get(BlockKeys.CYAN_BED);
 
-    Block COBWEB = BlockImpl.get("cobweb");
+    Block PURPLE_BED = BlockImpl.get(BlockKeys.PURPLE_BED);
 
-    Block SHORT_GRASS = BlockImpl.get("short_grass");
+    Block BLUE_BED = BlockImpl.get(BlockKeys.BLUE_BED);
 
-    Block FERN = BlockImpl.get("fern");
+    Block BROWN_BED = BlockImpl.get(BlockKeys.BROWN_BED);
 
-    Block DEAD_BUSH = BlockImpl.get("dead_bush");
+    Block GREEN_BED = BlockImpl.get(BlockKeys.GREEN_BED);
 
-    Block BUSH = BlockImpl.get("bush");
+    Block RED_BED = BlockImpl.get(BlockKeys.RED_BED);
 
-    Block SHORT_DRY_GRASS = BlockImpl.get("short_dry_grass");
+    Block BLACK_BED = BlockImpl.get(BlockKeys.BLACK_BED);
 
-    Block TALL_DRY_GRASS = BlockImpl.get("tall_dry_grass");
+    Block STRAW_BED = BlockImpl.get(BlockKeys.STRAW_BED);
 
-    Block SEAGRASS = BlockImpl.get("seagrass");
+    Block POWERED_RAIL = BlockImpl.get(BlockKeys.POWERED_RAIL);
 
-    Block TALL_SEAGRASS = BlockImpl.get("tall_seagrass");
+    Block DETECTOR_RAIL = BlockImpl.get(BlockKeys.DETECTOR_RAIL);
 
-    Block PISTON = BlockImpl.get("piston");
+    Block STICKY_PISTON = BlockImpl.get(BlockKeys.STICKY_PISTON);
 
-    Block PISTON_HEAD = BlockImpl.get("piston_head");
+    Block COBWEB = BlockImpl.get(BlockKeys.COBWEB);
 
-    Block WHITE_WOOL = BlockImpl.get("white_wool");
+    Block SHORT_GRASS = BlockImpl.get(BlockKeys.SHORT_GRASS);
 
-    Block ORANGE_WOOL = BlockImpl.get("orange_wool");
+    Block FERN = BlockImpl.get(BlockKeys.FERN);
 
-    Block MAGENTA_WOOL = BlockImpl.get("magenta_wool");
+    Block DEAD_BUSH = BlockImpl.get(BlockKeys.DEAD_BUSH);
 
-    Block LIGHT_BLUE_WOOL = BlockImpl.get("light_blue_wool");
+    Block BUSH = BlockImpl.get(BlockKeys.BUSH);
 
-    Block YELLOW_WOOL = BlockImpl.get("yellow_wool");
+    Block RED_SHRUB = BlockImpl.get(BlockKeys.RED_SHRUB);
 
-    Block LIME_WOOL = BlockImpl.get("lime_wool");
+    Block SHORT_DRY_GRASS = BlockImpl.get(BlockKeys.SHORT_DRY_GRASS);
 
-    Block PINK_WOOL = BlockImpl.get("pink_wool");
+    Block TALL_DRY_GRASS = BlockImpl.get(BlockKeys.TALL_DRY_GRASS);
 
-    Block GRAY_WOOL = BlockImpl.get("gray_wool");
+    Block SEAGRASS = BlockImpl.get(BlockKeys.SEAGRASS);
 
-    Block LIGHT_GRAY_WOOL = BlockImpl.get("light_gray_wool");
+    Block TALL_SEAGRASS = BlockImpl.get(BlockKeys.TALL_SEAGRASS);
 
-    Block CYAN_WOOL = BlockImpl.get("cyan_wool");
+    Block PISTON = BlockImpl.get(BlockKeys.PISTON);
 
-    Block PURPLE_WOOL = BlockImpl.get("purple_wool");
+    Block PISTON_HEAD = BlockImpl.get(BlockKeys.PISTON_HEAD);
 
-    Block BLUE_WOOL = BlockImpl.get("blue_wool");
+    Block WHITE_WOOL = BlockImpl.get(BlockKeys.WHITE_WOOL);
 
-    Block BROWN_WOOL = BlockImpl.get("brown_wool");
+    Block ORANGE_WOOL = BlockImpl.get(BlockKeys.ORANGE_WOOL);
 
-    Block GREEN_WOOL = BlockImpl.get("green_wool");
+    Block MAGENTA_WOOL = BlockImpl.get(BlockKeys.MAGENTA_WOOL);
 
-    Block RED_WOOL = BlockImpl.get("red_wool");
+    Block LIGHT_BLUE_WOOL = BlockImpl.get(BlockKeys.LIGHT_BLUE_WOOL);
 
-    Block BLACK_WOOL = BlockImpl.get("black_wool");
+    Block YELLOW_WOOL = BlockImpl.get(BlockKeys.YELLOW_WOOL);
 
-    Block MOVING_PISTON = BlockImpl.get("moving_piston");
+    Block LIME_WOOL = BlockImpl.get(BlockKeys.LIME_WOOL);
 
-    Block DANDELION = BlockImpl.get("dandelion");
+    Block PINK_WOOL = BlockImpl.get(BlockKeys.PINK_WOOL);
 
-    Block GOLDEN_DANDELION = BlockImpl.get("golden_dandelion");
+    Block GRAY_WOOL = BlockImpl.get(BlockKeys.GRAY_WOOL);
 
-    Block TORCHFLOWER = BlockImpl.get("torchflower");
+    Block LIGHT_GRAY_WOOL = BlockImpl.get(BlockKeys.LIGHT_GRAY_WOOL);
 
-    Block POPPY = BlockImpl.get("poppy");
+    Block CYAN_WOOL = BlockImpl.get(BlockKeys.CYAN_WOOL);
 
-    Block BLUE_ORCHID = BlockImpl.get("blue_orchid");
+    Block PURPLE_WOOL = BlockImpl.get(BlockKeys.PURPLE_WOOL);
 
-    Block ALLIUM = BlockImpl.get("allium");
+    Block BLUE_WOOL = BlockImpl.get(BlockKeys.BLUE_WOOL);
 
-    Block AZURE_BLUET = BlockImpl.get("azure_bluet");
+    Block BROWN_WOOL = BlockImpl.get(BlockKeys.BROWN_WOOL);
 
-    Block RED_TULIP = BlockImpl.get("red_tulip");
+    Block GREEN_WOOL = BlockImpl.get(BlockKeys.GREEN_WOOL);
 
-    Block ORANGE_TULIP = BlockImpl.get("orange_tulip");
+    Block RED_WOOL = BlockImpl.get(BlockKeys.RED_WOOL);
 
-    Block WHITE_TULIP = BlockImpl.get("white_tulip");
+    Block BLACK_WOOL = BlockImpl.get(BlockKeys.BLACK_WOOL);
 
-    Block PINK_TULIP = BlockImpl.get("pink_tulip");
+    Block WHITE_WOOL_STAIRS = BlockImpl.get(BlockKeys.WHITE_WOOL_STAIRS);
 
-    Block OXEYE_DAISY = BlockImpl.get("oxeye_daisy");
+    Block ORANGE_WOOL_STAIRS = BlockImpl.get(BlockKeys.ORANGE_WOOL_STAIRS);
 
-    Block CORNFLOWER = BlockImpl.get("cornflower");
+    Block MAGENTA_WOOL_STAIRS = BlockImpl.get(BlockKeys.MAGENTA_WOOL_STAIRS);
 
-    Block WITHER_ROSE = BlockImpl.get("wither_rose");
+    Block LIGHT_BLUE_WOOL_STAIRS = BlockImpl.get(BlockKeys.LIGHT_BLUE_WOOL_STAIRS);
 
-    Block LILY_OF_THE_VALLEY = BlockImpl.get("lily_of_the_valley");
+    Block YELLOW_WOOL_STAIRS = BlockImpl.get(BlockKeys.YELLOW_WOOL_STAIRS);
 
-    Block BROWN_MUSHROOM = BlockImpl.get("brown_mushroom");
+    Block LIME_WOOL_STAIRS = BlockImpl.get(BlockKeys.LIME_WOOL_STAIRS);
 
-    Block RED_MUSHROOM = BlockImpl.get("red_mushroom");
+    Block PINK_WOOL_STAIRS = BlockImpl.get(BlockKeys.PINK_WOOL_STAIRS);
 
-    Block GOLD_BLOCK = BlockImpl.get("gold_block");
+    Block GRAY_WOOL_STAIRS = BlockImpl.get(BlockKeys.GRAY_WOOL_STAIRS);
 
-    Block IRON_BLOCK = BlockImpl.get("iron_block");
+    Block LIGHT_GRAY_WOOL_STAIRS = BlockImpl.get(BlockKeys.LIGHT_GRAY_WOOL_STAIRS);
 
-    Block BRICKS = BlockImpl.get("bricks");
+    Block CYAN_WOOL_STAIRS = BlockImpl.get(BlockKeys.CYAN_WOOL_STAIRS);
 
-    Block TNT = BlockImpl.get("tnt");
+    Block PURPLE_WOOL_STAIRS = BlockImpl.get(BlockKeys.PURPLE_WOOL_STAIRS);
 
-    Block BOOKSHELF = BlockImpl.get("bookshelf");
+    Block BLUE_WOOL_STAIRS = BlockImpl.get(BlockKeys.BLUE_WOOL_STAIRS);
 
-    Block CHISELED_BOOKSHELF = BlockImpl.get("chiseled_bookshelf");
+    Block BROWN_WOOL_STAIRS = BlockImpl.get(BlockKeys.BROWN_WOOL_STAIRS);
 
-    Block ACACIA_SHELF = BlockImpl.get("acacia_shelf");
+    Block GREEN_WOOL_STAIRS = BlockImpl.get(BlockKeys.GREEN_WOOL_STAIRS);
 
-    Block BAMBOO_SHELF = BlockImpl.get("bamboo_shelf");
+    Block RED_WOOL_STAIRS = BlockImpl.get(BlockKeys.RED_WOOL_STAIRS);
 
-    Block BIRCH_SHELF = BlockImpl.get("birch_shelf");
+    Block BLACK_WOOL_STAIRS = BlockImpl.get(BlockKeys.BLACK_WOOL_STAIRS);
 
-    Block CHERRY_SHELF = BlockImpl.get("cherry_shelf");
+    Block WHITE_WOOL_SLAB = BlockImpl.get(BlockKeys.WHITE_WOOL_SLAB);
 
-    Block CRIMSON_SHELF = BlockImpl.get("crimson_shelf");
+    Block ORANGE_WOOL_SLAB = BlockImpl.get(BlockKeys.ORANGE_WOOL_SLAB);
 
-    Block DARK_OAK_SHELF = BlockImpl.get("dark_oak_shelf");
+    Block MAGENTA_WOOL_SLAB = BlockImpl.get(BlockKeys.MAGENTA_WOOL_SLAB);
 
-    Block JUNGLE_SHELF = BlockImpl.get("jungle_shelf");
+    Block LIGHT_BLUE_WOOL_SLAB = BlockImpl.get(BlockKeys.LIGHT_BLUE_WOOL_SLAB);
 
-    Block MANGROVE_SHELF = BlockImpl.get("mangrove_shelf");
+    Block YELLOW_WOOL_SLAB = BlockImpl.get(BlockKeys.YELLOW_WOOL_SLAB);
 
-    Block OAK_SHELF = BlockImpl.get("oak_shelf");
+    Block LIME_WOOL_SLAB = BlockImpl.get(BlockKeys.LIME_WOOL_SLAB);
 
-    Block PALE_OAK_SHELF = BlockImpl.get("pale_oak_shelf");
+    Block PINK_WOOL_SLAB = BlockImpl.get(BlockKeys.PINK_WOOL_SLAB);
 
-    Block SPRUCE_SHELF = BlockImpl.get("spruce_shelf");
+    Block GRAY_WOOL_SLAB = BlockImpl.get(BlockKeys.GRAY_WOOL_SLAB);
 
-    Block WARPED_SHELF = BlockImpl.get("warped_shelf");
+    Block LIGHT_GRAY_WOOL_SLAB = BlockImpl.get(BlockKeys.LIGHT_GRAY_WOOL_SLAB);
 
-    Block MOSSY_COBBLESTONE = BlockImpl.get("mossy_cobblestone");
+    Block CYAN_WOOL_SLAB = BlockImpl.get(BlockKeys.CYAN_WOOL_SLAB);
 
-    Block OBSIDIAN = BlockImpl.get("obsidian");
+    Block PURPLE_WOOL_SLAB = BlockImpl.get(BlockKeys.PURPLE_WOOL_SLAB);
 
-    Block TORCH = BlockImpl.get("torch");
+    Block BLUE_WOOL_SLAB = BlockImpl.get(BlockKeys.BLUE_WOOL_SLAB);
 
-    Block WALL_TORCH = BlockImpl.get("wall_torch");
+    Block BROWN_WOOL_SLAB = BlockImpl.get(BlockKeys.BROWN_WOOL_SLAB);
 
-    Block FIRE = BlockImpl.get("fire");
+    Block GREEN_WOOL_SLAB = BlockImpl.get(BlockKeys.GREEN_WOOL_SLAB);
 
-    Block SOUL_FIRE = BlockImpl.get("soul_fire");
+    Block RED_WOOL_SLAB = BlockImpl.get(BlockKeys.RED_WOOL_SLAB);
 
-    Block SPAWNER = BlockImpl.get("spawner");
+    Block BLACK_WOOL_SLAB = BlockImpl.get(BlockKeys.BLACK_WOOL_SLAB);
 
-    Block CREAKING_HEART = BlockImpl.get("creaking_heart");
+    Block MOVING_PISTON = BlockImpl.get(BlockKeys.MOVING_PISTON);
 
-    Block OAK_STAIRS = BlockImpl.get("oak_stairs");
+    Block DANDELION = BlockImpl.get(BlockKeys.DANDELION);
 
-    Block CHEST = BlockImpl.get("chest");
+    Block GOLDEN_DANDELION = BlockImpl.get(BlockKeys.GOLDEN_DANDELION);
 
-    Block REDSTONE_WIRE = BlockImpl.get("redstone_wire");
+    Block TORCHFLOWER = BlockImpl.get(BlockKeys.TORCHFLOWER);
 
-    Block DIAMOND_ORE = BlockImpl.get("diamond_ore");
+    Block POPPY = BlockImpl.get(BlockKeys.POPPY);
 
-    Block DEEPSLATE_DIAMOND_ORE = BlockImpl.get("deepslate_diamond_ore");
+    Block BLUE_ORCHID = BlockImpl.get(BlockKeys.BLUE_ORCHID);
 
-    Block DIAMOND_BLOCK = BlockImpl.get("diamond_block");
+    Block ALLIUM = BlockImpl.get(BlockKeys.ALLIUM);
 
-    Block CRAFTING_TABLE = BlockImpl.get("crafting_table");
+    Block AZURE_BLUET = BlockImpl.get(BlockKeys.AZURE_BLUET);
 
-    Block WHEAT = BlockImpl.get("wheat");
+    Block RED_TULIP = BlockImpl.get(BlockKeys.RED_TULIP);
 
-    Block FARMLAND = BlockImpl.get("farmland");
+    Block ORANGE_TULIP = BlockImpl.get(BlockKeys.ORANGE_TULIP);
 
-    Block FURNACE = BlockImpl.get("furnace");
+    Block WHITE_TULIP = BlockImpl.get(BlockKeys.WHITE_TULIP);
 
-    Block OAK_SIGN = BlockImpl.get("oak_sign");
+    Block PINK_TULIP = BlockImpl.get(BlockKeys.PINK_TULIP);
 
-    Block SPRUCE_SIGN = BlockImpl.get("spruce_sign");
+    Block OXEYE_DAISY = BlockImpl.get(BlockKeys.OXEYE_DAISY);
 
-    Block BIRCH_SIGN = BlockImpl.get("birch_sign");
+    Block CORNFLOWER = BlockImpl.get(BlockKeys.CORNFLOWER);
 
-    Block ACACIA_SIGN = BlockImpl.get("acacia_sign");
+    Block WITHER_ROSE = BlockImpl.get(BlockKeys.WITHER_ROSE);
 
-    Block CHERRY_SIGN = BlockImpl.get("cherry_sign");
+    Block LILY_OF_THE_VALLEY = BlockImpl.get(BlockKeys.LILY_OF_THE_VALLEY);
 
-    Block JUNGLE_SIGN = BlockImpl.get("jungle_sign");
+    Block BROWN_MUSHROOM = BlockImpl.get(BlockKeys.BROWN_MUSHROOM);
 
-    Block DARK_OAK_SIGN = BlockImpl.get("dark_oak_sign");
+    Block RED_MUSHROOM = BlockImpl.get(BlockKeys.RED_MUSHROOM);
 
-    Block PALE_OAK_SIGN = BlockImpl.get("pale_oak_sign");
+    Block GOLD_BLOCK = BlockImpl.get(BlockKeys.GOLD_BLOCK);
 
-    Block MANGROVE_SIGN = BlockImpl.get("mangrove_sign");
+    Block IRON_BLOCK = BlockImpl.get(BlockKeys.IRON_BLOCK);
 
-    Block BAMBOO_SIGN = BlockImpl.get("bamboo_sign");
+    Block BRICKS = BlockImpl.get(BlockKeys.BRICKS);
 
-    Block OAK_DOOR = BlockImpl.get("oak_door");
+    Block TNT = BlockImpl.get(BlockKeys.TNT);
 
-    Block LADDER = BlockImpl.get("ladder");
+    Block BOOKSHELF = BlockImpl.get(BlockKeys.BOOKSHELF);
 
-    Block RAIL = BlockImpl.get("rail");
+    Block CHISELED_BOOKSHELF = BlockImpl.get(BlockKeys.CHISELED_BOOKSHELF);
 
-    Block COBBLESTONE_STAIRS = BlockImpl.get("cobblestone_stairs");
+    Block ACACIA_SHELF = BlockImpl.get(BlockKeys.ACACIA_SHELF);
 
-    Block OAK_WALL_SIGN = BlockImpl.get("oak_wall_sign");
+    Block BAMBOO_SHELF = BlockImpl.get(BlockKeys.BAMBOO_SHELF);
 
-    Block SPRUCE_WALL_SIGN = BlockImpl.get("spruce_wall_sign");
+    Block BIRCH_SHELF = BlockImpl.get(BlockKeys.BIRCH_SHELF);
 
-    Block BIRCH_WALL_SIGN = BlockImpl.get("birch_wall_sign");
+    Block CHERRY_SHELF = BlockImpl.get(BlockKeys.CHERRY_SHELF);
 
-    Block ACACIA_WALL_SIGN = BlockImpl.get("acacia_wall_sign");
+    Block CRIMSON_SHELF = BlockImpl.get(BlockKeys.CRIMSON_SHELF);
 
-    Block CHERRY_WALL_SIGN = BlockImpl.get("cherry_wall_sign");
+    Block DARK_OAK_SHELF = BlockImpl.get(BlockKeys.DARK_OAK_SHELF);
 
-    Block JUNGLE_WALL_SIGN = BlockImpl.get("jungle_wall_sign");
+    Block JUNGLE_SHELF = BlockImpl.get(BlockKeys.JUNGLE_SHELF);
 
-    Block DARK_OAK_WALL_SIGN = BlockImpl.get("dark_oak_wall_sign");
+    Block MANGROVE_SHELF = BlockImpl.get(BlockKeys.MANGROVE_SHELF);
 
-    Block PALE_OAK_WALL_SIGN = BlockImpl.get("pale_oak_wall_sign");
+    Block OAK_SHELF = BlockImpl.get(BlockKeys.OAK_SHELF);
 
-    Block MANGROVE_WALL_SIGN = BlockImpl.get("mangrove_wall_sign");
+    Block PALE_OAK_SHELF = BlockImpl.get(BlockKeys.PALE_OAK_SHELF);
 
-    Block BAMBOO_WALL_SIGN = BlockImpl.get("bamboo_wall_sign");
+    Block POPLAR_SHELF = BlockImpl.get(BlockKeys.POPLAR_SHELF);
 
-    Block OAK_HANGING_SIGN = BlockImpl.get("oak_hanging_sign");
+    Block SPRUCE_SHELF = BlockImpl.get(BlockKeys.SPRUCE_SHELF);
 
-    Block SPRUCE_HANGING_SIGN = BlockImpl.get("spruce_hanging_sign");
+    Block WARPED_SHELF = BlockImpl.get(BlockKeys.WARPED_SHELF);
 
-    Block BIRCH_HANGING_SIGN = BlockImpl.get("birch_hanging_sign");
+    Block MOSSY_COBBLESTONE = BlockImpl.get(BlockKeys.MOSSY_COBBLESTONE);
 
-    Block ACACIA_HANGING_SIGN = BlockImpl.get("acacia_hanging_sign");
+    Block OBSIDIAN = BlockImpl.get(BlockKeys.OBSIDIAN);
 
-    Block CHERRY_HANGING_SIGN = BlockImpl.get("cherry_hanging_sign");
+    Block TORCH = BlockImpl.get(BlockKeys.TORCH);
 
-    Block JUNGLE_HANGING_SIGN = BlockImpl.get("jungle_hanging_sign");
+    Block WALL_TORCH = BlockImpl.get(BlockKeys.WALL_TORCH);
 
-    Block DARK_OAK_HANGING_SIGN = BlockImpl.get("dark_oak_hanging_sign");
+    Block FIRE = BlockImpl.get(BlockKeys.FIRE);
 
-    Block PALE_OAK_HANGING_SIGN = BlockImpl.get("pale_oak_hanging_sign");
+    Block SOUL_FIRE = BlockImpl.get(BlockKeys.SOUL_FIRE);
 
-    Block CRIMSON_HANGING_SIGN = BlockImpl.get("crimson_hanging_sign");
+    Block SPAWNER = BlockImpl.get(BlockKeys.SPAWNER);
 
-    Block WARPED_HANGING_SIGN = BlockImpl.get("warped_hanging_sign");
+    Block CREAKING_HEART = BlockImpl.get(BlockKeys.CREAKING_HEART);
 
-    Block MANGROVE_HANGING_SIGN = BlockImpl.get("mangrove_hanging_sign");
+    Block OAK_STAIRS = BlockImpl.get(BlockKeys.OAK_STAIRS);
 
-    Block BAMBOO_HANGING_SIGN = BlockImpl.get("bamboo_hanging_sign");
+    Block CHEST = BlockImpl.get(BlockKeys.CHEST);
 
-    Block OAK_WALL_HANGING_SIGN = BlockImpl.get("oak_wall_hanging_sign");
+    Block REDSTONE_WIRE = BlockImpl.get(BlockKeys.REDSTONE_WIRE);
 
-    Block SPRUCE_WALL_HANGING_SIGN = BlockImpl.get("spruce_wall_hanging_sign");
+    Block DIAMOND_ORE = BlockImpl.get(BlockKeys.DIAMOND_ORE);
 
-    Block BIRCH_WALL_HANGING_SIGN = BlockImpl.get("birch_wall_hanging_sign");
+    Block DEEPSLATE_DIAMOND_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_DIAMOND_ORE);
 
-    Block ACACIA_WALL_HANGING_SIGN = BlockImpl.get("acacia_wall_hanging_sign");
+    Block DIAMOND_BLOCK = BlockImpl.get(BlockKeys.DIAMOND_BLOCK);
 
-    Block CHERRY_WALL_HANGING_SIGN = BlockImpl.get("cherry_wall_hanging_sign");
+    Block CRAFTING_TABLE = BlockImpl.get(BlockKeys.CRAFTING_TABLE);
 
-    Block JUNGLE_WALL_HANGING_SIGN = BlockImpl.get("jungle_wall_hanging_sign");
+    Block WHEAT = BlockImpl.get(BlockKeys.WHEAT);
 
-    Block DARK_OAK_WALL_HANGING_SIGN = BlockImpl.get("dark_oak_wall_hanging_sign");
+    Block FARMLAND = BlockImpl.get(BlockKeys.FARMLAND);
 
-    Block PALE_OAK_WALL_HANGING_SIGN = BlockImpl.get("pale_oak_wall_hanging_sign");
+    Block FURNACE = BlockImpl.get(BlockKeys.FURNACE);
 
-    Block MANGROVE_WALL_HANGING_SIGN = BlockImpl.get("mangrove_wall_hanging_sign");
+    Block OAK_SIGN = BlockImpl.get(BlockKeys.OAK_SIGN);
 
-    Block CRIMSON_WALL_HANGING_SIGN = BlockImpl.get("crimson_wall_hanging_sign");
+    Block SPRUCE_SIGN = BlockImpl.get(BlockKeys.SPRUCE_SIGN);
 
-    Block WARPED_WALL_HANGING_SIGN = BlockImpl.get("warped_wall_hanging_sign");
+    Block BIRCH_SIGN = BlockImpl.get(BlockKeys.BIRCH_SIGN);
 
-    Block BAMBOO_WALL_HANGING_SIGN = BlockImpl.get("bamboo_wall_hanging_sign");
+    Block ACACIA_SIGN = BlockImpl.get(BlockKeys.ACACIA_SIGN);
 
-    Block LEVER = BlockImpl.get("lever");
+    Block CHERRY_SIGN = BlockImpl.get(BlockKeys.CHERRY_SIGN);
 
-    Block STONE_PRESSURE_PLATE = BlockImpl.get("stone_pressure_plate");
+    Block JUNGLE_SIGN = BlockImpl.get(BlockKeys.JUNGLE_SIGN);
 
-    Block IRON_DOOR = BlockImpl.get("iron_door");
+    Block DARK_OAK_SIGN = BlockImpl.get(BlockKeys.DARK_OAK_SIGN);
 
-    Block OAK_PRESSURE_PLATE = BlockImpl.get("oak_pressure_plate");
+    Block PALE_OAK_SIGN = BlockImpl.get(BlockKeys.PALE_OAK_SIGN);
 
-    Block SPRUCE_PRESSURE_PLATE = BlockImpl.get("spruce_pressure_plate");
+    Block MANGROVE_SIGN = BlockImpl.get(BlockKeys.MANGROVE_SIGN);
 
-    Block BIRCH_PRESSURE_PLATE = BlockImpl.get("birch_pressure_plate");
+    Block POPLAR_SIGN = BlockImpl.get(BlockKeys.POPLAR_SIGN);
 
-    Block JUNGLE_PRESSURE_PLATE = BlockImpl.get("jungle_pressure_plate");
+    Block BAMBOO_SIGN = BlockImpl.get(BlockKeys.BAMBOO_SIGN);
 
-    Block ACACIA_PRESSURE_PLATE = BlockImpl.get("acacia_pressure_plate");
+    Block OAK_DOOR = BlockImpl.get(BlockKeys.OAK_DOOR);
 
-    Block CHERRY_PRESSURE_PLATE = BlockImpl.get("cherry_pressure_plate");
+    Block LADDER = BlockImpl.get(BlockKeys.LADDER);
 
-    Block DARK_OAK_PRESSURE_PLATE = BlockImpl.get("dark_oak_pressure_plate");
+    Block RAIL = BlockImpl.get(BlockKeys.RAIL);
 
-    Block PALE_OAK_PRESSURE_PLATE = BlockImpl.get("pale_oak_pressure_plate");
+    Block COBBLESTONE_STAIRS = BlockImpl.get(BlockKeys.COBBLESTONE_STAIRS);
 
-    Block MANGROVE_PRESSURE_PLATE = BlockImpl.get("mangrove_pressure_plate");
+    Block OAK_WALL_SIGN = BlockImpl.get(BlockKeys.OAK_WALL_SIGN);
 
-    Block BAMBOO_PRESSURE_PLATE = BlockImpl.get("bamboo_pressure_plate");
+    Block SPRUCE_WALL_SIGN = BlockImpl.get(BlockKeys.SPRUCE_WALL_SIGN);
 
-    Block REDSTONE_ORE = BlockImpl.get("redstone_ore");
+    Block BIRCH_WALL_SIGN = BlockImpl.get(BlockKeys.BIRCH_WALL_SIGN);
 
-    Block DEEPSLATE_REDSTONE_ORE = BlockImpl.get("deepslate_redstone_ore");
+    Block ACACIA_WALL_SIGN = BlockImpl.get(BlockKeys.ACACIA_WALL_SIGN);
 
-    Block REDSTONE_TORCH = BlockImpl.get("redstone_torch");
+    Block CHERRY_WALL_SIGN = BlockImpl.get(BlockKeys.CHERRY_WALL_SIGN);
 
-    Block REDSTONE_WALL_TORCH = BlockImpl.get("redstone_wall_torch");
+    Block JUNGLE_WALL_SIGN = BlockImpl.get(BlockKeys.JUNGLE_WALL_SIGN);
 
-    Block STONE_BUTTON = BlockImpl.get("stone_button");
+    Block DARK_OAK_WALL_SIGN = BlockImpl.get(BlockKeys.DARK_OAK_WALL_SIGN);
 
-    Block SNOW = BlockImpl.get("snow");
+    Block PALE_OAK_WALL_SIGN = BlockImpl.get(BlockKeys.PALE_OAK_WALL_SIGN);
 
-    Block ICE = BlockImpl.get("ice");
+    Block MANGROVE_WALL_SIGN = BlockImpl.get(BlockKeys.MANGROVE_WALL_SIGN);
 
-    Block SNOW_BLOCK = BlockImpl.get("snow_block");
+    Block POPLAR_WALL_SIGN = BlockImpl.get(BlockKeys.POPLAR_WALL_SIGN);
 
-    Block CACTUS = BlockImpl.get("cactus");
+    Block BAMBOO_WALL_SIGN = BlockImpl.get(BlockKeys.BAMBOO_WALL_SIGN);
 
-    Block CACTUS_FLOWER = BlockImpl.get("cactus_flower");
+    Block OAK_HANGING_SIGN = BlockImpl.get(BlockKeys.OAK_HANGING_SIGN);
 
-    Block CLAY = BlockImpl.get("clay");
+    Block SPRUCE_HANGING_SIGN = BlockImpl.get(BlockKeys.SPRUCE_HANGING_SIGN);
 
-    Block SUGAR_CANE = BlockImpl.get("sugar_cane");
+    Block BIRCH_HANGING_SIGN = BlockImpl.get(BlockKeys.BIRCH_HANGING_SIGN);
 
-    Block JUKEBOX = BlockImpl.get("jukebox");
+    Block ACACIA_HANGING_SIGN = BlockImpl.get(BlockKeys.ACACIA_HANGING_SIGN);
 
-    Block OAK_FENCE = BlockImpl.get("oak_fence");
+    Block CHERRY_HANGING_SIGN = BlockImpl.get(BlockKeys.CHERRY_HANGING_SIGN);
 
-    Block NETHERRACK = BlockImpl.get("netherrack");
+    Block JUNGLE_HANGING_SIGN = BlockImpl.get(BlockKeys.JUNGLE_HANGING_SIGN);
 
-    Block SOUL_SAND = BlockImpl.get("soul_sand");
+    Block DARK_OAK_HANGING_SIGN = BlockImpl.get(BlockKeys.DARK_OAK_HANGING_SIGN);
 
-    Block SOUL_SOIL = BlockImpl.get("soul_soil");
+    Block PALE_OAK_HANGING_SIGN = BlockImpl.get(BlockKeys.PALE_OAK_HANGING_SIGN);
 
-    Block BASALT = BlockImpl.get("basalt");
+    Block CRIMSON_HANGING_SIGN = BlockImpl.get(BlockKeys.CRIMSON_HANGING_SIGN);
 
-    Block POLISHED_BASALT = BlockImpl.get("polished_basalt");
+    Block WARPED_HANGING_SIGN = BlockImpl.get(BlockKeys.WARPED_HANGING_SIGN);
 
-    Block SOUL_TORCH = BlockImpl.get("soul_torch");
+    Block MANGROVE_HANGING_SIGN = BlockImpl.get(BlockKeys.MANGROVE_HANGING_SIGN);
 
-    Block SOUL_WALL_TORCH = BlockImpl.get("soul_wall_torch");
+    Block POPLAR_HANGING_SIGN = BlockImpl.get(BlockKeys.POPLAR_HANGING_SIGN);
 
-    Block COPPER_TORCH = BlockImpl.get("copper_torch");
+    Block BAMBOO_HANGING_SIGN = BlockImpl.get(BlockKeys.BAMBOO_HANGING_SIGN);
 
-    Block COPPER_WALL_TORCH = BlockImpl.get("copper_wall_torch");
+    Block OAK_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.OAK_WALL_HANGING_SIGN);
 
-    Block GLOWSTONE = BlockImpl.get("glowstone");
+    Block SPRUCE_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.SPRUCE_WALL_HANGING_SIGN);
 
-    Block NETHER_PORTAL = BlockImpl.get("nether_portal");
+    Block BIRCH_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.BIRCH_WALL_HANGING_SIGN);
 
-    Block CARVED_PUMPKIN = BlockImpl.get("carved_pumpkin");
+    Block ACACIA_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.ACACIA_WALL_HANGING_SIGN);
 
-    Block JACK_O_LANTERN = BlockImpl.get("jack_o_lantern");
+    Block CHERRY_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.CHERRY_WALL_HANGING_SIGN);
 
-    Block CAKE = BlockImpl.get("cake");
+    Block JUNGLE_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.JUNGLE_WALL_HANGING_SIGN);
 
-    Block REPEATER = BlockImpl.get("repeater");
+    Block DARK_OAK_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.DARK_OAK_WALL_HANGING_SIGN);
 
-    Block WHITE_STAINED_GLASS = BlockImpl.get("white_stained_glass");
+    Block PALE_OAK_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.PALE_OAK_WALL_HANGING_SIGN);
 
-    Block ORANGE_STAINED_GLASS = BlockImpl.get("orange_stained_glass");
+    Block MANGROVE_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.MANGROVE_WALL_HANGING_SIGN);
 
-    Block MAGENTA_STAINED_GLASS = BlockImpl.get("magenta_stained_glass");
+    Block POPLAR_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.POPLAR_WALL_HANGING_SIGN);
 
-    Block LIGHT_BLUE_STAINED_GLASS = BlockImpl.get("light_blue_stained_glass");
+    Block CRIMSON_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.CRIMSON_WALL_HANGING_SIGN);
 
-    Block YELLOW_STAINED_GLASS = BlockImpl.get("yellow_stained_glass");
+    Block WARPED_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.WARPED_WALL_HANGING_SIGN);
 
-    Block LIME_STAINED_GLASS = BlockImpl.get("lime_stained_glass");
+    Block BAMBOO_WALL_HANGING_SIGN = BlockImpl.get(BlockKeys.BAMBOO_WALL_HANGING_SIGN);
 
-    Block PINK_STAINED_GLASS = BlockImpl.get("pink_stained_glass");
+    Block LEVER = BlockImpl.get(BlockKeys.LEVER);
 
-    Block GRAY_STAINED_GLASS = BlockImpl.get("gray_stained_glass");
+    Block STONE_PRESSURE_PLATE = BlockImpl.get(BlockKeys.STONE_PRESSURE_PLATE);
 
-    Block LIGHT_GRAY_STAINED_GLASS = BlockImpl.get("light_gray_stained_glass");
+    Block IRON_DOOR = BlockImpl.get(BlockKeys.IRON_DOOR);
 
-    Block CYAN_STAINED_GLASS = BlockImpl.get("cyan_stained_glass");
+    Block OAK_PRESSURE_PLATE = BlockImpl.get(BlockKeys.OAK_PRESSURE_PLATE);
 
-    Block PURPLE_STAINED_GLASS = BlockImpl.get("purple_stained_glass");
+    Block SPRUCE_PRESSURE_PLATE = BlockImpl.get(BlockKeys.SPRUCE_PRESSURE_PLATE);
 
-    Block BLUE_STAINED_GLASS = BlockImpl.get("blue_stained_glass");
+    Block BIRCH_PRESSURE_PLATE = BlockImpl.get(BlockKeys.BIRCH_PRESSURE_PLATE);
 
-    Block BROWN_STAINED_GLASS = BlockImpl.get("brown_stained_glass");
+    Block JUNGLE_PRESSURE_PLATE = BlockImpl.get(BlockKeys.JUNGLE_PRESSURE_PLATE);
 
-    Block GREEN_STAINED_GLASS = BlockImpl.get("green_stained_glass");
+    Block ACACIA_PRESSURE_PLATE = BlockImpl.get(BlockKeys.ACACIA_PRESSURE_PLATE);
 
-    Block RED_STAINED_GLASS = BlockImpl.get("red_stained_glass");
+    Block CHERRY_PRESSURE_PLATE = BlockImpl.get(BlockKeys.CHERRY_PRESSURE_PLATE);
 
-    Block BLACK_STAINED_GLASS = BlockImpl.get("black_stained_glass");
+    Block DARK_OAK_PRESSURE_PLATE = BlockImpl.get(BlockKeys.DARK_OAK_PRESSURE_PLATE);
 
-    Block OAK_TRAPDOOR = BlockImpl.get("oak_trapdoor");
+    Block PALE_OAK_PRESSURE_PLATE = BlockImpl.get(BlockKeys.PALE_OAK_PRESSURE_PLATE);
 
-    Block SPRUCE_TRAPDOOR = BlockImpl.get("spruce_trapdoor");
+    Block MANGROVE_PRESSURE_PLATE = BlockImpl.get(BlockKeys.MANGROVE_PRESSURE_PLATE);
 
-    Block BIRCH_TRAPDOOR = BlockImpl.get("birch_trapdoor");
+    Block POPLAR_PRESSURE_PLATE = BlockImpl.get(BlockKeys.POPLAR_PRESSURE_PLATE);
 
-    Block JUNGLE_TRAPDOOR = BlockImpl.get("jungle_trapdoor");
+    Block BAMBOO_PRESSURE_PLATE = BlockImpl.get(BlockKeys.BAMBOO_PRESSURE_PLATE);
 
-    Block ACACIA_TRAPDOOR = BlockImpl.get("acacia_trapdoor");
+    Block REDSTONE_ORE = BlockImpl.get(BlockKeys.REDSTONE_ORE);
 
-    Block CHERRY_TRAPDOOR = BlockImpl.get("cherry_trapdoor");
+    Block DEEPSLATE_REDSTONE_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_REDSTONE_ORE);
 
-    Block DARK_OAK_TRAPDOOR = BlockImpl.get("dark_oak_trapdoor");
+    Block REDSTONE_TORCH = BlockImpl.get(BlockKeys.REDSTONE_TORCH);
 
-    Block PALE_OAK_TRAPDOOR = BlockImpl.get("pale_oak_trapdoor");
+    Block REDSTONE_WALL_TORCH = BlockImpl.get(BlockKeys.REDSTONE_WALL_TORCH);
 
-    Block MANGROVE_TRAPDOOR = BlockImpl.get("mangrove_trapdoor");
+    Block STONE_BUTTON = BlockImpl.get(BlockKeys.STONE_BUTTON);
 
-    Block BAMBOO_TRAPDOOR = BlockImpl.get("bamboo_trapdoor");
+    Block SNOW = BlockImpl.get(BlockKeys.SNOW);
 
-    Block STONE_BRICKS = BlockImpl.get("stone_bricks");
+    Block ICE = BlockImpl.get(BlockKeys.ICE);
 
-    Block MOSSY_STONE_BRICKS = BlockImpl.get("mossy_stone_bricks");
+    Block SNOW_BLOCK = BlockImpl.get(BlockKeys.SNOW_BLOCK);
 
-    Block CRACKED_STONE_BRICKS = BlockImpl.get("cracked_stone_bricks");
+    Block SNOW_BRICKS = BlockImpl.get(BlockKeys.SNOW_BRICKS);
 
-    Block CHISELED_STONE_BRICKS = BlockImpl.get("chiseled_stone_bricks");
+    Block SNOW_BRICK_SLAB = BlockImpl.get(BlockKeys.SNOW_BRICK_SLAB);
 
-    Block PACKED_MUD = BlockImpl.get("packed_mud");
+    Block SNOW_BRICK_STAIRS = BlockImpl.get(BlockKeys.SNOW_BRICK_STAIRS);
 
-    Block MUD_BRICKS = BlockImpl.get("mud_bricks");
+    Block SNOW_BRICK_WALL = BlockImpl.get(BlockKeys.SNOW_BRICK_WALL);
 
-    Block INFESTED_STONE = BlockImpl.get("infested_stone");
+    Block CACTUS = BlockImpl.get(BlockKeys.CACTUS);
 
-    Block INFESTED_COBBLESTONE = BlockImpl.get("infested_cobblestone");
+    Block CACTUS_FLOWER = BlockImpl.get(BlockKeys.CACTUS_FLOWER);
 
-    Block INFESTED_STONE_BRICKS = BlockImpl.get("infested_stone_bricks");
+    Block CLAY = BlockImpl.get(BlockKeys.CLAY);
 
-    Block INFESTED_MOSSY_STONE_BRICKS = BlockImpl.get("infested_mossy_stone_bricks");
+    Block SUGAR_CANE = BlockImpl.get(BlockKeys.SUGAR_CANE);
 
-    Block INFESTED_CRACKED_STONE_BRICKS = BlockImpl.get("infested_cracked_stone_bricks");
+    Block JUKEBOX = BlockImpl.get(BlockKeys.JUKEBOX);
 
-    Block INFESTED_CHISELED_STONE_BRICKS = BlockImpl.get("infested_chiseled_stone_bricks");
+    Block OAK_FENCE = BlockImpl.get(BlockKeys.OAK_FENCE);
 
-    Block BROWN_MUSHROOM_BLOCK = BlockImpl.get("brown_mushroom_block");
+    Block NETHERRACK = BlockImpl.get(BlockKeys.NETHERRACK);
 
-    Block RED_MUSHROOM_BLOCK = BlockImpl.get("red_mushroom_block");
+    Block SOUL_SAND = BlockImpl.get(BlockKeys.SOUL_SAND);
 
-    Block MUSHROOM_STEM = BlockImpl.get("mushroom_stem");
+    Block SOUL_SOIL = BlockImpl.get(BlockKeys.SOUL_SOIL);
 
-    Block IRON_BARS = BlockImpl.get("iron_bars");
+    Block BASALT = BlockImpl.get(BlockKeys.BASALT);
 
-    Block COPPER_BARS = BlockImpl.get("copper_bars");
+    Block POLISHED_BASALT = BlockImpl.get(BlockKeys.POLISHED_BASALT);
 
-    Block EXPOSED_COPPER_BARS = BlockImpl.get("exposed_copper_bars");
+    Block SOUL_TORCH = BlockImpl.get(BlockKeys.SOUL_TORCH);
 
-    Block WEATHERED_COPPER_BARS = BlockImpl.get("weathered_copper_bars");
+    Block SOUL_WALL_TORCH = BlockImpl.get(BlockKeys.SOUL_WALL_TORCH);
 
-    Block OXIDIZED_COPPER_BARS = BlockImpl.get("oxidized_copper_bars");
+    Block COPPER_TORCH = BlockImpl.get(BlockKeys.COPPER_TORCH);
 
-    Block WAXED_COPPER_BARS = BlockImpl.get("waxed_copper_bars");
+    Block COPPER_WALL_TORCH = BlockImpl.get(BlockKeys.COPPER_WALL_TORCH);
 
-    Block WAXED_EXPOSED_COPPER_BARS = BlockImpl.get("waxed_exposed_copper_bars");
+    Block GLOWSTONE = BlockImpl.get(BlockKeys.GLOWSTONE);
 
-    Block WAXED_WEATHERED_COPPER_BARS = BlockImpl.get("waxed_weathered_copper_bars");
+    Block NETHER_PORTAL = BlockImpl.get(BlockKeys.NETHER_PORTAL);
 
-    Block WAXED_OXIDIZED_COPPER_BARS = BlockImpl.get("waxed_oxidized_copper_bars");
+    Block CARVED_PUMPKIN = BlockImpl.get(BlockKeys.CARVED_PUMPKIN);
 
-    Block IRON_CHAIN = BlockImpl.get("iron_chain");
+    Block JACK_O_LANTERN = BlockImpl.get(BlockKeys.JACK_O_LANTERN);
 
-    Block COPPER_CHAIN = BlockImpl.get("copper_chain");
+    Block CAKE = BlockImpl.get(BlockKeys.CAKE);
 
-    Block EXPOSED_COPPER_CHAIN = BlockImpl.get("exposed_copper_chain");
+    Block REPEATER = BlockImpl.get(BlockKeys.REPEATER);
 
-    Block WEATHERED_COPPER_CHAIN = BlockImpl.get("weathered_copper_chain");
+    Block WHITE_STAINED_GLASS = BlockImpl.get(BlockKeys.WHITE_STAINED_GLASS);
 
-    Block OXIDIZED_COPPER_CHAIN = BlockImpl.get("oxidized_copper_chain");
+    Block ORANGE_STAINED_GLASS = BlockImpl.get(BlockKeys.ORANGE_STAINED_GLASS);
 
-    Block WAXED_COPPER_CHAIN = BlockImpl.get("waxed_copper_chain");
+    Block MAGENTA_STAINED_GLASS = BlockImpl.get(BlockKeys.MAGENTA_STAINED_GLASS);
 
-    Block WAXED_EXPOSED_COPPER_CHAIN = BlockImpl.get("waxed_exposed_copper_chain");
+    Block LIGHT_BLUE_STAINED_GLASS = BlockImpl.get(BlockKeys.LIGHT_BLUE_STAINED_GLASS);
 
-    Block WAXED_WEATHERED_COPPER_CHAIN = BlockImpl.get("waxed_weathered_copper_chain");
+    Block YELLOW_STAINED_GLASS = BlockImpl.get(BlockKeys.YELLOW_STAINED_GLASS);
 
-    Block WAXED_OXIDIZED_COPPER_CHAIN = BlockImpl.get("waxed_oxidized_copper_chain");
+    Block LIME_STAINED_GLASS = BlockImpl.get(BlockKeys.LIME_STAINED_GLASS);
 
-    Block GLASS_PANE = BlockImpl.get("glass_pane");
+    Block PINK_STAINED_GLASS = BlockImpl.get(BlockKeys.PINK_STAINED_GLASS);
 
-    Block PUMPKIN = BlockImpl.get("pumpkin");
+    Block GRAY_STAINED_GLASS = BlockImpl.get(BlockKeys.GRAY_STAINED_GLASS);
 
-    Block MELON = BlockImpl.get("melon");
+    Block LIGHT_GRAY_STAINED_GLASS = BlockImpl.get(BlockKeys.LIGHT_GRAY_STAINED_GLASS);
 
-    Block ATTACHED_PUMPKIN_STEM = BlockImpl.get("attached_pumpkin_stem");
+    Block CYAN_STAINED_GLASS = BlockImpl.get(BlockKeys.CYAN_STAINED_GLASS);
 
-    Block ATTACHED_MELON_STEM = BlockImpl.get("attached_melon_stem");
+    Block PURPLE_STAINED_GLASS = BlockImpl.get(BlockKeys.PURPLE_STAINED_GLASS);
 
-    Block PUMPKIN_STEM = BlockImpl.get("pumpkin_stem");
+    Block BLUE_STAINED_GLASS = BlockImpl.get(BlockKeys.BLUE_STAINED_GLASS);
 
-    Block MELON_STEM = BlockImpl.get("melon_stem");
+    Block BROWN_STAINED_GLASS = BlockImpl.get(BlockKeys.BROWN_STAINED_GLASS);
 
-    Block VINE = BlockImpl.get("vine");
+    Block GREEN_STAINED_GLASS = BlockImpl.get(BlockKeys.GREEN_STAINED_GLASS);
 
-    Block GLOW_LICHEN = BlockImpl.get("glow_lichen");
+    Block RED_STAINED_GLASS = BlockImpl.get(BlockKeys.RED_STAINED_GLASS);
 
-    Block RESIN_CLUMP = BlockImpl.get("resin_clump");
+    Block BLACK_STAINED_GLASS = BlockImpl.get(BlockKeys.BLACK_STAINED_GLASS);
 
-    Block OAK_FENCE_GATE = BlockImpl.get("oak_fence_gate");
+    Block OAK_TRAPDOOR = BlockImpl.get(BlockKeys.OAK_TRAPDOOR);
 
-    Block BRICK_STAIRS = BlockImpl.get("brick_stairs");
+    Block SPRUCE_TRAPDOOR = BlockImpl.get(BlockKeys.SPRUCE_TRAPDOOR);
 
-    Block STONE_BRICK_STAIRS = BlockImpl.get("stone_brick_stairs");
+    Block BIRCH_TRAPDOOR = BlockImpl.get(BlockKeys.BIRCH_TRAPDOOR);
 
-    Block MUD_BRICK_STAIRS = BlockImpl.get("mud_brick_stairs");
+    Block JUNGLE_TRAPDOOR = BlockImpl.get(BlockKeys.JUNGLE_TRAPDOOR);
 
-    Block MYCELIUM = BlockImpl.get("mycelium");
+    Block ACACIA_TRAPDOOR = BlockImpl.get(BlockKeys.ACACIA_TRAPDOOR);
 
-    Block LILY_PAD = BlockImpl.get("lily_pad");
+    Block CHERRY_TRAPDOOR = BlockImpl.get(BlockKeys.CHERRY_TRAPDOOR);
 
-    Block RESIN_BLOCK = BlockImpl.get("resin_block");
+    Block DARK_OAK_TRAPDOOR = BlockImpl.get(BlockKeys.DARK_OAK_TRAPDOOR);
 
-    Block RESIN_BRICKS = BlockImpl.get("resin_bricks");
+    Block PALE_OAK_TRAPDOOR = BlockImpl.get(BlockKeys.PALE_OAK_TRAPDOOR);
 
-    Block RESIN_BRICK_STAIRS = BlockImpl.get("resin_brick_stairs");
+    Block MANGROVE_TRAPDOOR = BlockImpl.get(BlockKeys.MANGROVE_TRAPDOOR);
 
-    Block RESIN_BRICK_SLAB = BlockImpl.get("resin_brick_slab");
+    Block POPLAR_TRAPDOOR = BlockImpl.get(BlockKeys.POPLAR_TRAPDOOR);
 
-    Block RESIN_BRICK_WALL = BlockImpl.get("resin_brick_wall");
+    Block BAMBOO_TRAPDOOR = BlockImpl.get(BlockKeys.BAMBOO_TRAPDOOR);
 
-    Block CHISELED_RESIN_BRICKS = BlockImpl.get("chiseled_resin_bricks");
+    Block STONE_BRICKS = BlockImpl.get(BlockKeys.STONE_BRICKS);
 
-    Block NETHER_BRICKS = BlockImpl.get("nether_bricks");
+    Block MOSSY_STONE_BRICKS = BlockImpl.get(BlockKeys.MOSSY_STONE_BRICKS);
 
-    Block NETHER_BRICK_FENCE = BlockImpl.get("nether_brick_fence");
+    Block CRACKED_STONE_BRICKS = BlockImpl.get(BlockKeys.CRACKED_STONE_BRICKS);
 
-    Block NETHER_BRICK_STAIRS = BlockImpl.get("nether_brick_stairs");
+    Block CHISELED_STONE_BRICKS = BlockImpl.get(BlockKeys.CHISELED_STONE_BRICKS);
 
-    Block NETHER_WART = BlockImpl.get("nether_wart");
+    Block PACKED_MUD = BlockImpl.get(BlockKeys.PACKED_MUD);
 
-    Block ENCHANTING_TABLE = BlockImpl.get("enchanting_table");
+    Block MUD_BRICKS = BlockImpl.get(BlockKeys.MUD_BRICKS);
 
-    Block BREWING_STAND = BlockImpl.get("brewing_stand");
+    Block INFESTED_STONE = BlockImpl.get(BlockKeys.INFESTED_STONE);
 
-    Block CAULDRON = BlockImpl.get("cauldron");
+    Block INFESTED_COBBLESTONE = BlockImpl.get(BlockKeys.INFESTED_COBBLESTONE);
 
-    Block WATER_CAULDRON = BlockImpl.get("water_cauldron");
+    Block INFESTED_STONE_BRICKS = BlockImpl.get(BlockKeys.INFESTED_STONE_BRICKS);
 
-    Block LAVA_CAULDRON = BlockImpl.get("lava_cauldron");
+    Block INFESTED_MOSSY_STONE_BRICKS = BlockImpl.get(BlockKeys.INFESTED_MOSSY_STONE_BRICKS);
 
-    Block POWDER_SNOW_CAULDRON = BlockImpl.get("powder_snow_cauldron");
+    Block INFESTED_CRACKED_STONE_BRICKS = BlockImpl.get(BlockKeys.INFESTED_CRACKED_STONE_BRICKS);
 
-    Block END_PORTAL = BlockImpl.get("end_portal");
+    Block INFESTED_CHISELED_STONE_BRICKS = BlockImpl.get(BlockKeys.INFESTED_CHISELED_STONE_BRICKS);
 
-    Block END_PORTAL_FRAME = BlockImpl.get("end_portal_frame");
+    Block BROWN_MUSHROOM_BLOCK = BlockImpl.get(BlockKeys.BROWN_MUSHROOM_BLOCK);
 
-    Block END_STONE = BlockImpl.get("end_stone");
+    Block RED_MUSHROOM_BLOCK = BlockImpl.get(BlockKeys.RED_MUSHROOM_BLOCK);
 
-    Block DRAGON_EGG = BlockImpl.get("dragon_egg");
+    Block MUSHROOM_STEM = BlockImpl.get(BlockKeys.MUSHROOM_STEM);
 
-    Block REDSTONE_LAMP = BlockImpl.get("redstone_lamp");
+    Block IRON_BARS = BlockImpl.get(BlockKeys.IRON_BARS);
 
-    Block COCOA = BlockImpl.get("cocoa");
+    Block COPPER_BARS = BlockImpl.get(BlockKeys.COPPER_BARS);
 
-    Block SANDSTONE_STAIRS = BlockImpl.get("sandstone_stairs");
+    Block EXPOSED_COPPER_BARS = BlockImpl.get(BlockKeys.EXPOSED_COPPER_BARS);
 
-    Block EMERALD_ORE = BlockImpl.get("emerald_ore");
+    Block WEATHERED_COPPER_BARS = BlockImpl.get(BlockKeys.WEATHERED_COPPER_BARS);
 
-    Block DEEPSLATE_EMERALD_ORE = BlockImpl.get("deepslate_emerald_ore");
+    Block OXIDIZED_COPPER_BARS = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_BARS);
 
-    Block ENDER_CHEST = BlockImpl.get("ender_chest");
+    Block WAXED_COPPER_BARS = BlockImpl.get(BlockKeys.WAXED_COPPER_BARS);
 
-    Block TRIPWIRE_HOOK = BlockImpl.get("tripwire_hook");
+    Block WAXED_EXPOSED_COPPER_BARS = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_BARS);
 
-    Block TRIPWIRE = BlockImpl.get("tripwire");
+    Block WAXED_WEATHERED_COPPER_BARS = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_BARS);
 
-    Block EMERALD_BLOCK = BlockImpl.get("emerald_block");
+    Block WAXED_OXIDIZED_COPPER_BARS = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_BARS);
 
-    Block SPRUCE_STAIRS = BlockImpl.get("spruce_stairs");
+    Block IRON_CHAIN = BlockImpl.get(BlockKeys.IRON_CHAIN);
 
-    Block BIRCH_STAIRS = BlockImpl.get("birch_stairs");
+    Block COPPER_CHAIN = BlockImpl.get(BlockKeys.COPPER_CHAIN);
 
-    Block JUNGLE_STAIRS = BlockImpl.get("jungle_stairs");
+    Block EXPOSED_COPPER_CHAIN = BlockImpl.get(BlockKeys.EXPOSED_COPPER_CHAIN);
 
-    Block COMMAND_BLOCK = BlockImpl.get("command_block");
+    Block WEATHERED_COPPER_CHAIN = BlockImpl.get(BlockKeys.WEATHERED_COPPER_CHAIN);
 
-    Block BEACON = BlockImpl.get("beacon");
+    Block OXIDIZED_COPPER_CHAIN = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_CHAIN);
 
-    Block COBBLESTONE_WALL = BlockImpl.get("cobblestone_wall");
+    Block WAXED_COPPER_CHAIN = BlockImpl.get(BlockKeys.WAXED_COPPER_CHAIN);
 
-    Block MOSSY_COBBLESTONE_WALL = BlockImpl.get("mossy_cobblestone_wall");
+    Block WAXED_EXPOSED_COPPER_CHAIN = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_CHAIN);
 
-    Block FLOWER_POT = BlockImpl.get("flower_pot");
+    Block WAXED_WEATHERED_COPPER_CHAIN = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_CHAIN);
 
-    Block POTTED_TORCHFLOWER = BlockImpl.get("potted_torchflower");
+    Block WAXED_OXIDIZED_COPPER_CHAIN = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_CHAIN);
 
-    Block POTTED_OAK_SAPLING = BlockImpl.get("potted_oak_sapling");
+    Block GLASS_PANE = BlockImpl.get(BlockKeys.GLASS_PANE);
 
-    Block POTTED_SPRUCE_SAPLING = BlockImpl.get("potted_spruce_sapling");
+    Block PUMPKIN = BlockImpl.get(BlockKeys.PUMPKIN);
 
-    Block POTTED_BIRCH_SAPLING = BlockImpl.get("potted_birch_sapling");
+    Block MELON = BlockImpl.get(BlockKeys.MELON);
 
-    Block POTTED_JUNGLE_SAPLING = BlockImpl.get("potted_jungle_sapling");
+    Block ATTACHED_PUMPKIN_STEM = BlockImpl.get(BlockKeys.ATTACHED_PUMPKIN_STEM);
 
-    Block POTTED_ACACIA_SAPLING = BlockImpl.get("potted_acacia_sapling");
+    Block ATTACHED_MELON_STEM = BlockImpl.get(BlockKeys.ATTACHED_MELON_STEM);
 
-    Block POTTED_CHERRY_SAPLING = BlockImpl.get("potted_cherry_sapling");
+    Block PUMPKIN_STEM = BlockImpl.get(BlockKeys.PUMPKIN_STEM);
 
-    Block POTTED_DARK_OAK_SAPLING = BlockImpl.get("potted_dark_oak_sapling");
+    Block MELON_STEM = BlockImpl.get(BlockKeys.MELON_STEM);
 
-    Block POTTED_PALE_OAK_SAPLING = BlockImpl.get("potted_pale_oak_sapling");
+    Block VINE = BlockImpl.get(BlockKeys.VINE);
 
-    Block POTTED_MANGROVE_PROPAGULE = BlockImpl.get("potted_mangrove_propagule");
+    Block GLOW_LICHEN = BlockImpl.get(BlockKeys.GLOW_LICHEN);
 
-    Block POTTED_FERN = BlockImpl.get("potted_fern");
+    Block RESIN_CLUMP = BlockImpl.get(BlockKeys.RESIN_CLUMP);
 
-    Block POTTED_DANDELION = BlockImpl.get("potted_dandelion");
+    Block OAK_FENCE_GATE = BlockImpl.get(BlockKeys.OAK_FENCE_GATE);
 
-    Block POTTED_GOLDEN_DANDELION = BlockImpl.get("potted_golden_dandelion");
+    Block BRICK_STAIRS = BlockImpl.get(BlockKeys.BRICK_STAIRS);
 
-    Block POTTED_POPPY = BlockImpl.get("potted_poppy");
+    Block STONE_BRICK_STAIRS = BlockImpl.get(BlockKeys.STONE_BRICK_STAIRS);
 
-    Block POTTED_BLUE_ORCHID = BlockImpl.get("potted_blue_orchid");
+    Block MUD_BRICK_STAIRS = BlockImpl.get(BlockKeys.MUD_BRICK_STAIRS);
 
-    Block POTTED_ALLIUM = BlockImpl.get("potted_allium");
+    Block MYCELIUM = BlockImpl.get(BlockKeys.MYCELIUM);
 
-    Block POTTED_AZURE_BLUET = BlockImpl.get("potted_azure_bluet");
+    Block LILY_PAD = BlockImpl.get(BlockKeys.LILY_PAD);
 
-    Block POTTED_RED_TULIP = BlockImpl.get("potted_red_tulip");
+    Block RESIN_BLOCK = BlockImpl.get(BlockKeys.RESIN_BLOCK);
 
-    Block POTTED_ORANGE_TULIP = BlockImpl.get("potted_orange_tulip");
+    Block RESIN_BRICKS = BlockImpl.get(BlockKeys.RESIN_BRICKS);
 
-    Block POTTED_WHITE_TULIP = BlockImpl.get("potted_white_tulip");
+    Block RESIN_BRICK_STAIRS = BlockImpl.get(BlockKeys.RESIN_BRICK_STAIRS);
 
-    Block POTTED_PINK_TULIP = BlockImpl.get("potted_pink_tulip");
+    Block RESIN_BRICK_SLAB = BlockImpl.get(BlockKeys.RESIN_BRICK_SLAB);
 
-    Block POTTED_OXEYE_DAISY = BlockImpl.get("potted_oxeye_daisy");
+    Block RESIN_BRICK_WALL = BlockImpl.get(BlockKeys.RESIN_BRICK_WALL);
 
-    Block POTTED_CORNFLOWER = BlockImpl.get("potted_cornflower");
+    Block CHISELED_RESIN_BRICKS = BlockImpl.get(BlockKeys.CHISELED_RESIN_BRICKS);
 
-    Block POTTED_LILY_OF_THE_VALLEY = BlockImpl.get("potted_lily_of_the_valley");
+    Block NETHER_BRICKS = BlockImpl.get(BlockKeys.NETHER_BRICKS);
 
-    Block POTTED_WITHER_ROSE = BlockImpl.get("potted_wither_rose");
+    Block NETHER_BRICK_FENCE = BlockImpl.get(BlockKeys.NETHER_BRICK_FENCE);
 
-    Block POTTED_RED_MUSHROOM = BlockImpl.get("potted_red_mushroom");
+    Block NETHER_BRICK_STAIRS = BlockImpl.get(BlockKeys.NETHER_BRICK_STAIRS);
 
-    Block POTTED_BROWN_MUSHROOM = BlockImpl.get("potted_brown_mushroom");
+    Block NETHER_WART = BlockImpl.get(BlockKeys.NETHER_WART);
 
-    Block POTTED_DEAD_BUSH = BlockImpl.get("potted_dead_bush");
+    Block ENCHANTING_TABLE = BlockImpl.get(BlockKeys.ENCHANTING_TABLE);
 
-    Block POTTED_CACTUS = BlockImpl.get("potted_cactus");
+    Block BREWING_STAND = BlockImpl.get(BlockKeys.BREWING_STAND);
 
-    Block CARROTS = BlockImpl.get("carrots");
+    Block CAULDRON = BlockImpl.get(BlockKeys.CAULDRON);
 
-    Block POTATOES = BlockImpl.get("potatoes");
+    Block WATER_CAULDRON = BlockImpl.get(BlockKeys.WATER_CAULDRON);
 
-    Block OAK_BUTTON = BlockImpl.get("oak_button");
+    Block LAVA_CAULDRON = BlockImpl.get(BlockKeys.LAVA_CAULDRON);
 
-    Block SPRUCE_BUTTON = BlockImpl.get("spruce_button");
+    Block POWDER_SNOW_CAULDRON = BlockImpl.get(BlockKeys.POWDER_SNOW_CAULDRON);
 
-    Block BIRCH_BUTTON = BlockImpl.get("birch_button");
+    Block END_PORTAL = BlockImpl.get(BlockKeys.END_PORTAL);
 
-    Block JUNGLE_BUTTON = BlockImpl.get("jungle_button");
+    Block END_PORTAL_FRAME = BlockImpl.get(BlockKeys.END_PORTAL_FRAME);
 
-    Block ACACIA_BUTTON = BlockImpl.get("acacia_button");
+    Block END_STONE = BlockImpl.get(BlockKeys.END_STONE);
 
-    Block CHERRY_BUTTON = BlockImpl.get("cherry_button");
+    Block DRAGON_EGG = BlockImpl.get(BlockKeys.DRAGON_EGG);
 
-    Block DARK_OAK_BUTTON = BlockImpl.get("dark_oak_button");
+    Block REDSTONE_LAMP = BlockImpl.get(BlockKeys.REDSTONE_LAMP);
 
-    Block PALE_OAK_BUTTON = BlockImpl.get("pale_oak_button");
+    Block COCOA = BlockImpl.get(BlockKeys.COCOA);
 
-    Block MANGROVE_BUTTON = BlockImpl.get("mangrove_button");
+    Block SHELF_MUSHROOM = BlockImpl.get(BlockKeys.SHELF_MUSHROOM);
 
-    Block BAMBOO_BUTTON = BlockImpl.get("bamboo_button");
+    Block SANDSTONE_STAIRS = BlockImpl.get(BlockKeys.SANDSTONE_STAIRS);
 
-    Block SKELETON_SKULL = BlockImpl.get("skeleton_skull");
+    Block EMERALD_ORE = BlockImpl.get(BlockKeys.EMERALD_ORE);
 
-    Block SKELETON_WALL_SKULL = BlockImpl.get("skeleton_wall_skull");
+    Block DEEPSLATE_EMERALD_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_EMERALD_ORE);
 
-    Block WITHER_SKELETON_SKULL = BlockImpl.get("wither_skeleton_skull");
+    Block ENDER_CHEST = BlockImpl.get(BlockKeys.ENDER_CHEST);
 
-    Block WITHER_SKELETON_WALL_SKULL = BlockImpl.get("wither_skeleton_wall_skull");
+    Block TRIPWIRE_HOOK = BlockImpl.get(BlockKeys.TRIPWIRE_HOOK);
 
-    Block ZOMBIE_HEAD = BlockImpl.get("zombie_head");
+    Block TRIPWIRE = BlockImpl.get(BlockKeys.TRIPWIRE);
 
-    Block ZOMBIE_WALL_HEAD = BlockImpl.get("zombie_wall_head");
+    Block EMERALD_BLOCK = BlockImpl.get(BlockKeys.EMERALD_BLOCK);
 
-    Block PLAYER_HEAD = BlockImpl.get("player_head");
+    Block SPRUCE_STAIRS = BlockImpl.get(BlockKeys.SPRUCE_STAIRS);
 
-    Block PLAYER_WALL_HEAD = BlockImpl.get("player_wall_head");
+    Block BIRCH_STAIRS = BlockImpl.get(BlockKeys.BIRCH_STAIRS);
 
-    Block CREEPER_HEAD = BlockImpl.get("creeper_head");
+    Block JUNGLE_STAIRS = BlockImpl.get(BlockKeys.JUNGLE_STAIRS);
 
-    Block CREEPER_WALL_HEAD = BlockImpl.get("creeper_wall_head");
+    Block COMMAND_BLOCK = BlockImpl.get(BlockKeys.COMMAND_BLOCK);
 
-    Block DRAGON_HEAD = BlockImpl.get("dragon_head");
+    Block BEACON = BlockImpl.get(BlockKeys.BEACON);
 
-    Block DRAGON_WALL_HEAD = BlockImpl.get("dragon_wall_head");
+    Block COBBLESTONE_WALL = BlockImpl.get(BlockKeys.COBBLESTONE_WALL);
 
-    Block PIGLIN_HEAD = BlockImpl.get("piglin_head");
+    Block MOSSY_COBBLESTONE_WALL = BlockImpl.get(BlockKeys.MOSSY_COBBLESTONE_WALL);
 
-    Block PIGLIN_WALL_HEAD = BlockImpl.get("piglin_wall_head");
+    Block FLOWER_POT = BlockImpl.get(BlockKeys.FLOWER_POT);
 
-    Block ANVIL = BlockImpl.get("anvil");
+    Block POTTED_TORCHFLOWER = BlockImpl.get(BlockKeys.POTTED_TORCHFLOWER);
 
-    Block CHIPPED_ANVIL = BlockImpl.get("chipped_anvil");
+    Block POTTED_OAK_SAPLING = BlockImpl.get(BlockKeys.POTTED_OAK_SAPLING);
 
-    Block DAMAGED_ANVIL = BlockImpl.get("damaged_anvil");
+    Block POTTED_SPRUCE_SAPLING = BlockImpl.get(BlockKeys.POTTED_SPRUCE_SAPLING);
 
-    Block TRAPPED_CHEST = BlockImpl.get("trapped_chest");
+    Block POTTED_BIRCH_SAPLING = BlockImpl.get(BlockKeys.POTTED_BIRCH_SAPLING);
 
-    Block LIGHT_WEIGHTED_PRESSURE_PLATE = BlockImpl.get("light_weighted_pressure_plate");
+    Block POTTED_JUNGLE_SAPLING = BlockImpl.get(BlockKeys.POTTED_JUNGLE_SAPLING);
 
-    Block HEAVY_WEIGHTED_PRESSURE_PLATE = BlockImpl.get("heavy_weighted_pressure_plate");
+    Block POTTED_ACACIA_SAPLING = BlockImpl.get(BlockKeys.POTTED_ACACIA_SAPLING);
 
-    Block COMPARATOR = BlockImpl.get("comparator");
+    Block POTTED_CHERRY_SAPLING = BlockImpl.get(BlockKeys.POTTED_CHERRY_SAPLING);
 
-    Block DAYLIGHT_DETECTOR = BlockImpl.get("daylight_detector");
+    Block POTTED_DARK_OAK_SAPLING = BlockImpl.get(BlockKeys.POTTED_DARK_OAK_SAPLING);
 
-    Block REDSTONE_BLOCK = BlockImpl.get("redstone_block");
+    Block POTTED_PALE_OAK_SAPLING = BlockImpl.get(BlockKeys.POTTED_PALE_OAK_SAPLING);
 
-    Block NETHER_QUARTZ_ORE = BlockImpl.get("nether_quartz_ore");
+    Block POTTED_POPLAR_SAPLING = BlockImpl.get(BlockKeys.POTTED_POPLAR_SAPLING);
 
-    Block HOPPER = BlockImpl.get("hopper");
+    Block POTTED_MANGROVE_PROPAGULE = BlockImpl.get(BlockKeys.POTTED_MANGROVE_PROPAGULE);
 
-    Block QUARTZ_BLOCK = BlockImpl.get("quartz_block");
+    Block POTTED_FERN = BlockImpl.get(BlockKeys.POTTED_FERN);
 
-    Block CHISELED_QUARTZ_BLOCK = BlockImpl.get("chiseled_quartz_block");
+    Block POTTED_DANDELION = BlockImpl.get(BlockKeys.POTTED_DANDELION);
 
-    Block QUARTZ_PILLAR = BlockImpl.get("quartz_pillar");
+    Block POTTED_GOLDEN_DANDELION = BlockImpl.get(BlockKeys.POTTED_GOLDEN_DANDELION);
 
-    Block QUARTZ_STAIRS = BlockImpl.get("quartz_stairs");
+    Block POTTED_POPPY = BlockImpl.get(BlockKeys.POTTED_POPPY);
 
-    Block ACTIVATOR_RAIL = BlockImpl.get("activator_rail");
+    Block POTTED_BLUE_ORCHID = BlockImpl.get(BlockKeys.POTTED_BLUE_ORCHID);
 
-    Block DROPPER = BlockImpl.get("dropper");
+    Block POTTED_ALLIUM = BlockImpl.get(BlockKeys.POTTED_ALLIUM);
 
-    Block WHITE_TERRACOTTA = BlockImpl.get("white_terracotta");
+    Block POTTED_AZURE_BLUET = BlockImpl.get(BlockKeys.POTTED_AZURE_BLUET);
 
-    Block ORANGE_TERRACOTTA = BlockImpl.get("orange_terracotta");
+    Block POTTED_RED_TULIP = BlockImpl.get(BlockKeys.POTTED_RED_TULIP);
 
-    Block MAGENTA_TERRACOTTA = BlockImpl.get("magenta_terracotta");
+    Block POTTED_ORANGE_TULIP = BlockImpl.get(BlockKeys.POTTED_ORANGE_TULIP);
 
-    Block LIGHT_BLUE_TERRACOTTA = BlockImpl.get("light_blue_terracotta");
+    Block POTTED_WHITE_TULIP = BlockImpl.get(BlockKeys.POTTED_WHITE_TULIP);
 
-    Block YELLOW_TERRACOTTA = BlockImpl.get("yellow_terracotta");
+    Block POTTED_PINK_TULIP = BlockImpl.get(BlockKeys.POTTED_PINK_TULIP);
 
-    Block LIME_TERRACOTTA = BlockImpl.get("lime_terracotta");
+    Block POTTED_OXEYE_DAISY = BlockImpl.get(BlockKeys.POTTED_OXEYE_DAISY);
 
-    Block PINK_TERRACOTTA = BlockImpl.get("pink_terracotta");
+    Block POTTED_CORNFLOWER = BlockImpl.get(BlockKeys.POTTED_CORNFLOWER);
 
-    Block GRAY_TERRACOTTA = BlockImpl.get("gray_terracotta");
+    Block POTTED_LILY_OF_THE_VALLEY = BlockImpl.get(BlockKeys.POTTED_LILY_OF_THE_VALLEY);
 
-    Block LIGHT_GRAY_TERRACOTTA = BlockImpl.get("light_gray_terracotta");
+    Block POTTED_WITHER_ROSE = BlockImpl.get(BlockKeys.POTTED_WITHER_ROSE);
 
-    Block CYAN_TERRACOTTA = BlockImpl.get("cyan_terracotta");
+    Block POTTED_RED_MUSHROOM = BlockImpl.get(BlockKeys.POTTED_RED_MUSHROOM);
 
-    Block PURPLE_TERRACOTTA = BlockImpl.get("purple_terracotta");
+    Block POTTED_BROWN_MUSHROOM = BlockImpl.get(BlockKeys.POTTED_BROWN_MUSHROOM);
 
-    Block BLUE_TERRACOTTA = BlockImpl.get("blue_terracotta");
+    Block POTTED_DEAD_BUSH = BlockImpl.get(BlockKeys.POTTED_DEAD_BUSH);
 
-    Block BROWN_TERRACOTTA = BlockImpl.get("brown_terracotta");
+    Block POTTED_CACTUS = BlockImpl.get(BlockKeys.POTTED_CACTUS);
 
-    Block GREEN_TERRACOTTA = BlockImpl.get("green_terracotta");
+    Block CARROTS = BlockImpl.get(BlockKeys.CARROTS);
 
-    Block RED_TERRACOTTA = BlockImpl.get("red_terracotta");
+    Block POTATOES = BlockImpl.get(BlockKeys.POTATOES);
 
-    Block BLACK_TERRACOTTA = BlockImpl.get("black_terracotta");
+    Block OAK_BUTTON = BlockImpl.get(BlockKeys.OAK_BUTTON);
 
-    Block WHITE_STAINED_GLASS_PANE = BlockImpl.get("white_stained_glass_pane");
+    Block SPRUCE_BUTTON = BlockImpl.get(BlockKeys.SPRUCE_BUTTON);
 
-    Block ORANGE_STAINED_GLASS_PANE = BlockImpl.get("orange_stained_glass_pane");
+    Block BIRCH_BUTTON = BlockImpl.get(BlockKeys.BIRCH_BUTTON);
 
-    Block MAGENTA_STAINED_GLASS_PANE = BlockImpl.get("magenta_stained_glass_pane");
+    Block JUNGLE_BUTTON = BlockImpl.get(BlockKeys.JUNGLE_BUTTON);
 
-    Block LIGHT_BLUE_STAINED_GLASS_PANE = BlockImpl.get("light_blue_stained_glass_pane");
+    Block ACACIA_BUTTON = BlockImpl.get(BlockKeys.ACACIA_BUTTON);
 
-    Block YELLOW_STAINED_GLASS_PANE = BlockImpl.get("yellow_stained_glass_pane");
+    Block CHERRY_BUTTON = BlockImpl.get(BlockKeys.CHERRY_BUTTON);
 
-    Block LIME_STAINED_GLASS_PANE = BlockImpl.get("lime_stained_glass_pane");
+    Block DARK_OAK_BUTTON = BlockImpl.get(BlockKeys.DARK_OAK_BUTTON);
 
-    Block PINK_STAINED_GLASS_PANE = BlockImpl.get("pink_stained_glass_pane");
+    Block PALE_OAK_BUTTON = BlockImpl.get(BlockKeys.PALE_OAK_BUTTON);
 
-    Block GRAY_STAINED_GLASS_PANE = BlockImpl.get("gray_stained_glass_pane");
+    Block MANGROVE_BUTTON = BlockImpl.get(BlockKeys.MANGROVE_BUTTON);
 
-    Block LIGHT_GRAY_STAINED_GLASS_PANE = BlockImpl.get("light_gray_stained_glass_pane");
+    Block POPLAR_BUTTON = BlockImpl.get(BlockKeys.POPLAR_BUTTON);
 
-    Block CYAN_STAINED_GLASS_PANE = BlockImpl.get("cyan_stained_glass_pane");
+    Block BAMBOO_BUTTON = BlockImpl.get(BlockKeys.BAMBOO_BUTTON);
 
-    Block PURPLE_STAINED_GLASS_PANE = BlockImpl.get("purple_stained_glass_pane");
+    Block SKELETON_SKULL = BlockImpl.get(BlockKeys.SKELETON_SKULL);
 
-    Block BLUE_STAINED_GLASS_PANE = BlockImpl.get("blue_stained_glass_pane");
+    Block SKELETON_WALL_SKULL = BlockImpl.get(BlockKeys.SKELETON_WALL_SKULL);
 
-    Block BROWN_STAINED_GLASS_PANE = BlockImpl.get("brown_stained_glass_pane");
+    Block WITHER_SKELETON_SKULL = BlockImpl.get(BlockKeys.WITHER_SKELETON_SKULL);
 
-    Block GREEN_STAINED_GLASS_PANE = BlockImpl.get("green_stained_glass_pane");
+    Block WITHER_SKELETON_WALL_SKULL = BlockImpl.get(BlockKeys.WITHER_SKELETON_WALL_SKULL);
 
-    Block RED_STAINED_GLASS_PANE = BlockImpl.get("red_stained_glass_pane");
+    Block ZOMBIE_HEAD = BlockImpl.get(BlockKeys.ZOMBIE_HEAD);
 
-    Block BLACK_STAINED_GLASS_PANE = BlockImpl.get("black_stained_glass_pane");
+    Block ZOMBIE_WALL_HEAD = BlockImpl.get(BlockKeys.ZOMBIE_WALL_HEAD);
 
-    Block ACACIA_STAIRS = BlockImpl.get("acacia_stairs");
+    Block PLAYER_HEAD = BlockImpl.get(BlockKeys.PLAYER_HEAD);
 
-    Block CHERRY_STAIRS = BlockImpl.get("cherry_stairs");
+    Block PLAYER_WALL_HEAD = BlockImpl.get(BlockKeys.PLAYER_WALL_HEAD);
 
-    Block DARK_OAK_STAIRS = BlockImpl.get("dark_oak_stairs");
+    Block CREEPER_HEAD = BlockImpl.get(BlockKeys.CREEPER_HEAD);
 
-    Block PALE_OAK_STAIRS = BlockImpl.get("pale_oak_stairs");
+    Block CREEPER_WALL_HEAD = BlockImpl.get(BlockKeys.CREEPER_WALL_HEAD);
 
-    Block MANGROVE_STAIRS = BlockImpl.get("mangrove_stairs");
+    Block DRAGON_HEAD = BlockImpl.get(BlockKeys.DRAGON_HEAD);
 
-    Block BAMBOO_STAIRS = BlockImpl.get("bamboo_stairs");
+    Block DRAGON_WALL_HEAD = BlockImpl.get(BlockKeys.DRAGON_WALL_HEAD);
 
-    Block BAMBOO_MOSAIC_STAIRS = BlockImpl.get("bamboo_mosaic_stairs");
+    Block PIGLIN_HEAD = BlockImpl.get(BlockKeys.PIGLIN_HEAD);
 
-    Block SLIME_BLOCK = BlockImpl.get("slime_block");
+    Block PIGLIN_WALL_HEAD = BlockImpl.get(BlockKeys.PIGLIN_WALL_HEAD);
 
-    Block BARRIER = BlockImpl.get("barrier");
+    Block ANVIL = BlockImpl.get(BlockKeys.ANVIL);
 
-    Block LIGHT = BlockImpl.get("light");
+    Block CHIPPED_ANVIL = BlockImpl.get(BlockKeys.CHIPPED_ANVIL);
 
-    Block IRON_TRAPDOOR = BlockImpl.get("iron_trapdoor");
+    Block DAMAGED_ANVIL = BlockImpl.get(BlockKeys.DAMAGED_ANVIL);
 
-    Block PRISMARINE = BlockImpl.get("prismarine");
+    Block TRAPPED_CHEST = BlockImpl.get(BlockKeys.TRAPPED_CHEST);
 
-    Block PRISMARINE_BRICKS = BlockImpl.get("prismarine_bricks");
+    Block LIGHT_WEIGHTED_PRESSURE_PLATE = BlockImpl.get(BlockKeys.LIGHT_WEIGHTED_PRESSURE_PLATE);
 
-    Block DARK_PRISMARINE = BlockImpl.get("dark_prismarine");
+    Block HEAVY_WEIGHTED_PRESSURE_PLATE = BlockImpl.get(BlockKeys.HEAVY_WEIGHTED_PRESSURE_PLATE);
 
-    Block PRISMARINE_STAIRS = BlockImpl.get("prismarine_stairs");
+    Block COMPARATOR = BlockImpl.get(BlockKeys.COMPARATOR);
 
-    Block PRISMARINE_BRICK_STAIRS = BlockImpl.get("prismarine_brick_stairs");
+    Block DAYLIGHT_DETECTOR = BlockImpl.get(BlockKeys.DAYLIGHT_DETECTOR);
 
-    Block DARK_PRISMARINE_STAIRS = BlockImpl.get("dark_prismarine_stairs");
+    Block REDSTONE_BLOCK = BlockImpl.get(BlockKeys.REDSTONE_BLOCK);
 
-    Block PRISMARINE_SLAB = BlockImpl.get("prismarine_slab");
+    Block NETHER_QUARTZ_ORE = BlockImpl.get(BlockKeys.NETHER_QUARTZ_ORE);
 
-    Block PRISMARINE_BRICK_SLAB = BlockImpl.get("prismarine_brick_slab");
+    Block HOPPER = BlockImpl.get(BlockKeys.HOPPER);
 
-    Block DARK_PRISMARINE_SLAB = BlockImpl.get("dark_prismarine_slab");
+    Block QUARTZ_BLOCK = BlockImpl.get(BlockKeys.QUARTZ_BLOCK);
 
-    Block SEA_LANTERN = BlockImpl.get("sea_lantern");
+    Block CHISELED_QUARTZ_BLOCK = BlockImpl.get(BlockKeys.CHISELED_QUARTZ_BLOCK);
 
-    Block HAY_BLOCK = BlockImpl.get("hay_block");
+    Block QUARTZ_PILLAR = BlockImpl.get(BlockKeys.QUARTZ_PILLAR);
 
-    Block WHITE_CARPET = BlockImpl.get("white_carpet");
+    Block QUARTZ_STAIRS = BlockImpl.get(BlockKeys.QUARTZ_STAIRS);
 
-    Block ORANGE_CARPET = BlockImpl.get("orange_carpet");
+    Block ACTIVATOR_RAIL = BlockImpl.get(BlockKeys.ACTIVATOR_RAIL);
 
-    Block MAGENTA_CARPET = BlockImpl.get("magenta_carpet");
+    Block DROPPER = BlockImpl.get(BlockKeys.DROPPER);
 
-    Block LIGHT_BLUE_CARPET = BlockImpl.get("light_blue_carpet");
+    Block WHITE_TERRACOTTA = BlockImpl.get(BlockKeys.WHITE_TERRACOTTA);
 
-    Block YELLOW_CARPET = BlockImpl.get("yellow_carpet");
+    Block ORANGE_TERRACOTTA = BlockImpl.get(BlockKeys.ORANGE_TERRACOTTA);
 
-    Block LIME_CARPET = BlockImpl.get("lime_carpet");
+    Block MAGENTA_TERRACOTTA = BlockImpl.get(BlockKeys.MAGENTA_TERRACOTTA);
 
-    Block PINK_CARPET = BlockImpl.get("pink_carpet");
+    Block LIGHT_BLUE_TERRACOTTA = BlockImpl.get(BlockKeys.LIGHT_BLUE_TERRACOTTA);
 
-    Block GRAY_CARPET = BlockImpl.get("gray_carpet");
+    Block YELLOW_TERRACOTTA = BlockImpl.get(BlockKeys.YELLOW_TERRACOTTA);
 
-    Block LIGHT_GRAY_CARPET = BlockImpl.get("light_gray_carpet");
+    Block LIME_TERRACOTTA = BlockImpl.get(BlockKeys.LIME_TERRACOTTA);
 
-    Block CYAN_CARPET = BlockImpl.get("cyan_carpet");
+    Block PINK_TERRACOTTA = BlockImpl.get(BlockKeys.PINK_TERRACOTTA);
 
-    Block PURPLE_CARPET = BlockImpl.get("purple_carpet");
+    Block GRAY_TERRACOTTA = BlockImpl.get(BlockKeys.GRAY_TERRACOTTA);
 
-    Block BLUE_CARPET = BlockImpl.get("blue_carpet");
+    Block LIGHT_GRAY_TERRACOTTA = BlockImpl.get(BlockKeys.LIGHT_GRAY_TERRACOTTA);
 
-    Block BROWN_CARPET = BlockImpl.get("brown_carpet");
+    Block CYAN_TERRACOTTA = BlockImpl.get(BlockKeys.CYAN_TERRACOTTA);
 
-    Block GREEN_CARPET = BlockImpl.get("green_carpet");
+    Block PURPLE_TERRACOTTA = BlockImpl.get(BlockKeys.PURPLE_TERRACOTTA);
 
-    Block RED_CARPET = BlockImpl.get("red_carpet");
+    Block BLUE_TERRACOTTA = BlockImpl.get(BlockKeys.BLUE_TERRACOTTA);
 
-    Block BLACK_CARPET = BlockImpl.get("black_carpet");
+    Block BROWN_TERRACOTTA = BlockImpl.get(BlockKeys.BROWN_TERRACOTTA);
 
-    Block TERRACOTTA = BlockImpl.get("terracotta");
+    Block GREEN_TERRACOTTA = BlockImpl.get(BlockKeys.GREEN_TERRACOTTA);
 
-    Block COAL_BLOCK = BlockImpl.get("coal_block");
+    Block RED_TERRACOTTA = BlockImpl.get(BlockKeys.RED_TERRACOTTA);
 
-    Block PACKED_ICE = BlockImpl.get("packed_ice");
+    Block BLACK_TERRACOTTA = BlockImpl.get(BlockKeys.BLACK_TERRACOTTA);
 
-    Block SUNFLOWER = BlockImpl.get("sunflower");
+    Block WHITE_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.WHITE_STAINED_GLASS_PANE);
 
-    Block LILAC = BlockImpl.get("lilac");
+    Block ORANGE_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.ORANGE_STAINED_GLASS_PANE);
 
-    Block ROSE_BUSH = BlockImpl.get("rose_bush");
+    Block MAGENTA_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.MAGENTA_STAINED_GLASS_PANE);
 
-    Block PEONY = BlockImpl.get("peony");
+    Block LIGHT_BLUE_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.LIGHT_BLUE_STAINED_GLASS_PANE);
 
-    Block TALL_GRASS = BlockImpl.get("tall_grass");
+    Block YELLOW_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.YELLOW_STAINED_GLASS_PANE);
 
-    Block LARGE_FERN = BlockImpl.get("large_fern");
+    Block LIME_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.LIME_STAINED_GLASS_PANE);
 
-    Block WHITE_BANNER = BlockImpl.get("white_banner");
+    Block PINK_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.PINK_STAINED_GLASS_PANE);
 
-    Block ORANGE_BANNER = BlockImpl.get("orange_banner");
+    Block GRAY_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.GRAY_STAINED_GLASS_PANE);
 
-    Block MAGENTA_BANNER = BlockImpl.get("magenta_banner");
+    Block LIGHT_GRAY_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.LIGHT_GRAY_STAINED_GLASS_PANE);
 
-    Block LIGHT_BLUE_BANNER = BlockImpl.get("light_blue_banner");
+    Block CYAN_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.CYAN_STAINED_GLASS_PANE);
 
-    Block YELLOW_BANNER = BlockImpl.get("yellow_banner");
+    Block PURPLE_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.PURPLE_STAINED_GLASS_PANE);
 
-    Block LIME_BANNER = BlockImpl.get("lime_banner");
+    Block BLUE_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.BLUE_STAINED_GLASS_PANE);
 
-    Block PINK_BANNER = BlockImpl.get("pink_banner");
+    Block BROWN_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.BROWN_STAINED_GLASS_PANE);
 
-    Block GRAY_BANNER = BlockImpl.get("gray_banner");
+    Block GREEN_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.GREEN_STAINED_GLASS_PANE);
 
-    Block LIGHT_GRAY_BANNER = BlockImpl.get("light_gray_banner");
+    Block RED_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.RED_STAINED_GLASS_PANE);
 
-    Block CYAN_BANNER = BlockImpl.get("cyan_banner");
+    Block BLACK_STAINED_GLASS_PANE = BlockImpl.get(BlockKeys.BLACK_STAINED_GLASS_PANE);
 
-    Block PURPLE_BANNER = BlockImpl.get("purple_banner");
+    Block ACACIA_STAIRS = BlockImpl.get(BlockKeys.ACACIA_STAIRS);
 
-    Block BLUE_BANNER = BlockImpl.get("blue_banner");
+    Block CHERRY_STAIRS = BlockImpl.get(BlockKeys.CHERRY_STAIRS);
 
-    Block BROWN_BANNER = BlockImpl.get("brown_banner");
+    Block DARK_OAK_STAIRS = BlockImpl.get(BlockKeys.DARK_OAK_STAIRS);
 
-    Block GREEN_BANNER = BlockImpl.get("green_banner");
+    Block PALE_OAK_STAIRS = BlockImpl.get(BlockKeys.PALE_OAK_STAIRS);
 
-    Block RED_BANNER = BlockImpl.get("red_banner");
+    Block MANGROVE_STAIRS = BlockImpl.get(BlockKeys.MANGROVE_STAIRS);
 
-    Block BLACK_BANNER = BlockImpl.get("black_banner");
+    Block POPLAR_STAIRS = BlockImpl.get(BlockKeys.POPLAR_STAIRS);
 
-    Block WHITE_WALL_BANNER = BlockImpl.get("white_wall_banner");
+    Block BAMBOO_STAIRS = BlockImpl.get(BlockKeys.BAMBOO_STAIRS);
 
-    Block ORANGE_WALL_BANNER = BlockImpl.get("orange_wall_banner");
+    Block BAMBOO_MOSAIC_STAIRS = BlockImpl.get(BlockKeys.BAMBOO_MOSAIC_STAIRS);
 
-    Block MAGENTA_WALL_BANNER = BlockImpl.get("magenta_wall_banner");
+    Block SLIME_BLOCK = BlockImpl.get(BlockKeys.SLIME_BLOCK);
 
-    Block LIGHT_BLUE_WALL_BANNER = BlockImpl.get("light_blue_wall_banner");
+    Block BARRIER = BlockImpl.get(BlockKeys.BARRIER);
 
-    Block YELLOW_WALL_BANNER = BlockImpl.get("yellow_wall_banner");
+    Block LIGHT = BlockImpl.get(BlockKeys.LIGHT);
 
-    Block LIME_WALL_BANNER = BlockImpl.get("lime_wall_banner");
+    Block IRON_TRAPDOOR = BlockImpl.get(BlockKeys.IRON_TRAPDOOR);
 
-    Block PINK_WALL_BANNER = BlockImpl.get("pink_wall_banner");
+    Block PRISMARINE = BlockImpl.get(BlockKeys.PRISMARINE);
 
-    Block GRAY_WALL_BANNER = BlockImpl.get("gray_wall_banner");
+    Block PRISMARINE_BRICKS = BlockImpl.get(BlockKeys.PRISMARINE_BRICKS);
 
-    Block LIGHT_GRAY_WALL_BANNER = BlockImpl.get("light_gray_wall_banner");
+    Block DARK_PRISMARINE = BlockImpl.get(BlockKeys.DARK_PRISMARINE);
 
-    Block CYAN_WALL_BANNER = BlockImpl.get("cyan_wall_banner");
+    Block PRISMARINE_STAIRS = BlockImpl.get(BlockKeys.PRISMARINE_STAIRS);
 
-    Block PURPLE_WALL_BANNER = BlockImpl.get("purple_wall_banner");
+    Block PRISMARINE_BRICK_STAIRS = BlockImpl.get(BlockKeys.PRISMARINE_BRICK_STAIRS);
 
-    Block BLUE_WALL_BANNER = BlockImpl.get("blue_wall_banner");
+    Block DARK_PRISMARINE_STAIRS = BlockImpl.get(BlockKeys.DARK_PRISMARINE_STAIRS);
 
-    Block BROWN_WALL_BANNER = BlockImpl.get("brown_wall_banner");
+    Block PRISMARINE_SLAB = BlockImpl.get(BlockKeys.PRISMARINE_SLAB);
 
-    Block GREEN_WALL_BANNER = BlockImpl.get("green_wall_banner");
+    Block PRISMARINE_BRICK_SLAB = BlockImpl.get(BlockKeys.PRISMARINE_BRICK_SLAB);
 
-    Block RED_WALL_BANNER = BlockImpl.get("red_wall_banner");
+    Block DARK_PRISMARINE_SLAB = BlockImpl.get(BlockKeys.DARK_PRISMARINE_SLAB);
 
-    Block BLACK_WALL_BANNER = BlockImpl.get("black_wall_banner");
+    Block SEA_LANTERN = BlockImpl.get(BlockKeys.SEA_LANTERN);
 
-    Block RED_SANDSTONE = BlockImpl.get("red_sandstone");
+    Block HAY_BLOCK = BlockImpl.get(BlockKeys.HAY_BLOCK);
 
-    Block CHISELED_RED_SANDSTONE = BlockImpl.get("chiseled_red_sandstone");
+    Block WHITE_CARPET = BlockImpl.get(BlockKeys.WHITE_CARPET);
 
-    Block CUT_RED_SANDSTONE = BlockImpl.get("cut_red_sandstone");
+    Block ORANGE_CARPET = BlockImpl.get(BlockKeys.ORANGE_CARPET);
 
-    Block RED_SANDSTONE_STAIRS = BlockImpl.get("red_sandstone_stairs");
+    Block MAGENTA_CARPET = BlockImpl.get(BlockKeys.MAGENTA_CARPET);
 
-    Block OAK_SLAB = BlockImpl.get("oak_slab");
+    Block LIGHT_BLUE_CARPET = BlockImpl.get(BlockKeys.LIGHT_BLUE_CARPET);
 
-    Block SPRUCE_SLAB = BlockImpl.get("spruce_slab");
+    Block YELLOW_CARPET = BlockImpl.get(BlockKeys.YELLOW_CARPET);
 
-    Block BIRCH_SLAB = BlockImpl.get("birch_slab");
+    Block LIME_CARPET = BlockImpl.get(BlockKeys.LIME_CARPET);
 
-    Block JUNGLE_SLAB = BlockImpl.get("jungle_slab");
+    Block PINK_CARPET = BlockImpl.get(BlockKeys.PINK_CARPET);
 
-    Block ACACIA_SLAB = BlockImpl.get("acacia_slab");
+    Block GRAY_CARPET = BlockImpl.get(BlockKeys.GRAY_CARPET);
 
-    Block CHERRY_SLAB = BlockImpl.get("cherry_slab");
+    Block LIGHT_GRAY_CARPET = BlockImpl.get(BlockKeys.LIGHT_GRAY_CARPET);
 
-    Block DARK_OAK_SLAB = BlockImpl.get("dark_oak_slab");
+    Block CYAN_CARPET = BlockImpl.get(BlockKeys.CYAN_CARPET);
 
-    Block PALE_OAK_SLAB = BlockImpl.get("pale_oak_slab");
+    Block PURPLE_CARPET = BlockImpl.get(BlockKeys.PURPLE_CARPET);
 
-    Block MANGROVE_SLAB = BlockImpl.get("mangrove_slab");
+    Block BLUE_CARPET = BlockImpl.get(BlockKeys.BLUE_CARPET);
 
-    Block BAMBOO_SLAB = BlockImpl.get("bamboo_slab");
+    Block BROWN_CARPET = BlockImpl.get(BlockKeys.BROWN_CARPET);
 
-    Block BAMBOO_MOSAIC_SLAB = BlockImpl.get("bamboo_mosaic_slab");
+    Block GREEN_CARPET = BlockImpl.get(BlockKeys.GREEN_CARPET);
 
-    Block STONE_SLAB = BlockImpl.get("stone_slab");
+    Block RED_CARPET = BlockImpl.get(BlockKeys.RED_CARPET);
 
-    Block SMOOTH_STONE_SLAB = BlockImpl.get("smooth_stone_slab");
+    Block BLACK_CARPET = BlockImpl.get(BlockKeys.BLACK_CARPET);
 
-    Block SANDSTONE_SLAB = BlockImpl.get("sandstone_slab");
+    Block TERRACOTTA = BlockImpl.get(BlockKeys.TERRACOTTA);
 
-    Block CUT_SANDSTONE_SLAB = BlockImpl.get("cut_sandstone_slab");
+    Block COAL_BLOCK = BlockImpl.get(BlockKeys.COAL_BLOCK);
 
-    Block PETRIFIED_OAK_SLAB = BlockImpl.get("petrified_oak_slab");
+    Block PACKED_ICE = BlockImpl.get(BlockKeys.PACKED_ICE);
 
-    Block COBBLESTONE_SLAB = BlockImpl.get("cobblestone_slab");
+    Block PACKED_ICE_BRICKS = BlockImpl.get(BlockKeys.PACKED_ICE_BRICKS);
 
-    Block BRICK_SLAB = BlockImpl.get("brick_slab");
+    Block PACKED_ICE_BRICK_SLAB = BlockImpl.get(BlockKeys.PACKED_ICE_BRICK_SLAB);
 
-    Block STONE_BRICK_SLAB = BlockImpl.get("stone_brick_slab");
+    Block PACKED_ICE_BRICK_STAIRS = BlockImpl.get(BlockKeys.PACKED_ICE_BRICK_STAIRS);
 
-    Block MUD_BRICK_SLAB = BlockImpl.get("mud_brick_slab");
+    Block PACKED_ICE_BRICK_WALL = BlockImpl.get(BlockKeys.PACKED_ICE_BRICK_WALL);
 
-    Block NETHER_BRICK_SLAB = BlockImpl.get("nether_brick_slab");
+    Block CHISELED_PACKED_ICE = BlockImpl.get(BlockKeys.CHISELED_PACKED_ICE);
 
-    Block QUARTZ_SLAB = BlockImpl.get("quartz_slab");
+    Block SUNFLOWER = BlockImpl.get(BlockKeys.SUNFLOWER);
 
-    Block RED_SANDSTONE_SLAB = BlockImpl.get("red_sandstone_slab");
+    Block LILAC = BlockImpl.get(BlockKeys.LILAC);
 
-    Block CUT_RED_SANDSTONE_SLAB = BlockImpl.get("cut_red_sandstone_slab");
+    Block ROSE_BUSH = BlockImpl.get(BlockKeys.ROSE_BUSH);
 
-    Block PURPUR_SLAB = BlockImpl.get("purpur_slab");
+    Block PEONY = BlockImpl.get(BlockKeys.PEONY);
 
-    Block SMOOTH_STONE = BlockImpl.get("smooth_stone");
+    Block TALL_GRASS = BlockImpl.get(BlockKeys.TALL_GRASS);
 
-    Block SMOOTH_SANDSTONE = BlockImpl.get("smooth_sandstone");
+    Block LARGE_FERN = BlockImpl.get(BlockKeys.LARGE_FERN);
 
-    Block SMOOTH_QUARTZ = BlockImpl.get("smooth_quartz");
+    Block WHITE_BANNER = BlockImpl.get(BlockKeys.WHITE_BANNER);
 
-    Block SMOOTH_RED_SANDSTONE = BlockImpl.get("smooth_red_sandstone");
+    Block ORANGE_BANNER = BlockImpl.get(BlockKeys.ORANGE_BANNER);
 
-    Block SPRUCE_FENCE_GATE = BlockImpl.get("spruce_fence_gate");
+    Block MAGENTA_BANNER = BlockImpl.get(BlockKeys.MAGENTA_BANNER);
 
-    Block BIRCH_FENCE_GATE = BlockImpl.get("birch_fence_gate");
+    Block LIGHT_BLUE_BANNER = BlockImpl.get(BlockKeys.LIGHT_BLUE_BANNER);
 
-    Block JUNGLE_FENCE_GATE = BlockImpl.get("jungle_fence_gate");
+    Block YELLOW_BANNER = BlockImpl.get(BlockKeys.YELLOW_BANNER);
 
-    Block ACACIA_FENCE_GATE = BlockImpl.get("acacia_fence_gate");
+    Block LIME_BANNER = BlockImpl.get(BlockKeys.LIME_BANNER);
 
-    Block CHERRY_FENCE_GATE = BlockImpl.get("cherry_fence_gate");
+    Block PINK_BANNER = BlockImpl.get(BlockKeys.PINK_BANNER);
 
-    Block DARK_OAK_FENCE_GATE = BlockImpl.get("dark_oak_fence_gate");
+    Block GRAY_BANNER = BlockImpl.get(BlockKeys.GRAY_BANNER);
 
-    Block PALE_OAK_FENCE_GATE = BlockImpl.get("pale_oak_fence_gate");
+    Block LIGHT_GRAY_BANNER = BlockImpl.get(BlockKeys.LIGHT_GRAY_BANNER);
 
-    Block MANGROVE_FENCE_GATE = BlockImpl.get("mangrove_fence_gate");
+    Block CYAN_BANNER = BlockImpl.get(BlockKeys.CYAN_BANNER);
 
-    Block BAMBOO_FENCE_GATE = BlockImpl.get("bamboo_fence_gate");
+    Block PURPLE_BANNER = BlockImpl.get(BlockKeys.PURPLE_BANNER);
 
-    Block SPRUCE_FENCE = BlockImpl.get("spruce_fence");
+    Block BLUE_BANNER = BlockImpl.get(BlockKeys.BLUE_BANNER);
 
-    Block BIRCH_FENCE = BlockImpl.get("birch_fence");
+    Block BROWN_BANNER = BlockImpl.get(BlockKeys.BROWN_BANNER);
 
-    Block JUNGLE_FENCE = BlockImpl.get("jungle_fence");
+    Block GREEN_BANNER = BlockImpl.get(BlockKeys.GREEN_BANNER);
 
-    Block ACACIA_FENCE = BlockImpl.get("acacia_fence");
+    Block RED_BANNER = BlockImpl.get(BlockKeys.RED_BANNER);
 
-    Block CHERRY_FENCE = BlockImpl.get("cherry_fence");
+    Block BLACK_BANNER = BlockImpl.get(BlockKeys.BLACK_BANNER);
 
-    Block DARK_OAK_FENCE = BlockImpl.get("dark_oak_fence");
+    Block WHITE_WALL_BANNER = BlockImpl.get(BlockKeys.WHITE_WALL_BANNER);
 
-    Block PALE_OAK_FENCE = BlockImpl.get("pale_oak_fence");
+    Block ORANGE_WALL_BANNER = BlockImpl.get(BlockKeys.ORANGE_WALL_BANNER);
 
-    Block MANGROVE_FENCE = BlockImpl.get("mangrove_fence");
+    Block MAGENTA_WALL_BANNER = BlockImpl.get(BlockKeys.MAGENTA_WALL_BANNER);
 
-    Block BAMBOO_FENCE = BlockImpl.get("bamboo_fence");
+    Block LIGHT_BLUE_WALL_BANNER = BlockImpl.get(BlockKeys.LIGHT_BLUE_WALL_BANNER);
 
-    Block SPRUCE_DOOR = BlockImpl.get("spruce_door");
+    Block YELLOW_WALL_BANNER = BlockImpl.get(BlockKeys.YELLOW_WALL_BANNER);
 
-    Block BIRCH_DOOR = BlockImpl.get("birch_door");
+    Block LIME_WALL_BANNER = BlockImpl.get(BlockKeys.LIME_WALL_BANNER);
 
-    Block JUNGLE_DOOR = BlockImpl.get("jungle_door");
+    Block PINK_WALL_BANNER = BlockImpl.get(BlockKeys.PINK_WALL_BANNER);
 
-    Block ACACIA_DOOR = BlockImpl.get("acacia_door");
+    Block GRAY_WALL_BANNER = BlockImpl.get(BlockKeys.GRAY_WALL_BANNER);
 
-    Block CHERRY_DOOR = BlockImpl.get("cherry_door");
+    Block LIGHT_GRAY_WALL_BANNER = BlockImpl.get(BlockKeys.LIGHT_GRAY_WALL_BANNER);
 
-    Block DARK_OAK_DOOR = BlockImpl.get("dark_oak_door");
+    Block CYAN_WALL_BANNER = BlockImpl.get(BlockKeys.CYAN_WALL_BANNER);
 
-    Block PALE_OAK_DOOR = BlockImpl.get("pale_oak_door");
+    Block PURPLE_WALL_BANNER = BlockImpl.get(BlockKeys.PURPLE_WALL_BANNER);
 
-    Block MANGROVE_DOOR = BlockImpl.get("mangrove_door");
+    Block BLUE_WALL_BANNER = BlockImpl.get(BlockKeys.BLUE_WALL_BANNER);
 
-    Block BAMBOO_DOOR = BlockImpl.get("bamboo_door");
+    Block BROWN_WALL_BANNER = BlockImpl.get(BlockKeys.BROWN_WALL_BANNER);
 
-    Block END_ROD = BlockImpl.get("end_rod");
+    Block GREEN_WALL_BANNER = BlockImpl.get(BlockKeys.GREEN_WALL_BANNER);
 
-    Block CHORUS_PLANT = BlockImpl.get("chorus_plant");
+    Block RED_WALL_BANNER = BlockImpl.get(BlockKeys.RED_WALL_BANNER);
 
-    Block CHORUS_FLOWER = BlockImpl.get("chorus_flower");
+    Block BLACK_WALL_BANNER = BlockImpl.get(BlockKeys.BLACK_WALL_BANNER);
 
-    Block PURPUR_BLOCK = BlockImpl.get("purpur_block");
+    Block RED_SANDSTONE = BlockImpl.get(BlockKeys.RED_SANDSTONE);
 
-    Block PURPUR_PILLAR = BlockImpl.get("purpur_pillar");
+    Block CHISELED_RED_SANDSTONE = BlockImpl.get(BlockKeys.CHISELED_RED_SANDSTONE);
 
-    Block PURPUR_STAIRS = BlockImpl.get("purpur_stairs");
+    Block CUT_RED_SANDSTONE = BlockImpl.get(BlockKeys.CUT_RED_SANDSTONE);
 
-    Block END_STONE_BRICKS = BlockImpl.get("end_stone_bricks");
+    Block RED_SANDSTONE_STAIRS = BlockImpl.get(BlockKeys.RED_SANDSTONE_STAIRS);
 
-    Block TORCHFLOWER_CROP = BlockImpl.get("torchflower_crop");
+    Block OAK_SLAB = BlockImpl.get(BlockKeys.OAK_SLAB);
 
-    Block PITCHER_CROP = BlockImpl.get("pitcher_crop");
+    Block SPRUCE_SLAB = BlockImpl.get(BlockKeys.SPRUCE_SLAB);
 
-    Block PITCHER_PLANT = BlockImpl.get("pitcher_plant");
+    Block BIRCH_SLAB = BlockImpl.get(BlockKeys.BIRCH_SLAB);
 
-    Block BEETROOTS = BlockImpl.get("beetroots");
+    Block JUNGLE_SLAB = BlockImpl.get(BlockKeys.JUNGLE_SLAB);
 
-    Block DIRT_PATH = BlockImpl.get("dirt_path");
+    Block ACACIA_SLAB = BlockImpl.get(BlockKeys.ACACIA_SLAB);
 
-    Block END_GATEWAY = BlockImpl.get("end_gateway");
+    Block CHERRY_SLAB = BlockImpl.get(BlockKeys.CHERRY_SLAB);
 
-    Block REPEATING_COMMAND_BLOCK = BlockImpl.get("repeating_command_block");
+    Block DARK_OAK_SLAB = BlockImpl.get(BlockKeys.DARK_OAK_SLAB);
 
-    Block CHAIN_COMMAND_BLOCK = BlockImpl.get("chain_command_block");
+    Block PALE_OAK_SLAB = BlockImpl.get(BlockKeys.PALE_OAK_SLAB);
 
-    Block FROSTED_ICE = BlockImpl.get("frosted_ice");
+    Block MANGROVE_SLAB = BlockImpl.get(BlockKeys.MANGROVE_SLAB);
 
-    Block MAGMA_BLOCK = BlockImpl.get("magma_block");
+    Block POPLAR_SLAB = BlockImpl.get(BlockKeys.POPLAR_SLAB);
 
-    Block NETHER_WART_BLOCK = BlockImpl.get("nether_wart_block");
+    Block BAMBOO_SLAB = BlockImpl.get(BlockKeys.BAMBOO_SLAB);
 
-    Block RED_NETHER_BRICKS = BlockImpl.get("red_nether_bricks");
+    Block BAMBOO_MOSAIC_SLAB = BlockImpl.get(BlockKeys.BAMBOO_MOSAIC_SLAB);
 
-    Block BONE_BLOCK = BlockImpl.get("bone_block");
+    Block STONE_SLAB = BlockImpl.get(BlockKeys.STONE_SLAB);
 
-    Block STRUCTURE_VOID = BlockImpl.get("structure_void");
+    Block SANDSTONE_SLAB = BlockImpl.get(BlockKeys.SANDSTONE_SLAB);
 
-    Block OBSERVER = BlockImpl.get("observer");
+    Block CUT_SANDSTONE_SLAB = BlockImpl.get(BlockKeys.CUT_SANDSTONE_SLAB);
 
-    Block SHULKER_BOX = BlockImpl.get("shulker_box");
+    Block PETRIFIED_OAK_SLAB = BlockImpl.get(BlockKeys.PETRIFIED_OAK_SLAB);
 
-    Block WHITE_SHULKER_BOX = BlockImpl.get("white_shulker_box");
+    Block COBBLESTONE_SLAB = BlockImpl.get(BlockKeys.COBBLESTONE_SLAB);
 
-    Block ORANGE_SHULKER_BOX = BlockImpl.get("orange_shulker_box");
+    Block BRICK_SLAB = BlockImpl.get(BlockKeys.BRICK_SLAB);
 
-    Block MAGENTA_SHULKER_BOX = BlockImpl.get("magenta_shulker_box");
+    Block STONE_BRICK_SLAB = BlockImpl.get(BlockKeys.STONE_BRICK_SLAB);
 
-    Block LIGHT_BLUE_SHULKER_BOX = BlockImpl.get("light_blue_shulker_box");
+    Block MUD_BRICK_SLAB = BlockImpl.get(BlockKeys.MUD_BRICK_SLAB);
 
-    Block YELLOW_SHULKER_BOX = BlockImpl.get("yellow_shulker_box");
+    Block NETHER_BRICK_SLAB = BlockImpl.get(BlockKeys.NETHER_BRICK_SLAB);
 
-    Block LIME_SHULKER_BOX = BlockImpl.get("lime_shulker_box");
+    Block QUARTZ_SLAB = BlockImpl.get(BlockKeys.QUARTZ_SLAB);
 
-    Block PINK_SHULKER_BOX = BlockImpl.get("pink_shulker_box");
+    Block RED_SANDSTONE_SLAB = BlockImpl.get(BlockKeys.RED_SANDSTONE_SLAB);
 
-    Block GRAY_SHULKER_BOX = BlockImpl.get("gray_shulker_box");
+    Block CUT_RED_SANDSTONE_SLAB = BlockImpl.get(BlockKeys.CUT_RED_SANDSTONE_SLAB);
 
-    Block LIGHT_GRAY_SHULKER_BOX = BlockImpl.get("light_gray_shulker_box");
+    Block SMOOTH_STONE = BlockImpl.get(BlockKeys.SMOOTH_STONE);
 
-    Block CYAN_SHULKER_BOX = BlockImpl.get("cyan_shulker_box");
+    Block SMOOTH_STONE_SLAB = BlockImpl.get(BlockKeys.SMOOTH_STONE_SLAB);
 
-    Block PURPLE_SHULKER_BOX = BlockImpl.get("purple_shulker_box");
+    Block SMOOTH_SANDSTONE = BlockImpl.get(BlockKeys.SMOOTH_SANDSTONE);
 
-    Block BLUE_SHULKER_BOX = BlockImpl.get("blue_shulker_box");
+    Block SMOOTH_QUARTZ = BlockImpl.get(BlockKeys.SMOOTH_QUARTZ);
 
-    Block BROWN_SHULKER_BOX = BlockImpl.get("brown_shulker_box");
+    Block SMOOTH_RED_SANDSTONE = BlockImpl.get(BlockKeys.SMOOTH_RED_SANDSTONE);
 
-    Block GREEN_SHULKER_BOX = BlockImpl.get("green_shulker_box");
+    Block SPRUCE_FENCE_GATE = BlockImpl.get(BlockKeys.SPRUCE_FENCE_GATE);
 
-    Block RED_SHULKER_BOX = BlockImpl.get("red_shulker_box");
+    Block BIRCH_FENCE_GATE = BlockImpl.get(BlockKeys.BIRCH_FENCE_GATE);
 
-    Block BLACK_SHULKER_BOX = BlockImpl.get("black_shulker_box");
+    Block JUNGLE_FENCE_GATE = BlockImpl.get(BlockKeys.JUNGLE_FENCE_GATE);
 
-    Block WHITE_GLAZED_TERRACOTTA = BlockImpl.get("white_glazed_terracotta");
+    Block ACACIA_FENCE_GATE = BlockImpl.get(BlockKeys.ACACIA_FENCE_GATE);
 
-    Block ORANGE_GLAZED_TERRACOTTA = BlockImpl.get("orange_glazed_terracotta");
+    Block CHERRY_FENCE_GATE = BlockImpl.get(BlockKeys.CHERRY_FENCE_GATE);
 
-    Block MAGENTA_GLAZED_TERRACOTTA = BlockImpl.get("magenta_glazed_terracotta");
+    Block DARK_OAK_FENCE_GATE = BlockImpl.get(BlockKeys.DARK_OAK_FENCE_GATE);
 
-    Block LIGHT_BLUE_GLAZED_TERRACOTTA = BlockImpl.get("light_blue_glazed_terracotta");
+    Block PALE_OAK_FENCE_GATE = BlockImpl.get(BlockKeys.PALE_OAK_FENCE_GATE);
 
-    Block YELLOW_GLAZED_TERRACOTTA = BlockImpl.get("yellow_glazed_terracotta");
+    Block MANGROVE_FENCE_GATE = BlockImpl.get(BlockKeys.MANGROVE_FENCE_GATE);
 
-    Block LIME_GLAZED_TERRACOTTA = BlockImpl.get("lime_glazed_terracotta");
+    Block POPLAR_FENCE_GATE = BlockImpl.get(BlockKeys.POPLAR_FENCE_GATE);
 
-    Block PINK_GLAZED_TERRACOTTA = BlockImpl.get("pink_glazed_terracotta");
+    Block BAMBOO_FENCE_GATE = BlockImpl.get(BlockKeys.BAMBOO_FENCE_GATE);
 
-    Block GRAY_GLAZED_TERRACOTTA = BlockImpl.get("gray_glazed_terracotta");
+    Block SPRUCE_FENCE = BlockImpl.get(BlockKeys.SPRUCE_FENCE);
 
-    Block LIGHT_GRAY_GLAZED_TERRACOTTA = BlockImpl.get("light_gray_glazed_terracotta");
+    Block BIRCH_FENCE = BlockImpl.get(BlockKeys.BIRCH_FENCE);
 
-    Block CYAN_GLAZED_TERRACOTTA = BlockImpl.get("cyan_glazed_terracotta");
+    Block JUNGLE_FENCE = BlockImpl.get(BlockKeys.JUNGLE_FENCE);
 
-    Block PURPLE_GLAZED_TERRACOTTA = BlockImpl.get("purple_glazed_terracotta");
+    Block ACACIA_FENCE = BlockImpl.get(BlockKeys.ACACIA_FENCE);
 
-    Block BLUE_GLAZED_TERRACOTTA = BlockImpl.get("blue_glazed_terracotta");
+    Block CHERRY_FENCE = BlockImpl.get(BlockKeys.CHERRY_FENCE);
 
-    Block BROWN_GLAZED_TERRACOTTA = BlockImpl.get("brown_glazed_terracotta");
+    Block DARK_OAK_FENCE = BlockImpl.get(BlockKeys.DARK_OAK_FENCE);
 
-    Block GREEN_GLAZED_TERRACOTTA = BlockImpl.get("green_glazed_terracotta");
+    Block PALE_OAK_FENCE = BlockImpl.get(BlockKeys.PALE_OAK_FENCE);
 
-    Block RED_GLAZED_TERRACOTTA = BlockImpl.get("red_glazed_terracotta");
+    Block MANGROVE_FENCE = BlockImpl.get(BlockKeys.MANGROVE_FENCE);
 
-    Block BLACK_GLAZED_TERRACOTTA = BlockImpl.get("black_glazed_terracotta");
+    Block POPLAR_FENCE = BlockImpl.get(BlockKeys.POPLAR_FENCE);
 
-    Block WHITE_CONCRETE = BlockImpl.get("white_concrete");
+    Block BAMBOO_FENCE = BlockImpl.get(BlockKeys.BAMBOO_FENCE);
 
-    Block ORANGE_CONCRETE = BlockImpl.get("orange_concrete");
+    Block SPRUCE_DOOR = BlockImpl.get(BlockKeys.SPRUCE_DOOR);
 
-    Block MAGENTA_CONCRETE = BlockImpl.get("magenta_concrete");
+    Block BIRCH_DOOR = BlockImpl.get(BlockKeys.BIRCH_DOOR);
 
-    Block LIGHT_BLUE_CONCRETE = BlockImpl.get("light_blue_concrete");
+    Block JUNGLE_DOOR = BlockImpl.get(BlockKeys.JUNGLE_DOOR);
 
-    Block YELLOW_CONCRETE = BlockImpl.get("yellow_concrete");
+    Block ACACIA_DOOR = BlockImpl.get(BlockKeys.ACACIA_DOOR);
 
-    Block LIME_CONCRETE = BlockImpl.get("lime_concrete");
+    Block CHERRY_DOOR = BlockImpl.get(BlockKeys.CHERRY_DOOR);
 
-    Block PINK_CONCRETE = BlockImpl.get("pink_concrete");
+    Block DARK_OAK_DOOR = BlockImpl.get(BlockKeys.DARK_OAK_DOOR);
 
-    Block GRAY_CONCRETE = BlockImpl.get("gray_concrete");
+    Block PALE_OAK_DOOR = BlockImpl.get(BlockKeys.PALE_OAK_DOOR);
 
-    Block LIGHT_GRAY_CONCRETE = BlockImpl.get("light_gray_concrete");
+    Block MANGROVE_DOOR = BlockImpl.get(BlockKeys.MANGROVE_DOOR);
 
-    Block CYAN_CONCRETE = BlockImpl.get("cyan_concrete");
+    Block POPLAR_DOOR = BlockImpl.get(BlockKeys.POPLAR_DOOR);
 
-    Block PURPLE_CONCRETE = BlockImpl.get("purple_concrete");
+    Block BAMBOO_DOOR = BlockImpl.get(BlockKeys.BAMBOO_DOOR);
 
-    Block BLUE_CONCRETE = BlockImpl.get("blue_concrete");
+    Block END_ROD = BlockImpl.get(BlockKeys.END_ROD);
 
-    Block BROWN_CONCRETE = BlockImpl.get("brown_concrete");
+    Block CHORUS_PLANT = BlockImpl.get(BlockKeys.CHORUS_PLANT);
 
-    Block GREEN_CONCRETE = BlockImpl.get("green_concrete");
+    Block CHORUS_FLOWER = BlockImpl.get(BlockKeys.CHORUS_FLOWER);
 
-    Block RED_CONCRETE = BlockImpl.get("red_concrete");
+    Block PURPUR_BLOCK = BlockImpl.get(BlockKeys.PURPUR_BLOCK);
 
-    Block BLACK_CONCRETE = BlockImpl.get("black_concrete");
+    Block PURPUR_SLAB = BlockImpl.get(BlockKeys.PURPUR_SLAB);
 
-    Block WHITE_CONCRETE_POWDER = BlockImpl.get("white_concrete_powder");
+    Block PURPUR_PILLAR = BlockImpl.get(BlockKeys.PURPUR_PILLAR);
 
-    Block ORANGE_CONCRETE_POWDER = BlockImpl.get("orange_concrete_powder");
+    Block PURPUR_STAIRS = BlockImpl.get(BlockKeys.PURPUR_STAIRS);
 
-    Block MAGENTA_CONCRETE_POWDER = BlockImpl.get("magenta_concrete_powder");
+    Block END_STONE_BRICKS = BlockImpl.get(BlockKeys.END_STONE_BRICKS);
 
-    Block LIGHT_BLUE_CONCRETE_POWDER = BlockImpl.get("light_blue_concrete_powder");
+    Block TORCHFLOWER_CROP = BlockImpl.get(BlockKeys.TORCHFLOWER_CROP);
 
-    Block YELLOW_CONCRETE_POWDER = BlockImpl.get("yellow_concrete_powder");
+    Block PITCHER_CROP = BlockImpl.get(BlockKeys.PITCHER_CROP);
 
-    Block LIME_CONCRETE_POWDER = BlockImpl.get("lime_concrete_powder");
+    Block PITCHER_PLANT = BlockImpl.get(BlockKeys.PITCHER_PLANT);
 
-    Block PINK_CONCRETE_POWDER = BlockImpl.get("pink_concrete_powder");
+    Block BEETROOTS = BlockImpl.get(BlockKeys.BEETROOTS);
 
-    Block GRAY_CONCRETE_POWDER = BlockImpl.get("gray_concrete_powder");
+    Block DIRT_PATH = BlockImpl.get(BlockKeys.DIRT_PATH);
 
-    Block LIGHT_GRAY_CONCRETE_POWDER = BlockImpl.get("light_gray_concrete_powder");
+    Block END_GATEWAY = BlockImpl.get(BlockKeys.END_GATEWAY);
 
-    Block CYAN_CONCRETE_POWDER = BlockImpl.get("cyan_concrete_powder");
+    Block REPEATING_COMMAND_BLOCK = BlockImpl.get(BlockKeys.REPEATING_COMMAND_BLOCK);
 
-    Block PURPLE_CONCRETE_POWDER = BlockImpl.get("purple_concrete_powder");
+    Block CHAIN_COMMAND_BLOCK = BlockImpl.get(BlockKeys.CHAIN_COMMAND_BLOCK);
 
-    Block BLUE_CONCRETE_POWDER = BlockImpl.get("blue_concrete_powder");
+    Block FROSTED_ICE = BlockImpl.get(BlockKeys.FROSTED_ICE);
 
-    Block BROWN_CONCRETE_POWDER = BlockImpl.get("brown_concrete_powder");
+    Block BRITTLE_ICE = BlockImpl.get(BlockKeys.BRITTLE_ICE);
 
-    Block GREEN_CONCRETE_POWDER = BlockImpl.get("green_concrete_powder");
+    Block MAGMA_BLOCK = BlockImpl.get(BlockKeys.MAGMA_BLOCK);
 
-    Block RED_CONCRETE_POWDER = BlockImpl.get("red_concrete_powder");
+    Block NETHER_WART_BLOCK = BlockImpl.get(BlockKeys.NETHER_WART_BLOCK);
 
-    Block BLACK_CONCRETE_POWDER = BlockImpl.get("black_concrete_powder");
+    Block RED_NETHER_BRICKS = BlockImpl.get(BlockKeys.RED_NETHER_BRICKS);
 
-    Block KELP = BlockImpl.get("kelp");
+    Block BONE_BLOCK = BlockImpl.get(BlockKeys.BONE_BLOCK);
 
-    Block KELP_PLANT = BlockImpl.get("kelp_plant");
+    Block STRUCTURE_VOID = BlockImpl.get(BlockKeys.STRUCTURE_VOID);
 
-    Block DRIED_KELP_BLOCK = BlockImpl.get("dried_kelp_block");
+    Block OBSERVER = BlockImpl.get(BlockKeys.OBSERVER);
 
-    Block TURTLE_EGG = BlockImpl.get("turtle_egg");
+    Block SHULKER_BOX = BlockImpl.get(BlockKeys.SHULKER_BOX);
 
-    Block SNIFFER_EGG = BlockImpl.get("sniffer_egg");
+    Block WHITE_SHULKER_BOX = BlockImpl.get(BlockKeys.WHITE_SHULKER_BOX);
 
-    Block DRIED_GHAST = BlockImpl.get("dried_ghast");
+    Block ORANGE_SHULKER_BOX = BlockImpl.get(BlockKeys.ORANGE_SHULKER_BOX);
 
-    Block DEAD_TUBE_CORAL_BLOCK = BlockImpl.get("dead_tube_coral_block");
+    Block MAGENTA_SHULKER_BOX = BlockImpl.get(BlockKeys.MAGENTA_SHULKER_BOX);
 
-    Block DEAD_BRAIN_CORAL_BLOCK = BlockImpl.get("dead_brain_coral_block");
+    Block LIGHT_BLUE_SHULKER_BOX = BlockImpl.get(BlockKeys.LIGHT_BLUE_SHULKER_BOX);
 
-    Block DEAD_BUBBLE_CORAL_BLOCK = BlockImpl.get("dead_bubble_coral_block");
+    Block YELLOW_SHULKER_BOX = BlockImpl.get(BlockKeys.YELLOW_SHULKER_BOX);
 
-    Block DEAD_FIRE_CORAL_BLOCK = BlockImpl.get("dead_fire_coral_block");
+    Block LIME_SHULKER_BOX = BlockImpl.get(BlockKeys.LIME_SHULKER_BOX);
 
-    Block DEAD_HORN_CORAL_BLOCK = BlockImpl.get("dead_horn_coral_block");
+    Block PINK_SHULKER_BOX = BlockImpl.get(BlockKeys.PINK_SHULKER_BOX);
 
-    Block TUBE_CORAL_BLOCK = BlockImpl.get("tube_coral_block");
+    Block GRAY_SHULKER_BOX = BlockImpl.get(BlockKeys.GRAY_SHULKER_BOX);
 
-    Block BRAIN_CORAL_BLOCK = BlockImpl.get("brain_coral_block");
+    Block LIGHT_GRAY_SHULKER_BOX = BlockImpl.get(BlockKeys.LIGHT_GRAY_SHULKER_BOX);
 
-    Block BUBBLE_CORAL_BLOCK = BlockImpl.get("bubble_coral_block");
+    Block CYAN_SHULKER_BOX = BlockImpl.get(BlockKeys.CYAN_SHULKER_BOX);
 
-    Block FIRE_CORAL_BLOCK = BlockImpl.get("fire_coral_block");
+    Block PURPLE_SHULKER_BOX = BlockImpl.get(BlockKeys.PURPLE_SHULKER_BOX);
 
-    Block HORN_CORAL_BLOCK = BlockImpl.get("horn_coral_block");
+    Block BLUE_SHULKER_BOX = BlockImpl.get(BlockKeys.BLUE_SHULKER_BOX);
 
-    Block DEAD_TUBE_CORAL = BlockImpl.get("dead_tube_coral");
+    Block BROWN_SHULKER_BOX = BlockImpl.get(BlockKeys.BROWN_SHULKER_BOX);
 
-    Block DEAD_BRAIN_CORAL = BlockImpl.get("dead_brain_coral");
+    Block GREEN_SHULKER_BOX = BlockImpl.get(BlockKeys.GREEN_SHULKER_BOX);
 
-    Block DEAD_BUBBLE_CORAL = BlockImpl.get("dead_bubble_coral");
+    Block RED_SHULKER_BOX = BlockImpl.get(BlockKeys.RED_SHULKER_BOX);
 
-    Block DEAD_FIRE_CORAL = BlockImpl.get("dead_fire_coral");
+    Block BLACK_SHULKER_BOX = BlockImpl.get(BlockKeys.BLACK_SHULKER_BOX);
 
-    Block DEAD_HORN_CORAL = BlockImpl.get("dead_horn_coral");
+    Block WHITE_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.WHITE_GLAZED_TERRACOTTA);
 
-    Block TUBE_CORAL = BlockImpl.get("tube_coral");
+    Block ORANGE_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.ORANGE_GLAZED_TERRACOTTA);
 
-    Block BRAIN_CORAL = BlockImpl.get("brain_coral");
+    Block MAGENTA_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.MAGENTA_GLAZED_TERRACOTTA);
 
-    Block BUBBLE_CORAL = BlockImpl.get("bubble_coral");
+    Block LIGHT_BLUE_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.LIGHT_BLUE_GLAZED_TERRACOTTA);
 
-    Block FIRE_CORAL = BlockImpl.get("fire_coral");
+    Block YELLOW_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.YELLOW_GLAZED_TERRACOTTA);
 
-    Block HORN_CORAL = BlockImpl.get("horn_coral");
+    Block LIME_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.LIME_GLAZED_TERRACOTTA);
 
-    Block DEAD_TUBE_CORAL_FAN = BlockImpl.get("dead_tube_coral_fan");
+    Block PINK_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.PINK_GLAZED_TERRACOTTA);
 
-    Block DEAD_BRAIN_CORAL_FAN = BlockImpl.get("dead_brain_coral_fan");
+    Block GRAY_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.GRAY_GLAZED_TERRACOTTA);
 
-    Block DEAD_BUBBLE_CORAL_FAN = BlockImpl.get("dead_bubble_coral_fan");
+    Block LIGHT_GRAY_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.LIGHT_GRAY_GLAZED_TERRACOTTA);
 
-    Block DEAD_FIRE_CORAL_FAN = BlockImpl.get("dead_fire_coral_fan");
+    Block CYAN_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.CYAN_GLAZED_TERRACOTTA);
 
-    Block DEAD_HORN_CORAL_FAN = BlockImpl.get("dead_horn_coral_fan");
+    Block PURPLE_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.PURPLE_GLAZED_TERRACOTTA);
 
-    Block TUBE_CORAL_FAN = BlockImpl.get("tube_coral_fan");
+    Block BLUE_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.BLUE_GLAZED_TERRACOTTA);
 
-    Block BRAIN_CORAL_FAN = BlockImpl.get("brain_coral_fan");
+    Block BROWN_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.BROWN_GLAZED_TERRACOTTA);
 
-    Block BUBBLE_CORAL_FAN = BlockImpl.get("bubble_coral_fan");
+    Block GREEN_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.GREEN_GLAZED_TERRACOTTA);
 
-    Block FIRE_CORAL_FAN = BlockImpl.get("fire_coral_fan");
+    Block RED_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.RED_GLAZED_TERRACOTTA);
 
-    Block HORN_CORAL_FAN = BlockImpl.get("horn_coral_fan");
+    Block BLACK_GLAZED_TERRACOTTA = BlockImpl.get(BlockKeys.BLACK_GLAZED_TERRACOTTA);
 
-    Block DEAD_TUBE_CORAL_WALL_FAN = BlockImpl.get("dead_tube_coral_wall_fan");
+    Block WHITE_CONCRETE = BlockImpl.get(BlockKeys.WHITE_CONCRETE);
 
-    Block DEAD_BRAIN_CORAL_WALL_FAN = BlockImpl.get("dead_brain_coral_wall_fan");
+    Block ORANGE_CONCRETE = BlockImpl.get(BlockKeys.ORANGE_CONCRETE);
 
-    Block DEAD_BUBBLE_CORAL_WALL_FAN = BlockImpl.get("dead_bubble_coral_wall_fan");
+    Block MAGENTA_CONCRETE = BlockImpl.get(BlockKeys.MAGENTA_CONCRETE);
 
-    Block DEAD_FIRE_CORAL_WALL_FAN = BlockImpl.get("dead_fire_coral_wall_fan");
+    Block LIGHT_BLUE_CONCRETE = BlockImpl.get(BlockKeys.LIGHT_BLUE_CONCRETE);
 
-    Block DEAD_HORN_CORAL_WALL_FAN = BlockImpl.get("dead_horn_coral_wall_fan");
+    Block YELLOW_CONCRETE = BlockImpl.get(BlockKeys.YELLOW_CONCRETE);
 
-    Block TUBE_CORAL_WALL_FAN = BlockImpl.get("tube_coral_wall_fan");
+    Block LIME_CONCRETE = BlockImpl.get(BlockKeys.LIME_CONCRETE);
 
-    Block BRAIN_CORAL_WALL_FAN = BlockImpl.get("brain_coral_wall_fan");
+    Block PINK_CONCRETE = BlockImpl.get(BlockKeys.PINK_CONCRETE);
 
-    Block BUBBLE_CORAL_WALL_FAN = BlockImpl.get("bubble_coral_wall_fan");
+    Block GRAY_CONCRETE = BlockImpl.get(BlockKeys.GRAY_CONCRETE);
 
-    Block FIRE_CORAL_WALL_FAN = BlockImpl.get("fire_coral_wall_fan");
+    Block LIGHT_GRAY_CONCRETE = BlockImpl.get(BlockKeys.LIGHT_GRAY_CONCRETE);
 
-    Block HORN_CORAL_WALL_FAN = BlockImpl.get("horn_coral_wall_fan");
+    Block CYAN_CONCRETE = BlockImpl.get(BlockKeys.CYAN_CONCRETE);
 
-    Block SEA_PICKLE = BlockImpl.get("sea_pickle");
+    Block PURPLE_CONCRETE = BlockImpl.get(BlockKeys.PURPLE_CONCRETE);
 
-    Block BLUE_ICE = BlockImpl.get("blue_ice");
+    Block BLUE_CONCRETE = BlockImpl.get(BlockKeys.BLUE_CONCRETE);
 
-    Block CONDUIT = BlockImpl.get("conduit");
+    Block BROWN_CONCRETE = BlockImpl.get(BlockKeys.BROWN_CONCRETE);
 
-    Block BAMBOO_SAPLING = BlockImpl.get("bamboo_sapling");
+    Block GREEN_CONCRETE = BlockImpl.get(BlockKeys.GREEN_CONCRETE);
 
-    Block BAMBOO = BlockImpl.get("bamboo");
+    Block RED_CONCRETE = BlockImpl.get(BlockKeys.RED_CONCRETE);
 
-    Block POTTED_BAMBOO = BlockImpl.get("potted_bamboo");
+    Block BLACK_CONCRETE = BlockImpl.get(BlockKeys.BLACK_CONCRETE);
 
-    Block VOID_AIR = BlockImpl.get("void_air");
+    Block WHITE_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.WHITE_CONCRETE_STAIRS);
 
-    Block CAVE_AIR = BlockImpl.get("cave_air");
+    Block ORANGE_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.ORANGE_CONCRETE_STAIRS);
 
-    Block BUBBLE_COLUMN = BlockImpl.get("bubble_column");
+    Block MAGENTA_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.MAGENTA_CONCRETE_STAIRS);
 
-    Block POLISHED_GRANITE_STAIRS = BlockImpl.get("polished_granite_stairs");
+    Block LIGHT_BLUE_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.LIGHT_BLUE_CONCRETE_STAIRS);
 
-    Block SMOOTH_RED_SANDSTONE_STAIRS = BlockImpl.get("smooth_red_sandstone_stairs");
+    Block YELLOW_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.YELLOW_CONCRETE_STAIRS);
 
-    Block MOSSY_STONE_BRICK_STAIRS = BlockImpl.get("mossy_stone_brick_stairs");
+    Block LIME_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.LIME_CONCRETE_STAIRS);
 
-    Block POLISHED_DIORITE_STAIRS = BlockImpl.get("polished_diorite_stairs");
+    Block PINK_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.PINK_CONCRETE_STAIRS);
 
-    Block MOSSY_COBBLESTONE_STAIRS = BlockImpl.get("mossy_cobblestone_stairs");
+    Block GRAY_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.GRAY_CONCRETE_STAIRS);
 
-    Block END_STONE_BRICK_STAIRS = BlockImpl.get("end_stone_brick_stairs");
+    Block LIGHT_GRAY_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.LIGHT_GRAY_CONCRETE_STAIRS);
 
-    Block STONE_STAIRS = BlockImpl.get("stone_stairs");
+    Block CYAN_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.CYAN_CONCRETE_STAIRS);
 
-    Block SMOOTH_SANDSTONE_STAIRS = BlockImpl.get("smooth_sandstone_stairs");
+    Block PURPLE_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.PURPLE_CONCRETE_STAIRS);
 
-    Block SMOOTH_QUARTZ_STAIRS = BlockImpl.get("smooth_quartz_stairs");
+    Block BLUE_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.BLUE_CONCRETE_STAIRS);
 
-    Block GRANITE_STAIRS = BlockImpl.get("granite_stairs");
+    Block BROWN_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.BROWN_CONCRETE_STAIRS);
 
-    Block ANDESITE_STAIRS = BlockImpl.get("andesite_stairs");
+    Block GREEN_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.GREEN_CONCRETE_STAIRS);
 
-    Block RED_NETHER_BRICK_STAIRS = BlockImpl.get("red_nether_brick_stairs");
+    Block RED_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.RED_CONCRETE_STAIRS);
 
-    Block POLISHED_ANDESITE_STAIRS = BlockImpl.get("polished_andesite_stairs");
+    Block BLACK_CONCRETE_STAIRS = BlockImpl.get(BlockKeys.BLACK_CONCRETE_STAIRS);
 
-    Block DIORITE_STAIRS = BlockImpl.get("diorite_stairs");
+    Block WHITE_CONCRETE_SLAB = BlockImpl.get(BlockKeys.WHITE_CONCRETE_SLAB);
 
-    Block POLISHED_GRANITE_SLAB = BlockImpl.get("polished_granite_slab");
+    Block ORANGE_CONCRETE_SLAB = BlockImpl.get(BlockKeys.ORANGE_CONCRETE_SLAB);
 
-    Block SMOOTH_RED_SANDSTONE_SLAB = BlockImpl.get("smooth_red_sandstone_slab");
+    Block MAGENTA_CONCRETE_SLAB = BlockImpl.get(BlockKeys.MAGENTA_CONCRETE_SLAB);
 
-    Block MOSSY_STONE_BRICK_SLAB = BlockImpl.get("mossy_stone_brick_slab");
+    Block LIGHT_BLUE_CONCRETE_SLAB = BlockImpl.get(BlockKeys.LIGHT_BLUE_CONCRETE_SLAB);
 
-    Block POLISHED_DIORITE_SLAB = BlockImpl.get("polished_diorite_slab");
+    Block YELLOW_CONCRETE_SLAB = BlockImpl.get(BlockKeys.YELLOW_CONCRETE_SLAB);
 
-    Block MOSSY_COBBLESTONE_SLAB = BlockImpl.get("mossy_cobblestone_slab");
+    Block LIME_CONCRETE_SLAB = BlockImpl.get(BlockKeys.LIME_CONCRETE_SLAB);
 
-    Block END_STONE_BRICK_SLAB = BlockImpl.get("end_stone_brick_slab");
+    Block PINK_CONCRETE_SLAB = BlockImpl.get(BlockKeys.PINK_CONCRETE_SLAB);
 
-    Block SMOOTH_SANDSTONE_SLAB = BlockImpl.get("smooth_sandstone_slab");
+    Block GRAY_CONCRETE_SLAB = BlockImpl.get(BlockKeys.GRAY_CONCRETE_SLAB);
 
-    Block SMOOTH_QUARTZ_SLAB = BlockImpl.get("smooth_quartz_slab");
+    Block LIGHT_GRAY_CONCRETE_SLAB = BlockImpl.get(BlockKeys.LIGHT_GRAY_CONCRETE_SLAB);
 
-    Block GRANITE_SLAB = BlockImpl.get("granite_slab");
+    Block CYAN_CONCRETE_SLAB = BlockImpl.get(BlockKeys.CYAN_CONCRETE_SLAB);
 
-    Block ANDESITE_SLAB = BlockImpl.get("andesite_slab");
+    Block PURPLE_CONCRETE_SLAB = BlockImpl.get(BlockKeys.PURPLE_CONCRETE_SLAB);
 
-    Block RED_NETHER_BRICK_SLAB = BlockImpl.get("red_nether_brick_slab");
+    Block BLUE_CONCRETE_SLAB = BlockImpl.get(BlockKeys.BLUE_CONCRETE_SLAB);
 
-    Block POLISHED_ANDESITE_SLAB = BlockImpl.get("polished_andesite_slab");
+    Block BROWN_CONCRETE_SLAB = BlockImpl.get(BlockKeys.BROWN_CONCRETE_SLAB);
 
-    Block DIORITE_SLAB = BlockImpl.get("diorite_slab");
+    Block GREEN_CONCRETE_SLAB = BlockImpl.get(BlockKeys.GREEN_CONCRETE_SLAB);
 
-    Block BRICK_WALL = BlockImpl.get("brick_wall");
+    Block RED_CONCRETE_SLAB = BlockImpl.get(BlockKeys.RED_CONCRETE_SLAB);
 
-    Block PRISMARINE_WALL = BlockImpl.get("prismarine_wall");
+    Block BLACK_CONCRETE_SLAB = BlockImpl.get(BlockKeys.BLACK_CONCRETE_SLAB);
 
-    Block RED_SANDSTONE_WALL = BlockImpl.get("red_sandstone_wall");
+    Block WHITE_CONCRETE_POWDER = BlockImpl.get(BlockKeys.WHITE_CONCRETE_POWDER);
 
-    Block MOSSY_STONE_BRICK_WALL = BlockImpl.get("mossy_stone_brick_wall");
+    Block ORANGE_CONCRETE_POWDER = BlockImpl.get(BlockKeys.ORANGE_CONCRETE_POWDER);
 
-    Block GRANITE_WALL = BlockImpl.get("granite_wall");
+    Block MAGENTA_CONCRETE_POWDER = BlockImpl.get(BlockKeys.MAGENTA_CONCRETE_POWDER);
 
-    Block STONE_BRICK_WALL = BlockImpl.get("stone_brick_wall");
+    Block LIGHT_BLUE_CONCRETE_POWDER = BlockImpl.get(BlockKeys.LIGHT_BLUE_CONCRETE_POWDER);
 
-    Block MUD_BRICK_WALL = BlockImpl.get("mud_brick_wall");
+    Block YELLOW_CONCRETE_POWDER = BlockImpl.get(BlockKeys.YELLOW_CONCRETE_POWDER);
 
-    Block NETHER_BRICK_WALL = BlockImpl.get("nether_brick_wall");
+    Block LIME_CONCRETE_POWDER = BlockImpl.get(BlockKeys.LIME_CONCRETE_POWDER);
 
-    Block ANDESITE_WALL = BlockImpl.get("andesite_wall");
+    Block PINK_CONCRETE_POWDER = BlockImpl.get(BlockKeys.PINK_CONCRETE_POWDER);
 
-    Block RED_NETHER_BRICK_WALL = BlockImpl.get("red_nether_brick_wall");
+    Block GRAY_CONCRETE_POWDER = BlockImpl.get(BlockKeys.GRAY_CONCRETE_POWDER);
 
-    Block SANDSTONE_WALL = BlockImpl.get("sandstone_wall");
+    Block LIGHT_GRAY_CONCRETE_POWDER = BlockImpl.get(BlockKeys.LIGHT_GRAY_CONCRETE_POWDER);
 
-    Block END_STONE_BRICK_WALL = BlockImpl.get("end_stone_brick_wall");
+    Block CYAN_CONCRETE_POWDER = BlockImpl.get(BlockKeys.CYAN_CONCRETE_POWDER);
 
-    Block DIORITE_WALL = BlockImpl.get("diorite_wall");
+    Block PURPLE_CONCRETE_POWDER = BlockImpl.get(BlockKeys.PURPLE_CONCRETE_POWDER);
 
-    Block SCAFFOLDING = BlockImpl.get("scaffolding");
+    Block BLUE_CONCRETE_POWDER = BlockImpl.get(BlockKeys.BLUE_CONCRETE_POWDER);
 
-    Block LOOM = BlockImpl.get("loom");
+    Block BROWN_CONCRETE_POWDER = BlockImpl.get(BlockKeys.BROWN_CONCRETE_POWDER);
 
-    Block BARREL = BlockImpl.get("barrel");
+    Block GREEN_CONCRETE_POWDER = BlockImpl.get(BlockKeys.GREEN_CONCRETE_POWDER);
 
-    Block SMOKER = BlockImpl.get("smoker");
+    Block RED_CONCRETE_POWDER = BlockImpl.get(BlockKeys.RED_CONCRETE_POWDER);
 
-    Block BLAST_FURNACE = BlockImpl.get("blast_furnace");
+    Block BLACK_CONCRETE_POWDER = BlockImpl.get(BlockKeys.BLACK_CONCRETE_POWDER);
 
-    Block CARTOGRAPHY_TABLE = BlockImpl.get("cartography_table");
+    Block KELP = BlockImpl.get(BlockKeys.KELP);
 
-    Block FLETCHING_TABLE = BlockImpl.get("fletching_table");
+    Block KELP_PLANT = BlockImpl.get(BlockKeys.KELP_PLANT);
 
-    Block GRINDSTONE = BlockImpl.get("grindstone");
+    Block DRIED_KELP_BLOCK = BlockImpl.get(BlockKeys.DRIED_KELP_BLOCK);
 
-    Block LECTERN = BlockImpl.get("lectern");
+    Block TURTLE_EGG = BlockImpl.get(BlockKeys.TURTLE_EGG);
 
-    Block SMITHING_TABLE = BlockImpl.get("smithing_table");
+    Block SNIFFER_EGG = BlockImpl.get(BlockKeys.SNIFFER_EGG);
 
-    Block STONECUTTER = BlockImpl.get("stonecutter");
+    Block DRIED_GHAST = BlockImpl.get(BlockKeys.DRIED_GHAST);
 
-    Block BELL = BlockImpl.get("bell");
+    Block DEAD_TUBE_CORAL_BLOCK = BlockImpl.get(BlockKeys.DEAD_TUBE_CORAL_BLOCK);
 
-    Block LANTERN = BlockImpl.get("lantern");
+    Block DEAD_BRAIN_CORAL_BLOCK = BlockImpl.get(BlockKeys.DEAD_BRAIN_CORAL_BLOCK);
 
-    Block SOUL_LANTERN = BlockImpl.get("soul_lantern");
+    Block DEAD_BUBBLE_CORAL_BLOCK = BlockImpl.get(BlockKeys.DEAD_BUBBLE_CORAL_BLOCK);
 
-    Block COPPER_LANTERN = BlockImpl.get("copper_lantern");
+    Block DEAD_FIRE_CORAL_BLOCK = BlockImpl.get(BlockKeys.DEAD_FIRE_CORAL_BLOCK);
 
-    Block EXPOSED_COPPER_LANTERN = BlockImpl.get("exposed_copper_lantern");
+    Block DEAD_HORN_CORAL_BLOCK = BlockImpl.get(BlockKeys.DEAD_HORN_CORAL_BLOCK);
 
-    Block WEATHERED_COPPER_LANTERN = BlockImpl.get("weathered_copper_lantern");
+    Block TUBE_CORAL_BLOCK = BlockImpl.get(BlockKeys.TUBE_CORAL_BLOCK);
 
-    Block OXIDIZED_COPPER_LANTERN = BlockImpl.get("oxidized_copper_lantern");
+    Block BRAIN_CORAL_BLOCK = BlockImpl.get(BlockKeys.BRAIN_CORAL_BLOCK);
 
-    Block WAXED_COPPER_LANTERN = BlockImpl.get("waxed_copper_lantern");
+    Block BUBBLE_CORAL_BLOCK = BlockImpl.get(BlockKeys.BUBBLE_CORAL_BLOCK);
 
-    Block WAXED_EXPOSED_COPPER_LANTERN = BlockImpl.get("waxed_exposed_copper_lantern");
+    Block FIRE_CORAL_BLOCK = BlockImpl.get(BlockKeys.FIRE_CORAL_BLOCK);
 
-    Block WAXED_WEATHERED_COPPER_LANTERN = BlockImpl.get("waxed_weathered_copper_lantern");
+    Block HORN_CORAL_BLOCK = BlockImpl.get(BlockKeys.HORN_CORAL_BLOCK);
 
-    Block WAXED_OXIDIZED_COPPER_LANTERN = BlockImpl.get("waxed_oxidized_copper_lantern");
+    Block DEAD_TUBE_CORAL = BlockImpl.get(BlockKeys.DEAD_TUBE_CORAL);
 
-    Block CAMPFIRE = BlockImpl.get("campfire");
+    Block DEAD_BRAIN_CORAL = BlockImpl.get(BlockKeys.DEAD_BRAIN_CORAL);
 
-    Block SOUL_CAMPFIRE = BlockImpl.get("soul_campfire");
+    Block DEAD_BUBBLE_CORAL = BlockImpl.get(BlockKeys.DEAD_BUBBLE_CORAL);
 
-    Block SWEET_BERRY_BUSH = BlockImpl.get("sweet_berry_bush");
+    Block DEAD_FIRE_CORAL = BlockImpl.get(BlockKeys.DEAD_FIRE_CORAL);
 
-    Block WARPED_STEM = BlockImpl.get("warped_stem");
+    Block DEAD_HORN_CORAL = BlockImpl.get(BlockKeys.DEAD_HORN_CORAL);
 
-    Block STRIPPED_WARPED_STEM = BlockImpl.get("stripped_warped_stem");
+    Block TUBE_CORAL = BlockImpl.get(BlockKeys.TUBE_CORAL);
 
-    Block WARPED_HYPHAE = BlockImpl.get("warped_hyphae");
+    Block BRAIN_CORAL = BlockImpl.get(BlockKeys.BRAIN_CORAL);
 
-    Block STRIPPED_WARPED_HYPHAE = BlockImpl.get("stripped_warped_hyphae");
+    Block BUBBLE_CORAL = BlockImpl.get(BlockKeys.BUBBLE_CORAL);
 
-    Block WARPED_NYLIUM = BlockImpl.get("warped_nylium");
+    Block FIRE_CORAL = BlockImpl.get(BlockKeys.FIRE_CORAL);
 
-    Block WARPED_FUNGUS = BlockImpl.get("warped_fungus");
+    Block HORN_CORAL = BlockImpl.get(BlockKeys.HORN_CORAL);
 
-    Block WARPED_WART_BLOCK = BlockImpl.get("warped_wart_block");
+    Block DEAD_TUBE_CORAL_FAN = BlockImpl.get(BlockKeys.DEAD_TUBE_CORAL_FAN);
 
-    Block WARPED_ROOTS = BlockImpl.get("warped_roots");
+    Block DEAD_BRAIN_CORAL_FAN = BlockImpl.get(BlockKeys.DEAD_BRAIN_CORAL_FAN);
 
-    Block NETHER_SPROUTS = BlockImpl.get("nether_sprouts");
+    Block DEAD_BUBBLE_CORAL_FAN = BlockImpl.get(BlockKeys.DEAD_BUBBLE_CORAL_FAN);
 
-    Block CRIMSON_STEM = BlockImpl.get("crimson_stem");
+    Block DEAD_FIRE_CORAL_FAN = BlockImpl.get(BlockKeys.DEAD_FIRE_CORAL_FAN);
 
-    Block STRIPPED_CRIMSON_STEM = BlockImpl.get("stripped_crimson_stem");
+    Block DEAD_HORN_CORAL_FAN = BlockImpl.get(BlockKeys.DEAD_HORN_CORAL_FAN);
 
-    Block CRIMSON_HYPHAE = BlockImpl.get("crimson_hyphae");
+    Block TUBE_CORAL_FAN = BlockImpl.get(BlockKeys.TUBE_CORAL_FAN);
 
-    Block STRIPPED_CRIMSON_HYPHAE = BlockImpl.get("stripped_crimson_hyphae");
+    Block BRAIN_CORAL_FAN = BlockImpl.get(BlockKeys.BRAIN_CORAL_FAN);
 
-    Block CRIMSON_NYLIUM = BlockImpl.get("crimson_nylium");
+    Block BUBBLE_CORAL_FAN = BlockImpl.get(BlockKeys.BUBBLE_CORAL_FAN);
 
-    Block CRIMSON_FUNGUS = BlockImpl.get("crimson_fungus");
+    Block FIRE_CORAL_FAN = BlockImpl.get(BlockKeys.FIRE_CORAL_FAN);
 
-    Block SHROOMLIGHT = BlockImpl.get("shroomlight");
+    Block HORN_CORAL_FAN = BlockImpl.get(BlockKeys.HORN_CORAL_FAN);
 
-    Block WEEPING_VINES = BlockImpl.get("weeping_vines");
+    Block DEAD_TUBE_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.DEAD_TUBE_CORAL_WALL_FAN);
 
-    Block WEEPING_VINES_PLANT = BlockImpl.get("weeping_vines_plant");
+    Block DEAD_BRAIN_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.DEAD_BRAIN_CORAL_WALL_FAN);
 
-    Block TWISTING_VINES = BlockImpl.get("twisting_vines");
+    Block DEAD_BUBBLE_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.DEAD_BUBBLE_CORAL_WALL_FAN);
 
-    Block TWISTING_VINES_PLANT = BlockImpl.get("twisting_vines_plant");
+    Block DEAD_FIRE_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.DEAD_FIRE_CORAL_WALL_FAN);
 
-    Block CRIMSON_ROOTS = BlockImpl.get("crimson_roots");
+    Block DEAD_HORN_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.DEAD_HORN_CORAL_WALL_FAN);
 
-    Block CRIMSON_PLANKS = BlockImpl.get("crimson_planks");
+    Block TUBE_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.TUBE_CORAL_WALL_FAN);
 
-    Block WARPED_PLANKS = BlockImpl.get("warped_planks");
+    Block BRAIN_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.BRAIN_CORAL_WALL_FAN);
 
-    Block CRIMSON_SLAB = BlockImpl.get("crimson_slab");
+    Block BUBBLE_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.BUBBLE_CORAL_WALL_FAN);
 
-    Block WARPED_SLAB = BlockImpl.get("warped_slab");
+    Block FIRE_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.FIRE_CORAL_WALL_FAN);
 
-    Block CRIMSON_PRESSURE_PLATE = BlockImpl.get("crimson_pressure_plate");
+    Block HORN_CORAL_WALL_FAN = BlockImpl.get(BlockKeys.HORN_CORAL_WALL_FAN);
 
-    Block WARPED_PRESSURE_PLATE = BlockImpl.get("warped_pressure_plate");
+    Block SEA_PICKLE = BlockImpl.get(BlockKeys.SEA_PICKLE);
 
-    Block CRIMSON_FENCE = BlockImpl.get("crimson_fence");
+    Block BLUE_ICE = BlockImpl.get(BlockKeys.BLUE_ICE);
 
-    Block WARPED_FENCE = BlockImpl.get("warped_fence");
+    Block CONDUIT = BlockImpl.get(BlockKeys.CONDUIT);
 
-    Block CRIMSON_TRAPDOOR = BlockImpl.get("crimson_trapdoor");
+    Block BAMBOO_SAPLING = BlockImpl.get(BlockKeys.BAMBOO_SAPLING);
 
-    Block WARPED_TRAPDOOR = BlockImpl.get("warped_trapdoor");
+    Block BAMBOO = BlockImpl.get(BlockKeys.BAMBOO);
 
-    Block CRIMSON_FENCE_GATE = BlockImpl.get("crimson_fence_gate");
+    Block POTTED_BAMBOO = BlockImpl.get(BlockKeys.POTTED_BAMBOO);
 
-    Block WARPED_FENCE_GATE = BlockImpl.get("warped_fence_gate");
+    Block VOID_AIR = BlockImpl.get(BlockKeys.VOID_AIR);
 
-    Block CRIMSON_STAIRS = BlockImpl.get("crimson_stairs");
+    Block CAVE_AIR = BlockImpl.get(BlockKeys.CAVE_AIR);
 
-    Block WARPED_STAIRS = BlockImpl.get("warped_stairs");
+    Block BUBBLE_COLUMN = BlockImpl.get(BlockKeys.BUBBLE_COLUMN);
 
-    Block CRIMSON_BUTTON = BlockImpl.get("crimson_button");
+    Block POLISHED_GRANITE_STAIRS = BlockImpl.get(BlockKeys.POLISHED_GRANITE_STAIRS);
 
-    Block WARPED_BUTTON = BlockImpl.get("warped_button");
+    Block SMOOTH_RED_SANDSTONE_STAIRS = BlockImpl.get(BlockKeys.SMOOTH_RED_SANDSTONE_STAIRS);
 
-    Block CRIMSON_DOOR = BlockImpl.get("crimson_door");
+    Block MOSSY_STONE_BRICK_STAIRS = BlockImpl.get(BlockKeys.MOSSY_STONE_BRICK_STAIRS);
 
-    Block WARPED_DOOR = BlockImpl.get("warped_door");
+    Block POLISHED_DIORITE_STAIRS = BlockImpl.get(BlockKeys.POLISHED_DIORITE_STAIRS);
 
-    Block CRIMSON_SIGN = BlockImpl.get("crimson_sign");
+    Block MOSSY_COBBLESTONE_STAIRS = BlockImpl.get(BlockKeys.MOSSY_COBBLESTONE_STAIRS);
 
-    Block WARPED_SIGN = BlockImpl.get("warped_sign");
+    Block END_STONE_BRICK_STAIRS = BlockImpl.get(BlockKeys.END_STONE_BRICK_STAIRS);
 
-    Block CRIMSON_WALL_SIGN = BlockImpl.get("crimson_wall_sign");
+    Block STONE_STAIRS = BlockImpl.get(BlockKeys.STONE_STAIRS);
 
-    Block WARPED_WALL_SIGN = BlockImpl.get("warped_wall_sign");
+    Block SMOOTH_SANDSTONE_STAIRS = BlockImpl.get(BlockKeys.SMOOTH_SANDSTONE_STAIRS);
 
-    Block STRUCTURE_BLOCK = BlockImpl.get("structure_block");
+    Block SMOOTH_QUARTZ_STAIRS = BlockImpl.get(BlockKeys.SMOOTH_QUARTZ_STAIRS);
 
-    Block JIGSAW = BlockImpl.get("jigsaw");
+    Block GRANITE_STAIRS = BlockImpl.get(BlockKeys.GRANITE_STAIRS);
 
-    Block TEST_BLOCK = BlockImpl.get("test_block");
+    Block ANDESITE_STAIRS = BlockImpl.get(BlockKeys.ANDESITE_STAIRS);
 
-    Block TEST_INSTANCE_BLOCK = BlockImpl.get("test_instance_block");
+    Block RED_NETHER_BRICK_STAIRS = BlockImpl.get(BlockKeys.RED_NETHER_BRICK_STAIRS);
 
-    Block COMPOSTER = BlockImpl.get("composter");
+    Block POLISHED_ANDESITE_STAIRS = BlockImpl.get(BlockKeys.POLISHED_ANDESITE_STAIRS);
 
-    Block TARGET = BlockImpl.get("target");
+    Block DIORITE_STAIRS = BlockImpl.get(BlockKeys.DIORITE_STAIRS);
 
-    Block BEE_NEST = BlockImpl.get("bee_nest");
+    Block POLISHED_GRANITE_SLAB = BlockImpl.get(BlockKeys.POLISHED_GRANITE_SLAB);
 
-    Block BEEHIVE = BlockImpl.get("beehive");
+    Block SMOOTH_RED_SANDSTONE_SLAB = BlockImpl.get(BlockKeys.SMOOTH_RED_SANDSTONE_SLAB);
 
-    Block HONEY_BLOCK = BlockImpl.get("honey_block");
+    Block MOSSY_STONE_BRICK_SLAB = BlockImpl.get(BlockKeys.MOSSY_STONE_BRICK_SLAB);
 
-    Block HONEYCOMB_BLOCK = BlockImpl.get("honeycomb_block");
+    Block POLISHED_DIORITE_SLAB = BlockImpl.get(BlockKeys.POLISHED_DIORITE_SLAB);
 
-    Block NETHERITE_BLOCK = BlockImpl.get("netherite_block");
+    Block MOSSY_COBBLESTONE_SLAB = BlockImpl.get(BlockKeys.MOSSY_COBBLESTONE_SLAB);
 
-    Block ANCIENT_DEBRIS = BlockImpl.get("ancient_debris");
+    Block END_STONE_BRICK_SLAB = BlockImpl.get(BlockKeys.END_STONE_BRICK_SLAB);
 
-    Block CRYING_OBSIDIAN = BlockImpl.get("crying_obsidian");
+    Block SMOOTH_SANDSTONE_SLAB = BlockImpl.get(BlockKeys.SMOOTH_SANDSTONE_SLAB);
 
-    Block RESPAWN_ANCHOR = BlockImpl.get("respawn_anchor");
+    Block SMOOTH_QUARTZ_SLAB = BlockImpl.get(BlockKeys.SMOOTH_QUARTZ_SLAB);
 
-    Block POTTED_CRIMSON_FUNGUS = BlockImpl.get("potted_crimson_fungus");
+    Block GRANITE_SLAB = BlockImpl.get(BlockKeys.GRANITE_SLAB);
 
-    Block POTTED_WARPED_FUNGUS = BlockImpl.get("potted_warped_fungus");
+    Block ANDESITE_SLAB = BlockImpl.get(BlockKeys.ANDESITE_SLAB);
 
-    Block POTTED_CRIMSON_ROOTS = BlockImpl.get("potted_crimson_roots");
+    Block RED_NETHER_BRICK_SLAB = BlockImpl.get(BlockKeys.RED_NETHER_BRICK_SLAB);
 
-    Block POTTED_WARPED_ROOTS = BlockImpl.get("potted_warped_roots");
+    Block POLISHED_ANDESITE_SLAB = BlockImpl.get(BlockKeys.POLISHED_ANDESITE_SLAB);
 
-    Block LODESTONE = BlockImpl.get("lodestone");
+    Block DIORITE_SLAB = BlockImpl.get(BlockKeys.DIORITE_SLAB);
 
-    Block BLACKSTONE = BlockImpl.get("blackstone");
+    Block BRICK_WALL = BlockImpl.get(BlockKeys.BRICK_WALL);
 
-    Block BLACKSTONE_STAIRS = BlockImpl.get("blackstone_stairs");
+    Block PRISMARINE_WALL = BlockImpl.get(BlockKeys.PRISMARINE_WALL);
 
-    Block BLACKSTONE_WALL = BlockImpl.get("blackstone_wall");
+    Block RED_SANDSTONE_WALL = BlockImpl.get(BlockKeys.RED_SANDSTONE_WALL);
 
-    Block BLACKSTONE_SLAB = BlockImpl.get("blackstone_slab");
+    Block MOSSY_STONE_BRICK_WALL = BlockImpl.get(BlockKeys.MOSSY_STONE_BRICK_WALL);
 
-    Block POLISHED_BLACKSTONE = BlockImpl.get("polished_blackstone");
+    Block GRANITE_WALL = BlockImpl.get(BlockKeys.GRANITE_WALL);
 
-    Block POLISHED_BLACKSTONE_BRICKS = BlockImpl.get("polished_blackstone_bricks");
+    Block STONE_BRICK_WALL = BlockImpl.get(BlockKeys.STONE_BRICK_WALL);
 
-    Block CRACKED_POLISHED_BLACKSTONE_BRICKS = BlockImpl.get("cracked_polished_blackstone_bricks");
+    Block MUD_BRICK_WALL = BlockImpl.get(BlockKeys.MUD_BRICK_WALL);
 
-    Block CHISELED_POLISHED_BLACKSTONE = BlockImpl.get("chiseled_polished_blackstone");
+    Block NETHER_BRICK_WALL = BlockImpl.get(BlockKeys.NETHER_BRICK_WALL);
 
-    Block POLISHED_BLACKSTONE_BRICK_SLAB = BlockImpl.get("polished_blackstone_brick_slab");
+    Block ANDESITE_WALL = BlockImpl.get(BlockKeys.ANDESITE_WALL);
 
-    Block POLISHED_BLACKSTONE_BRICK_STAIRS = BlockImpl.get("polished_blackstone_brick_stairs");
+    Block RED_NETHER_BRICK_WALL = BlockImpl.get(BlockKeys.RED_NETHER_BRICK_WALL);
 
-    Block POLISHED_BLACKSTONE_BRICK_WALL = BlockImpl.get("polished_blackstone_brick_wall");
+    Block SANDSTONE_WALL = BlockImpl.get(BlockKeys.SANDSTONE_WALL);
 
-    Block GILDED_BLACKSTONE = BlockImpl.get("gilded_blackstone");
+    Block END_STONE_BRICK_WALL = BlockImpl.get(BlockKeys.END_STONE_BRICK_WALL);
 
-    Block POLISHED_BLACKSTONE_STAIRS = BlockImpl.get("polished_blackstone_stairs");
+    Block DIORITE_WALL = BlockImpl.get(BlockKeys.DIORITE_WALL);
 
-    Block POLISHED_BLACKSTONE_SLAB = BlockImpl.get("polished_blackstone_slab");
+    Block SCAFFOLDING = BlockImpl.get(BlockKeys.SCAFFOLDING);
 
-    Block POLISHED_BLACKSTONE_PRESSURE_PLATE = BlockImpl.get("polished_blackstone_pressure_plate");
+    Block LOOM = BlockImpl.get(BlockKeys.LOOM);
 
-    Block POLISHED_BLACKSTONE_BUTTON = BlockImpl.get("polished_blackstone_button");
+    Block BARREL = BlockImpl.get(BlockKeys.BARREL);
 
-    Block POLISHED_BLACKSTONE_WALL = BlockImpl.get("polished_blackstone_wall");
+    Block SMOKER = BlockImpl.get(BlockKeys.SMOKER);
 
-    Block CHISELED_NETHER_BRICKS = BlockImpl.get("chiseled_nether_bricks");
+    Block BLAST_FURNACE = BlockImpl.get(BlockKeys.BLAST_FURNACE);
 
-    Block CRACKED_NETHER_BRICKS = BlockImpl.get("cracked_nether_bricks");
+    Block CARTOGRAPHY_TABLE = BlockImpl.get(BlockKeys.CARTOGRAPHY_TABLE);
 
-    Block QUARTZ_BRICKS = BlockImpl.get("quartz_bricks");
+    Block FLETCHING_TABLE = BlockImpl.get(BlockKeys.FLETCHING_TABLE);
 
-    Block CANDLE = BlockImpl.get("candle");
+    Block GRINDSTONE = BlockImpl.get(BlockKeys.GRINDSTONE);
 
-    Block WHITE_CANDLE = BlockImpl.get("white_candle");
+    Block LECTERN = BlockImpl.get(BlockKeys.LECTERN);
 
-    Block ORANGE_CANDLE = BlockImpl.get("orange_candle");
+    Block SMITHING_TABLE = BlockImpl.get(BlockKeys.SMITHING_TABLE);
 
-    Block MAGENTA_CANDLE = BlockImpl.get("magenta_candle");
+    Block STONECUTTER = BlockImpl.get(BlockKeys.STONECUTTER);
 
-    Block LIGHT_BLUE_CANDLE = BlockImpl.get("light_blue_candle");
+    Block BELL = BlockImpl.get(BlockKeys.BELL);
 
-    Block YELLOW_CANDLE = BlockImpl.get("yellow_candle");
+    Block LANTERN = BlockImpl.get(BlockKeys.LANTERN);
 
-    Block LIME_CANDLE = BlockImpl.get("lime_candle");
+    Block SOUL_LANTERN = BlockImpl.get(BlockKeys.SOUL_LANTERN);
 
-    Block PINK_CANDLE = BlockImpl.get("pink_candle");
+    Block COPPER_LANTERN = BlockImpl.get(BlockKeys.COPPER_LANTERN);
 
-    Block GRAY_CANDLE = BlockImpl.get("gray_candle");
+    Block EXPOSED_COPPER_LANTERN = BlockImpl.get(BlockKeys.EXPOSED_COPPER_LANTERN);
 
-    Block LIGHT_GRAY_CANDLE = BlockImpl.get("light_gray_candle");
+    Block WEATHERED_COPPER_LANTERN = BlockImpl.get(BlockKeys.WEATHERED_COPPER_LANTERN);
 
-    Block CYAN_CANDLE = BlockImpl.get("cyan_candle");
+    Block OXIDIZED_COPPER_LANTERN = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_LANTERN);
 
-    Block PURPLE_CANDLE = BlockImpl.get("purple_candle");
+    Block WAXED_COPPER_LANTERN = BlockImpl.get(BlockKeys.WAXED_COPPER_LANTERN);
 
-    Block BLUE_CANDLE = BlockImpl.get("blue_candle");
+    Block WAXED_EXPOSED_COPPER_LANTERN = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_LANTERN);
 
-    Block BROWN_CANDLE = BlockImpl.get("brown_candle");
+    Block WAXED_WEATHERED_COPPER_LANTERN = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_LANTERN);
 
-    Block GREEN_CANDLE = BlockImpl.get("green_candle");
+    Block WAXED_OXIDIZED_COPPER_LANTERN = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_LANTERN);
 
-    Block RED_CANDLE = BlockImpl.get("red_candle");
+    Block CAMPFIRE = BlockImpl.get(BlockKeys.CAMPFIRE);
 
-    Block BLACK_CANDLE = BlockImpl.get("black_candle");
+    Block SOUL_CAMPFIRE = BlockImpl.get(BlockKeys.SOUL_CAMPFIRE);
 
-    Block CANDLE_CAKE = BlockImpl.get("candle_cake");
+    Block SWEET_BERRY_BUSH = BlockImpl.get(BlockKeys.SWEET_BERRY_BUSH);
 
-    Block WHITE_CANDLE_CAKE = BlockImpl.get("white_candle_cake");
+    Block WARPED_STEM = BlockImpl.get(BlockKeys.WARPED_STEM);
 
-    Block ORANGE_CANDLE_CAKE = BlockImpl.get("orange_candle_cake");
+    Block STRIPPED_WARPED_STEM = BlockImpl.get(BlockKeys.STRIPPED_WARPED_STEM);
 
-    Block MAGENTA_CANDLE_CAKE = BlockImpl.get("magenta_candle_cake");
+    Block WARPED_HYPHAE = BlockImpl.get(BlockKeys.WARPED_HYPHAE);
 
-    Block LIGHT_BLUE_CANDLE_CAKE = BlockImpl.get("light_blue_candle_cake");
+    Block STRIPPED_WARPED_HYPHAE = BlockImpl.get(BlockKeys.STRIPPED_WARPED_HYPHAE);
 
-    Block YELLOW_CANDLE_CAKE = BlockImpl.get("yellow_candle_cake");
+    Block WARPED_NYLIUM = BlockImpl.get(BlockKeys.WARPED_NYLIUM);
 
-    Block LIME_CANDLE_CAKE = BlockImpl.get("lime_candle_cake");
+    Block WARPED_FUNGUS = BlockImpl.get(BlockKeys.WARPED_FUNGUS);
 
-    Block PINK_CANDLE_CAKE = BlockImpl.get("pink_candle_cake");
+    Block WARPED_WART_BLOCK = BlockImpl.get(BlockKeys.WARPED_WART_BLOCK);
 
-    Block GRAY_CANDLE_CAKE = BlockImpl.get("gray_candle_cake");
+    Block WARPED_ROOTS = BlockImpl.get(BlockKeys.WARPED_ROOTS);
 
-    Block LIGHT_GRAY_CANDLE_CAKE = BlockImpl.get("light_gray_candle_cake");
+    Block NETHER_SPROUTS = BlockImpl.get(BlockKeys.NETHER_SPROUTS);
 
-    Block CYAN_CANDLE_CAKE = BlockImpl.get("cyan_candle_cake");
+    Block CRIMSON_STEM = BlockImpl.get(BlockKeys.CRIMSON_STEM);
 
-    Block PURPLE_CANDLE_CAKE = BlockImpl.get("purple_candle_cake");
+    Block STRIPPED_CRIMSON_STEM = BlockImpl.get(BlockKeys.STRIPPED_CRIMSON_STEM);
 
-    Block BLUE_CANDLE_CAKE = BlockImpl.get("blue_candle_cake");
+    Block CRIMSON_HYPHAE = BlockImpl.get(BlockKeys.CRIMSON_HYPHAE);
 
-    Block BROWN_CANDLE_CAKE = BlockImpl.get("brown_candle_cake");
+    Block STRIPPED_CRIMSON_HYPHAE = BlockImpl.get(BlockKeys.STRIPPED_CRIMSON_HYPHAE);
 
-    Block GREEN_CANDLE_CAKE = BlockImpl.get("green_candle_cake");
+    Block CRIMSON_NYLIUM = BlockImpl.get(BlockKeys.CRIMSON_NYLIUM);
 
-    Block RED_CANDLE_CAKE = BlockImpl.get("red_candle_cake");
+    Block CRIMSON_FUNGUS = BlockImpl.get(BlockKeys.CRIMSON_FUNGUS);
 
-    Block BLACK_CANDLE_CAKE = BlockImpl.get("black_candle_cake");
+    Block SHROOMLIGHT = BlockImpl.get(BlockKeys.SHROOMLIGHT);
 
-    Block AMETHYST_BLOCK = BlockImpl.get("amethyst_block");
+    Block WEEPING_VINES = BlockImpl.get(BlockKeys.WEEPING_VINES);
 
-    Block BUDDING_AMETHYST = BlockImpl.get("budding_amethyst");
+    Block WEEPING_VINES_PLANT = BlockImpl.get(BlockKeys.WEEPING_VINES_PLANT);
 
-    Block AMETHYST_CLUSTER = BlockImpl.get("amethyst_cluster");
+    Block TWISTING_VINES = BlockImpl.get(BlockKeys.TWISTING_VINES);
 
-    Block LARGE_AMETHYST_BUD = BlockImpl.get("large_amethyst_bud");
+    Block TWISTING_VINES_PLANT = BlockImpl.get(BlockKeys.TWISTING_VINES_PLANT);
 
-    Block MEDIUM_AMETHYST_BUD = BlockImpl.get("medium_amethyst_bud");
+    Block CRIMSON_ROOTS = BlockImpl.get(BlockKeys.CRIMSON_ROOTS);
 
-    Block SMALL_AMETHYST_BUD = BlockImpl.get("small_amethyst_bud");
+    Block CRIMSON_PLANKS = BlockImpl.get(BlockKeys.CRIMSON_PLANKS);
 
-    Block TUFF = BlockImpl.get("tuff");
+    Block WARPED_PLANKS = BlockImpl.get(BlockKeys.WARPED_PLANKS);
 
-    Block TUFF_SLAB = BlockImpl.get("tuff_slab");
+    Block CRIMSON_SLAB = BlockImpl.get(BlockKeys.CRIMSON_SLAB);
 
-    Block TUFF_STAIRS = BlockImpl.get("tuff_stairs");
+    Block WARPED_SLAB = BlockImpl.get(BlockKeys.WARPED_SLAB);
 
-    Block TUFF_WALL = BlockImpl.get("tuff_wall");
+    Block CRIMSON_PRESSURE_PLATE = BlockImpl.get(BlockKeys.CRIMSON_PRESSURE_PLATE);
 
-    Block POLISHED_TUFF = BlockImpl.get("polished_tuff");
+    Block WARPED_PRESSURE_PLATE = BlockImpl.get(BlockKeys.WARPED_PRESSURE_PLATE);
 
-    Block POLISHED_TUFF_SLAB = BlockImpl.get("polished_tuff_slab");
+    Block CRIMSON_FENCE = BlockImpl.get(BlockKeys.CRIMSON_FENCE);
 
-    Block POLISHED_TUFF_STAIRS = BlockImpl.get("polished_tuff_stairs");
+    Block WARPED_FENCE = BlockImpl.get(BlockKeys.WARPED_FENCE);
 
-    Block POLISHED_TUFF_WALL = BlockImpl.get("polished_tuff_wall");
+    Block CRIMSON_TRAPDOOR = BlockImpl.get(BlockKeys.CRIMSON_TRAPDOOR);
 
-    Block CHISELED_TUFF = BlockImpl.get("chiseled_tuff");
+    Block WARPED_TRAPDOOR = BlockImpl.get(BlockKeys.WARPED_TRAPDOOR);
 
-    Block TUFF_BRICKS = BlockImpl.get("tuff_bricks");
+    Block CRIMSON_FENCE_GATE = BlockImpl.get(BlockKeys.CRIMSON_FENCE_GATE);
 
-    Block TUFF_BRICK_SLAB = BlockImpl.get("tuff_brick_slab");
+    Block WARPED_FENCE_GATE = BlockImpl.get(BlockKeys.WARPED_FENCE_GATE);
 
-    Block TUFF_BRICK_STAIRS = BlockImpl.get("tuff_brick_stairs");
+    Block CRIMSON_STAIRS = BlockImpl.get(BlockKeys.CRIMSON_STAIRS);
 
-    Block TUFF_BRICK_WALL = BlockImpl.get("tuff_brick_wall");
+    Block WARPED_STAIRS = BlockImpl.get(BlockKeys.WARPED_STAIRS);
 
-    Block CHISELED_TUFF_BRICKS = BlockImpl.get("chiseled_tuff_bricks");
+    Block CRIMSON_BUTTON = BlockImpl.get(BlockKeys.CRIMSON_BUTTON);
 
-    Block SULFUR = BlockImpl.get("sulfur");
+    Block WARPED_BUTTON = BlockImpl.get(BlockKeys.WARPED_BUTTON);
 
-    Block POTENT_SULFUR = BlockImpl.get("potent_sulfur");
+    Block CRIMSON_DOOR = BlockImpl.get(BlockKeys.CRIMSON_DOOR);
 
-    Block SULFUR_SLAB = BlockImpl.get("sulfur_slab");
+    Block WARPED_DOOR = BlockImpl.get(BlockKeys.WARPED_DOOR);
 
-    Block SULFUR_STAIRS = BlockImpl.get("sulfur_stairs");
+    Block CRIMSON_SIGN = BlockImpl.get(BlockKeys.CRIMSON_SIGN);
 
-    Block SULFUR_WALL = BlockImpl.get("sulfur_wall");
+    Block WARPED_SIGN = BlockImpl.get(BlockKeys.WARPED_SIGN);
 
-    Block POLISHED_SULFUR = BlockImpl.get("polished_sulfur");
+    Block CRIMSON_WALL_SIGN = BlockImpl.get(BlockKeys.CRIMSON_WALL_SIGN);
 
-    Block POLISHED_SULFUR_SLAB = BlockImpl.get("polished_sulfur_slab");
+    Block WARPED_WALL_SIGN = BlockImpl.get(BlockKeys.WARPED_WALL_SIGN);
 
-    Block POLISHED_SULFUR_STAIRS = BlockImpl.get("polished_sulfur_stairs");
+    Block STRUCTURE_BLOCK = BlockImpl.get(BlockKeys.STRUCTURE_BLOCK);
 
-    Block POLISHED_SULFUR_WALL = BlockImpl.get("polished_sulfur_wall");
+    Block JIGSAW = BlockImpl.get(BlockKeys.JIGSAW);
 
-    Block SULFUR_BRICKS = BlockImpl.get("sulfur_bricks");
+    Block TEST_BLOCK = BlockImpl.get(BlockKeys.TEST_BLOCK);
 
-    Block SULFUR_BRICK_SLAB = BlockImpl.get("sulfur_brick_slab");
+    Block TEST_INSTANCE_BLOCK = BlockImpl.get(BlockKeys.TEST_INSTANCE_BLOCK);
 
-    Block SULFUR_BRICK_STAIRS = BlockImpl.get("sulfur_brick_stairs");
+    Block COMPOSTER = BlockImpl.get(BlockKeys.COMPOSTER);
 
-    Block SULFUR_BRICK_WALL = BlockImpl.get("sulfur_brick_wall");
+    Block TARGET = BlockImpl.get(BlockKeys.TARGET);
 
-    Block CHISELED_SULFUR = BlockImpl.get("chiseled_sulfur");
+    Block BEE_NEST = BlockImpl.get(BlockKeys.BEE_NEST);
 
-    Block CINNABAR = BlockImpl.get("cinnabar");
+    Block BEEHIVE = BlockImpl.get(BlockKeys.BEEHIVE);
 
-    Block CINNABAR_SLAB = BlockImpl.get("cinnabar_slab");
+    Block HONEY_BLOCK = BlockImpl.get(BlockKeys.HONEY_BLOCK);
 
-    Block CINNABAR_STAIRS = BlockImpl.get("cinnabar_stairs");
+    Block HONEYCOMB_BLOCK = BlockImpl.get(BlockKeys.HONEYCOMB_BLOCK);
 
-    Block CINNABAR_WALL = BlockImpl.get("cinnabar_wall");
+    Block NETHERITE_BLOCK = BlockImpl.get(BlockKeys.NETHERITE_BLOCK);
 
-    Block POLISHED_CINNABAR = BlockImpl.get("polished_cinnabar");
+    Block ANCIENT_DEBRIS = BlockImpl.get(BlockKeys.ANCIENT_DEBRIS);
 
-    Block POLISHED_CINNABAR_SLAB = BlockImpl.get("polished_cinnabar_slab");
+    Block CRYING_OBSIDIAN = BlockImpl.get(BlockKeys.CRYING_OBSIDIAN);
 
-    Block POLISHED_CINNABAR_STAIRS = BlockImpl.get("polished_cinnabar_stairs");
+    Block RESPAWN_ANCHOR = BlockImpl.get(BlockKeys.RESPAWN_ANCHOR);
 
-    Block POLISHED_CINNABAR_WALL = BlockImpl.get("polished_cinnabar_wall");
+    Block POTTED_CRIMSON_FUNGUS = BlockImpl.get(BlockKeys.POTTED_CRIMSON_FUNGUS);
 
-    Block CINNABAR_BRICKS = BlockImpl.get("cinnabar_bricks");
+    Block POTTED_WARPED_FUNGUS = BlockImpl.get(BlockKeys.POTTED_WARPED_FUNGUS);
 
-    Block CINNABAR_BRICK_SLAB = BlockImpl.get("cinnabar_brick_slab");
+    Block POTTED_CRIMSON_ROOTS = BlockImpl.get(BlockKeys.POTTED_CRIMSON_ROOTS);
 
-    Block CINNABAR_BRICK_STAIRS = BlockImpl.get("cinnabar_brick_stairs");
+    Block POTTED_WARPED_ROOTS = BlockImpl.get(BlockKeys.POTTED_WARPED_ROOTS);
 
-    Block CINNABAR_BRICK_WALL = BlockImpl.get("cinnabar_brick_wall");
+    Block LODESTONE = BlockImpl.get(BlockKeys.LODESTONE);
 
-    Block CHISELED_CINNABAR = BlockImpl.get("chiseled_cinnabar");
+    Block BLACKSTONE = BlockImpl.get(BlockKeys.BLACKSTONE);
 
-    Block CALCITE = BlockImpl.get("calcite");
+    Block BLACKSTONE_STAIRS = BlockImpl.get(BlockKeys.BLACKSTONE_STAIRS);
 
-    Block TINTED_GLASS = BlockImpl.get("tinted_glass");
+    Block BLACKSTONE_WALL = BlockImpl.get(BlockKeys.BLACKSTONE_WALL);
 
-    Block POWDER_SNOW = BlockImpl.get("powder_snow");
+    Block BLACKSTONE_SLAB = BlockImpl.get(BlockKeys.BLACKSTONE_SLAB);
 
-    Block SCULK_SENSOR = BlockImpl.get("sculk_sensor");
+    Block POLISHED_BLACKSTONE = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE);
 
-    Block CALIBRATED_SCULK_SENSOR = BlockImpl.get("calibrated_sculk_sensor");
+    Block POLISHED_BLACKSTONE_BRICKS = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_BRICKS);
 
-    Block SCULK = BlockImpl.get("sculk");
+    Block CRACKED_POLISHED_BLACKSTONE_BRICKS = BlockImpl.get(BlockKeys.CRACKED_POLISHED_BLACKSTONE_BRICKS);
 
-    Block SCULK_VEIN = BlockImpl.get("sculk_vein");
+    Block CHISELED_POLISHED_BLACKSTONE = BlockImpl.get(BlockKeys.CHISELED_POLISHED_BLACKSTONE);
 
-    Block SCULK_CATALYST = BlockImpl.get("sculk_catalyst");
+    Block POLISHED_BLACKSTONE_BRICK_SLAB = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_BRICK_SLAB);
 
-    Block SCULK_SHRIEKER = BlockImpl.get("sculk_shrieker");
+    Block POLISHED_BLACKSTONE_BRICK_STAIRS = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_BRICK_STAIRS);
 
-    Block COPPER_BLOCK = BlockImpl.get("copper_block");
+    Block POLISHED_BLACKSTONE_BRICK_WALL = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_BRICK_WALL);
 
-    Block EXPOSED_COPPER = BlockImpl.get("exposed_copper");
+    Block GILDED_BLACKSTONE = BlockImpl.get(BlockKeys.GILDED_BLACKSTONE);
 
-    Block WEATHERED_COPPER = BlockImpl.get("weathered_copper");
+    Block POLISHED_BLACKSTONE_STAIRS = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_STAIRS);
 
-    Block OXIDIZED_COPPER = BlockImpl.get("oxidized_copper");
+    Block POLISHED_BLACKSTONE_SLAB = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_SLAB);
 
-    Block WAXED_COPPER_BLOCK = BlockImpl.get("waxed_copper_block");
+    Block POLISHED_BLACKSTONE_PRESSURE_PLATE = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_PRESSURE_PLATE);
 
-    Block WAXED_EXPOSED_COPPER = BlockImpl.get("waxed_exposed_copper");
+    Block POLISHED_BLACKSTONE_BUTTON = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_BUTTON);
 
-    Block WAXED_WEATHERED_COPPER = BlockImpl.get("waxed_weathered_copper");
+    Block POLISHED_BLACKSTONE_WALL = BlockImpl.get(BlockKeys.POLISHED_BLACKSTONE_WALL);
 
-    Block WAXED_OXIDIZED_COPPER = BlockImpl.get("waxed_oxidized_copper");
+    Block CHISELED_NETHER_BRICKS = BlockImpl.get(BlockKeys.CHISELED_NETHER_BRICKS);
 
-    Block COPPER_ORE = BlockImpl.get("copper_ore");
+    Block CRACKED_NETHER_BRICKS = BlockImpl.get(BlockKeys.CRACKED_NETHER_BRICKS);
 
-    Block DEEPSLATE_COPPER_ORE = BlockImpl.get("deepslate_copper_ore");
+    Block QUARTZ_BRICKS = BlockImpl.get(BlockKeys.QUARTZ_BRICKS);
 
-    Block CUT_COPPER = BlockImpl.get("cut_copper");
+    Block CANDLE = BlockImpl.get(BlockKeys.CANDLE);
 
-    Block EXPOSED_CUT_COPPER = BlockImpl.get("exposed_cut_copper");
+    Block WHITE_CANDLE = BlockImpl.get(BlockKeys.WHITE_CANDLE);
 
-    Block WEATHERED_CUT_COPPER = BlockImpl.get("weathered_cut_copper");
+    Block ORANGE_CANDLE = BlockImpl.get(BlockKeys.ORANGE_CANDLE);
 
-    Block OXIDIZED_CUT_COPPER = BlockImpl.get("oxidized_cut_copper");
+    Block MAGENTA_CANDLE = BlockImpl.get(BlockKeys.MAGENTA_CANDLE);
 
-    Block WAXED_CUT_COPPER = BlockImpl.get("waxed_cut_copper");
+    Block LIGHT_BLUE_CANDLE = BlockImpl.get(BlockKeys.LIGHT_BLUE_CANDLE);
 
-    Block WAXED_EXPOSED_CUT_COPPER = BlockImpl.get("waxed_exposed_cut_copper");
+    Block YELLOW_CANDLE = BlockImpl.get(BlockKeys.YELLOW_CANDLE);
 
-    Block WAXED_WEATHERED_CUT_COPPER = BlockImpl.get("waxed_weathered_cut_copper");
+    Block LIME_CANDLE = BlockImpl.get(BlockKeys.LIME_CANDLE);
 
-    Block WAXED_OXIDIZED_CUT_COPPER = BlockImpl.get("waxed_oxidized_cut_copper");
+    Block PINK_CANDLE = BlockImpl.get(BlockKeys.PINK_CANDLE);
 
-    Block CHISELED_COPPER = BlockImpl.get("chiseled_copper");
+    Block GRAY_CANDLE = BlockImpl.get(BlockKeys.GRAY_CANDLE);
 
-    Block EXPOSED_CHISELED_COPPER = BlockImpl.get("exposed_chiseled_copper");
+    Block LIGHT_GRAY_CANDLE = BlockImpl.get(BlockKeys.LIGHT_GRAY_CANDLE);
 
-    Block WEATHERED_CHISELED_COPPER = BlockImpl.get("weathered_chiseled_copper");
+    Block CYAN_CANDLE = BlockImpl.get(BlockKeys.CYAN_CANDLE);
 
-    Block OXIDIZED_CHISELED_COPPER = BlockImpl.get("oxidized_chiseled_copper");
+    Block PURPLE_CANDLE = BlockImpl.get(BlockKeys.PURPLE_CANDLE);
 
-    Block WAXED_CHISELED_COPPER = BlockImpl.get("waxed_chiseled_copper");
+    Block BLUE_CANDLE = BlockImpl.get(BlockKeys.BLUE_CANDLE);
 
-    Block WAXED_EXPOSED_CHISELED_COPPER = BlockImpl.get("waxed_exposed_chiseled_copper");
+    Block BROWN_CANDLE = BlockImpl.get(BlockKeys.BROWN_CANDLE);
 
-    Block WAXED_WEATHERED_CHISELED_COPPER = BlockImpl.get("waxed_weathered_chiseled_copper");
+    Block GREEN_CANDLE = BlockImpl.get(BlockKeys.GREEN_CANDLE);
 
-    Block WAXED_OXIDIZED_CHISELED_COPPER = BlockImpl.get("waxed_oxidized_chiseled_copper");
+    Block RED_CANDLE = BlockImpl.get(BlockKeys.RED_CANDLE);
 
-    Block CUT_COPPER_STAIRS = BlockImpl.get("cut_copper_stairs");
+    Block BLACK_CANDLE = BlockImpl.get(BlockKeys.BLACK_CANDLE);
 
-    Block EXPOSED_CUT_COPPER_STAIRS = BlockImpl.get("exposed_cut_copper_stairs");
+    Block CANDLE_CAKE = BlockImpl.get(BlockKeys.CANDLE_CAKE);
 
-    Block WEATHERED_CUT_COPPER_STAIRS = BlockImpl.get("weathered_cut_copper_stairs");
+    Block WHITE_CANDLE_CAKE = BlockImpl.get(BlockKeys.WHITE_CANDLE_CAKE);
 
-    Block OXIDIZED_CUT_COPPER_STAIRS = BlockImpl.get("oxidized_cut_copper_stairs");
+    Block ORANGE_CANDLE_CAKE = BlockImpl.get(BlockKeys.ORANGE_CANDLE_CAKE);
 
-    Block WAXED_CUT_COPPER_STAIRS = BlockImpl.get("waxed_cut_copper_stairs");
+    Block MAGENTA_CANDLE_CAKE = BlockImpl.get(BlockKeys.MAGENTA_CANDLE_CAKE);
 
-    Block WAXED_EXPOSED_CUT_COPPER_STAIRS = BlockImpl.get("waxed_exposed_cut_copper_stairs");
+    Block LIGHT_BLUE_CANDLE_CAKE = BlockImpl.get(BlockKeys.LIGHT_BLUE_CANDLE_CAKE);
 
-    Block WAXED_WEATHERED_CUT_COPPER_STAIRS = BlockImpl.get("waxed_weathered_cut_copper_stairs");
+    Block YELLOW_CANDLE_CAKE = BlockImpl.get(BlockKeys.YELLOW_CANDLE_CAKE);
 
-    Block WAXED_OXIDIZED_CUT_COPPER_STAIRS = BlockImpl.get("waxed_oxidized_cut_copper_stairs");
+    Block LIME_CANDLE_CAKE = BlockImpl.get(BlockKeys.LIME_CANDLE_CAKE);
 
-    Block CUT_COPPER_SLAB = BlockImpl.get("cut_copper_slab");
+    Block PINK_CANDLE_CAKE = BlockImpl.get(BlockKeys.PINK_CANDLE_CAKE);
 
-    Block EXPOSED_CUT_COPPER_SLAB = BlockImpl.get("exposed_cut_copper_slab");
+    Block GRAY_CANDLE_CAKE = BlockImpl.get(BlockKeys.GRAY_CANDLE_CAKE);
 
-    Block WEATHERED_CUT_COPPER_SLAB = BlockImpl.get("weathered_cut_copper_slab");
+    Block LIGHT_GRAY_CANDLE_CAKE = BlockImpl.get(BlockKeys.LIGHT_GRAY_CANDLE_CAKE);
 
-    Block OXIDIZED_CUT_COPPER_SLAB = BlockImpl.get("oxidized_cut_copper_slab");
+    Block CYAN_CANDLE_CAKE = BlockImpl.get(BlockKeys.CYAN_CANDLE_CAKE);
 
-    Block WAXED_CUT_COPPER_SLAB = BlockImpl.get("waxed_cut_copper_slab");
+    Block PURPLE_CANDLE_CAKE = BlockImpl.get(BlockKeys.PURPLE_CANDLE_CAKE);
 
-    Block WAXED_EXPOSED_CUT_COPPER_SLAB = BlockImpl.get("waxed_exposed_cut_copper_slab");
+    Block BLUE_CANDLE_CAKE = BlockImpl.get(BlockKeys.BLUE_CANDLE_CAKE);
 
-    Block WAXED_WEATHERED_CUT_COPPER_SLAB = BlockImpl.get("waxed_weathered_cut_copper_slab");
+    Block BROWN_CANDLE_CAKE = BlockImpl.get(BlockKeys.BROWN_CANDLE_CAKE);
 
-    Block WAXED_OXIDIZED_CUT_COPPER_SLAB = BlockImpl.get("waxed_oxidized_cut_copper_slab");
+    Block GREEN_CANDLE_CAKE = BlockImpl.get(BlockKeys.GREEN_CANDLE_CAKE);
 
-    Block COPPER_DOOR = BlockImpl.get("copper_door");
+    Block RED_CANDLE_CAKE = BlockImpl.get(BlockKeys.RED_CANDLE_CAKE);
 
-    Block EXPOSED_COPPER_DOOR = BlockImpl.get("exposed_copper_door");
+    Block BLACK_CANDLE_CAKE = BlockImpl.get(BlockKeys.BLACK_CANDLE_CAKE);
 
-    Block WEATHERED_COPPER_DOOR = BlockImpl.get("weathered_copper_door");
+    Block AMETHYST_BLOCK = BlockImpl.get(BlockKeys.AMETHYST_BLOCK);
 
-    Block OXIDIZED_COPPER_DOOR = BlockImpl.get("oxidized_copper_door");
+    Block ICE_CRYSTAL = BlockImpl.get(BlockKeys.ICE_CRYSTAL);
 
-    Block WAXED_COPPER_DOOR = BlockImpl.get("waxed_copper_door");
+    Block BUDDING_AMETHYST = BlockImpl.get(BlockKeys.BUDDING_AMETHYST);
 
-    Block WAXED_EXPOSED_COPPER_DOOR = BlockImpl.get("waxed_exposed_copper_door");
+    Block AMETHYST_CLUSTER = BlockImpl.get(BlockKeys.AMETHYST_CLUSTER);
 
-    Block WAXED_WEATHERED_COPPER_DOOR = BlockImpl.get("waxed_weathered_copper_door");
+    Block LARGE_AMETHYST_BUD = BlockImpl.get(BlockKeys.LARGE_AMETHYST_BUD);
 
-    Block WAXED_OXIDIZED_COPPER_DOOR = BlockImpl.get("waxed_oxidized_copper_door");
+    Block MEDIUM_AMETHYST_BUD = BlockImpl.get(BlockKeys.MEDIUM_AMETHYST_BUD);
 
-    Block COPPER_TRAPDOOR = BlockImpl.get("copper_trapdoor");
+    Block SMALL_AMETHYST_BUD = BlockImpl.get(BlockKeys.SMALL_AMETHYST_BUD);
 
-    Block EXPOSED_COPPER_TRAPDOOR = BlockImpl.get("exposed_copper_trapdoor");
+    Block TUFF = BlockImpl.get(BlockKeys.TUFF);
 
-    Block WEATHERED_COPPER_TRAPDOOR = BlockImpl.get("weathered_copper_trapdoor");
+    Block TUFF_SLAB = BlockImpl.get(BlockKeys.TUFF_SLAB);
 
-    Block OXIDIZED_COPPER_TRAPDOOR = BlockImpl.get("oxidized_copper_trapdoor");
+    Block TUFF_STAIRS = BlockImpl.get(BlockKeys.TUFF_STAIRS);
 
-    Block WAXED_COPPER_TRAPDOOR = BlockImpl.get("waxed_copper_trapdoor");
+    Block TUFF_WALL = BlockImpl.get(BlockKeys.TUFF_WALL);
 
-    Block WAXED_EXPOSED_COPPER_TRAPDOOR = BlockImpl.get("waxed_exposed_copper_trapdoor");
+    Block POLISHED_TUFF = BlockImpl.get(BlockKeys.POLISHED_TUFF);
 
-    Block WAXED_WEATHERED_COPPER_TRAPDOOR = BlockImpl.get("waxed_weathered_copper_trapdoor");
+    Block POLISHED_TUFF_SLAB = BlockImpl.get(BlockKeys.POLISHED_TUFF_SLAB);
 
-    Block WAXED_OXIDIZED_COPPER_TRAPDOOR = BlockImpl.get("waxed_oxidized_copper_trapdoor");
+    Block POLISHED_TUFF_STAIRS = BlockImpl.get(BlockKeys.POLISHED_TUFF_STAIRS);
 
-    Block COPPER_GRATE = BlockImpl.get("copper_grate");
+    Block POLISHED_TUFF_WALL = BlockImpl.get(BlockKeys.POLISHED_TUFF_WALL);
 
-    Block EXPOSED_COPPER_GRATE = BlockImpl.get("exposed_copper_grate");
+    Block CHISELED_TUFF = BlockImpl.get(BlockKeys.CHISELED_TUFF);
 
-    Block WEATHERED_COPPER_GRATE = BlockImpl.get("weathered_copper_grate");
+    Block TUFF_BRICKS = BlockImpl.get(BlockKeys.TUFF_BRICKS);
 
-    Block OXIDIZED_COPPER_GRATE = BlockImpl.get("oxidized_copper_grate");
+    Block TUFF_BRICK_SLAB = BlockImpl.get(BlockKeys.TUFF_BRICK_SLAB);
 
-    Block WAXED_COPPER_GRATE = BlockImpl.get("waxed_copper_grate");
+    Block TUFF_BRICK_STAIRS = BlockImpl.get(BlockKeys.TUFF_BRICK_STAIRS);
 
-    Block WAXED_EXPOSED_COPPER_GRATE = BlockImpl.get("waxed_exposed_copper_grate");
+    Block TUFF_BRICK_WALL = BlockImpl.get(BlockKeys.TUFF_BRICK_WALL);
 
-    Block WAXED_WEATHERED_COPPER_GRATE = BlockImpl.get("waxed_weathered_copper_grate");
+    Block CHISELED_TUFF_BRICKS = BlockImpl.get(BlockKeys.CHISELED_TUFF_BRICKS);
 
-    Block WAXED_OXIDIZED_COPPER_GRATE = BlockImpl.get("waxed_oxidized_copper_grate");
+    Block SULFUR = BlockImpl.get(BlockKeys.SULFUR);
 
-    Block COPPER_BULB = BlockImpl.get("copper_bulb");
+    Block POTENT_SULFUR = BlockImpl.get(BlockKeys.POTENT_SULFUR);
 
-    Block EXPOSED_COPPER_BULB = BlockImpl.get("exposed_copper_bulb");
+    Block SULFUR_SLAB = BlockImpl.get(BlockKeys.SULFUR_SLAB);
 
-    Block WEATHERED_COPPER_BULB = BlockImpl.get("weathered_copper_bulb");
+    Block SULFUR_STAIRS = BlockImpl.get(BlockKeys.SULFUR_STAIRS);
 
-    Block OXIDIZED_COPPER_BULB = BlockImpl.get("oxidized_copper_bulb");
+    Block SULFUR_WALL = BlockImpl.get(BlockKeys.SULFUR_WALL);
 
-    Block WAXED_COPPER_BULB = BlockImpl.get("waxed_copper_bulb");
+    Block POLISHED_SULFUR = BlockImpl.get(BlockKeys.POLISHED_SULFUR);
 
-    Block WAXED_EXPOSED_COPPER_BULB = BlockImpl.get("waxed_exposed_copper_bulb");
+    Block POLISHED_SULFUR_SLAB = BlockImpl.get(BlockKeys.POLISHED_SULFUR_SLAB);
 
-    Block WAXED_WEATHERED_COPPER_BULB = BlockImpl.get("waxed_weathered_copper_bulb");
+    Block POLISHED_SULFUR_STAIRS = BlockImpl.get(BlockKeys.POLISHED_SULFUR_STAIRS);
 
-    Block WAXED_OXIDIZED_COPPER_BULB = BlockImpl.get("waxed_oxidized_copper_bulb");
+    Block POLISHED_SULFUR_WALL = BlockImpl.get(BlockKeys.POLISHED_SULFUR_WALL);
 
-    Block COPPER_CHEST = BlockImpl.get("copper_chest");
+    Block SULFUR_BRICKS = BlockImpl.get(BlockKeys.SULFUR_BRICKS);
 
-    Block EXPOSED_COPPER_CHEST = BlockImpl.get("exposed_copper_chest");
+    Block SULFUR_BRICK_SLAB = BlockImpl.get(BlockKeys.SULFUR_BRICK_SLAB);
 
-    Block WEATHERED_COPPER_CHEST = BlockImpl.get("weathered_copper_chest");
+    Block SULFUR_BRICK_STAIRS = BlockImpl.get(BlockKeys.SULFUR_BRICK_STAIRS);
 
-    Block OXIDIZED_COPPER_CHEST = BlockImpl.get("oxidized_copper_chest");
+    Block SULFUR_BRICK_WALL = BlockImpl.get(BlockKeys.SULFUR_BRICK_WALL);
 
-    Block WAXED_COPPER_CHEST = BlockImpl.get("waxed_copper_chest");
+    Block CHISELED_SULFUR = BlockImpl.get(BlockKeys.CHISELED_SULFUR);
 
-    Block WAXED_EXPOSED_COPPER_CHEST = BlockImpl.get("waxed_exposed_copper_chest");
+    Block CINNABAR = BlockImpl.get(BlockKeys.CINNABAR);
 
-    Block WAXED_WEATHERED_COPPER_CHEST = BlockImpl.get("waxed_weathered_copper_chest");
+    Block CINNABAR_SLAB = BlockImpl.get(BlockKeys.CINNABAR_SLAB);
 
-    Block WAXED_OXIDIZED_COPPER_CHEST = BlockImpl.get("waxed_oxidized_copper_chest");
+    Block CINNABAR_STAIRS = BlockImpl.get(BlockKeys.CINNABAR_STAIRS);
 
-    Block COPPER_GOLEM_STATUE = BlockImpl.get("copper_golem_statue");
+    Block CINNABAR_WALL = BlockImpl.get(BlockKeys.CINNABAR_WALL);
 
-    Block EXPOSED_COPPER_GOLEM_STATUE = BlockImpl.get("exposed_copper_golem_statue");
+    Block POLISHED_CINNABAR = BlockImpl.get(BlockKeys.POLISHED_CINNABAR);
 
-    Block WEATHERED_COPPER_GOLEM_STATUE = BlockImpl.get("weathered_copper_golem_statue");
+    Block POLISHED_CINNABAR_SLAB = BlockImpl.get(BlockKeys.POLISHED_CINNABAR_SLAB);
 
-    Block OXIDIZED_COPPER_GOLEM_STATUE = BlockImpl.get("oxidized_copper_golem_statue");
+    Block POLISHED_CINNABAR_STAIRS = BlockImpl.get(BlockKeys.POLISHED_CINNABAR_STAIRS);
 
-    Block WAXED_COPPER_GOLEM_STATUE = BlockImpl.get("waxed_copper_golem_statue");
+    Block POLISHED_CINNABAR_WALL = BlockImpl.get(BlockKeys.POLISHED_CINNABAR_WALL);
 
-    Block WAXED_EXPOSED_COPPER_GOLEM_STATUE = BlockImpl.get("waxed_exposed_copper_golem_statue");
+    Block CINNABAR_BRICKS = BlockImpl.get(BlockKeys.CINNABAR_BRICKS);
 
-    Block WAXED_WEATHERED_COPPER_GOLEM_STATUE = BlockImpl.get("waxed_weathered_copper_golem_statue");
+    Block CINNABAR_BRICK_SLAB = BlockImpl.get(BlockKeys.CINNABAR_BRICK_SLAB);
 
-    Block WAXED_OXIDIZED_COPPER_GOLEM_STATUE = BlockImpl.get("waxed_oxidized_copper_golem_statue");
+    Block CINNABAR_BRICK_STAIRS = BlockImpl.get(BlockKeys.CINNABAR_BRICK_STAIRS);
 
-    Block LIGHTNING_ROD = BlockImpl.get("lightning_rod");
+    Block CINNABAR_BRICK_WALL = BlockImpl.get(BlockKeys.CINNABAR_BRICK_WALL);
 
-    Block EXPOSED_LIGHTNING_ROD = BlockImpl.get("exposed_lightning_rod");
+    Block CHISELED_CINNABAR = BlockImpl.get(BlockKeys.CHISELED_CINNABAR);
 
-    Block WEATHERED_LIGHTNING_ROD = BlockImpl.get("weathered_lightning_rod");
+    Block CALCITE = BlockImpl.get(BlockKeys.CALCITE);
 
-    Block OXIDIZED_LIGHTNING_ROD = BlockImpl.get("oxidized_lightning_rod");
+    Block CALCITE_PILLAR = BlockImpl.get(BlockKeys.CALCITE_PILLAR);
 
-    Block WAXED_LIGHTNING_ROD = BlockImpl.get("waxed_lightning_rod");
+    Block CALCITE_SLAB = BlockImpl.get(BlockKeys.CALCITE_SLAB);
 
-    Block WAXED_EXPOSED_LIGHTNING_ROD = BlockImpl.get("waxed_exposed_lightning_rod");
+    Block CALCITE_STAIRS = BlockImpl.get(BlockKeys.CALCITE_STAIRS);
 
-    Block WAXED_WEATHERED_LIGHTNING_ROD = BlockImpl.get("waxed_weathered_lightning_rod");
+    Block CALCITE_WALL = BlockImpl.get(BlockKeys.CALCITE_WALL);
 
-    Block WAXED_OXIDIZED_LIGHTNING_ROD = BlockImpl.get("waxed_oxidized_lightning_rod");
+    Block POLISHED_CALCITE = BlockImpl.get(BlockKeys.POLISHED_CALCITE);
 
-    Block DRIPSTONE_BLOCK = BlockImpl.get("dripstone_block");
+    Block POLISHED_CALCITE_SLAB = BlockImpl.get(BlockKeys.POLISHED_CALCITE_SLAB);
 
-    Block POINTED_DRIPSTONE = BlockImpl.get("pointed_dripstone");
+    Block POLISHED_CALCITE_STAIRS = BlockImpl.get(BlockKeys.POLISHED_CALCITE_STAIRS);
 
-    Block SULFUR_SPIKE = BlockImpl.get("sulfur_spike");
+    Block POLISHED_CALCITE_WALL = BlockImpl.get(BlockKeys.POLISHED_CALCITE_WALL);
 
-    Block CAVE_VINES = BlockImpl.get("cave_vines");
+    Block POLISHED_CALCITE_BRICKS = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICKS);
 
-    Block CAVE_VINES_PLANT = BlockImpl.get("cave_vines_plant");
+    Block POLISHED_CALCITE_BRICK_SLAB = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICK_SLAB);
 
-    Block SPORE_BLOSSOM = BlockImpl.get("spore_blossom");
+    Block POLISHED_CALCITE_BRICK_STAIRS = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICK_STAIRS);
 
-    Block AZALEA = BlockImpl.get("azalea");
+    Block POLISHED_CALCITE_BRICK_WALL = BlockImpl.get(BlockKeys.POLISHED_CALCITE_BRICK_WALL);
 
-    Block FLOWERING_AZALEA = BlockImpl.get("flowering_azalea");
+    Block TINTED_GLASS = BlockImpl.get(BlockKeys.TINTED_GLASS);
 
-    Block MOSS_CARPET = BlockImpl.get("moss_carpet");
+    Block POWDER_SNOW = BlockImpl.get(BlockKeys.POWDER_SNOW);
 
-    Block PINK_PETALS = BlockImpl.get("pink_petals");
+    Block SCULK_SENSOR = BlockImpl.get(BlockKeys.SCULK_SENSOR);
 
-    Block WILDFLOWERS = BlockImpl.get("wildflowers");
+    Block CALIBRATED_SCULK_SENSOR = BlockImpl.get(BlockKeys.CALIBRATED_SCULK_SENSOR);
 
-    Block LEAF_LITTER = BlockImpl.get("leaf_litter");
+    Block SCULK = BlockImpl.get(BlockKeys.SCULK);
 
-    Block MOSS_BLOCK = BlockImpl.get("moss_block");
+    Block SCULK_VEIN = BlockImpl.get(BlockKeys.SCULK_VEIN);
 
-    Block BIG_DRIPLEAF = BlockImpl.get("big_dripleaf");
+    Block SCULK_CATALYST = BlockImpl.get(BlockKeys.SCULK_CATALYST);
 
-    Block BIG_DRIPLEAF_STEM = BlockImpl.get("big_dripleaf_stem");
+    Block SCULK_SHRIEKER = BlockImpl.get(BlockKeys.SCULK_SHRIEKER);
 
-    Block SMALL_DRIPLEAF = BlockImpl.get("small_dripleaf");
+    Block CHISELED_SOULSHALE = BlockImpl.get(BlockKeys.CHISELED_SOULSHALE);
 
-    Block HANGING_ROOTS = BlockImpl.get("hanging_roots");
+    Block COPPER_BLOCK = BlockImpl.get(BlockKeys.COPPER_BLOCK);
 
-    Block ROOTED_DIRT = BlockImpl.get("rooted_dirt");
+    Block EXPOSED_COPPER = BlockImpl.get(BlockKeys.EXPOSED_COPPER);
 
-    Block MUD = BlockImpl.get("mud");
+    Block WEATHERED_COPPER = BlockImpl.get(BlockKeys.WEATHERED_COPPER);
 
-    Block DEEPSLATE = BlockImpl.get("deepslate");
+    Block OXIDIZED_COPPER = BlockImpl.get(BlockKeys.OXIDIZED_COPPER);
 
-    Block COBBLED_DEEPSLATE = BlockImpl.get("cobbled_deepslate");
+    Block WAXED_COPPER_BLOCK = BlockImpl.get(BlockKeys.WAXED_COPPER_BLOCK);
 
-    Block COBBLED_DEEPSLATE_STAIRS = BlockImpl.get("cobbled_deepslate_stairs");
+    Block WAXED_EXPOSED_COPPER = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER);
 
-    Block COBBLED_DEEPSLATE_SLAB = BlockImpl.get("cobbled_deepslate_slab");
+    Block WAXED_WEATHERED_COPPER = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER);
 
-    Block COBBLED_DEEPSLATE_WALL = BlockImpl.get("cobbled_deepslate_wall");
+    Block WAXED_OXIDIZED_COPPER = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER);
 
-    Block POLISHED_DEEPSLATE = BlockImpl.get("polished_deepslate");
+    Block COPPER_ORE = BlockImpl.get(BlockKeys.COPPER_ORE);
 
-    Block POLISHED_DEEPSLATE_STAIRS = BlockImpl.get("polished_deepslate_stairs");
+    Block DEEPSLATE_COPPER_ORE = BlockImpl.get(BlockKeys.DEEPSLATE_COPPER_ORE);
 
-    Block POLISHED_DEEPSLATE_SLAB = BlockImpl.get("polished_deepslate_slab");
+    Block CUT_COPPER = BlockImpl.get(BlockKeys.CUT_COPPER);
 
-    Block POLISHED_DEEPSLATE_WALL = BlockImpl.get("polished_deepslate_wall");
+    Block EXPOSED_CUT_COPPER = BlockImpl.get(BlockKeys.EXPOSED_CUT_COPPER);
 
-    Block DEEPSLATE_TILES = BlockImpl.get("deepslate_tiles");
+    Block WEATHERED_CUT_COPPER = BlockImpl.get(BlockKeys.WEATHERED_CUT_COPPER);
 
-    Block DEEPSLATE_TILE_STAIRS = BlockImpl.get("deepslate_tile_stairs");
+    Block OXIDIZED_CUT_COPPER = BlockImpl.get(BlockKeys.OXIDIZED_CUT_COPPER);
 
-    Block DEEPSLATE_TILE_SLAB = BlockImpl.get("deepslate_tile_slab");
+    Block WAXED_CUT_COPPER = BlockImpl.get(BlockKeys.WAXED_CUT_COPPER);
 
-    Block DEEPSLATE_TILE_WALL = BlockImpl.get("deepslate_tile_wall");
+    Block WAXED_EXPOSED_CUT_COPPER = BlockImpl.get(BlockKeys.WAXED_EXPOSED_CUT_COPPER);
 
-    Block DEEPSLATE_BRICKS = BlockImpl.get("deepslate_bricks");
+    Block WAXED_WEATHERED_CUT_COPPER = BlockImpl.get(BlockKeys.WAXED_WEATHERED_CUT_COPPER);
 
-    Block DEEPSLATE_BRICK_STAIRS = BlockImpl.get("deepslate_brick_stairs");
+    Block WAXED_OXIDIZED_CUT_COPPER = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_CUT_COPPER);
 
-    Block DEEPSLATE_BRICK_SLAB = BlockImpl.get("deepslate_brick_slab");
+    Block CHISELED_COPPER = BlockImpl.get(BlockKeys.CHISELED_COPPER);
 
-    Block DEEPSLATE_BRICK_WALL = BlockImpl.get("deepslate_brick_wall");
+    Block EXPOSED_CHISELED_COPPER = BlockImpl.get(BlockKeys.EXPOSED_CHISELED_COPPER);
 
-    Block CHISELED_DEEPSLATE = BlockImpl.get("chiseled_deepslate");
+    Block WEATHERED_CHISELED_COPPER = BlockImpl.get(BlockKeys.WEATHERED_CHISELED_COPPER);
 
-    Block CRACKED_DEEPSLATE_BRICKS = BlockImpl.get("cracked_deepslate_bricks");
+    Block OXIDIZED_CHISELED_COPPER = BlockImpl.get(BlockKeys.OXIDIZED_CHISELED_COPPER);
 
-    Block CRACKED_DEEPSLATE_TILES = BlockImpl.get("cracked_deepslate_tiles");
+    Block WAXED_CHISELED_COPPER = BlockImpl.get(BlockKeys.WAXED_CHISELED_COPPER);
 
-    Block INFESTED_DEEPSLATE = BlockImpl.get("infested_deepslate");
+    Block WAXED_EXPOSED_CHISELED_COPPER = BlockImpl.get(BlockKeys.WAXED_EXPOSED_CHISELED_COPPER);
 
-    Block SMOOTH_BASALT = BlockImpl.get("smooth_basalt");
+    Block WAXED_WEATHERED_CHISELED_COPPER = BlockImpl.get(BlockKeys.WAXED_WEATHERED_CHISELED_COPPER);
 
-    Block RAW_IRON_BLOCK = BlockImpl.get("raw_iron_block");
+    Block WAXED_OXIDIZED_CHISELED_COPPER = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_CHISELED_COPPER);
 
-    Block RAW_COPPER_BLOCK = BlockImpl.get("raw_copper_block");
+    Block CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.CUT_COPPER_STAIRS);
 
-    Block RAW_GOLD_BLOCK = BlockImpl.get("raw_gold_block");
+    Block EXPOSED_CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.EXPOSED_CUT_COPPER_STAIRS);
 
-    Block POTTED_AZALEA_BUSH = BlockImpl.get("potted_azalea_bush");
+    Block WEATHERED_CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.WEATHERED_CUT_COPPER_STAIRS);
 
-    Block POTTED_FLOWERING_AZALEA_BUSH = BlockImpl.get("potted_flowering_azalea_bush");
+    Block OXIDIZED_CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.OXIDIZED_CUT_COPPER_STAIRS);
 
-    Block OCHRE_FROGLIGHT = BlockImpl.get("ochre_froglight");
+    Block WAXED_CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.WAXED_CUT_COPPER_STAIRS);
 
-    Block VERDANT_FROGLIGHT = BlockImpl.get("verdant_froglight");
+    Block WAXED_EXPOSED_CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.WAXED_EXPOSED_CUT_COPPER_STAIRS);
 
-    Block PEARLESCENT_FROGLIGHT = BlockImpl.get("pearlescent_froglight");
+    Block WAXED_WEATHERED_CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.WAXED_WEATHERED_CUT_COPPER_STAIRS);
 
-    Block FROGSPAWN = BlockImpl.get("frogspawn");
+    Block WAXED_OXIDIZED_CUT_COPPER_STAIRS = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_CUT_COPPER_STAIRS);
 
-    Block REINFORCED_DEEPSLATE = BlockImpl.get("reinforced_deepslate");
+    Block CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.CUT_COPPER_SLAB);
 
-    Block DECORATED_POT = BlockImpl.get("decorated_pot");
+    Block EXPOSED_CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.EXPOSED_CUT_COPPER_SLAB);
 
-    Block CRAFTER = BlockImpl.get("crafter");
+    Block WEATHERED_CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.WEATHERED_CUT_COPPER_SLAB);
 
-    Block TRIAL_SPAWNER = BlockImpl.get("trial_spawner");
+    Block OXIDIZED_CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.OXIDIZED_CUT_COPPER_SLAB);
 
-    Block VAULT = BlockImpl.get("vault");
+    Block WAXED_CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.WAXED_CUT_COPPER_SLAB);
 
-    Block HEAVY_CORE = BlockImpl.get("heavy_core");
+    Block WAXED_EXPOSED_CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.WAXED_EXPOSED_CUT_COPPER_SLAB);
 
-    Block PALE_MOSS_BLOCK = BlockImpl.get("pale_moss_block");
+    Block WAXED_WEATHERED_CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.WAXED_WEATHERED_CUT_COPPER_SLAB);
 
-    Block PALE_MOSS_CARPET = BlockImpl.get("pale_moss_carpet");
+    Block WAXED_OXIDIZED_CUT_COPPER_SLAB = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_CUT_COPPER_SLAB);
 
-    Block PALE_HANGING_MOSS = BlockImpl.get("pale_hanging_moss");
+    Block COPPER_DOOR = BlockImpl.get(BlockKeys.COPPER_DOOR);
 
-    Block OPEN_EYEBLOSSOM = BlockImpl.get("open_eyeblossom");
+    Block EXPOSED_COPPER_DOOR = BlockImpl.get(BlockKeys.EXPOSED_COPPER_DOOR);
 
-    Block CLOSED_EYEBLOSSOM = BlockImpl.get("closed_eyeblossom");
+    Block WEATHERED_COPPER_DOOR = BlockImpl.get(BlockKeys.WEATHERED_COPPER_DOOR);
 
-    Block POTTED_OPEN_EYEBLOSSOM = BlockImpl.get("potted_open_eyeblossom");
+    Block OXIDIZED_COPPER_DOOR = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_DOOR);
 
-    Block POTTED_CLOSED_EYEBLOSSOM = BlockImpl.get("potted_closed_eyeblossom");
+    Block WAXED_COPPER_DOOR = BlockImpl.get(BlockKeys.WAXED_COPPER_DOOR);
 
-    Block FIREFLY_BUSH = BlockImpl.get("firefly_bush");
+    Block WAXED_EXPOSED_COPPER_DOOR = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_DOOR);
+
+    Block WAXED_WEATHERED_COPPER_DOOR = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_DOOR);
+
+    Block WAXED_OXIDIZED_COPPER_DOOR = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_DOOR);
+
+    Block COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.COPPER_TRAPDOOR);
+
+    Block EXPOSED_COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.EXPOSED_COPPER_TRAPDOOR);
+
+    Block WEATHERED_COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.WEATHERED_COPPER_TRAPDOOR);
+
+    Block OXIDIZED_COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_TRAPDOOR);
+
+    Block WAXED_COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.WAXED_COPPER_TRAPDOOR);
+
+    Block WAXED_EXPOSED_COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_TRAPDOOR);
+
+    Block WAXED_WEATHERED_COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_TRAPDOOR);
+
+    Block WAXED_OXIDIZED_COPPER_TRAPDOOR = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_TRAPDOOR);
+
+    Block COPPER_GRATE = BlockImpl.get(BlockKeys.COPPER_GRATE);
+
+    Block EXPOSED_COPPER_GRATE = BlockImpl.get(BlockKeys.EXPOSED_COPPER_GRATE);
+
+    Block WEATHERED_COPPER_GRATE = BlockImpl.get(BlockKeys.WEATHERED_COPPER_GRATE);
+
+    Block OXIDIZED_COPPER_GRATE = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_GRATE);
+
+    Block WAXED_COPPER_GRATE = BlockImpl.get(BlockKeys.WAXED_COPPER_GRATE);
+
+    Block WAXED_EXPOSED_COPPER_GRATE = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_GRATE);
+
+    Block WAXED_WEATHERED_COPPER_GRATE = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_GRATE);
+
+    Block WAXED_OXIDIZED_COPPER_GRATE = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_GRATE);
+
+    Block COPPER_BULB = BlockImpl.get(BlockKeys.COPPER_BULB);
+
+    Block EXPOSED_COPPER_BULB = BlockImpl.get(BlockKeys.EXPOSED_COPPER_BULB);
+
+    Block WEATHERED_COPPER_BULB = BlockImpl.get(BlockKeys.WEATHERED_COPPER_BULB);
+
+    Block OXIDIZED_COPPER_BULB = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_BULB);
+
+    Block WAXED_COPPER_BULB = BlockImpl.get(BlockKeys.WAXED_COPPER_BULB);
+
+    Block WAXED_EXPOSED_COPPER_BULB = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_BULB);
+
+    Block WAXED_WEATHERED_COPPER_BULB = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_BULB);
+
+    Block WAXED_OXIDIZED_COPPER_BULB = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_BULB);
+
+    Block COPPER_CHEST = BlockImpl.get(BlockKeys.COPPER_CHEST);
+
+    Block EXPOSED_COPPER_CHEST = BlockImpl.get(BlockKeys.EXPOSED_COPPER_CHEST);
+
+    Block WEATHERED_COPPER_CHEST = BlockImpl.get(BlockKeys.WEATHERED_COPPER_CHEST);
+
+    Block OXIDIZED_COPPER_CHEST = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_CHEST);
+
+    Block WAXED_COPPER_CHEST = BlockImpl.get(BlockKeys.WAXED_COPPER_CHEST);
+
+    Block WAXED_EXPOSED_COPPER_CHEST = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_CHEST);
+
+    Block WAXED_WEATHERED_COPPER_CHEST = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_CHEST);
+
+    Block WAXED_OXIDIZED_COPPER_CHEST = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_CHEST);
+
+    Block COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.COPPER_GOLEM_STATUE);
+
+    Block EXPOSED_COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.EXPOSED_COPPER_GOLEM_STATUE);
+
+    Block WEATHERED_COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.WEATHERED_COPPER_GOLEM_STATUE);
+
+    Block OXIDIZED_COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.OXIDIZED_COPPER_GOLEM_STATUE);
+
+    Block WAXED_COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.WAXED_COPPER_GOLEM_STATUE);
+
+    Block WAXED_EXPOSED_COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.WAXED_EXPOSED_COPPER_GOLEM_STATUE);
+
+    Block WAXED_WEATHERED_COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.WAXED_WEATHERED_COPPER_GOLEM_STATUE);
+
+    Block WAXED_OXIDIZED_COPPER_GOLEM_STATUE = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_COPPER_GOLEM_STATUE);
+
+    Block LIGHTNING_ROD = BlockImpl.get(BlockKeys.LIGHTNING_ROD);
+
+    Block EXPOSED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.EXPOSED_LIGHTNING_ROD);
+
+    Block WEATHERED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.WEATHERED_LIGHTNING_ROD);
+
+    Block OXIDIZED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.OXIDIZED_LIGHTNING_ROD);
+
+    Block WAXED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.WAXED_LIGHTNING_ROD);
+
+    Block WAXED_EXPOSED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.WAXED_EXPOSED_LIGHTNING_ROD);
+
+    Block WAXED_WEATHERED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.WAXED_WEATHERED_LIGHTNING_ROD);
+
+    Block WAXED_OXIDIZED_LIGHTNING_ROD = BlockImpl.get(BlockKeys.WAXED_OXIDIZED_LIGHTNING_ROD);
+
+    Block DRIPSTONE_BLOCK = BlockImpl.get(BlockKeys.DRIPSTONE_BLOCK);
+
+    Block ICICLE = BlockImpl.get(BlockKeys.ICICLE);
+
+    Block POINTED_DRIPSTONE = BlockImpl.get(BlockKeys.POINTED_DRIPSTONE);
+
+    Block SULFUR_SPIKE = BlockImpl.get(BlockKeys.SULFUR_SPIKE);
+
+    Block CAVE_VINES = BlockImpl.get(BlockKeys.CAVE_VINES);
+
+    Block CAVE_VINES_PLANT = BlockImpl.get(BlockKeys.CAVE_VINES_PLANT);
+
+    Block SPORE_BLOSSOM = BlockImpl.get(BlockKeys.SPORE_BLOSSOM);
+
+    Block AZALEA = BlockImpl.get(BlockKeys.AZALEA);
+
+    Block FLOWERING_AZALEA = BlockImpl.get(BlockKeys.FLOWERING_AZALEA);
+
+    Block MOSS_CARPET = BlockImpl.get(BlockKeys.MOSS_CARPET);
+
+    Block PINK_PETALS = BlockImpl.get(BlockKeys.PINK_PETALS);
+
+    Block WILDFLOWERS = BlockImpl.get(BlockKeys.WILDFLOWERS);
+
+    Block LEAF_LITTER = BlockImpl.get(BlockKeys.LEAF_LITTER);
+
+    Block MOSS_BLOCK = BlockImpl.get(BlockKeys.MOSS_BLOCK);
+
+    Block BIG_DRIPLEAF = BlockImpl.get(BlockKeys.BIG_DRIPLEAF);
+
+    Block BIG_DRIPLEAF_STEM = BlockImpl.get(BlockKeys.BIG_DRIPLEAF_STEM);
+
+    Block SMALL_DRIPLEAF = BlockImpl.get(BlockKeys.SMALL_DRIPLEAF);
+
+    Block HANGING_ROOTS = BlockImpl.get(BlockKeys.HANGING_ROOTS);
+
+    Block ROOTED_DIRT = BlockImpl.get(BlockKeys.ROOTED_DIRT);
+
+    Block MUD = BlockImpl.get(BlockKeys.MUD);
+
+    Block DEEPSLATE = BlockImpl.get(BlockKeys.DEEPSLATE);
+
+    Block COBBLED_DEEPSLATE = BlockImpl.get(BlockKeys.COBBLED_DEEPSLATE);
+
+    Block COBBLED_DEEPSLATE_STAIRS = BlockImpl.get(BlockKeys.COBBLED_DEEPSLATE_STAIRS);
+
+    Block COBBLED_DEEPSLATE_SLAB = BlockImpl.get(BlockKeys.COBBLED_DEEPSLATE_SLAB);
+
+    Block COBBLED_DEEPSLATE_WALL = BlockImpl.get(BlockKeys.COBBLED_DEEPSLATE_WALL);
+
+    Block POLISHED_DEEPSLATE = BlockImpl.get(BlockKeys.POLISHED_DEEPSLATE);
+
+    Block POLISHED_DEEPSLATE_STAIRS = BlockImpl.get(BlockKeys.POLISHED_DEEPSLATE_STAIRS);
+
+    Block POLISHED_DEEPSLATE_SLAB = BlockImpl.get(BlockKeys.POLISHED_DEEPSLATE_SLAB);
+
+    Block POLISHED_DEEPSLATE_WALL = BlockImpl.get(BlockKeys.POLISHED_DEEPSLATE_WALL);
+
+    Block DEEPSLATE_TILES = BlockImpl.get(BlockKeys.DEEPSLATE_TILES);
+
+    Block DEEPSLATE_TILE_STAIRS = BlockImpl.get(BlockKeys.DEEPSLATE_TILE_STAIRS);
+
+    Block DEEPSLATE_TILE_SLAB = BlockImpl.get(BlockKeys.DEEPSLATE_TILE_SLAB);
+
+    Block DEEPSLATE_TILE_WALL = BlockImpl.get(BlockKeys.DEEPSLATE_TILE_WALL);
+
+    Block DEEPSLATE_BRICKS = BlockImpl.get(BlockKeys.DEEPSLATE_BRICKS);
+
+    Block DEEPSLATE_BRICK_STAIRS = BlockImpl.get(BlockKeys.DEEPSLATE_BRICK_STAIRS);
+
+    Block DEEPSLATE_BRICK_SLAB = BlockImpl.get(BlockKeys.DEEPSLATE_BRICK_SLAB);
+
+    Block DEEPSLATE_BRICK_WALL = BlockImpl.get(BlockKeys.DEEPSLATE_BRICK_WALL);
+
+    Block CHISELED_DEEPSLATE = BlockImpl.get(BlockKeys.CHISELED_DEEPSLATE);
+
+    Block CRACKED_DEEPSLATE_BRICKS = BlockImpl.get(BlockKeys.CRACKED_DEEPSLATE_BRICKS);
+
+    Block CRACKED_DEEPSLATE_TILES = BlockImpl.get(BlockKeys.CRACKED_DEEPSLATE_TILES);
+
+    Block INFESTED_DEEPSLATE = BlockImpl.get(BlockKeys.INFESTED_DEEPSLATE);
+
+    Block SMOOTH_BASALT = BlockImpl.get(BlockKeys.SMOOTH_BASALT);
+
+    Block RAW_IRON_BLOCK = BlockImpl.get(BlockKeys.RAW_IRON_BLOCK);
+
+    Block RAW_COPPER_BLOCK = BlockImpl.get(BlockKeys.RAW_COPPER_BLOCK);
+
+    Block RAW_GOLD_BLOCK = BlockImpl.get(BlockKeys.RAW_GOLD_BLOCK);
+
+    Block POTTED_AZALEA_BUSH = BlockImpl.get(BlockKeys.POTTED_AZALEA_BUSH);
+
+    Block POTTED_FLOWERING_AZALEA_BUSH = BlockImpl.get(BlockKeys.POTTED_FLOWERING_AZALEA_BUSH);
+
+    Block OCHRE_FROGLIGHT = BlockImpl.get(BlockKeys.OCHRE_FROGLIGHT);
+
+    Block VERDANT_FROGLIGHT = BlockImpl.get(BlockKeys.VERDANT_FROGLIGHT);
+
+    Block PEARLESCENT_FROGLIGHT = BlockImpl.get(BlockKeys.PEARLESCENT_FROGLIGHT);
+
+    Block FROGSPAWN = BlockImpl.get(BlockKeys.FROGSPAWN);
+
+    Block REINFORCED_DEEPSLATE = BlockImpl.get(BlockKeys.REINFORCED_DEEPSLATE);
+
+    Block DECORATED_POT = BlockImpl.get(BlockKeys.DECORATED_POT);
+
+    Block CRAFTER = BlockImpl.get(BlockKeys.CRAFTER);
+
+    Block TRIAL_SPAWNER = BlockImpl.get(BlockKeys.TRIAL_SPAWNER);
+
+    Block VAULT = BlockImpl.get(BlockKeys.VAULT);
+
+    Block HEAVY_CORE = BlockImpl.get(BlockKeys.HEAVY_CORE);
+
+    Block PALE_MOSS_BLOCK = BlockImpl.get(BlockKeys.PALE_MOSS_BLOCK);
+
+    Block PALE_MOSS_CARPET = BlockImpl.get(BlockKeys.PALE_MOSS_CARPET);
+
+    Block PALE_HANGING_MOSS = BlockImpl.get(BlockKeys.PALE_HANGING_MOSS);
+
+    Block OPEN_EYEBLOSSOM = BlockImpl.get(BlockKeys.OPEN_EYEBLOSSOM);
+
+    Block CLOSED_EYEBLOSSOM = BlockImpl.get(BlockKeys.CLOSED_EYEBLOSSOM);
+
+    Block POTTED_OPEN_EYEBLOSSOM = BlockImpl.get(BlockKeys.POTTED_OPEN_EYEBLOSSOM);
+
+    Block POTTED_CLOSED_EYEBLOSSOM = BlockImpl.get(BlockKeys.POTTED_CLOSED_EYEBLOSSOM);
+
+    Block FIREFLY_BUSH = BlockImpl.get(BlockKeys.FIREFLY_BUSH);
 }

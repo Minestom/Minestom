@@ -48,4 +48,12 @@ public class ZombieMeta extends MonsterMeta {
     public void setBecomingDrowned(boolean value) {
         metadata.set(MetadataDef.Zombie.IS_BECOMING_DROWNED, value);
     }
+
+    public boolean isBecomingFrostbite() {
+        return metadata.get(MetadataDef.Zombie.IS_BECOMING_FROSTBITE);
+    }
+
+    public void setBecomingFrostbite(boolean value) {
+        metadata.set(MetadataDef.Zombie.IS_BECOMING_FROSTBITE, value);
+    }
 }

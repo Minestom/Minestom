@@ -1,12 +1,22 @@
 package net.minestom.server.command;
 
-import net.minestom.server.command.builder.arguments.*;
+import net.minestom.server.command.builder.arguments.Argument;
+import net.minestom.server.command.builder.arguments.ArgumentCommand;
+import net.minestom.server.command.builder.arguments.ArgumentEnum;
+import net.minestom.server.command.builder.arguments.ArgumentGroup;
+import net.minestom.server.command.builder.arguments.ArgumentLiteral;
+import net.minestom.server.command.builder.arguments.ArgumentLoop;
+import net.minestom.server.command.builder.arguments.ArgumentWord;
 import net.minestom.server.entity.Player;
 import net.minestom.server.network.packet.server.play.DeclareCommandsPacket;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BiConsumer;
 
@@ -17,7 +27,7 @@ final class GraphConverter {
 
     @Contract("_, _, _ -> new")
     public static DeclareCommandsPacket createPacket(CommandManager manager, Graph graph, @Nullable Player player) {
-        List<DeclareCommandsPacket.Node> nodes = new ArrayList<>();
+        List<NodeBuilder> nodes = new ArrayList<>();
         List<BiConsumer<Graph, Integer>> redirects = new ArrayList<>();
         Map<Argument<?>, Integer> argToPacketId = new HashMap<>();
         final AtomicInteger idSource = new AtomicInteger(0);
@@ -25,10 +35,10 @@ final class GraphConverter {
         for (var r : redirects) {
             r.accept(graph, rootId);
         }
-        return new DeclareCommandsPacket(nodes, rootId);
+        return new DeclareCommandsPacket(nodes.stream().map(NodeBuilder::build).toList(), rootId);
     }
 
-    private static int[] append(CommandManager manager, Graph.Node graphNode, List<DeclareCommandsPacket.Node> to,
+    private static int[] append(CommandManager manager, Graph.Node graphNode, List<NodeBuilder> to,
                                 List<BiConsumer<Graph, Integer>> redirects, AtomicInteger id, @Nullable AtomicInteger redirect,
                                 @Nullable Player player, Map<Argument<?>, Integer> argToPacketId) {
         final Graph.Execution execution = graphNode.execution();
@@ -37,9 +47,13 @@ final class GraphConverter {
         }
 
         final Argument<?> argument = graphNode.argument();
+        // Pick the node type from the unwrapped argument. Generic argument nodes still take their id,
+        // parser, properties and suggestions from the outer argument, so a callback set on a wrapper is kept.
+        // Enums and restricted words become literal nodes, so their suggestion callbacks are not sent.
+        final Argument<?> packetArgument = Argument.unwrap(argument);
         final List<Graph.Node> children = graphNode.next();
 
-        final DeclareCommandsPacket.Node node = new DeclareCommandsPacket.Node();
+        final NodeBuilder node = new NodeBuilder();
         int[] packetNodeChildren = new int[children.size()];
         for (int i = 0, appendIndex = 0; i < children.size(); i++) {
             final int[] append = append(manager, children.get(i), to, redirects, id, redirect, player, argToPacketId);
@@ -58,28 +72,28 @@ final class GraphConverter {
 
         boolean isExecutable = graphNode.execution() != null && graphNode.execution().executor() != null;
 
-        if (argument instanceof ArgumentLiteral literal) {
+        if (packetArgument instanceof ArgumentLiteral literal) {
             if (literal.getId().isEmpty()) {
-                node.flags = 0; //root
+                node.flags = DeclareCommandsPacket.TYPE_ROOT;
             } else {
                 node.flags = literal(isExecutable, false);
                 node.name = argument.getId();
                 if (redirect != null) {
-                    node.flags |= 0x8;
-                    redirects.add((graph, root) -> node.redirectedNode = redirect.get());
+                    node.flags |= DeclareCommandsPacket.HAS_REDIRECT;
+                    redirects.add((_, _) -> node.redirectedNode = redirect.get());
                 }
             }
             to.add(node);
             return new int[]{id.getAndIncrement()};
         } else {
-            if (argument instanceof ArgumentCommand argCmd) {
+            if (packetArgument instanceof ArgumentCommand argCmd) {
                 node.flags = literal(isExecutable, true);
                 node.name = argument.getId();
                 final String shortcut = argCmd.getShortcut();
                 if (shortcut.isEmpty()) {
-                    redirects.add((graph, root) -> node.redirectedNode = root);
+                    redirects.add((_, root) -> node.redirectedNode = root);
                 } else {
-                    redirects.add((graph, root) -> {
+                    redirects.add((graph, _) -> {
                         var sender = player == null ? manager.getConsoleSender() : player;
                         final List<Argument<?>> args = CommandParser.parser().parse(sender, graph, shortcut).args();
                         final Argument<?> last = args.getLast();
@@ -93,26 +107,26 @@ final class GraphConverter {
                 to.add(node);
 
                 return new int[]{id.getAndIncrement()};
-            } else if (argument instanceof ArgumentEnum<?> || (argument instanceof ArgumentWord word && word.hasRestrictions())) {
-                List<String> entries = argument instanceof ArgumentEnum<?> ?
-                        ((ArgumentEnum<?>) argument).entries() :
-                        Arrays.stream(((ArgumentWord) argument).getRestrictions()).toList();
+            } else if (packetArgument instanceof ArgumentEnum<?> || (packetArgument instanceof ArgumentWord word && word.hasRestrictions())) {
+                final List<String> entries = packetArgument instanceof ArgumentEnum<?> argumentEnum ?
+                        argumentEnum.entries() :
+                        Arrays.stream(((ArgumentWord) packetArgument).getRestrictions()).toList();
                 final int[] res = new int[entries.size()];
                 for (int i = 0; i < res.length; i++) {
                     String entry = entries.get(i);
-                    final DeclareCommandsPacket.Node subNode = new DeclareCommandsPacket.Node();
+                    final NodeBuilder subNode = new NodeBuilder();
                     subNode.children = node.children;
                     subNode.flags = literal(isExecutable, false);
                     subNode.name = entry;
                     if (redirect != null) {
-                        subNode.flags |= 0x8;
-                        redirects.add((graph, root) -> subNode.redirectedNode = redirect.get());
+                        subNode.flags |= DeclareCommandsPacket.HAS_REDIRECT;
+                        redirects.add((_, _) -> subNode.redirectedNode = redirect.get());
                     }
                     to.add(subNode);
                     res[i] = id.getAndIncrement();
                 }
                 return res;
-            } else if (argument instanceof ArgumentGroup special) {
+            } else if (packetArgument instanceof ArgumentGroup special) {
                 List<Argument<?>> entries = special.group();
                 int[] res = null;
                 int[] last = new int[0];
@@ -144,7 +158,7 @@ final class GraphConverter {
                     }
                 }
                 throw new RuntimeException("Arg group must have child args.");
-            } else if (argument instanceof ArgumentLoop special) {
+            } else if (packetArgument instanceof ArgumentLoop<?> special) {
                 AtomicInteger r = new AtomicInteger();
                 int[] res = new int[special.arguments().size()];
                 List<?> arguments = special.arguments();
@@ -169,8 +183,8 @@ final class GraphConverter {
                 node.parser = argument.parser();
                 node.properties = argument.nodeProperties();
                 if (redirect != null) {
-                    node.flags |= 0x8;
-                    redirects.add((graph, root) -> node.redirectedNode = redirect.get());
+                    node.flags |= DeclareCommandsPacket.HAS_REDIRECT;
+                    redirects.add((_, _) -> node.redirectedNode = redirect.get());
                 }
                 if (hasSuggestion) {
                     node.suggestionsType = argument.suggestionType().getIdentifier();
@@ -182,10 +196,32 @@ final class GraphConverter {
     }
 
     private static byte literal(boolean executable, boolean hasRedirect) {
-        return DeclareCommandsPacket.getFlag(DeclareCommandsPacket.NodeType.LITERAL, executable, hasRedirect, false);
+        byte flags = DeclareCommandsPacket.TYPE_LITERAL;
+        if (executable) flags |= DeclareCommandsPacket.IS_EXECUTABLE;
+        if (hasRedirect) flags |= DeclareCommandsPacket.HAS_REDIRECT;
+        return flags;
     }
 
     private static byte arg(boolean executable, boolean hasSuggestion) {
-        return DeclareCommandsPacket.getFlag(DeclareCommandsPacket.NodeType.ARGUMENT, executable, false, hasSuggestion);
+        byte flags = DeclareCommandsPacket.TYPE_ARGUMENT;
+        if (executable) flags |= DeclareCommandsPacket.IS_EXECUTABLE;
+        if (hasSuggestion) flags |= DeclareCommandsPacket.HAS_SUGGESTION_TYPE;
+        return flags;
+    }
+
+    private static final class NodeBuilder {
+        byte flags;
+        int[] children = new int[0];
+        int redirectedNode;
+        String name = "";
+        @Nullable ArgumentParserType parser;
+        byte @Nullable [] properties;
+        String suggestionsType = "";
+
+        DeclareCommandsPacket.Node build() {
+            return new DeclareCommandsPacket.Node(flags, children, redirectedNode,
+                    name, parser, properties,
+                    suggestionsType);
+        }
     }
 }

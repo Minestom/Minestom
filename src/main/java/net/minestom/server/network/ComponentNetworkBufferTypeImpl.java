@@ -2,25 +2,54 @@ package net.minestom.server.network;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.BinaryTag;
-import net.kyori.adventure.text.*;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.KeybindComponent;
+import net.kyori.adventure.text.NBTComponent;
+import net.kyori.adventure.text.ObjectComponent;
+import net.kyori.adventure.text.ScoreComponent;
+import net.kyori.adventure.text.SelectorComponent;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.TranslationArgument;
 import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.DataComponentValue;
 import net.kyori.adventure.text.event.HoverEvent;
-import net.kyori.adventure.text.format.*;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.ShadowColor;
+import net.kyori.adventure.text.format.Style;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.object.PlayerHeadObjectContents;
 import net.kyori.adventure.text.object.SpriteObjectContents;
+import net.kyori.adventure.text.serializer.gson.GsonDataComponentValue;
 import net.minestom.server.adventure.MinestomAdventure;
+import net.minestom.server.adventure.MinestomDataComponentValue;
 import net.minestom.server.adventure.serializer.nbt.NbtDataComponentValue;
 import net.minestom.server.codec.Codec;
 import net.minestom.server.codec.Transcoder;
+import net.minestom.server.component.DataComponent;
 import net.minestom.server.dialog.Dialog;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryTranscoder;
-import net.minestom.server.utils.nbt.BinaryTagWriter;
+import org.jetbrains.annotations.Nullable;
 
-import java.io.IOException;
-import java.util.*;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
 
-import static net.minestom.server.network.NetworkBuffer.*;
+import static net.minestom.server.network.BinaryTagTypeImpl.TAG_BYTE;
+import static net.minestom.server.network.BinaryTagTypeImpl.TAG_COMPOUND;
+import static net.minestom.server.network.BinaryTagTypeImpl.TAG_END;
+import static net.minestom.server.network.BinaryTagTypeImpl.TAG_INT;
+import static net.minestom.server.network.BinaryTagTypeImpl.TAG_INT_ARRAY;
+import static net.minestom.server.network.BinaryTagTypeImpl.TAG_LIST;
+import static net.minestom.server.network.BinaryTagTypeImpl.TAG_STRING;
+import static net.minestom.server.network.NetworkBuffer.BYTE;
+import static net.minestom.server.network.NetworkBuffer.INT;
+import static net.minestom.server.network.NetworkBuffer.UNTRUSTED_NBT;
+import static net.minestom.server.network.NetworkBuffer.STRING_IO_UTF8;
 
 record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Component> {
 
@@ -38,20 +67,12 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
         final Transcoder<BinaryTag> coder = registries != null
                 ? new RegistryTranscoder<>(Transcoder.NBT, registries)
                 : Transcoder.NBT;
-        return Codec.COMPONENT.decode(coder, buffer.read(NBT)).orElseThrow();
+        return Codec.COMPONENT.decode(coder, buffer.read(UNTRUSTED_NBT)).orElseThrow();
     }
 
     // WRITING IMPL, pretty gross. Would not recommend reading.
 
-    private static final byte TAG_END = 0;
-    private static final byte TAG_BYTE = 1;
-    private static final byte TAG_INT = 3;
-    private static final byte TAG_STRING = 8;
-    private static final byte TAG_LIST = 9;
-    private static final byte TAG_COMPOUND = 10;
-    private static final byte TAG_INT_ARRAY = 11;
-
-    private void writeInnerComponent(NetworkBuffer buffer, Component component) {
+    private static void writeInnerComponent(NetworkBuffer buffer, Component component) {
         buffer.write(BYTE, TAG_STRING); // Start first tag (always the type)
         buffer.write(STRING_IO_UTF8, "type");
         switch (component) {
@@ -198,7 +219,7 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
                             final Key texture = player.texture();
                             if (texture != null) {
                                 buffer.write(BYTE, TAG_STRING);
-                                buffer.write(STRING_IO_UTF8, "body");
+                                buffer.write(STRING_IO_UTF8, "texture");
                                 buffer.write(STRING_IO_UTF8, texture.asMinimalString());
                             }
                         }
@@ -214,7 +235,7 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
                 }
                 var fallback = object.fallback();
                 if (fallback != null) {
-                    buffer.write(BYTE, TAG_STRING);
+                    buffer.write(BYTE, TAG_COMPOUND);
                     buffer.write(STRING_IO_UTF8, "fallback");
                     writeInnerComponent(buffer, fallback);
                 }
@@ -239,7 +260,7 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
         buffer.write(BYTE, TAG_END);
     }
 
-    private void writeComponentStyle(NetworkBuffer buffer, Style style) {
+    private static void writeComponentStyle(NetworkBuffer buffer, Style style) {
         final TextColor color = style.color();
         if (color != null) {
             buffer.write(BYTE, TAG_STRING);
@@ -312,7 +333,7 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
         if (hoverEvent != null) writeHoverEvent(buffer, hoverEvent);
     }
 
-    private void writeClickEvent(NetworkBuffer buffer, ClickEvent<?> clickEvent) {
+    private static void writeClickEvent(NetworkBuffer buffer, ClickEvent<?> clickEvent) {
         buffer.write(BYTE, TAG_COMPOUND);
         buffer.write(STRING_IO_UTF8, "click_event");
 
@@ -355,30 +376,20 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
             case ClickEvent.Action.ShowDialog _ -> {
                 final ClickEvent.Payload.Dialog payload = checkPayload(clickEvent, ClickEvent.Payload.Dialog.class);
 
-                try {
-                    final Registries registries = buffer.registries();
-                    final Transcoder<BinaryTag> coder = registries != null
-                            ? new RegistryTranscoder<>(Transcoder.NBT, registries)
-                            : Transcoder.NBT;
-                    final BinaryTag dialog = Dialog.CODEC.encode(coder, Dialog.unwrap(payload.dialog())).orElseThrow();
-
-                    final BinaryTagWriter nbtWriter = new BinaryTagWriter(buffer.ioView());
-                    nbtWriter.writeNamed("dialog", dialog);
-                } catch (IOException e) {
-                    throw new RuntimeException("Failed to write dialog click event payload", e);
-                }
+                final Registries registries = buffer.registries();
+                final Transcoder<BinaryTag> coder = registries != null
+                        ? new RegistryTranscoder<>(Transcoder.NBT, registries)
+                        : Transcoder.NBT;
+                final BinaryTag dialog = Dialog.CODEC.encode(coder, Dialog.unwrap(payload.dialog())).orElseThrow();
+                BinaryTagTypeImpl.writeNamed(buffer, "dialog", dialog);
             }
             case ClickEvent.Action.Custom _ -> {
                 final ClickEvent.Payload.Custom payload = checkPayload(clickEvent, ClickEvent.Payload.Custom.class);
                 buffer.write(BYTE, TAG_STRING);
                 buffer.write(STRING_IO_UTF8, "id");
                 buffer.write(STRING_IO_UTF8, payload.key().asString());
-
-                try {
-                    final BinaryTagWriter nbtWriter = new BinaryTagWriter(buffer.ioView());
-                    nbtWriter.writeNamed("payload", MinestomAdventure.unwrapNbt(payload.nbt()));
-                } catch (IOException e) {
-                    throw new RuntimeException("Failed to write custom click event payload", e);
+                if (payload.nbt() != null) {
+                    BinaryTagTypeImpl.writeNamed(buffer, "payload", MinestomAdventure.unwrapNbt(payload.nbt()));
                 }
             }
             default -> throw new UnsupportedOperationException("Unknown click event action: " + clickEvent.action());
@@ -387,7 +398,7 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
         buffer.write(BYTE, TAG_END);
     }
 
-    private <T extends ClickEvent.Payload> T checkPayload(ClickEvent<?> clickEvent, Class<T> expected) {
+    private static <T extends ClickEvent.Payload> T checkPayload(ClickEvent<?> clickEvent, Class<T> expected) {
         final ClickEvent.Payload payload = clickEvent.payload();
         if (!expected.isInstance(payload))
             throw new IllegalArgumentException(
@@ -396,7 +407,7 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
     }
 
     @SuppressWarnings("unchecked")
-    private void writeHoverEvent(NetworkBuffer buffer, HoverEvent<?> hoverEvent) {
+    private static void writeHoverEvent(NetworkBuffer buffer, HoverEvent<?> hoverEvent) {
         buffer.write(BYTE, TAG_COMPOUND);
         buffer.write(STRING_IO_UTF8, "hover_event");
 
@@ -421,22 +432,15 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
 
             buffer.write(BYTE, TAG_COMPOUND);
             buffer.write(STRING_IO_UTF8, "components");
-            final Map<Key, NbtDataComponentValue> dataComponents = value.dataComponentsAs(NbtDataComponentValue.class);
-            if (!dataComponents.isEmpty()) {
-                final BinaryTagWriter nbtWriter = new BinaryTagWriter(buffer.ioView());
-                try {
-                    for (final Map.Entry<Key, NbtDataComponentValue> entry : dataComponents.entrySet()) {
-                        final BinaryTag dataComponentValue = entry.getValue().value();
-                        if (dataComponentValue == null) {
-                            buffer.write(BYTE, TAG_COMPOUND);
-                            buffer.write(STRING_IO_UTF8, "!" + entry.getKey().asString());
-                            buffer.write(BYTE, TAG_END);
-                        } else {
-                            nbtWriter.writeNamed(entry.getKey().asString(), dataComponentValue);
-                        }
-                    }
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
+            for (final Map.Entry<Key, DataComponentValue> entry : value.dataComponents().entrySet()) {
+                final Key key = entry.getKey();
+                final BinaryTag dataComponentValue = hoverDataComponentValue(buffer, key, entry.getValue());
+                if (dataComponentValue == null) {
+                    buffer.write(BYTE, TAG_COMPOUND);
+                    buffer.write(STRING_IO_UTF8, "!" + key.asString());
+                    buffer.write(BYTE, TAG_END);
+                } else {
+                    BinaryTagTypeImpl.writeNamed(buffer, key.asString(), dataComponentValue);
                 }
             }
             buffer.write(BYTE, TAG_END);
@@ -462,5 +466,27 @@ record ComponentNetworkBufferTypeImpl() implements NetworkBufferTypeImpl<Compone
         }
 
         buffer.write(BYTE, TAG_END);
+    }
+
+    // Adventures provider doesn't inherent the registries from the buffer
+    @SuppressWarnings("unchecked")
+    private static @Nullable BinaryTag hoverDataComponentValue(NetworkBuffer buffer, Key key,
+                                                               DataComponentValue value) {
+        if (value instanceof DataComponentValue.Removed) return null;
+        if (value instanceof NbtDataComponentValue nbtValue) return nbtValue.value();
+        final Registries registries = Objects.requireNonNull(buffer.registries(),
+                "Registries required to convert hover item data components");
+        final DataComponent<Object> component = (DataComponent<Object>) DataComponent.fromKey(key);
+        if (component == null) throw new IllegalArgumentException("Unknown data component: " + key);
+        final Object decoded = switch (value) {
+            case MinestomDataComponentValue minestomValue -> minestomValue.value();
+            case GsonDataComponentValue gsonValue -> component.decode(
+                    new RegistryTranscoder<>(Transcoder.JSON, registries), gsonValue.element())
+                    .orElseThrow("failed to decode " + key);
+            default -> throw new IllegalArgumentException(
+                    "Unsupported hover item data component value: " + value.getClass().getName());
+        };
+        return component.encode(new RegistryTranscoder<>(Transcoder.NBT, registries), decoded)
+                .orElseThrow("failed to encode " + key);
     }
 }

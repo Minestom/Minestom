@@ -6,7 +6,9 @@ import net.minestom.server.network.NetworkBuffer;
 import net.minestom.server.network.NetworkBufferTemplate;
 import net.minestom.server.network.packet.client.ClientPacket;
 
-import static net.minestom.server.network.NetworkBuffer.*;
+import static net.minestom.server.network.NetworkBuffer.BLOCK_POSITION;
+import static net.minestom.server.network.NetworkBuffer.BYTE;
+import static net.minestom.server.network.NetworkBuffer.VAR_INT;
 
 public record ClientPlayerActionPacket(
         Status status, Point blockPosition,
@@ -21,11 +23,13 @@ public record ClientPlayerActionPacket(
 
     public enum Status {
         STARTED_DIGGING,
+        CHANGED_DIGGING_DIRECTION,
         CANCELLED_DIGGING,
         FINISHED_DIGGING,
         DROP_ITEM_STACK,
         DROP_ITEM,
         UPDATE_ITEM_STATE,
+        CANCEL_USE_ITEM,
         SWAP_ITEM_HAND,
         STAB,
     }

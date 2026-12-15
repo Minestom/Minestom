@@ -4,11 +4,20 @@ import net.minestom.server.codec.Codec;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.predicate.BlockPredicate;
 import net.minestom.server.network.NetworkBuffer;
+import net.minestom.server.registry.Registries;
 
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.function.BiPredicate;
 
-public record BlockPredicates(List<BlockPredicate> predicates) implements Predicate<Block> {
+/**
+ * A list of block predicates used by adventure mode item components.
+ * <p>
+ * A block matches when any predicate matches. An empty list never matches. Block tags resolve against the registry
+ * context passed to {@link #test(Block, Registries)}.
+ *
+ * @param predicates the predicates to test in order
+ */
+public record BlockPredicates(List<BlockPredicate> predicates) implements BiPredicate<Block, Registries> {
     /**
      * Will never match any block.
      */
@@ -27,10 +36,17 @@ public record BlockPredicates(List<BlockPredicate> predicates) implements Predic
         this(List.of(predicate));
     }
 
+    /**
+     * Tests a block. Block tags and components resolve against {@code registries}.
+     *
+     * @param block      the block to test
+     * @param registries the registry context of the block
+     * @return whether any predicate matches
+     */
     @Override
-    public boolean test(Block block) {
+    public boolean test(Block block, Registries registries) {
         for (BlockPredicate predicate : predicates) {
-            if (predicate.test(block)) {
+            if (predicate.test(block, registries)) {
                 return true;
             }
         }

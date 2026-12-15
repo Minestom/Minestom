@@ -22,9 +22,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collection;
 import java.util.Objects;
 
-import static net.minestom.server.instance.block.Block.STATE_STRUCT_CODEC;
 import static net.minestom.server.network.NetworkBuffer.VAR_INT;
 import static net.minestom.server.network.NetworkBuffer.VECTOR3D;
+import static net.minestom.server.particle.ParticleImpl.BLOCK_STATE_CODEC;
 
 public sealed interface Particle extends StaticProtocolObject<Particle>, Particles {
 
@@ -44,25 +44,24 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
     };
     Codec<Particle> CODEC = new Codec<>() {
         @Override
+        @SuppressWarnings("unchecked")
         public <D> Result<Particle> decode(Transcoder<D> coder, D value) {
             Result<Transcoder.MapLike<D>> mapResult = coder.getMap(value);
             if (!(mapResult instanceof Result.Ok(Transcoder.MapLike<D> map)))
                 return mapResult.cast();
 
             Result<Particle> particleResult = map.getValue("type")
-                    .map(coder::getString).mapResult(ParticleImpl::get);
+                    .map(coder::getString).mapResult(Key::key).mapResult(ParticleImpl::get);
             if (!(particleResult instanceof Result.Ok(Particle particle)))
                 return particleResult.cast();
 
-            //noinspection unchecked
             return (Result<Particle>) particle.codec().decodeFromMap(coder, map);
         }
 
         @Override
+        @SuppressWarnings("unchecked")
         public <D> Result<D> encode(Transcoder<D> coder, @Nullable Particle value) {
             if (value == null) return new Result.Error<>("null");
-
-            //noinspection unchecked
             return ((StructCodec<@NotNull Particle>) value.codec()).encode(coder, value);
         }
     };
@@ -112,7 +111,7 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
     record Block(Key key, int id, net.minestom.server.instance.block.Block block) implements Particle {
         public static final StructCodec<Block> CODEC = StructCodec.struct(
                 "type", Codec.KEY, Block::key,
-                "block_state", STATE_STRUCT_CODEC, Block::block,
+                "block_state", BLOCK_STATE_CODEC, Block::block,
                 (key, block) -> ParticleImpl.<Block>get(key).withBlock(block));
 
         @Contract(pure = true)
@@ -142,7 +141,7 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
     record BlockMarker(Key key, int id, net.minestom.server.instance.block.Block block) implements Particle {
         public static final StructCodec<BlockMarker> CODEC = StructCodec.struct(
                 "type", Codec.KEY, BlockMarker::key,
-                "block_state", STATE_STRUCT_CODEC, BlockMarker::block,
+                "block_state", BLOCK_STATE_CODEC, BlockMarker::block,
                 (key, block) -> ParticleImpl.<BlockMarker>get(key).withBlock(block));
 
         @Contract(pure = true)
@@ -265,7 +264,7 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
     record DustPillar(Key key, int id, net.minestom.server.instance.block.Block block) implements Particle {
         public static final StructCodec<DustPillar> CODEC = StructCodec.struct(
                 "type", Codec.KEY, DustPillar::key,
-                "block_state", STATE_STRUCT_CODEC, DustPillar::block,
+                "block_state", BLOCK_STATE_CODEC, DustPillar::block,
                 (key, block) -> ParticleImpl.<DustPillar>get(key).withBlock(block));
 
         @Contract(pure = true)
@@ -295,7 +294,7 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
     record FallingDust(Key key, int id, net.minestom.server.instance.block.Block block) implements Particle {
         public static final StructCodec<FallingDust> CODEC = StructCodec.struct(
                 "type", Codec.KEY, FallingDust::key,
-                "block_state", STATE_STRUCT_CODEC, FallingDust::block,
+                "block_state", BLOCK_STATE_CODEC, FallingDust::block,
                 (key, block) -> ParticleImpl.<FallingDust>get(key).withBlock(block));
 
         @Contract(pure = true)
@@ -550,7 +549,7 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
     record BlockCrumble(Key key, int id, net.minestom.server.instance.block.Block block) implements Particle {
         public static final StructCodec<BlockCrumble> CODEC = StructCodec.struct(
                 "type", Codec.KEY, BlockCrumble::key,
-                "block_state", STATE_STRUCT_CODEC, BlockCrumble::block,
+                "block_state", BLOCK_STATE_CODEC, BlockCrumble::block,
                 (key, block) -> ParticleImpl.<BlockCrumble>get(key).withBlock(block));
 
         @Contract(pure = true)
@@ -890,6 +889,60 @@ public sealed interface Particle extends StaticProtocolObject<Particle>, Particl
 
         @Override
         public StructCodec<GeyserPoof> codec() {
+            return CODEC;
+        }
+    }
+
+    record CurrentDown(Key key, int id, float radius) implements Particle {
+        public static final StructCodec<CurrentDown> CODEC = StructCodec.struct(
+                "type", Codec.KEY, CurrentDown::key,
+                "radius", Codec.FLOAT, CurrentDown::radius,
+                (key, radius) -> ParticleImpl.<CurrentDown>get(key).withRadius(radius));
+
+        @Contract(pure = true)
+        public CurrentDown withRadius(float radius) {
+            return new CurrentDown(key(), id(), radius);
+        }
+
+        @Override
+        public CurrentDown readData(NetworkBuffer reader) {
+            return withRadius(reader.read(NetworkBuffer.FLOAT));
+        }
+
+        @Override
+        public void writeData(NetworkBuffer writer) {
+            writer.write(NetworkBuffer.FLOAT, radius);
+        }
+
+        @Override
+        public StructCodec<CurrentDown> codec() {
+            return CODEC;
+        }
+    }
+
+    record BubbleColumnUp(Key key, int id, float popChance) implements Particle {
+        public static final StructCodec<BubbleColumnUp> CODEC = StructCodec.struct(
+                "type", Codec.KEY, BubbleColumnUp::key,
+                "pop_chance", Codec.FLOAT.optional(0f), BubbleColumnUp::popChance,
+                (key, popChance) -> ParticleImpl.<BubbleColumnUp>get(key).withPopChance(popChance));
+
+        @Contract(pure = true)
+        public BubbleColumnUp withPopChance(float popChance) {
+            return new BubbleColumnUp(key(), id(), popChance);
+        }
+
+        @Override
+        public BubbleColumnUp readData(NetworkBuffer reader) {
+            return withPopChance(reader.read(NetworkBuffer.FLOAT));
+        }
+
+        @Override
+        public void writeData(NetworkBuffer writer) {
+            writer.write(NetworkBuffer.FLOAT, popChance);
+        }
+
+        @Override
+        public StructCodec<BubbleColumnUp> codec() {
             return CODEC;
         }
     }
