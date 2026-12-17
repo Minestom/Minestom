@@ -223,6 +223,10 @@ public non-sealed class Inventory extends AbstractInventory {
                 case FURNACE -> furnaceShiftClick(player, clickSlot, clicked, cursor, RecipeProperty.FURNACE_INPUT);
                 case BLAST_FURNACE -> furnaceShiftClick(player, clickSlot, clicked, cursor, RecipeProperty.BLAST_FURNACE_INPUT);
                 case SMOKER -> furnaceShiftClick(player, clickSlot, clicked, cursor, RecipeProperty.SMOKER_INPUT);
+                case CRAFTING -> clickProcessor.shiftClick(
+                        playerInventory, this,
+                        1, getInnerSize(), 1,
+                        player, clickSlot, clicked, cursor);
                 default -> clickProcessor.shiftClick(
                         playerInventory, this,
                         0, getInnerSize(), 1,
