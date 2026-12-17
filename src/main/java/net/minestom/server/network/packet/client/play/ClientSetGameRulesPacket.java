@@ -30,7 +30,7 @@ public record ClientSetGameRulesPacket(List<Entry> entries) implements ClientPac
         public Entry {
             Objects.requireNonNull(key, "key");
             Objects.requireNonNull(value, "value");
-            Check.argCondition(value.length() > Short.MAX_VALUE, "Value length cannot be greater than Short.MAX_VALUE");
+            Check.argCondition(value.length() > 64, "Value length cannot be greater than 64");
         }
     }
 }
