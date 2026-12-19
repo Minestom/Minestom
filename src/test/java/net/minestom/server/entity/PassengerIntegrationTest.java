@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -91,6 +92,29 @@ public class PassengerIntegrationTest {
             // Entity#updateNewViewer ran as it should
             assertEquals(startingId + i, spawnPackets.get(i).entityId());
         }
+    }
+
+    @Test
+    public void passengerSeenBeforeVehicle(Env env) {
+        var instance = env.createFlatInstance();
+        var horse = new Entity(EntityType.HORSE);
+        var rider = new Entity(EntityType.ZOMBIE);
+        horse.setInstance(instance, new Pos(0, 40, 0)).join();
+        horse.addPassenger(rider);
+        horse.updateViewableRule(_ -> false);
+
+        var connection = env.createConnection();
+        var passengerTracker = connection.trackIncoming(SetPassengersPacket.class);
+        var player = connection.connect(instance, new Pos(0, 40, 0));
+        assertTrue(rider.isViewer(player));
+        assertFalse(horse.isViewer(player));
+
+        horse.updateViewableRule(null);
+        assertTrue(horse.isViewer(player));
+        passengerTracker.assertSingle(packet -> {
+            assertEquals(horse.getEntityId(), packet.vehicleEntityId());
+            assertEquals(List.of(rider.getEntityId()), packet.passengersId());
+        });
     }
 
     @Test
