@@ -173,7 +173,11 @@ public final class PlayerActionListener {
 
     private static void updateItemState(Player player) {
         LivingEntityMeta meta = player.getLivingEntityMeta();
-        if (meta == null || !meta.isHandActive()) return;
+        if (meta == null || !meta.isHandActive()) {
+            // The hand can be deactivated without clearing the item use
+            player.clearItemUse();
+            return;
+        }
         final PlayerHand hand = meta.getActiveHand();
 
         PlayerCancelItemUseEvent cancelUseEvent = new PlayerCancelItemUseEvent(player, hand, player.getItemInHand(hand), player.getCurrentItemUseTime());
@@ -187,8 +191,9 @@ public final class PlayerActionListener {
 
     private static void cancelItemUse(Player player) {
         LivingEntityMeta meta = player.getLivingEntityMeta();
-        if (meta == null || !meta.isHandActive()) return;
-        player.refreshActiveHand(false, meta.getActiveHand() == PlayerHand.OFF, false);
+        if (meta != null && meta.isHandActive()) {
+            player.refreshActiveHand(false, meta.getActiveHand() == PlayerHand.OFF, false);
+        }
         player.clearItemUse();
     }
 
@@ -199,6 +204,7 @@ public final class PlayerActionListener {
         EventDispatcher.callCancellable(swapItemEvent, () -> {
             player.setItemInMainHand(swapItemEvent.getMainHandItem());
             player.setItemInOffHand(swapItemEvent.getOffHandItem());
+            cancelItemUse(player);
         });
     }
 
