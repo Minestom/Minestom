@@ -2,6 +2,9 @@ package net.minestom.server.utils;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.ComponentLike;
+import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.serializer.ansi.ANSIComponentSerializer;
 import net.kyori.adventure.translation.GlobalTranslator;
 import net.kyori.adventure.translation.Translator;
 import net.minestom.server.adventure.MinestomAdventure;
@@ -16,6 +19,9 @@ import net.minestom.server.property.ServerProperties;
 import net.minestom.server.scoreboard.Sidebar;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -23,29 +29,91 @@ import org.junit.jupiter.api.Test;
 import java.text.MessageFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 @EnvTest //TODO(server-properties) Remove assumptions
+@NullMarked
 public class TranslationIntegrationTest {
 
+    private static final Translator TRANSLATOR1 = new Translator() {
+        @Override
+        public Key name() {
+            return Key.key("test.reg1");
+        }
+
+        @Override
+        public @Nullable MessageFormat translate(String key, Locale locale) {
+            if (!"test.key".equals(key)) return null;
+            return new MessageFormat("This is a test message", MinestomAdventure.getDefaultLocale());
+        }
+    };
+    private static final Translator TRANSLATOR2 = new Translator() {
+        @Override
+        public Key name() {
+            return Key.key("test.reg2");
+        }
+
+        @Override
+        public boolean canTranslate(String key, Locale locale) {
+            return "test.complex".equals(key);
+        }
+
+        @Override
+        public @Nullable Component translate(TranslatableComponent component, Locale locale) {
+            if (!component.key().equals("test.complex")) return null;
+            if (component.arguments().size() != 1) return null;
+
+            // We are translating components with exactly 1 argument
+            var argumentValue = component.arguments().getFirst().value();
+            if (!(argumentValue instanceof ComponentLike argumentComponentLike)) return null;
+
+            final Component myNewComponent = Component.text("Complex ").append(argumentComponentLike); // get your component here
+            return myNewComponent
+                    .append(component.children()) // ensure it has the original components children as well
+                    .applyFallbackStyle(component.style()); // apply a "fallback" style
+        }
+
+        @Override
+        public @Nullable MessageFormat translate(String key, Locale locale) {
+            if (!"test.key".equals(key)) return null;
+            return new MessageFormat("This is a test message", MinestomAdventure.getDefaultLocale());
+        }
+    };
+
+    static boolean oldTranslation;
+
     @BeforeAll
-    static void translator() {
-        final var translator = new Translator() {
-            @Override
-            public Key name() {
-                return Key.key("test.reg");
-            }
+    static void translatorAdd() {
+        oldTranslation = ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.get();
+        ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.set(true);
+        GlobalTranslator.translator().addSource(TRANSLATOR1);
+        GlobalTranslator.translator().addSource(TRANSLATOR2);
+    }
 
-            @Override
-            public MessageFormat translate(String key, Locale locale) {
-                if (!"test.key".equals(key)) return null;
-                return new MessageFormat("This is a test message", MinestomAdventure.getDefaultLocale());
-            }
-        };
+    @AfterAll
+    static void translatorRemove() {
+        GlobalTranslator.translator().removeSource(TRANSLATOR1);
+        GlobalTranslator.translator().removeSource(TRANSLATOR2);
+        ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.set(oldTranslation);
+    }
 
-        GlobalTranslator.translator().addSource(translator);
+    @Test
+    void testArgumentsAndChildren() {
+        Assumptions.assumeTrue(ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.get());
+
+        final var suffix = Component.text(" some suffix");
+
+        final var baseMessage = Component.translatable("test.complex").arguments(Component.text("argumentValue"));
+        final var message = baseMessage.append(suffix);
+
+        final var message2 = Component.empty().append(baseMessage, suffix);
+
+        final var serializer = ANSIComponentSerializer.ansi();
+        assertEquals("Complex argumentValue some suffix", serializer.serialize(message2));
+        assertEquals("Complex argumentValue some suffix", serializer.serialize(message));
     }
 
     @Test
@@ -122,7 +190,7 @@ public class TranslationIntegrationTest {
 
         collector.assertSingle(received -> {
             assertNotEquals(message, received.displayName());
-            assertNotEquals(message, received.numberFormat().content());
+            assertNotEquals(message, Objects.requireNonNull(received.numberFormat()).content());
         });
 
     }

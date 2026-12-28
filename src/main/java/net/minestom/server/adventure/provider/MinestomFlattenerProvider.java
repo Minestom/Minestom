@@ -6,6 +6,8 @@ import net.kyori.adventure.text.flattener.ComponentFlattener;
 import net.minestom.server.adventure.MinestomAdventure;
 import net.minestom.server.property.ServerProperties;
 
+import java.util.List;
+
 final class MinestomFlattenerProvider {
     static final ComponentFlattener INSTANCE;
     static {
@@ -14,7 +16,9 @@ final class MinestomFlattenerProvider {
         // handle server-side translations if needed
         builder.complexMapper(TranslatableComponent.class, (component, consumer) -> {
             if (ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.get()) {
-                final Component translated = MinestomAdventure.COMPONENT_TRANSLATOR.apply(component, MinestomAdventure.getDefaultLocale());
+                // We clear the children before translating.
+                // The flattener handles children itself and expects us to only handle the raw component.
+                final Component translated = MinestomAdventure.COMPONENT_TRANSLATOR.apply(component.children(List.of()), MinestomAdventure.getDefaultLocale());
 
                 // In case the translated component is also a translatable component, we just leave the key to avoid infinite recursion
                 if (translated instanceof TranslatableComponent translatable) {

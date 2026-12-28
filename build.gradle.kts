@@ -87,6 +87,10 @@ graalvmNative {
     }
 }
 
+tasks.test {
+    jvmArgs("-Dminestom.automatic-component-translation.mutable=true") // required to test translation
+}
+
 // Publishing configuration below
 
 nmcpAggregation {
