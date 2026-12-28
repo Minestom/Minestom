@@ -19,8 +19,8 @@ import net.minestom.server.property.ServerProperties;
 import net.minestom.server.scoreboard.Sidebar;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 @EnvTest //TODO(server-properties) Remove assumptions
-@NullMarked
+@NotNullByDefault
 public class TranslationIntegrationTest {
 
     private static final Translator TRANSLATOR1 = new Translator() {
