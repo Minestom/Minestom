@@ -135,7 +135,8 @@ public class TranslationIntegrationTest {
 
     @Test
     public void testTranslationDisabled(final Env env) {
-        Assumptions.assumeTrue(ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.get());
+        ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.set(false);
+        Assumptions.assumeFalse(ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.get());
         final var instance = env.createFlatInstance();
         final var connection = env.createConnection();
         final var player = connection.connect(instance, new Pos(0, 40, 0));
@@ -146,6 +147,7 @@ public class TranslationIntegrationTest {
         PacketSendingUtils.sendGroupedPacket(List.of(player), packet);
 
         collector.assertSingle(received -> assertEquals(message, received.message()));
+        ServerProperties.AUTOMATIC_COMPONENT_TRANSLATION.set(true);
     }
 
     @Test
