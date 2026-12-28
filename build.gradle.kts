@@ -79,10 +79,12 @@ graalvmNative {
             systemProperties.put("minestom.viewable-packet", "false")
             systemProperties.put("minestom.inside-test", "true")
             systemProperties.put("minestom.acquirable-strict", "true")
+            systemProperties.put("minestom.automatic-component-translation.mutable", "true")
 
             runtimeArgs.add("-Dminestom.viewable-packet=false")
             runtimeArgs.add("-Dminestom.inside-test=true")
             runtimeArgs.add("-Dminestom.acquirable-strict=true")
+            runtimeArgs.add("-Dminestom.automatic-component-translation.mutable=true")
         }
     }
 }
