@@ -244,18 +244,24 @@ public record BoundingBox(Vec relativeStart, Vec relativeEnd) implements Shape {
             sy = boundingBox.minY() + pointY - minY;
             sz = boundingBox.minZ() + pointZ - minZ;
 
-            if (axisMask == AxisMask.X) {
-                x = axis + pointX;
-                minX = x;
-                maxX = x;
-            } else if (axisMask == AxisMask.Y) {
-                y = axis + pointY;
-                minY = y;
-                maxY = y;
-            } else if (axisMask == AxisMask.Z) {
-                z = axis + pointZ;
-                minZ = z;
-                maxZ = z;
+            switch (axisMask) {
+                case X -> {
+                    x = axis + pointX;
+                    minX = x;
+                    maxX = x;
+                }
+                case Y -> {
+                    y = axis + pointY;
+                    minY = y;
+                    maxY = y;
+                }
+                case Z -> {
+                    z = axis + pointZ;
+                    minZ = z;
+                    maxZ = z;
+                }
+                case NONE -> {
+                }
             }
         }
 
