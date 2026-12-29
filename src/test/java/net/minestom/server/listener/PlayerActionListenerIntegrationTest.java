@@ -10,10 +10,14 @@ import net.minestom.server.coordinate.BlockVec;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.GameMode;
+import net.minestom.server.entity.Player;
+import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.event.EventFilter;
+import net.minestom.server.event.item.PlayerCancelItemUseEvent;
 import net.minestom.server.event.player.PlayerChangeDiggingDirectionEvent;
 import net.minestom.server.event.player.PlayerStabEvent;
 import net.minestom.server.event.player.PlayerStartDiggingEvent;
+import net.minestom.server.event.player.PlayerSwapItemEvent;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockFace;
@@ -27,6 +31,7 @@ import net.minestom.server.item.component.EnchantmentList;
 import net.minestom.server.item.enchant.Enchantment;
 import net.minestom.server.item.enchant.EnchantmentTags;
 import net.minestom.server.network.packet.client.play.ClientPlayerActionPacket;
+import net.minestom.server.network.packet.client.play.ClientUseItemPacket;
 import net.minestom.server.network.packet.server.play.AcknowledgeBlockChangePacket;
 import net.minestom.server.registry.DynamicRegistry;
 import net.minestom.server.registry.Registries;
@@ -35,12 +40,16 @@ import net.minestom.server.world.DimensionType;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnvTest
 public class PlayerActionListenerIntegrationTest {
@@ -146,6 +155,58 @@ public class PlayerActionListenerIntegrationTest {
         ), player);
 
         tracker.assertEmpty();
+    }
+
+    @ParameterizedTest
+    @EnumSource(PlayerHand.class)
+    public void swapItemHandStopsItemUse(PlayerHand hand, Env env) {
+        var player = env.createPlayer(env.createFlatInstance(), new Pos(0, 40, 0));
+        startUsingShield(player, hand);
+
+        var cancelUses = env.trackEvent(PlayerCancelItemUseEvent.class, EventFilter.PLAYER, player);
+        sendAction(player, ClientPlayerActionPacket.Status.SWAP_ITEM_HAND);
+
+        assertEquals(Material.SHIELD, player.getItemInHand(hand == PlayerHand.MAIN ? PlayerHand.OFF : PlayerHand.MAIN).material());
+        assertFalse(player.isUsingItem());
+        assertFalse(player.getPlayerMeta().isHandActive());
+        cancelUses.assertEmpty();
+    }
+
+    @Test
+    public void cancelledSwapItemHandKeepsItemUse(Env env) {
+        var player = env.createPlayer(env.createFlatInstance(), new Pos(0, 40, 0));
+        startUsingShield(player, PlayerHand.MAIN);
+
+        player.eventNode().addListener(PlayerSwapItemEvent.class, event -> event.setCancelled(true));
+        sendAction(player, ClientPlayerActionPacket.Status.SWAP_ITEM_HAND);
+
+        assertEquals(PlayerHand.MAIN, player.getItemUseHand());
+        assertTrue(player.getPlayerMeta().isHandActive());
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = ClientPlayerActionPacket.Status.class, names = {"UPDATE_ITEM_STATE", "CANCEL_USE_ITEM"})
+    public void itemUseIsClearedWhenHandIsAlreadyInactive(ClientPlayerActionPacket.Status status, Env env) {
+        var player = env.createPlayer(env.createFlatInstance(), new Pos(0, 40, 0));
+        startUsingShield(player, PlayerHand.MAIN);
+
+        player.getPlayerMeta().setHandActive(false);
+        assertTrue(player.isUsingItem());
+        sendAction(player, status);
+
+        assertFalse(player.isUsingItem());
+        assertFalse(player.getPlayerMeta().isHandActive());
+    }
+
+    private static void startUsingShield(Player player, PlayerHand hand) {
+        player.setItemInHand(hand, ItemStack.of(Material.SHIELD));
+        UseItemListener.useItemListener(new ClientUseItemPacket(hand, 0, 0f, 0f), player);
+        assertEquals(hand, player.getItemUseHand());
+        assertTrue(player.getPlayerMeta().isHandActive());
+    }
+
+    private static void sendAction(Player player, ClientPlayerActionPacket.Status status) {
+        PlayerActionListener.playerActionListener(new ClientPlayerActionPacket(status, Vec.ZERO, BlockFace.NORTH, 0), player);
     }
 
 }
