@@ -21,10 +21,10 @@ jcstress = "0.16"
 errorprone = "2.54.0"
 
 # Code Generation
-javaPoet = "0.23.0"
+javaPoet = "0.24.0"
 
 # Log impl (for demo)
-logback = "1.6.8"
+logback = "1.6.10"
 
 # Gradle plugins
 blossom = "2.2.0"
