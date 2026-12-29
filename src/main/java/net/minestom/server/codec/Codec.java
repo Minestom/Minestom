@@ -188,13 +188,14 @@ public interface Codec<T extends @UnknownNullability Object> extends Encoder<T>,
     }
 
     /**
+     * Shortcut for {@link Codec#RegistryTaggedUnion(String, Registry, Function)}
+     *
      * @param registry         the codec registry
      * @param serializerGetter the codec getter
      * @param key              the map key
      * @param <T>              the struct codec type.
      * @return a {@link StructCodec}
      * @deprecated Use {@link #RegistryTaggedUnion(String, Registry, Function)} instead.
-     * Shortcut for {@link Codec#RegistryTaggedUnion(Registries.Selector, Function, String)}
      */
     @Deprecated
     @Contract(pure = true, value = "_, _, _ -> new")
@@ -207,16 +208,17 @@ public interface Codec<T extends @UnknownNullability Object> extends Encoder<T>,
     }
 
     /**
+     * Creates a {@link StructCodec} to bidirectionally map values of {@link T} to their encoded values
+     * <br>
+     * Registry selectors will be used to lookup values of codecs of {@link T}.
+     * Then will be used to map to object {@link T} from {@code key}
+     *
      * @param registrySelector the registry selector used during lookup.
      * @param serializerGetter the serializer for each value of {@link T}
      * @param key              the map key for {@link T}
      * @param <T>              the codec type
      * @return a {@link StructCodec} bidirectionally mapping values of {@link T}
      * @deprecated Use {@link #RegistryTaggedUnion(String, Registries.Selector, Function)} instead.
-     * Creates a {@link StructCodec} to bidirectionally map values of {@link T} to their encoded values
-     * <br>
-     * Registry selectors will be used to lookup values of codecs of {@link T}.
-     * Then will be used to map to object {@link T} from {@code key}
      */
     @Deprecated
     @Contract(pure = true, value = "_, _, _ -> new")

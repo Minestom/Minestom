@@ -282,24 +282,12 @@ public class GeneratorTest {
         AtomicInteger index = new AtomicInteger(minSection);
         for (var section : sections) {
             section.blocks().getAll((x, y, z, value) -> {
-                Block expected;
-                if (index.get() == 0) {
-                    if (y > 0) {
-                        expected = Block.STONE;
-                    } else {
-                        expected = Block.AIR;
-                    }
-                } else if (index.get() == 1) {
-                    expected = Block.STONE;
-                } else if (index.get() == 2) {
-                    if (y == 0) {
-                        expected = Block.STONE;
-                    } else {
-                        expected = Block.AIR;
-                    }
-                } else {
-                    expected = Block.AIR;
-                }
+                final Block expected = switch (index.get()) {
+                    case 0 -> y > 0 ? Block.STONE : Block.AIR;
+                    case 1 -> Block.STONE;
+                    case 2 -> y == 0 ? Block.STONE : Block.AIR;
+                    default -> Block.AIR;
+                };
                 assertEquals(expected.stateId(), value, "fail for coordinate: " + x + "," + y + "," + z + " for index " + index.get());
             });
             index.incrementAndGet();

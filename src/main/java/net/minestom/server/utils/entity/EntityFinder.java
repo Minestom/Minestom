@@ -339,23 +339,24 @@ public class EntityFinder {
                                            TargetSelector targetSelector,
                                            @Nullable Entity self) {
         final var players = instance != null ? instance.getPlayers() : CONNECTION_MANAGER.getOnlinePlayers();
-        if (targetSelector == TargetSelector.NEAREST_PLAYER || targetSelector == TargetSelector.RANDOM_PLAYER || targetSelector == TargetSelector.ALL_PLAYERS) {
-            return List.copyOf(players);
-        } else if (targetSelector == TargetSelector.NEAREST_ENTITY || targetSelector == TargetSelector.ALL_ENTITIES) {
-            if (instance != null) {
-                return List.copyOf(instance.getEntities());
+        return switch (targetSelector) {
+            case NEAREST_PLAYER, RANDOM_PLAYER, ALL_PLAYERS -> List.copyOf(players);
+            case NEAREST_ENTITY, ALL_ENTITIES -> {
+                if (instance != null) {
+                    yield List.copyOf(instance.getEntities());
+                }
+                // Get entities from every instance
+                var instances = MinecraftServer.getInstanceManager().getInstances();
+                List<Entity> entities = new ArrayList<>();
+                for (Instance inst : instances) {
+                    entities.addAll(inst.getEntities());
+                }
+                yield entities;
             }
-            // Get entities from every instance
-            var instances = MinecraftServer.getInstanceManager().getInstances();
-            List<Entity> entities = new ArrayList<>();
-            for (Instance inst : instances) {
-                entities.addAll(inst.getEntities());
-            }
-            return entities;
-        } else if (targetSelector == TargetSelector.SELF) {
-            return self != null ? List.of(self) : List.of();
-        }
-        throw new IllegalStateException("Weird thing happened: " + targetSelector);
+            case SELF -> self != null ? List.of(self) : List.of();
+            case MINESTOM_USERNAME, MINESTOM_UUID ->
+                    throw new IllegalStateException("Weird thing happened: " + targetSelector);
+        };
     }
 
     private static <T> boolean filterToggleableMap(T value, ToggleableMap<T> map) {
