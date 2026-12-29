@@ -126,6 +126,7 @@ tasks.withType<JavaCompile>().configureEach {
                 "ReferenceEquality", //TODO, likely needs to be fixed
                 "ExposedPrivateType",
                 "ArrayRecordComponent", //TODO, likely needs to be fixed
+                "MixedMutabilityReturnType", // suggests Guava immutable collections
         )
     }
 }
