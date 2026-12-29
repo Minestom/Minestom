@@ -95,6 +95,31 @@ public class PassengerIntegrationTest {
     }
 
     @Test
+    public void passengerShownAgainOnVisibleVehicle(Env env) {
+        var instance = env.createFlatInstance();
+        var horse = new Entity(EntityType.HORSE);
+        var rider = new Entity(EntityType.ZOMBIE);
+        horse.setInstance(instance, new Pos(0, 40, 0)).join();
+        horse.addPassenger(rider);
+
+        var connection = env.createConnection();
+        var player = connection.connect(instance, new Pos(0, 40, 0));
+        rider.setAutoViewable(false);
+        assertTrue(horse.isViewer(player));
+        assertFalse(rider.isViewer(player));
+
+        var spawns = connection.trackIncoming(SpawnEntityPacket.class);
+        var mounts = connection.trackIncoming(SetPassengersPacket.class);
+        rider.setAutoViewable(true);
+
+        spawns.assertSingle(packet -> assertEquals(rider.getEntityId(), packet.entityId()));
+        mounts.assertSingle(packet -> {
+            assertEquals(horse.getEntityId(), packet.vehicleEntityId());
+            assertEquals(List.of(rider.getEntityId()), packet.passengersId());
+        });
+    }
+
+    @Test
     public void passengerSeenBeforeVehicle(Env env) {
         var instance = env.createFlatInstance();
         var horse = new Entity(EntityType.HORSE);
