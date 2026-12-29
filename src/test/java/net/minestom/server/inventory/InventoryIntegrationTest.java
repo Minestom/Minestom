@@ -509,6 +509,35 @@ public class InventoryIntegrationTest {
         assertEquals(ItemStack.of(Material.COBBLESTONE), player.getInventory().getItemStack(9));
     }
 
+    @Test
+    public void craftingShiftClickSkipsResultSlot(Env env) {
+        var player = env.createPlayer(env.createFlatInstance(), new Pos(0, 42, 0));
+        var crafting = new Inventory(InventoryType.CRAFTING, "title");
+        player.openInventory(crafting);
+        player.getInventory().setItemStack(0, ItemStack.of(Material.STONE));
+
+        shiftClick(player, crafting, 0);
+
+        assertEquals(ItemStack.AIR, player.getInventory().getItemStack(0));
+        assertEquals(ItemStack.AIR, crafting.getItemStack(0));
+        assertEquals(ItemStack.of(Material.STONE), crafting.getItemStack(1));
+    }
+
+    @Test
+    public void craftingShiftClickUsesNextFreeGridSlot(Env env) {
+        var player = env.createPlayer(env.createFlatInstance(), new Pos(0, 42, 0));
+        var crafting = new Inventory(InventoryType.CRAFTING, "title");
+        player.openInventory(crafting);
+        crafting.setItemStack(1, ItemStack.of(Material.DIRT));
+        player.getInventory().setItemStack(0, ItemStack.of(Material.STONE));
+
+        shiftClick(player, crafting, 0);
+
+        assertEquals(ItemStack.AIR, crafting.getItemStack(0));
+        assertEquals(ItemStack.of(Material.DIRT), crafting.getItemStack(1));
+        assertEquals(ItemStack.of(Material.STONE), crafting.getItemStack(2));
+    }
+
     private static Inventory openFurnace(Player player, InventoryType type) {
         var furnace = new Inventory(type, "title");
         player.openInventory(furnace);
