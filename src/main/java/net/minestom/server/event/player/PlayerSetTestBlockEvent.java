@@ -47,7 +47,7 @@ public class PlayerSetTestBlockEvent implements PlayerInstanceEvent, Cancellable
      *
      * <p>The client sends this value even when the message input field
      * is hidden in the test block menu. In this case, it retains the previously
-     * entered value, or ends an empty string if nothing was entered.
+     * entered value, or sends an empty string if nothing was entered.
      */
     public String getMessage() {
         return message;
