@@ -66,6 +66,12 @@ final class EntityView {
                 player.sendPacket(e.getPassengersPacket());
             }
         }
+
+        // A passenger shown on its own may already have a visible vehicle outside the spawned chain.
+        final Entity vehicle = entity.getVehicle();
+        if (vehicle != null && vehicle.isViewer(player)) {
+            player.sendPacket(vehicle.getPassengersPacket());
+        }
     }
 
     private static void collectEntityChain(Entity entity, Player player, List<Entity> chain) {
