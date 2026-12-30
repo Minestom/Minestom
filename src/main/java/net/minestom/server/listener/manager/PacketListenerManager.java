@@ -29,6 +29,7 @@ import net.minestom.server.listener.PlayerTickListener;
 import net.minestom.server.listener.PlayerVehicleListener;
 import net.minestom.server.listener.RecipeListener;
 import net.minestom.server.listener.TabCompleteListener;
+import net.minestom.server.listener.TestBlockListener;
 import net.minestom.server.listener.UseEntityListener;
 import net.minestom.server.listener.UseItemListener;
 import net.minestom.server.listener.WindowListener;
@@ -94,6 +95,7 @@ import net.minestom.server.network.packet.client.play.ClientPunchPacket;
 import net.minestom.server.network.packet.client.play.ClientSelectBundleItemPacket;
 import net.minestom.server.network.packet.client.play.ClientSetGameRulesPacket;
 import net.minestom.server.network.packet.client.play.ClientSetRecipeBookStatePacket;
+import net.minestom.server.network.packet.client.play.ClientSetTestBlockPacket;
 import net.minestom.server.network.packet.client.play.ClientSignedCommandChatPacket;
 import net.minestom.server.network.packet.client.play.ClientSpectatorActionPacket;
 import net.minestom.server.network.packet.client.play.ClientStatusPacket;
@@ -202,6 +204,7 @@ public final class PacketListenerManager {
         setPlayListener(ClientUpdateSignPacket.class, EditSignListener::listener);
         setPlayListener(ClientDebugSubscriptionRequestPacket.class, DebugSubscriptionListener::requestListener);
         setPlayListener(ClientSetGameRulesPacket.class, PlayerSettingsMenuListener::setGameRules);
+        setPlayListener(ClientSetTestBlockPacket.class, TestBlockListener::listener);
     }
 
     /**
