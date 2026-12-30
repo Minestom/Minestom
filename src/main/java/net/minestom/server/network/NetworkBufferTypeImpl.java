@@ -10,6 +10,7 @@ import net.minestom.server.codec.Result;
 import net.minestom.server.codec.Transcoder;
 import net.minestom.server.coordinate.Point;
 import net.minestom.server.coordinate.Pos;
+import net.minestom.server.coordinate.Quaternion;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.registry.Registries;
 import net.minestom.server.registry.RegistryTranscoder;
@@ -819,6 +820,25 @@ interface NetworkBufferTypeImpl<T extends @UnknownNullability Object> extends Ne
 
         private static double unpack(long value) {
             return Math.min((double) (value & DATA_BITS_MASK), MAX_QUANTIZED_VALUE) * 2.0 / MAX_QUANTIZED_VALUE - 1.0;
+        }
+    }
+
+    record QuaternionType() implements NetworkBufferTypeImpl<Quaternion> {
+        @Override
+        public void write(NetworkBuffer buffer, Quaternion value) {
+            buffer.write(FLOAT, value.x());
+            buffer.write(FLOAT, value.y());
+            buffer.write(FLOAT, value.z());
+            buffer.write(FLOAT, value.w());
+        }
+
+        @Override
+        public Quaternion read(NetworkBuffer buffer) {
+            final float x = buffer.read(FLOAT);
+            final float y = buffer.read(FLOAT);
+            final float z = buffer.read(FLOAT);
+            final float w = buffer.read(FLOAT);
+            return new Quaternion(x, y, z, w);
         }
     }
 
