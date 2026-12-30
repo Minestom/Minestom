@@ -35,10 +35,20 @@ public class PlayerSetTestBlockEvent implements PlayerInstanceEvent, Cancellable
         return blockPosition;
     }
 
+    /**
+     * Gets the new mode of the test block.
+     */
     public TestBlockMode getMode() {
         return mode;
     }
 
+    /**
+     * Gets thew new message configured for the test block.
+     *
+     * <p>The client sends this value even when the message input field
+     * is hidden in the test block menu. In this case, it retains the previously
+     * entered value, or ends an empty string if nothing was entered.
+     */
     public String getMessage() {
         return message;
     }
