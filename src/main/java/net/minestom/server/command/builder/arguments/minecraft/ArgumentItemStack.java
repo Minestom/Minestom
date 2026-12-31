@@ -1,5 +1,6 @@
 package net.minestom.server.command.builder.arguments.minecraft;
 
+import net.kyori.adventure.key.InvalidKeyException;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.BinaryTag;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
@@ -56,40 +57,51 @@ public class ArgumentItemStack extends Argument<ItemStack> {
     public static ItemStack staticParse(String input) throws ArgumentSyntaxException {
         var reader = new StringReader(input);
 
-        final Material material = Material.fromKey(reader.readKey());
+        final Material material = Material.fromKey(reader.readKey(INVALID_MATERIAL));
         if (material == null)
             throw new ArgumentSyntaxException("Material is invalid", input, INVALID_MATERIAL);
         if (!reader.hasMore()) {
             return ItemStack.of(material); // Nothing else, we have our item
         }
 
-        DataComponentMap.Builder components = DataComponentMap.builder();
+        DataComponentMap.PatchBuilder components = DataComponentMap.patchBuilder();
 
         // Parse the declared components
         if (reader.peek() == '[') {
             reader.consume('[');
-            final Transcoder<BinaryTag> coder = new RegistryTranscoder<>(
-                    Transcoder.NBT, MinecraftServer.getRegistries());
-            do {
-                final Key componentId = reader.readKey();
-                final DataComponent<?> component = DataComponent.fromKey(componentId);
-                if (component == null)
-                    throw new ArgumentSyntaxException("Unknown item component", input, INVALID_COMPONENT);
+            if (reader.peek() != ']') {
+                final Transcoder<BinaryTag> coder = new RegistryTranscoder<>(
+                        Transcoder.NBT, MinecraftServer.getRegistries());
+                do {
+                    final boolean remove = reader.peek() == '!';
+                    if (remove) {
+                        reader.consume('!');
+                    }
 
-                reader.consume('=');
+                    final Key componentId = reader.readKey(INVALID_COMPONENT);
+                    final DataComponent<?> component = DataComponent.fromKey(componentId);
+                    if (component == null)
+                        throw new ArgumentSyntaxException("Unknown item component", input, INVALID_COMPONENT);
 
-                final Result<Object> componentValueResult = (Result<Object>) component.decode(coder, reader.readTag());
-                final Object componentValue = switch (componentValueResult) {
-                    case Result.Ok(var value) -> value;
-                    case Result.Error(var message) ->
-                            throw new ArgumentSyntaxException(
-                                    "Invalid item component: " + message, input, INVALID_COMPONENT);
-                };
-                components.set((DataComponent<Object>) component, componentValue);
+                    if (remove) {
+                        components.remove(component);
+                    } else {
+                        reader.consume('=');
 
-                if (reader.peek() != ']')
-                    reader.consume(',');
-            } while (reader.peek() != ']');
+                        final Result<Object> componentValueResult = (Result<Object>) component.decode(coder, reader.readTag());
+                        final Object componentValue = switch (componentValueResult) {
+                            case Result.Ok(var value) -> value;
+                            case Result.Error(var message) ->
+                                    throw new ArgumentSyntaxException(
+                                            "Invalid item component: " + message, input, INVALID_COMPONENT);
+                        };
+                        components.set((DataComponent<Object>) component, componentValue);
+                    }
+
+                    if (reader.peek() != ']')
+                        reader.consume(',');
+                } while (reader.peek() != ']');
+            }
             reader.consume(']');
         }
 
@@ -145,13 +157,18 @@ public class ArgumentItemStack extends Argument<ItemStack> {
             index++;
         }
 
-        Key readKey() {
+        Key readKey(int errorCode) {
             char c;
             int start = index;
-            while (hasMore() && (c = peek()) != '{' && c != '[' && c != '=') {
+            while (hasMore() && (c = peek()) != '{' && c != '[' && c != '=' && c != ',' && c != ']') {
                 index++;
             }
-            return Key.key(input.substring(start, index));
+            final String raw = input.substring(start, index);
+            try {
+                return Key.key(raw);
+            } catch (InvalidKeyException _) {
+                throw new ArgumentSyntaxException("Invalid key: " + raw, input, errorCode);
+            }
         }
 
         BinaryTag readTag() {
