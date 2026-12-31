@@ -217,28 +217,28 @@ public class InstanceContainer extends Instance {
      * @param y     the block Y
      * @param z     the block Z
      * @param block the block to place
+     * @return whether the block was set
      */
-    private synchronized void UNSAFE_setBlock(Chunk chunk, int x, int y, int z, Block block,
-                                              @Nullable BlockHandler.Placement placement, @Nullable BlockHandler.Destroy destroy,
-                                              boolean doBlockUpdates, int updateDistance) {
-        if (chunk.isReadOnly()) return;
+    private synchronized boolean UNSAFE_setBlock(Chunk chunk, int x, int y, int z, Block block,
+                                                 @Nullable BlockHandler.Placement placement,
+                                                 @Nullable BlockHandler.Destroy destroy,
+                                                 boolean doBlockUpdates, int updateDistance) {
+        if (chunk.isReadOnly()) return false;
         final DimensionType dim = getCachedDimensionType();
         if (y >= dim.maxY() || y < dim.minY()) {
             LOGGER.warn("tried to set a block outside the world bounds, should be within [{}, {}): {}", dim.minY(), dim.maxY(), y);
-            return;
+            return false;
         }
 
         chunk.lockWriteLock();
         try {
-            // Refresh the last block change time
-            this.lastBlockChangeTime = System.nanoTime();
             final BlockVec blockPosition = new BlockVec(x, y, z);
             if (isAlreadyChanged(blockPosition, block)) { // do NOT change the block again.
                 // Avoids StackOverflowExceptions when onDestroy tries to destroy the block itself
                 // This can happen with nether portals which break the entire frame when a portal block is broken
-                return;
+                return false;
             }
-            this.currentlyChangingBlocks.put(blockPosition, block);
+            final Block previousChange = this.currentlyChangingBlocks.put(blockPosition, block);
 
             // Change id based on neighbors
             final BlockPlacementRule blockPlacementRule = MinecraftServer.getBlockManager().getBlockPlacementRule(block);
@@ -261,10 +261,16 @@ public class InstanceContainer extends Instance {
                 }
 
                 block = blockPlacementRule.blockPlace(rulePlacement);
-                if (block == null) block = Block.AIR;
+                if (block == null) {
+                    // Undo this placement's recursion guard so it can be retried in the same tick.
+                    this.currentlyChangingBlocks.computeIfPresent(blockPosition,
+                            (_, current) -> current == placement.getBlock() ? previousChange : current);
+                    return false;
+                }
             }
 
             // Set the block
+            this.lastBlockChangeTime = System.nanoTime();
             chunk.setBlock(x, y, z, block, placement, destroy);
 
             // Refresh neighbors since a new block has been placed
@@ -282,6 +288,7 @@ public class InstanceContainer extends Instance {
                 }
             }
             EventDispatcher.call(new InstanceBlockUpdateEvent(this, blockPosition, block));
+            return true;
         } finally {
             chunk.unlockWriteLock();
         }
@@ -292,9 +299,8 @@ public class InstanceContainer extends Instance {
         final Point blockPosition = placement.getBlockPosition();
         final Chunk chunk = getChunkAt(blockPosition);
         if (!isLoaded(chunk)) return false;
-        UNSAFE_setBlock(chunk, blockPosition.blockX(), blockPosition.blockY(), blockPosition.blockZ(),
+        return UNSAFE_setBlock(chunk, blockPosition.blockX(), blockPosition.blockY(), blockPosition.blockZ(),
                 placement.getBlock(), placement, null, doBlockUpdates, 0);
-        return true;
     }
 
     @Override
