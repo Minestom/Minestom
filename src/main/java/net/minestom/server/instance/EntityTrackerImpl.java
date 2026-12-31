@@ -209,18 +209,26 @@ final class EntityTrackerImpl implements EntityTracker {
                 if (position != null && point.distanceSquared(position) <= squaredRange) query.accept(entity);
             });
         } else {
-            // Multiple chunks
-            final int chunkRange = (int) (range / Chunk.CHUNK_SECTION_SIZE) + 1;
-            ChunkRange.chunksInRange(point, chunkRange, (chunkX, chunkZ) -> {
-                @SuppressWarnings("unchecked") final var chunkEntities = (List<T>) entities.get(CoordConversion.chunkIndex(chunkX, chunkZ));
-                if (chunkEntities == null || chunkEntities.isEmpty()) return;
-                chunkEntities.forEach(entity -> {
-                    EntityTrackerEntry trackerEntry = entriesByEntityId.get(entity.getEntityId());
-                    if (trackerEntry == null) return;
-                    final Point position = trackerEntry.getLastPosition();
-                    if (position != null && point.distanceSquared(position) <= squaredRange) query.accept(entity);
-                });
-            });
+            @SuppressWarnings("unchecked")
+            final Consumer<Entity> inRange = entity -> {
+                final EntityTrackerEntry trackerEntry = entriesByEntityId.get(entity.getEntityId());
+                if (trackerEntry == null) return;
+                final Point position = trackerEntry.getLastPosition();
+                if (position != null && point.distanceSquared(position) <= squaredRange) query.accept((T) entity);
+            };
+            // Scanning the target set costs more per entity than probing an empty chunk.
+            final long chunkCount = (long) (maxChunkX - minChunkX + 1) * (maxChunkZ - minChunkZ + 1);
+            final Set<T> targetEntities = entities(target);
+            if (range >= 0 && chunkCount > 2L * targetEntities.size() + 32) {
+                targetEntities.forEach(inRange);
+                return;
+            }
+            for (int chunkX = minChunkX; chunkX <= maxChunkX; chunkX++) {
+                for (int chunkZ = minChunkZ; chunkZ <= maxChunkZ; chunkZ++) {
+                    final List<Entity> chunkEntities = entities.get(CoordConversion.chunkIndex(chunkX, chunkZ));
+                    if (chunkEntities != null && !chunkEntities.isEmpty()) chunkEntities.forEach(inRange);
+                }
+            }
         }
     }
 

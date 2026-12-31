@@ -3,9 +3,12 @@ package net.minestom.server.instance;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
+import net.minestom.server.entity.ExperienceOrb;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -249,5 +252,32 @@ public class EntityTrackerTest {
 
         assertThrows(Exception.class, () -> entities.add(new Entity(EntityType.ZOMBIE)));
         assertThrows(Exception.class, () -> chunkEntities.add(new Entity(EntityType.ZOMBIE)));
+    }
+
+    @Test
+    public void nearbyEntitiesMatchesBruteForce() {
+        var tracker = EntityTracker.newTracker();
+        Map<ExperienceOrb, Vec> orbs = new HashMap<>();
+        for (int x = -160; x < 160; x += 20) {
+            for (int z = -160; z < 160; z += 23) {
+                var position = new Vec(x, 0, z);
+                var orb = new ExperienceOrb((short) 1);
+                tracker.register(orb, position, EntityTracker.Target.ENTITIES, null);
+                tracker.register(new Entity(EntityType.ZOMBIE), position, EntityTracker.Target.ENTITIES, null);
+                orbs.put(orb, position);
+            }
+        }
+
+        var point = new Vec(3, 0, -9);
+        // The last range covers enough chunks to scan the target set instead
+        for (double range : new double[]{10, 40, 100, 200}) {
+            Set<ExperienceOrb> expected = new HashSet<>();
+            orbs.forEach((orb, position) -> {
+                if (point.distanceSquared(position) <= range * range) expected.add(orb);
+            });
+            Set<ExperienceOrb> found = new HashSet<>();
+            tracker.nearbyEntities(point, range, EntityTracker.Target.EXPERIENCE_ORBS, orb -> assertTrue(found.add(orb)));
+            assertEquals(expected, found, "range " + range);
+        }
     }
 }
