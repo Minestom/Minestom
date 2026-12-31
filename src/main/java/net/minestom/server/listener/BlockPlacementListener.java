@@ -186,9 +186,13 @@ public class BlockPlacementListener {
         }
 
         // Place the block
-        Block resultBlock = playerBlockPlaceEvent.getBlock();
-        instance.placeBlock(new BlockHandler.PlayerPlacement(resultBlock, instance.getBlock(placementPosition), instance, placementPosition, player, hand, blockFace,
-                packet.cursorPositionX(), packet.cursorPositionY(), packet.cursorPositionZ()), playerBlockPlaceEvent.shouldDoBlockUpdates());
+        var placement = new BlockHandler.PlayerPlacement(playerBlockPlaceEvent.getBlock(),
+                instance.getBlock(placementPosition), instance, placementPosition, player, hand, blockFace,
+                packet.cursorPositionX(), packet.cursorPositionY(), packet.cursorPositionZ());
+        if (!instance.placeBlock(placement, playerBlockPlaceEvent.shouldDoBlockUpdates())) {
+            rollback(player, hand, placementPosition, instance.getBlock(placementPosition), packet.sequence());
+            return;
+        }
         player.sendPacket(new AcknowledgeBlockChangePacket(packet.sequence()));
         // Block consuming
         if (playerBlockPlaceEvent.doesConsumeBlock()) {
