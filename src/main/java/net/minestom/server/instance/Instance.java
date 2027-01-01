@@ -100,6 +100,10 @@ public abstract class Instance implements Block.Getter, Block.Setter, Biome.Gett
             .resolving(Identity.UUID, Instance::getUuid)
             .build();
 
+    // Makes invalidating the light around a change atomic, otherwise a calculation running at the same time could
+    // pull outdated light from a section which is about to be invalidated. No other lock is acquired while holding it.
+    final Object lightInvalidationLock = new Object();
+
     private boolean registered;
 
     private final RegistryKey<DimensionType> dimensionType;
@@ -1087,35 +1091,26 @@ public abstract class Instance implements Block.Getter, Block.Setter, Biome.Gett
     }
 
     public int getBlockLight(int blockX, int blockY, int blockZ) {
-        var chunk = getChunkAt(blockX, blockZ);
-        if (chunk == null) return 0;
-        Section section = chunk.getSectionAt(blockY);
-        Light light = section.blockLight();
-        int sectionCoordinate = CoordConversion.globalToChunk(blockY);
-
-        int coordX = CoordConversion.globalToSectionRelative(blockX);
-        int coordY = CoordConversion.globalToSectionRelative(blockY);
-        int coordZ = CoordConversion.globalToSectionRelative(blockZ);
-
-        if (light.requiresUpdate())
-            LightingChunk.relightSection(chunk.getInstance(), chunk.chunkX, sectionCoordinate, chunk.chunkZ);
-        return light.getLevel(coordX, coordY, coordZ);
+        return getLight(blockX, blockY, blockZ, LightingChunk.LightType.BLOCK);
     }
 
     public int getSkyLight(int blockX, int blockY, int blockZ) {
-        var chunk = getChunkAt(blockX, blockZ);
+        return getLight(blockX, blockY, blockZ, LightingChunk.LightType.SKY);
+    }
+
+    private int getLight(int blockX, int blockY, int blockZ, LightingChunk.LightType type) {
+        final Chunk chunk = getChunkAt(blockX, blockZ);
         if (chunk == null) return 0;
-        Section section = chunk.getSectionAt(blockY);
-        Light light = section.skyLight();
-        int sectionCoordinate = CoordConversion.globalToChunk(blockY);
-
-        int coordX = CoordConversion.globalToSectionRelative(blockX);
-        int coordY = CoordConversion.globalToSectionRelative(blockY);
-        int coordZ = CoordConversion.globalToSectionRelative(blockZ);
-
+        final Section section = chunk.getSectionAt(blockY);
+        final Light light = switch (type) {
+            case BLOCK -> section.blockLight();
+            case SKY -> section.skyLight();
+        };
         if (light.requiresUpdate())
-            LightingChunk.relightSection(chunk.getInstance(), chunk.chunkX, sectionCoordinate, chunk.chunkZ);
-        return light.getLevel(coordX, coordY, coordZ);
+            LightingChunk.relightSection(chunk.getInstance(), chunk.chunkX, CoordConversion.globalToChunk(blockY), chunk.chunkZ, type);
+        return light.getLevel(CoordConversion.globalToSectionRelative(blockX),
+                CoordConversion.globalToSectionRelative(blockY),
+                CoordConversion.globalToSectionRelative(blockZ));
     }
 
     final class ClockInstance implements Clock {

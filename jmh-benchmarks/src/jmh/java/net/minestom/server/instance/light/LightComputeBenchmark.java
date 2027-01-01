@@ -31,9 +31,6 @@ public class LightComputeBenchmark {
     private Palette mixedGlowstonePalette;
     private Palette mixedStonePalette;
 
-    private byte[] content1;
-    private byte[] content2;
-
     @Setup
     public void setup() {
         airPalette = Palette.blocks();
@@ -64,16 +61,6 @@ public class LightComputeBenchmark {
                 }
             }
         }
-
-        // Content arrays for bake_differentArrays benchmark
-        var queue1 = new ShortArrayFIFOQueue();
-        queue1.enqueue((short) ((8 | (8 << 4) | (8 << 8)) | (15 << 12)));
-        var queue2 = new ShortArrayFIFOQueue();
-        for (int i = 0; i < 16; i += 4) {
-            queue2.enqueue((short) ((i | (8 << 4) | (8 << 8)) | (15 << 12)));
-        }
-        content1 = LightCompute.compute(airPalette, queue1);
-        content2 = LightCompute.compute(airPalette, queue2);
     }
 
     @Benchmark
@@ -107,28 +94,9 @@ public class LightComputeBenchmark {
     }
 
     @Benchmark
-    public void bake_emptyContent(Blackhole blackhole) {
-        byte[] result = LightCompute.bake(LightCompute.EMPTY_CONTENT, LightCompute.EMPTY_CONTENT);
-        blackhole.consume(result);
-    }
-
-    @Benchmark
-    public void bake_fullyLit(Blackhole blackhole) {
-        byte[] result = LightCompute.bake(LightCompute.CONTENT_FULLY_LIT, LightCompute.EMPTY_CONTENT);
-        blackhole.consume(result);
-    }
-
-    @Benchmark
-    public void bake_sameReference(Blackhole blackhole) {
-        byte[] content = new byte[LightCompute.LIGHT_LENGTH];
-        byte[] result = LightCompute.bake(content, content);
-        blackhole.consume(result);
-    }
-
-    @Benchmark
-    public void bake_differentArrays(Blackhole blackhole) {
-        byte[] result = LightCompute.bake(content1, content2);
-        blackhole.consume(result);
+    public void compute_air(Blackhole blackhole) {
+        var queue = new ShortArrayFIFOQueue();
+        queue.enqueue((short) ((8 | (8 << 4) | (8 << 8)) | (15 << 12)));
+        blackhole.consume(LightCompute.compute(airPalette, queue));
     }
 }
-

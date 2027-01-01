@@ -2,19 +2,23 @@ package net.minestom.server.instance.light;
 
 import it.unimi.dsi.fastutil.shorts.ShortArrayFIFOQueue;
 import net.minestom.server.collision.Shape;
-import net.minestom.server.coordinate.Point;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.instance.block.BlockFace;
 import net.minestom.server.instance.palette.Palette;
-import net.minestom.server.utils.Direction;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 import static net.minestom.server.coordinate.CoordConversion.SECTION_BLOCK_COUNT;
 
+/**
+ * Light is stored as 4 bits per block. Blocks are indexed by {@code [4bit y][4bit z][4bit x]},
+ * and queued as {@code [4bit light level][12bit index]}.
+ */
 public final class LightCompute {
-    static final Direction[] DIRECTIONS = Direction.values();
-    static final BlockFace[] FACES = BlockFace.values();
+    private static final BlockFace[] FACES = BlockFace.values();
     static final int LIGHT_LENGTH = SECTION_BLOCK_COUNT / 2;
     static final int SECTION_SIZE = 16;
 
@@ -25,147 +29,147 @@ public final class LightCompute {
     @SuppressWarnings("MutablePublicArray")
     public static final byte[] CONTENT_FULLY_LIT = new byte[LIGHT_LENGTH];
 
+    // Light properties by state id, looked up for every block that light passes through
+    private static final byte[] BLOCKED = new byte[Block.statesCount()];
+    private static final byte[] EMISSION = new byte[BLOCKED.length];
+    private static final boolean[] USES_SHAPE = new boolean[BLOCKED.length];
+
     static {
         Arrays.fill(CONTENT_FULLY_LIT, (byte) -1);
+        for (int stateId = 0; stateId < BLOCKED.length; stateId++) {
+            final Block block = block(stateId);
+            BLOCKED[stateId] = (byte) block.lightBlocked();
+            EMISSION[stateId] = (byte) block.lightEmission();
+            USES_SHAPE[stateId] = block.lightUsesShape();
+        }
     }
 
     static byte[] lazyArray(byte[] content) {
-        if (content == null || content.length == 0) return EMPTY_CONTENT;
-        else if (Arrays.equals(content, EMPTY_CONTENT)) return EMPTY_CONTENT;
-        else if (Arrays.equals(content, CONTENT_FULLY_LIT)) return CONTENT_FULLY_LIT;
-        else return content.clone();
-    }
-
-    static ShortArrayFIFOQueue buildExternalQueue(Palette blockPalette,
-                                                  Point[] neighbors, byte[] content,
-                                                  Light.LightLookup lightLookup,
-                                                  Light.PaletteLookup paletteLookup) {
-        ShortArrayFIFOQueue lightSources = new ShortArrayFIFOQueue();
-        for (int i = 0; i < neighbors.length; i++) {
-            Point neighborSection = neighbors[i];
-            if (neighborSection == null) continue;
-            Palette otherPalette = paletteLookup.palette(neighborSection.blockX(), neighborSection.blockY(), neighborSection.blockZ());
-            if (otherPalette == null) continue;
-            Light otherLight = lightLookup.light(neighborSection.blockX(), neighborSection.blockY(), neighborSection.blockZ());
-            if (otherLight == null) continue;
-
-            final BlockFace face = FACES[i];
-            final int k = switch (face) {
-                case WEST, BOTTOM, NORTH -> 0;
-                case EAST, TOP, SOUTH -> 15;
-            };
-            for (int bx = 0; bx < 16; bx++) {
-                for (int by = 0; by < 16; by++) {
-                    final int neighborLevel = switch (face) {
-                        case NORTH, SOUTH -> otherLight.getLevel(bx, by, 15 - k);
-                        case WEST, EAST -> otherLight.getLevel(15 - k, bx, by);
-                        default -> otherLight.getLevel(bx, 15 - k, by);
-                    };
-                    if (neighborLevel <= 1) continue;
-
-                    final int posTo = switch (face) {
-                        case NORTH, SOUTH -> bx | (k << 4) | (by << 8);
-                        case WEST, EAST -> k | (by << 4) | (bx << 8);
-                        default -> bx | (by << 4) | (k << 8);
-                    };
-
-                    final Block blockTo = switch (face) {
-                        case NORTH, SOUTH -> getBlock(blockPalette, bx, by, k);
-                        case WEST, EAST -> getBlock(blockPalette, k, bx, by);
-                        default -> getBlock(blockPalette, bx, k, by);
-                    };
-
-                    final int lightEmission = neighborLevel - opacity(blockTo);
-                    if (lightEmission <= 0) continue;
-                    if (content != null && lightEmission <= getLight(content, posTo)) continue;
-
-                    final Block blockFrom = switch (face) {
-                        case NORTH, SOUTH -> getBlock(otherPalette, bx, by, 15 - k);
-                        case WEST, EAST -> getBlock(otherPalette, 15 - k, bx, by);
-                        default -> getBlock(otherPalette, bx, 15 - k, by);
-                    };
-
-                    if (shapeOccludes(blockFrom, blockTo, face.getOppositeFace())) continue;
-
-                    final int index = posTo | (lightEmission << 12);
-                    lightSources.enqueue((short) index);
-                }
-            }
-        }
-        return lightSources;
+        if (content.length == 0 || Arrays.equals(content, EMPTY_CONTENT)) return EMPTY_CONTENT;
+        if (Arrays.equals(content, CONTENT_FULLY_LIT)) return CONTENT_FULLY_LIT;
+        return content.clone();
     }
 
     /**
-     * Computes light in one section
-     * <p>
-     * Takes queue of lights positions and spreads light from this positions in 3d using Breadth-first search
-     *
-     * @param blockPalette blocks placed in section
-     * @param lightPre     shorts queue in format: [4bit light level][4bit y][4bit z][4bit x]
-     * @return lighting wrapped in Result
+     * Collects the blocks at the border of a section which receive more light from a neighbor than they have.
      */
-    static byte [] compute(Palette blockPalette, ShortArrayFIFOQueue lightPre) {
-        if (lightPre.isEmpty()) return EMPTY_CONTENT;
+    static ShortArrayFIFOQueue buildExternalQueue(Palette blockPalette, byte[] light,
+                                                  @Nullable Light[] neighbors, @Nullable Palette[] neighborPalettes) {
+        final ShortArrayFIFOQueue queue = new ShortArrayFIFOQueue();
+        final int singleValue = blockPalette.singleValue();
+        if (singleValue != -1 && opacity(singleValue) >= 15) return queue;
 
-        final byte[] lightArray = new byte[LIGHT_LENGTH];
+        for (BlockFace face : FACES) {
+            final Palette neighborPalette = neighborPalettes[face.ordinal()];
+            if (neighborPalette == null || !(neighbors[face.ordinal()] instanceof SectionLight neighbor)) continue;
+            final byte[] neighborLight = neighbor.latest();
+            if (neighborLight == EMPTY_CONTENT) continue;
 
-        final ShortArrayFIFOQueue lightSources = new ShortArrayFIFOQueue();
+            final BlockFace opposite = face.getOppositeFace();
+            for (int a = 0; a < SECTION_SIZE; a++) {
+                for (int b = 0; b < SECTION_SIZE; b++) {
+                    final int from = borderIndex(opposite, a, b);
+                    final int to = borderIndex(face, a, b);
+                    final int neighborLevel = getLight(neighborLight, from);
+                    final int currentLevel = getLight(light, to);
+                    // Every block costs at least one level, skip the block lookups when that already can't help
+                    if (neighborLevel - 1 <= currentLevel) continue;
 
-        while (!lightPre.isEmpty()) {
-            final int index = lightPre.dequeueShort();
-
-            final int newLightLevel = (index >> 12) & 15;
-            final int newIndex = index & 0xFFF;
-
-            final int oldLightLevel = getLight(lightArray, newIndex);
-
-            if (oldLightLevel < newLightLevel) {
-                placeLight(lightArray, newIndex, newLightLevel);
-                lightSources.enqueue((short) index);
-            }
-        }
-
-        while (!lightSources.isEmpty()) {
-            final int index = lightSources.dequeueShort();
-            final int x = index & 15;
-            final int z = (index >> 4) & 15;
-            final int y = (index >> 8) & 15;
-            final int lightLevel = (index >> 12) & 15;
-
-            for (Direction direction : DIRECTIONS) {
-                final int xO = x + direction.normalX();
-                final int yO = y + direction.normalY();
-                final int zO = z + direction.normalZ();
-
-                // Handler border
-                if (xO < 0 || xO >= SECTION_SIZE || yO < 0 || yO >= SECTION_SIZE || zO < 0 || zO >= SECTION_SIZE) {
-                    continue;
+                    final int stateTo = stateId(blockPalette, to);
+                    final int level = neighborLevel - opacity(stateTo);
+                    if (level <= currentLevel) continue;
+                    if (occludes(stateId(neighborPalette, from), stateTo, opposite)) continue;
+                    queue.enqueue((short) (to | (level << 12)));
                 }
-
-                // Section
-                final int newIndex = xO | (zO << 4) | (yO << 8);
-
-                // Every block costs at least one level, so skip the block lookups when that already can't help
-                if (getLight(lightArray, newIndex) >= lightLevel - 1)
-                    continue;
-
-                final Block propagatedBlock = getBlock(blockPalette, xO, yO, zO);
-                final int newLightLevel = lightLevel - opacity(propagatedBlock);
-                if (getLight(lightArray, newIndex) >= newLightLevel)
-                    continue;
-
-                final Block currentBlock = getBlock(blockPalette, x, y, z);
-                if (shapeOccludes(currentBlock, propagatedBlock, BlockFace.fromDirection(direction)))
-                    continue;
-
-                placeLight(lightArray, newIndex, newLightLevel);
-                lightSources.enqueue((short) (newIndex | (newLightLevel << 12)));
             }
         }
-        return lightArray;
+        return queue;
     }
 
-    private static void placeLight(byte[] light, int index, int value) {
+    /**
+     * Computes the light of a section from the given light sources only.
+     */
+    static byte[] compute(Palette blockPalette, ShortArrayFIFOQueue queue) {
+        if (queue.isEmpty()) return EMPTY_CONTENT;
+        final byte[] light = new byte[LIGHT_LENGTH];
+        propagate(blockPalette, light, queue);
+        return light;
+    }
+
+    /**
+     * Spreads light within a section using a breadth-first search.
+     *
+     * @param blockPalette the blocks of the section
+     * @param light        the current light, increased by this method
+     * @param queue        the light sources, emptied by this method
+     * @return a bitmask of the faces through which the added light leaves the section
+     */
+    static int propagate(Palette blockPalette, byte[] light, ShortArrayFIFOQueue queue) {
+        for (int i = queue.size(); i > 0; i--) {
+            final short source = queue.dequeueShort();
+            final int index = source & 0xFFF, level = (source >> 12) & 15;
+            if (getLight(light, index) > level) continue;
+            placeLight(light, index, level);
+            queue.enqueue(source);
+        }
+
+        int leaving = 0;
+        while (!queue.isEmpty()) {
+            final short source = queue.dequeueShort();
+            final int from = source & 0xFFF, level = (source >> 12) & 15;
+            // Nothing left to spread, or replaced by a brighter source in the meantime
+            if (level <= 1 || getLight(light, from) != level) continue;
+
+            for (BlockFace face : FACES) {
+                final int to = neighborIndex(from, face);
+                if (to == -1) {
+                    leaving |= 1 << face.ordinal();
+                    continue;
+                }
+                final int currentLevel = getLight(light, to);
+                // Every block costs at least one level, skip the block lookups when that already can't help
+                if (level - 1 <= currentLevel) continue;
+
+                final int stateTo = stateId(blockPalette, to);
+                final int newLevel = level - opacity(stateTo);
+                if (newLevel <= currentLevel) continue;
+                if (occludes(stateId(blockPalette, from), stateTo, face)) continue;
+                placeLight(light, to, newLevel);
+                queue.enqueue((short) (to | (newLevel << 12)));
+            }
+        }
+        return leaving;
+    }
+
+    /**
+     * Returns the index of the block behind a face, or -1 if it is in another section.
+     */
+    private static int neighborIndex(int index, BlockFace face) {
+        return switch (face) {
+            case BOTTOM -> index < 0x100 ? -1 : index - 0x100;
+            case TOP -> index >= 0xF00 ? -1 : index + 0x100;
+            case NORTH -> (index & 0xF0) == 0 ? -1 : index - 0x10;
+            case SOUTH -> (index & 0xF0) == 0xF0 ? -1 : index + 0x10;
+            case WEST -> (index & 0xF) == 0 ? -1 : index - 1;
+            case EAST -> (index & 0xF) == 0xF ? -1 : index + 1;
+        };
+    }
+
+    /**
+     * Returns the index of a block touching the given face of the section.
+     */
+    private static int borderIndex(BlockFace face, int a, int b) {
+        return switch (face) {
+            case BOTTOM -> a | (b << 4);
+            case TOP -> a | (b << 4) | 0xF00;
+            case NORTH -> a | (b << 8);
+            case SOUTH -> a | (b << 8) | 0xF0;
+            case WEST -> (a << 4) | (b << 8);
+            case EAST -> (a << 4) | (b << 8) | 0xF;
+        };
+    }
+
+    static void placeLight(byte[] light, int index, int value) {
         final int shift = (index & 1) << 2;
         final int i = index >>> 1;
         light[i] = (byte) ((light[i] & (0xF0 >>> shift)) | (value << shift));
@@ -181,12 +185,32 @@ public final class LightCompute {
         return ((value >>> ((index & 1) << 2)) & 0xF);
     }
 
-    static Block getBlock(Palette palette, int x, int y, int z) {
-        return Block.fromStateId(palette.get(x, y, z));
+    private static int stateId(Palette palette, int index) {
+        return palette.get(index & 15, index >> 8, (index >> 4) & 15);
     }
 
-    static int opacity(Block block) {
-        return Math.max(1, block.lightBlocked());
+    private static Block block(int stateId) {
+        return Objects.requireNonNull(Block.fromStateId(stateId));
+    }
+
+    private static int opacity(int stateId) {
+        return Math.max(1, BLOCKED[stateId]);
+    }
+
+    static int emission(int stateId) {
+        return EMISSION[stateId];
+    }
+
+    /**
+     * Returns whether sky light stops instead of going straight down from a block into the one below.
+     */
+    @ApiStatus.Internal
+    public static boolean blocksSky(int stateAbove, int stateId) {
+        return BLOCKED[stateId] != 0 || occludes(stateAbove, stateId, BlockFace.BOTTOM);
+    }
+
+    private static boolean occludes(int stateFrom, int stateTo, BlockFace face) {
+        return (USES_SHAPE[stateFrom] || USES_SHAPE[stateTo]) && shapeOccludes(block(stateFrom), block(stateTo), face);
     }
 
     public static boolean shapeOccludes(Block from, Block to, BlockFace face) {
@@ -195,71 +219,5 @@ public final class LightCompute {
         final Shape fromOcclusion = fromShape ? from.occlusionShape() : Block.AIR.occlusionShape();
         final Shape toOcclusion = toShape ? to.occlusionShape() : Block.AIR.occlusionShape();
         return fromOcclusion.isOccluded(toOcclusion, face);
-    }
-
-    public static byte[] bake(byte[] content1, byte[] content2) {
-        if (content1 == null && content2 == null) return EMPTY_CONTENT;
-        if (content1 == EMPTY_CONTENT && content2 == EMPTY_CONTENT) return EMPTY_CONTENT;
-
-        if (content1 == CONTENT_FULLY_LIT) return CONTENT_FULLY_LIT;
-        if (content2 == CONTENT_FULLY_LIT) return CONTENT_FULLY_LIT;
-
-        if (content1 == null) return content2;
-        if (content2 == null) return content1;
-
-        if (content1 == content2) return content1;
-
-        if (Arrays.equals(content1, EMPTY_CONTENT) && Arrays.equals(content2, EMPTY_CONTENT)) return EMPTY_CONTENT;
-
-        if (Arrays.equals(content1, CONTENT_FULLY_LIT)) return CONTENT_FULLY_LIT;
-        if (Arrays.equals(content2, CONTENT_FULLY_LIT)) return CONTENT_FULLY_LIT;
-
-        byte[] lightMax = new byte[LIGHT_LENGTH];
-        for (int i = 0; i < LIGHT_LENGTH; i++) {
-            final byte c1 = content1[i];
-            final byte c2 = content2[i];
-
-            // Lower
-            final byte l1 = (byte) (c1 & 0x0F);
-            final byte l2 = (byte) (c2 & 0x0F);
-
-            // Upper
-            final byte u1 = (byte) ((c1 >> 4) & 0x0F);
-            final byte u2 = (byte) ((c2 >> 4) & 0x0F);
-
-            final byte lower = (byte) Math.max(l1, l2);
-            final byte upper = (byte) Math.max(u1, u2);
-
-            lightMax[i] = (byte) (lower | (upper << 4));
-        }
-        return lightMax;
-    }
-
-    public static boolean compareBorders(byte[] content, byte[] contentPropagation, byte[] contentPropagationTemp, BlockFace face) {
-        if (content == null && contentPropagation == null && contentPropagationTemp == null) return true;
-
-        final int k = switch (face) {
-            case WEST, BOTTOM, NORTH -> 0;
-            case EAST, TOP, SOUTH -> 15;
-        };
-        for (int bx = 0; bx < SECTION_SIZE; bx++) {
-            for (int by = 0; by < SECTION_SIZE; by++) {
-                final int posFrom = switch (face) {
-                    case NORTH, SOUTH -> bx | (k << 4) | (by << 8);
-                    case WEST, EAST -> k | (by << 4) | (bx << 8);
-                    default -> bx | (by << 4) | (k << 8);
-                };
-
-                int valueFrom;
-                if (content == null && contentPropagation == null) valueFrom = 0;
-                else if (content != null && contentPropagation == null) valueFrom = getLight(content, posFrom);
-                else if (content == null) valueFrom = getLight(contentPropagation, posFrom);
-                else valueFrom = Math.max(getLight(content, posFrom), getLight(contentPropagation, posFrom));
-
-                final int valueTo = getLight(contentPropagationTemp, posFrom);
-                if (valueFrom < valueTo) return false;
-            }
-        }
-        return true;
     }
 }

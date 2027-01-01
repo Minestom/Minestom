@@ -2,17 +2,16 @@ package net.minestom.server.instance;
 
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.CoordConversion;
-import net.minestom.server.coordinate.Point;
-import net.minestom.server.coordinate.Vec;
 import net.minestom.server.instance.block.Block;
-import net.minestom.server.instance.block.BlockFace;
 import net.minestom.server.instance.block.BlockHandler;
 import net.minestom.server.instance.heightmap.Heightmap;
 import net.minestom.server.instance.light.Light;
+import net.minestom.server.instance.light.LightCompute;
 import net.minestom.server.instance.palette.Palette;
 import net.minestom.server.network.packet.server.CachedPacket;
 import net.minestom.server.network.packet.server.play.data.LightData;
 import net.minestom.server.property.ServerProperties;
+import net.minestom.server.utils.Direction;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -28,25 +27,26 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReentrantLock;
-
-import static net.minestom.server.instance.light.LightCompute.EMPTY_CONTENT;
-import static net.minestom.server.instance.light.LightCompute.shapeOccludes;
+import java.util.function.Consumer;
 
 /**
  * A chunk which supports lighting computation.
  * <p>
- * This chunk is used to compute the light data for each block.
- * <p>
+ * Light is computed lazily: changing a block invalidates the sections its light could reach (at most 15 blocks away,
+ * plus the full height of the column if sky light is affected). Invalid sections are computed together once any of
+ * them is needed, by starting from their own light sources and pulling in light from their neighbors until
+ * nothing changes anymore.
  */
 public class LightingChunk extends DynamicChunk {
+    private static final ExecutorService POOL = Executors.newWorkStealingPool();
+    private static final Direction[] DIRECTIONS = Direction.values();
 
-    private static final ExecutorService pool = Executors.newWorkStealingPool();
-
-    private volatile @Nullable OcclusionData occlusionData;
+    // Lowest y reached by direct sky light in each column. Never modified, replaced on change.
+    private volatile int @Nullable [] occlusionMap;
     @SuppressWarnings("this-escape") // deliberate self registration during construction
     final CachedPacket partialLightCache = new CachedPacket(this::createLightPacket);
-    private @Nullable LightData partialLightData;
-    private @Nullable LightData fullLightData;
+    // Sections are only part of a single partial update, so it must be kept to be able to create the packet again
+    private volatile @Nullable LightData partialLightData;
 
     private boolean freezeInvalidation = false;
 
@@ -60,19 +60,6 @@ public class LightingChunk extends DynamicChunk {
         BLOCK
     }
 
-    private enum QueueType {
-        INTERNAL,
-        EXTERNAL
-    }
-
-    @Override
-    public void invalidate() {
-        this.partialLightCache.invalidate();
-        this.chunkCache.invalidate();
-        this.partialLightData = null;
-        this.fullLightData = null;
-    }
-
     public LightingChunk(Instance instance, int chunkX, int chunkZ) {
         super(instance, chunkX, chunkZ);
     }
@@ -81,62 +68,98 @@ public class LightingChunk extends DynamicChunk {
         super(instance, chunkX, chunkZ, sections);
     }
 
+    @Override
+    public void invalidate() {
+        this.partialLightCache.invalidate();
+        this.chunkCache.invalidate();
+        this.partialLightData = null;
+    }
+
+    private void invalidateAllLight() {
+        this.occlusionMap = null;
+        this.sections.forEach(Section::invalidate);
+        invalidate();
+    }
+
     public void setFreezeInvalidation(boolean freezeInvalidation) {
         this.freezeInvalidation = freezeInvalidation;
     }
 
     public void invalidateNeighborsSection(int coordinate) {
-        if (freezeInvalidation) {
-            return;
-        }
+        if (freezeInvalidation) return;
+        invalidateNeighbors(coordinate, coordinate, coordinate);
+    }
 
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                Chunk neighborChunk = instance.getChunk(chunkX + i, chunkZ + j);
-                if (neighborChunk == null) continue;
-
-                if (neighborChunk instanceof LightingChunk light) {
-                    light.invalidate();
+    /**
+     * Invalidates everything that could be reached by light from the given sections of this chunk.
+     */
+    private void invalidateNeighbors(int blockSection, int lowestSkySection, int highestSkySection) {
+        synchronized (instance.lightInvalidationLock) {
+            for (LightingChunk chunk : nearbyChunks()) {
+                final int lowest = Math.max(lowestSkySection - 1, chunk.minSection);
+                final int highest = Math.min(highestSkySection + 1, chunk.maxSection - 1);
+                for (int sectionY = lowest; sectionY <= highest; sectionY++) {
+                    final Section section = chunk.getSection(sectionY);
+                    section.skyLight().invalidate();
+                    if (Math.abs(sectionY - blockSection) <= 1) section.blockLight().invalidate();
                 }
-
-                for (int k = -1; k <= 1; k++) {
-                    if (k + coordinate < neighborChunk.getMinSection() || k + coordinate >= neighborChunk.getMaxSection())
-                        continue;
-                    neighborChunk.getSection(k + coordinate).invalidate();
-                }
+                chunk.invalidate();
             }
         }
     }
 
     public void invalidateResendDelay() {
-        if (!doneInit || freezeInvalidation) {
-            return;
-        }
+        if (!doneInit || freezeInvalidation) return;
+        final int delay = ServerProperties.SEND_LIGHT_AFTER_BLOCK_PLACEMENT_DELAY.get();
+        for (LightingChunk chunk : nearbyChunks()) chunk.resendTimer.set(delay);
+    }
 
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                Chunk neighborChunk = instance.getChunk(chunkX + i, chunkZ + j);
-                if (neighborChunk instanceof LightingChunk light) {
-                    light.resendTimer.set(ServerProperties.SEND_LIGHT_AFTER_BLOCK_PLACEMENT_DELAY.get());
-                }
+    /**
+     * Returns the loaded chunks in a 3x3 area around this chunk, including itself.
+     */
+    private List<LightingChunk> nearbyChunks() {
+        List<LightingChunk> chunks = new ArrayList<>(9);
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                if (instance.getChunk(chunkX + x, chunkZ + z) instanceof LightingChunk chunk) chunks.add(chunk);
             }
         }
+        return chunks;
     }
 
     @Override
     public void setBlock(int x, int y, int z, Block block,
                          @Nullable BlockHandler.Placement placement,
                          @Nullable BlockHandler.Destroy destroy) {
-        super.setBlock(x, y, z, block, placement, destroy);
-        this.occlusionData = null;
-
-        // Invalidate neighbor chunks, since they can be updated by this block change
-        int coordinate = CoordConversion.globalToChunk(y);
-        if (doneInit && !freezeInvalidation) {
-            invalidateNeighborsSection(coordinate);
-            invalidateResendDelay();
-            this.partialLightCache.invalidate();
+        if (!doneInit || freezeInvalidation) {
+            super.setBlock(x, y, z, block, placement, destroy);
+            this.occlusionMap = null;
+            return;
         }
+
+        final int localX = CoordConversion.globalToSectionRelative(x);
+        final int localZ = CoordConversion.globalToSectionRelative(z);
+        final int column = localZ << 4 | localX;
+        final int previousHeight = getOcclusionMap()[column];
+        super.setBlock(x, y, z, block, placement, destroy);
+        final int height = computeOcclusionHeight(localX, localZ, Heightmap.getHighestBlockSection(this) - 1);
+
+        final int[] occlusionMap = getOcclusionMap();
+        if (occlusionMap[column] != height) {
+            final int[] updated = occlusionMap.clone();
+            updated[column] = height;
+            this.occlusionMap = updated;
+        }
+
+        // Direct sky light changed for every block between the two heights
+        int lowestSky = y, highestSky = y;
+        if (height != previousHeight) {
+            lowestSky = Math.min(y, Math.min(height, previousHeight));
+            highestSky = Math.max(y, Math.max(height, previousHeight) - 1);
+        }
+        invalidateNeighbors(CoordConversion.globalToChunk(y),
+                CoordConversion.globalToChunk(lowestSky), CoordConversion.globalToChunk(highestSky));
+        invalidateResendDelay();
     }
 
     public void sendLighting() {
@@ -152,84 +175,81 @@ public class LightingChunk extends DynamicChunk {
     @Override
     public void onGenerate() {
         super.onGenerate();
-
-        for (int section = minSection; section < maxSection; section++) {
-            getSection(section).invalidate();
-        }
-
-        invalidate();
-
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                Chunk neighborChunk = instance.getChunk(chunkX + i, chunkZ + j);
-                if (neighborChunk == null) continue;
-
-                if (neighborChunk instanceof LightingChunk light) {
-                    if (light.doneInit) {
-                        light.resendTimer.set(20);
-                        light.invalidate();
-
-                        for (int section = minSection; section < maxSection; section++) {
-                            light.getSection(section).invalidate();
-                        }
-                    }
-                }
+        synchronized (instance.lightInvalidationLock) {
+            invalidateAllLight();
+            for (LightingChunk chunk : nearbyChunks()) {
+                if (!chunk.doneInit) continue;
+                chunk.resendTimer.set(20);
+                chunk.invalidateAllLight();
             }
         }
     }
 
-    protected OcclusionData getOcclusionData() {
+    /**
+     * Returns the lowest y reached by direct sky light in each column, indexed by {@code z << 4 | x}.
+     */
+    public int[] getOcclusionMap() {
         assertReadLock();
-        final OcclusionData currentOcclusionData = this.occlusionData;
-        if (currentOcclusionData != null) return currentOcclusionData;
+        final int[] current = this.occlusionMap;
+        if (current != null) return current;
 
         final int[] occlusionMap = new int[CHUNK_SIZE_X * CHUNK_SIZE_Z];
-
-        int minY = instance.getCachedDimensionType().minY();
-        int highestBlock = minY - 1;
-
-        int startY = Heightmap.getHighestBlockSection(this);
-
-        for (int x = 0; x < CHUNK_SIZE_X; x++) {
-            for (int z = 0; z < CHUNK_SIZE_Z; z++) {
-                int height = startY;
-                Block above = Block.AIR;
-                while (height >= minY) {
-                    Block block = getBlock(x, height, z, Condition.TYPE);
-                    if (block != Block.AIR) highestBlock = Math.max(highestBlock, height);
-                    if (block.lightBlocked() != 0 || shapeOccludes(above, block, BlockFace.BOTTOM))
-                        break;
-                    above = block;
-                    height--;
-                }
-                occlusionMap[z << 4 | x] = (height + 1);
+        final int startY = Heightmap.getHighestBlockSection(this) - 1;
+        for (int z = 0; z < CHUNK_SIZE_Z; z++) {
+            for (int x = 0; x < CHUNK_SIZE_X; x++) {
+                occlusionMap[z << 4 | x] = computeOcclusionHeight(x, z, startY);
             }
         }
-
-        var occlusionData = new OcclusionData(highestBlock, occlusionMap);
-        // While we only assert that we are in a read-lock, this should still be OK because even if two threads concurrently
-        // compute the occlusionData, then both results will be the same, and the differing OcclusionData identites are of no concern.
-        this.occlusionData = occlusionData;
-        return occlusionData;
+        // Concurrent readers may compute this twice, but with the same result
+        this.occlusionMap = occlusionMap;
+        return occlusionMap;
     }
 
-    // Lazy compute occlusion map
-    public int[] getOcclusionMap() {
-        return getOcclusionData().occlusionMap();
+    private int computeOcclusionHeight(int x, int z, int startY) {
+        int above = Block.AIR.stateId();
+        for (int sectionY = CoordConversion.globalToChunk(startY); sectionY >= minSection; sectionY--) {
+            final Palette palette = getSection(sectionY).blockPalette();
+            if (palette.isEmpty()) {
+                above = Block.AIR.stateId();
+                continue;
+            }
+            for (int y = CHUNK_SECTION_SIZE - 1; y >= 0; y--) {
+                final int stateId = palette.get(x, y, z);
+                if (LightCompute.blocksSky(above, stateId)) return sectionY * CHUNK_SECTION_SIZE + y + 1;
+                above = stateId;
+            }
+        }
+        return minSection * CHUNK_SECTION_SIZE;
     }
 
     @Override
     protected LightData createLightData(boolean requiredFullChunk) {
         packetGenerationLock.lock();
         try {
-            if (requiredFullChunk) {
-                if (fullLightData != null) {
-                    return fullLightData;
+            final LightData partialLightData = this.partialLightData;
+            if (!requiredFullChunk && partialLightData != null) return partialLightData;
+
+            final boolean hasSkylight = instance.getCachedDimensionType().hasSkylight();
+            List<LightSection> lightSections = new ArrayList<>(sections.size());
+            for (int sectionY = minSection; sectionY < maxSection; sectionY++) {
+                lightSections.add(new LightSection(this, sectionY));
+            }
+            relightInvalid(instance, lightSections, LightType.BLOCK);
+            if (hasSkylight) relightInvalid(instance, lightSections, LightType.SKY);
+
+            // The client assumes full sky light above the last section
+            int skySections = 0;
+            if (hasSkylight) {
+                int highestY = minSection * CHUNK_SECTION_SIZE + CHUNK_SECTION_SIZE;
+                for (LightingChunk chunk : nearbyChunks()) {
+                    chunk.lockReadLock();
+                    try {
+                        highestY = Math.max(highestY, Heightmap.getHighestBlockSection(chunk));
+                    } finally {
+                        chunk.unlockReadLock();
+                    }
                 }
-            } else {
-                if (partialLightData != null) {
-                    return partialLightData;
-                }
+                skySections = CoordConversion.globalToChunk(highestY) + 1 - minSection;
             }
 
             BitSet skyMask = new BitSet();
@@ -238,84 +258,32 @@ public class LightingChunk extends DynamicChunk {
             BitSet emptyBlockMask = new BitSet();
             List<byte[]> skyLights = new ArrayList<>();
             List<byte[]> blockLights = new ArrayList<>();
-
-            int chunkMin = instance.getCachedDimensionType().minY();
-            int highestNeighborBlock = instance.getCachedDimensionType().minY();
-            for (int i = -1; i <= 1; i++) {
-                for (int j = -1; j <= 1; j++) {
-                    Chunk neighborChunk = instance.getChunk(chunkX + i, chunkZ + j);
-                    if (neighborChunk == null) continue;
-
-                    if (neighborChunk instanceof LightingChunk light) {
-                        light.lockReadLock();
-                        try {
-                            highestNeighborBlock = Math.max(highestNeighborBlock, light.getOcclusionData().highestBlock);
-                        } finally {
-                            light.unlockReadLock();
-                        }
-                    }
-                }
+            for (int i = 0; i < sections.size(); i++) {
+                final Section section = sections.get(i);
+                // The packet starts with the section below the world
+                if (i < skySections && (requiredFullChunk || section.skyLight().requiresSend()))
+                    addLight(section.skyLight(), i + 1, skyMask, emptySkyMask, skyLights);
+                if (requiredFullChunk || section.blockLight().requiresSend())
+                    addLight(section.blockLight(), i + 1, blockMask, emptyBlockMask, blockLights);
             }
 
-            int index = 0;
-            for (Section section : sections) {
-                boolean wasUpdatedBlock = false;
-                boolean wasUpdatedSky = false;
-
-                if (section.blockLight().requiresUpdate()) {
-                    relightSection(instance, this.chunkX, index + minSection, chunkZ, LightType.BLOCK);
-                    wasUpdatedBlock = true;
-                } else if (requiredFullChunk || section.blockLight().requiresSend()) {
-                    wasUpdatedBlock = true;
-                }
-
-                if (section.skyLight().requiresUpdate()) {
-                    relightSection(instance, this.chunkX, index + minSection, chunkZ, LightType.SKY);
-                    wasUpdatedSky = true;
-                } else if (requiredFullChunk || section.skyLight().requiresSend()) {
-                    wasUpdatedSky = true;
-                }
-
-                final int sectionMinY = index * 16 + chunkMin;
-                index++;
-
-                if (wasUpdatedSky && this.instance.getCachedDimensionType().hasSkylight() && sectionMinY <= highestNeighborBlock + 16) {
-                    final byte[] skyLight = section.skyLight().array();
-
-                    if (skyLight.length != 0 && skyLight != EMPTY_CONTENT) {
-                        skyLights.add(skyLight);
-                        skyMask.set(index);
-                    } else {
-                        emptySkyMask.set(index);
-                    }
-                }
-
-                if (wasUpdatedBlock) {
-                    final byte[] blockLight = section.blockLight().array();
-
-                    if (blockLight.length != 0 && blockLight != EMPTY_CONTENT) {
-                        blockLights.add(blockLight);
-                        blockMask.set(index);
-                    } else {
-                        emptyBlockMask.set(index);
-                    }
-                }
-            }
-
-            LightData lightData = new LightData(skyMask, blockMask,
+            final LightData lightData = new LightData(skyMask, blockMask,
                     emptySkyMask, emptyBlockMask,
                     skyLights, blockLights);
-
-            if (requiredFullChunk) {
-                this.fullLightData = lightData;
-            } else {
-                this.partialLightData = lightData;
-            }
-
-
+            if (!requiredFullChunk) this.partialLightData = lightData;
             return lightData;
         } finally {
             packetGenerationLock.unlock();
+        }
+    }
+
+    private static void addLight(Light light, int index, BitSet mask, BitSet emptyMask, List<byte[]> lights) {
+        final byte[] array = light.array();
+        if (array.length != 0) {
+            mask.set(index);
+            lights.add(array);
+        } else {
+            emptyMask.set(index);
         }
     }
 
@@ -330,90 +298,8 @@ public class LightingChunk extends DynamicChunk {
         }
     }
 
-    private static Set<Chunk> flushQueue(Instance instance, Set<Point> queue, LightType type, QueueType queueType) {
-        Set<Light> sections = ConcurrentHashMap.newKeySet();
-        Set<Point> newQueue = ConcurrentHashMap.newKeySet();
-
-        Set<Chunk> responseChunks = ConcurrentHashMap.newKeySet();
-        List<CompletableFuture<Void>> tasks = new ArrayList<>();
-
-        Light.LightLookup lightLookup = (x, y, z) -> {
-            Chunk chunk = instance.getChunk(x, z);
-            if (chunk == null) return null;
-            if (!(chunk instanceof LightingChunk lighting)) return null;
-            if (y - lighting.getMinSection() < 0 || y - lighting.getMaxSection() >= 0) return null;
-            final Section section = lighting.getSection(y);
-            return switch (type) {
-                case BLOCK -> section.blockLight();
-                case SKY -> section.skyLight();
-            };
-        };
-
-        Light.PaletteLookup paletteLookup = (x, y, z) -> {
-            Chunk chunk = instance.getChunk(x, z);
-            if (chunk == null) return null;
-            if (!(chunk instanceof LightingChunk lighting)) return null;
-            if (y - lighting.getMinSection() < 0 || y - lighting.getMaxSection() >= 0) return null;
-            return chunk.getSection(y).blockPalette();
-        };
-
-        for (Point point : queue) {
-            Chunk chunk = instance.getChunk(point.blockX(), point.blockZ());
-            if (!(chunk instanceof LightingChunk lightingChunk)) continue;
-
-            Section section = chunk.getSection(point.blockY());
-            responseChunks.add(chunk);
-
-            Light light = switch (type) {
-                case BLOCK -> section.blockLight();
-                case SKY -> section.skyLight();
-            };
-
-            final Palette blockPalette = section.blockPalette();
-            CompletableFuture<Void> task = CompletableFuture.runAsync(() -> {
-                try {
-                    final Set<Point> toAdd;
-                    lightingChunk.lockReadLock();
-                    try {
-                        toAdd = switch (queueType) {
-                            case INTERNAL -> light.calculateInternal(blockPalette,
-                                    chunk.getChunkX(), point.blockY(), chunk.getChunkZ(),
-                                    lightingChunk.getOcclusionMap(), chunk.instance.getCachedDimensionType().maxY(),
-                                    lightLookup);
-                            case EXTERNAL -> light.calculateExternal(blockPalette,
-                                    Light.getNeighbors(chunk, point.blockY()),
-                                    lightLookup, paletteLookup);
-                        };
-                    } finally {
-                        lightingChunk.unlockReadLock();
-                    }
-
-                    sections.add(light);
-
-                    light.flip();
-                    newQueue.addAll(toAdd);
-                } catch (Exception e) {
-                    MinecraftServer.getExceptionManager().handleException(e);
-                }
-            }, pool);
-
-            tasks.add(task);
-        }
-
-        tasks.forEach(CompletableFuture::join);
-
-        if (!newQueue.isEmpty()) {
-            var newResponse = flushQueue(instance, newQueue, type, QueueType.EXTERNAL);
-            responseChunks.addAll(newResponse);
-        }
-
-        return responseChunks;
-    }
-
     /**
-     * Forces a relight of the specified chunks.
-     * <p>
-     * This method is used to force a relight of the specified chunks.
+     * Forces a relight of the specified chunks, and of the chunks around them which their light can reach.
      * <p>
      * This method is thread-safe and can be called from any thread.
      *
@@ -422,132 +308,145 @@ public class LightingChunk extends DynamicChunk {
      * @return the chunks which have been relighted
      */
     public static List<Chunk> relight(Instance instance, Collection<Chunk> chunks) {
-        Set<Point> sections = new HashSet<>();
-
+        // Chunks belong to the container, which is what calculations synchronize on
+        if (instance instanceof SharedInstance shared) return relight(shared.getInstanceContainer(), chunks);
         synchronized (instance) {
+            Set<LightingChunk> affected = new HashSet<>();
             for (Chunk chunk : chunks) {
-                if (!(chunk instanceof LightingChunk lighting)) continue;
-                for (int sectionIndex = chunk.minSection; sectionIndex < chunk.maxSection; sectionIndex++) {
-                    Section section = chunk.getSection(sectionIndex);
-                    section.invalidate();
-                    sections.add(new Vec(chunk.getChunkX(), sectionIndex, chunk.getChunkZ()));
+                if (chunk instanceof LightingChunk lighting) affected.addAll(lighting.nearbyChunks());
+            }
+            List<LightSection> sections = new ArrayList<>();
+            synchronized (instance.lightInvalidationLock) {
+                affected.forEach(LightingChunk::invalidateAllLight);
+            }
+            for (LightingChunk chunk : affected) {
+                for (int sectionY = chunk.minSection; sectionY < chunk.maxSection; sectionY++) {
+                    sections.add(new LightSection(chunk, sectionY));
                 }
-                lighting.invalidate();
             }
-
-            // Expand the sections to include nearby sections
-            var blockSections = new HashSet<Point>();
-            for (Point point : sections) {
-                blockSections.addAll(getNearbyRequired(instance, point, LightType.BLOCK));
-            }
-
-            var skySections = new HashSet<Point>();
-            for (Point point : sections) {
-                skySections.addAll(getNearbyRequired(instance, point, LightType.SKY));
-            }
-
-            relight(instance, blockSections, LightType.BLOCK);
-            relight(instance, skySections, LightType.SKY);
-
-            var chunksToRelight = new HashSet<Chunk>();
-            for (Point point : blockSections) {
-                chunksToRelight.add(instance.getChunk(point.blockX(), point.blockZ()));
-            }
-
-            for (Point point : skySections) {
-                chunksToRelight.add(instance.getChunk(point.blockX(), point.blockZ()));
-            }
-
-            return new ArrayList<>(chunksToRelight);
+            Set<Chunk> relighted = new HashSet<>(affected);
+            relighted.addAll(relightInvalid(instance, sections, LightType.BLOCK));
+            relighted.addAll(relightInvalid(instance, sections, LightType.SKY));
+            return new ArrayList<>(relighted);
         }
     }
 
-    private static Set<Point> getNearbyRequired(Instance instance, Point point, LightType type) {
-        Set<Point> collected = new HashSet<>();
-        collected.add(point);
-
-        int highestRegionPoint = instance.getCachedDimensionType().minY() - 1;
-
-        for (int x = point.blockX() - 1; x <= point.blockX() + 1; x++) {
-            for (int z = point.blockZ() - 1; z <= point.blockZ() + 1; z++) {
-                Chunk chunkCheck = instance.getChunk(x, z);
-                if (chunkCheck == null) continue;
-
-                if (chunkCheck instanceof LightingChunk lighting) {
-                    lighting.lockReadLock();
-                    try {
-                        highestRegionPoint = Math.max(highestRegionPoint, lighting.getOcclusionData().highestBlock);
-                    } finally {
-                        lighting.unlockReadLock();
-                    }
-                }
-            }
-        }
-
-        for (int x = point.blockX() - 1; x <= point.blockX() + 1; x++) {
-            for (int z = point.blockZ() - 1; z <= point.blockZ() + 1; z++) {
-                Chunk chunkCheck = instance.getChunk(x, z);
-                if (chunkCheck == null) continue;
-
-                for (int y = point.blockY() - 1; y <= point.blockY() + 1; y++) {
-                    Point sectionPosition = new Vec(x, y, z);
-                    int sectionHeight = instance.getCachedDimensionType().minY() + 16 * y;
-                    if ((sectionHeight + 16) > highestRegionPoint && type == LightType.SKY) continue;
-
-                    if (sectionPosition.blockY() < chunkCheck.getMaxSection() && sectionPosition.blockY() >= chunkCheck.getMinSection()) {
-                        Section s = chunkCheck.getSection(sectionPosition.blockY());
-                        if (type == LightType.BLOCK && !s.blockLight().requiresUpdate()) continue;
-                        if (type == LightType.SKY && !s.skyLight().requiresUpdate()) continue;
-
-                        collected.add(sectionPosition);
-                    }
-                }
-            }
-        }
-
-        return collected;
+    static void relightSection(Instance instance, int chunkX, int sectionY, int chunkZ) {
+        relightSection(instance, chunkX, sectionY, chunkZ, LightType.BLOCK);
+        relightSection(instance, chunkX, sectionY, chunkZ, LightType.SKY);
     }
 
-    private static Set<Point> collectRequiredNearby(Instance instance, Point point, LightType type) {
-        final Set<Point> found = new HashSet<>();
-        final ArrayDeque<Point> toCheck = new ArrayDeque<>();
+    static void relightSection(Instance instance, int chunkX, int sectionY, int chunkZ, LightType type) {
+        if (instance.getChunk(chunkX, chunkZ) instanceof LightingChunk chunk)
+            relightInvalid(instance, List.of(new LightSection(chunk, sectionY)), type);
+    }
 
-        toCheck.add(point);
-        found.add(point);
+    /**
+     * Computes the light of the given sections if they are invalid, together with all invalid sections connected to them.
+     *
+     * @return the chunks whose light changed
+     */
+    private static Set<Chunk> relightInvalid(Instance instance, Collection<LightSection> sections, LightType type) {
+        synchronized (instance) {
+            final Set<LightSection> invalid = claimInvalid(instance, sections, type);
+            final Set<LightSection> visited = new HashSet<>(invalid);
+            forEachParallel(invalid, section -> section.calculateInternal(type));
 
-        while (!toCheck.isEmpty()) {
-            final Point current = toCheck.poll();
-            final Set<Point> nearby = getNearbyRequired(instance, current, type);
-            nearby.forEach(p -> {
-                if (!found.contains(p)) {
-                    found.add(p);
-                    toCheck.add(p);
-                }
-            });
+            Set<LightSection> queue = invalid;
+            while (!queue.isEmpty()) {
+                final Set<LightSection> next = ConcurrentHashMap.newKeySet();
+                forEachParallel(queue, section -> section.calculateExternal(type, next));
+                visited.addAll(next);
+                queue = next;
+            }
+
+            final Set<Chunk> chunks = new HashSet<>();
+            for (LightSection section : visited) {
+                section.light(type).publish();
+                chunks.add(section.chunk);
+            }
+            return chunks;
         }
+    }
 
+    private static Set<LightSection> claimInvalid(Instance instance, Collection<LightSection> sections, LightType type) {
+        final Set<LightSection> found = new HashSet<>();
+        final ArrayDeque<LightSection> queue = new ArrayDeque<>(sections);
+        synchronized (instance.lightInvalidationLock) {
+            while (!queue.isEmpty()) {
+                final LightSection section = queue.poll();
+                if (!section.light(type).startUpdate()) continue;
+                found.add(section);
+                for (Direction direction : DIRECTIONS) {
+                    final LightSection neighbor = section.neighbor(direction);
+                    if (neighbor != null) queue.add(neighbor);
+                }
+            }
+        }
         return found;
     }
 
-    static Set<Chunk> relightSection(Instance instance, int chunkX, int sectionY, int chunkZ) {
-        var res = new HashSet<>(relightSection(instance, chunkX, sectionY, chunkZ, LightType.BLOCK));
-        res.addAll(relightSection(instance, chunkX, sectionY, chunkZ, LightType.SKY));
-        return res;
-    }
-
-    private static Set<Chunk> relightSection(Instance instance, int chunkX, int sectionY, int chunkZ, LightType type) {
-        Chunk c = instance.getChunk(chunkX, chunkZ);
-        if (c == null) return Set.of();
-        if (!(c instanceof LightingChunk)) return Set.of();
-
-        synchronized (instance) {
-            Set<Point> collected = collectRequiredNearby(instance, new Vec(chunkX, sectionY, chunkZ), type);
-            return relight(instance, collected, type);
+    private static void forEachParallel(Collection<LightSection> sections, Consumer<LightSection> action) {
+        final List<CompletableFuture<Void>> tasks = new ArrayList<>(sections.size());
+        for (LightSection section : sections) {
+            tasks.add(CompletableFuture.runAsync(() -> {
+                section.chunk.lockReadLock();
+                try {
+                    action.accept(section);
+                } catch (Exception e) {
+                    MinecraftServer.getExceptionManager().handleException(e);
+                } finally {
+                    section.chunk.unlockReadLock();
+                }
+            }, POOL));
         }
+        tasks.forEach(CompletableFuture::join);
     }
 
-    private static Set<Chunk> relight(Instance instance, Set<Point> queue, LightType type) {
-        return flushQueue(instance, queue, type, QueueType.INTERNAL);
+    private record LightSection(LightingChunk chunk, int sectionY) {
+        Palette blockPalette() {
+            return chunk.getSection(sectionY).blockPalette();
+        }
+
+        Light light(LightType type) {
+            final Section section = chunk.getSection(sectionY);
+            return switch (type) {
+                case SKY -> section.skyLight();
+                case BLOCK -> section.blockLight();
+            };
+        }
+
+        @Nullable LightSection neighbor(Direction direction) {
+            final int neighborY = sectionY + direction.normalY();
+            if (neighborY < chunk.minSection || neighborY >= chunk.maxSection) return null;
+            if (direction.normalY() != 0) return new LightSection(chunk, neighborY);
+            final Chunk neighbor = chunk.instance.getChunk(chunk.chunkX + direction.normalX(), chunk.chunkZ + direction.normalZ());
+            return neighbor instanceof LightingChunk lighting ? new LightSection(lighting, neighborY) : null;
+        }
+
+        void calculateInternal(LightType type) {
+            light(type).calculateInternal(blockPalette(), sectionY, chunk.getOcclusionMap());
+        }
+
+        void calculateExternal(LightType type, Set<LightSection> next) {
+            // Directions and block faces share their order
+            final @Nullable LightSection[] neighbors = new LightSection[DIRECTIONS.length];
+            final @Nullable Light[] lights = new Light[DIRECTIONS.length];
+            final @Nullable Palette[] palettes = new Palette[DIRECTIONS.length];
+            for (Direction direction : DIRECTIONS) {
+                final int i = direction.ordinal();
+                final LightSection neighbor = neighbor(direction);
+                if (neighbor == null) continue;
+                neighbors[i] = neighbor;
+                lights[i] = neighbor.light(type);
+                palettes[i] = neighbor.blockPalette();
+            }
+            final int brighter = light(type).calculateExternal(blockPalette(), lights, palettes);
+            for (int i = 0; i < neighbors.length; i++) {
+                final LightSection neighbor = neighbors[i];
+                if (neighbor != null && (brighter & (1 << i)) != 0) next.add(neighbor);
+            }
+        }
     }
 
     @Override
@@ -562,8 +461,5 @@ public class LightingChunk extends DynamicChunk {
     @Override
     public boolean isLoaded() {
         return super.isLoaded() && doneInit;
-    }
-
-    protected record OcclusionData(int highestBlock, int[] occlusionMap) {
     }
 }

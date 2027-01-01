@@ -1,16 +1,13 @@
 package net.minestom.server.instance.light;
 
-import net.minestom.server.coordinate.BlockVec;
-import net.minestom.server.coordinate.Point;
-import net.minestom.server.instance.Chunk;
 import net.minestom.server.instance.palette.Palette;
-import net.minestom.server.utils.Direction;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Set;
-
-public interface Light {
+/**
+ * Light of a single section, either from the sky or from blocks.
+ */
+public sealed interface Light permits SectionLight {
     static Light sky() {
         return new SkyLight();
     }
@@ -19,60 +16,60 @@ public interface Light {
         return new BlockLight();
     }
 
+    /**
+     * Returns whether the light changed since this method was last called.
+     */
     boolean requiresSend();
 
+    /**
+     * Returns the light levels, or an empty array if there is no light. Must not be modified.
+     */
     @ApiStatus.Internal
     byte[] array();
-
-    void flip();
 
     int getLevel(int x, int y, int z);
 
     void invalidate();
 
+    /**
+     * Returns whether the visible light is outdated, including while it is being calculated.
+     */
     boolean requiresUpdate();
+
+    /**
+     * Claims this section for a calculation if it is outdated. Must be followed by {@link #publish()}.
+     *
+     * @return false if there is nothing to update
+     */
+    @ApiStatus.Internal
+    boolean startUpdate();
 
     void set(byte[] copyArray);
 
+    /**
+     * Restarts the calculation with only the light originating from this section.
+     *
+     * @param blockPalette the blocks of this section
+     * @param sectionY     the section coordinate
+     * @param heightmap    the lowest y reached by direct sky light in each column
+     */
     @ApiStatus.Internal
-    Set<Point> calculateInternal(Palette blockPalette,
-                                 int chunkX, int chunkY, int chunkZ,
-                                 int[] heightmap, int maxY,
-                                 LightLookup lightLookup);
+    void calculateInternal(Palette blockPalette, int sectionY, int[] heightmap);
 
+    /**
+     * Pulls in light from the neighbors.
+     *
+     * @param blockPalette     the blocks of this section
+     * @param neighbors        the light of the neighbors, indexed by face
+     * @param neighborPalettes the blocks of the neighbors, indexed by face
+     * @return a bitmask of the faces behind which the neighbor may now receive more light
+     */
     @ApiStatus.Internal
-    Set<Point> calculateExternal(Palette blockPalette,
-                                 Point[] neighbors,
-                                 LightLookup lightLookup,
-                                 PaletteLookup paletteLookup);
+    int calculateExternal(Palette blockPalette, @Nullable Light[] neighbors, @Nullable Palette[] neighborPalettes);
 
+    /**
+     * Makes the calculated light visible.
+     */
     @ApiStatus.Internal
-    static Point[] getNeighbors(Chunk chunk, int sectionY) {
-        final int chunkX = chunk.getChunkX(), chunkZ = chunk.getChunkZ();
-
-        Point[] links = new BlockVec[LightCompute.DIRECTIONS.length];
-        for (Direction direction : LightCompute.DIRECTIONS) {
-            final int x = chunkX + direction.normalX();
-            final int z = chunkZ + direction.normalZ();
-            final int y = sectionY + direction.normalY();
-
-            Chunk foundChunk = chunk.getInstance().getChunk(x, z);
-            if (foundChunk == null) continue;
-            if (y - foundChunk.getMinSection() > foundChunk.getMaxSection() || y - foundChunk.getMinSection() < 0)
-                continue;
-
-            links[direction.ordinal()] = new BlockVec(foundChunk.getChunkX(), y, foundChunk.getChunkZ());
-        }
-        return links;
-    }
-
-    @FunctionalInterface
-    interface LightLookup {
-        @Nullable Light light(int x, int y, int z);
-    }
-
-    @FunctionalInterface
-    interface PaletteLookup {
-        @Nullable Palette palette(int x, int y, int z);
-    }
+    void publish();
 }
