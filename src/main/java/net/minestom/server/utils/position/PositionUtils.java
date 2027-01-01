@@ -23,7 +23,7 @@ public final class PositionUtils {
     }
 
     public static float getLookPitch(double dx, double dy, double dz) {
-        final double radians = -Math.atan2(dy, Math.max(Math.abs(dx), Math.abs(dz)));
+        final double radians = -Math.atan2(dy, Math.sqrt(dx * dx + dz * dz));
         return (float) Math.toDegrees(radians);
     }
 
