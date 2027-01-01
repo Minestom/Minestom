@@ -326,7 +326,7 @@ public class LeftClickIntegrationTest {
         // Perform shift click on slot 36
         shiftClick(player, 36);
 
-        // Assert that the item successfully lands in slot 0
+        // Assert that the item lands in the last free hotbar slot
         assertEquals(ItemStack.of(Material.IRON_HELMET), inventory.getItemStack(0));
         assertEquals(ItemStack.AIR, inventory.getItemStack(36));
     }
@@ -368,6 +368,61 @@ public class LeftClickIntegrationTest {
         return ItemStack.builder(Material.DIAMOND).set(DataComponents.EQUIPPABLE,
                 new Equippable(EquipmentSlot.HELMET, Equippable.DEFAULT_EQUIP_SOUND, null, null, allowedEntities,
                         true, true, true, true, true, Equippable.DEFAULT_SHEARING_SOUND)).build();
+    }
+
+    @Test
+    public void shiftClickWindowItemOverflowsHotbarIntoInventory(Env env) {
+        var instance = env.createFlatInstance();
+        var player = env.createPlayer(instance, new Pos(0, 40, 0));
+        var inventory = new Inventory(InventoryType.HOPPER, "test");
+        player.openInventory(inventory);
+        var playerInventory = player.getInventory();
+
+        for (int i = 0; i < 8; i++) {
+            playerInventory.setItemStack(i, ItemStack.of(Material.BRICK));
+        }
+        playerInventory.setItemStack(8, ItemStack.of(Material.DIAMOND, 60));
+        inventory.setItemStack(0, ItemStack.of(Material.DIAMOND, 10));
+
+        shiftClickOpenInventory(player, 0);
+
+        assertEquals(ItemStack.AIR, inventory.getItemStack(0));
+        assertEquals(ItemStack.of(Material.DIAMOND, 64), playerInventory.getItemStack(8));
+        assertEquals(ItemStack.of(Material.DIAMOND, 6), playerInventory.getItemStack(35));
+    }
+
+    @Test
+    public void shiftClickCraftingGridMovesIntoMainInventoryFirst(Env env) {
+        var instance = env.createFlatInstance();
+        var player = env.createPlayer(instance, new Pos(0, 40, 0));
+        var inventory = new Inventory(InventoryType.CRAFTING, "test");
+        player.openInventory(inventory);
+        inventory.setItemStack(1, ItemStack.of(Material.DIAMOND));
+
+        shiftClickOpenInventory(player, 1);
+
+        assertEquals(ItemStack.AIR, inventory.getItemStack(1));
+        assertEquals(ItemStack.of(Material.DIAMOND), player.getInventory().getItemStack(9));
+        assertEquals(ItemStack.AIR, player.getInventory().getItemStack(0));
+    }
+
+    @Test
+    public void shiftClickCraftingResultOverflowsHotbarIntoInventory(Env env) {
+        var instance = env.createFlatInstance();
+        var player = env.createPlayer(instance, new Pos(0, 40, 0));
+        var inventory = player.getInventory();
+
+        for (int i = 0; i < 8; i++) {
+            inventory.setItemStack(i, ItemStack.of(Material.BRICK));
+        }
+        inventory.setItemStack(8, ItemStack.of(Material.DIAMOND, 60));
+        inventory.setItemStack(36, ItemStack.of(Material.DIAMOND, 10));
+
+        shiftClick(player, 36);
+
+        assertEquals(ItemStack.AIR, inventory.getItemStack(36));
+        assertEquals(ItemStack.of(Material.DIAMOND, 64), inventory.getItemStack(8));
+        assertEquals(ItemStack.of(Material.DIAMOND, 6), inventory.getItemStack(35));
     }
 
     private static void shiftClickOpenInventory(Player player, int slot) {

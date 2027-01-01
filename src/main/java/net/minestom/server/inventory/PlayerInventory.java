@@ -240,48 +240,27 @@ public non-sealed class PlayerInventory extends AbstractInventory {
             clickResult = clickProcessor.shiftClick(
                     this, this,
                     9, INNER_INVENTORY_SIZE, 1,
+                    0, 9, 1,
                     player, slot, clicked, cursor
             );
-
-            if (clickResult.isCancel()) {
-                clickResult = clickProcessor.shiftClick(
-                        this, this,
-                        0, 9, 1,
-                        player, slot, clicked, cursor
-                );
-            }
         } else if (craftingGridClick) {
             // CASE: shift-clicking an item from the crafting grid into your inventory
             // we want to prioritize the inventory from left-to-right and then the hotbar from left-to-right
             clickResult = clickProcessor.shiftClick(
                     this, this,
                     9, INNER_INVENTORY_SIZE, 1,
+                    0, 9, 1,
                     player, slot, clicked, cursor
             );
-
-            if (clickResult.isCancel()) {
-                clickResult = clickProcessor.shiftClick(
-                        this, this,
-                        0, 9, 1,
-                        player, slot, clicked, cursor
-                );
-            }
         } else if (craftingResultClick) {
             // CASE: shift-clicking an item from the crafting grid result into your inventory
-            // we want to prioritize the hotbar from right-to-left and then the inventory from right-to-left
+            // Prioritize the hotbar from right-to-left and then the inventory from right-to-left.
             clickResult = clickProcessor.shiftClick(
                     this, this,
                     8, -1, -1,
+                    INNER_INVENTORY_SIZE - 1, 8, -1,
                     player, slot, clicked, cursor
             );
-
-            if (clickResult.isCancel()) {
-                clickResult = clickProcessor.shiftClick(
-                        this, this,
-                        INNER_INVENTORY_SIZE - 1, 8, -1,
-                        player, slot, clicked, cursor
-                );
-            }
         } else {
             // CASE: shift-clicking an item in the hotbar or inventory
             clickResult = clickProcessor.shiftClick(
