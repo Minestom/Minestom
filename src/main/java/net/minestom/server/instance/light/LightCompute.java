@@ -46,7 +46,7 @@ public final class LightCompute {
                                                   @Nullable Light[] neighbors, @Nullable Palette[] neighborPalettes) {
         final ShortArrayFIFOQueue queue = new ShortArrayFIFOQueue();
         final int singleValue = blockPalette.singleValue();
-        if (singleValue != -1 && opacity(getBlock(singleValue)) >= 15) return queue;
+        if (singleValue != -1 && opacity(singleValue) >= 15) return queue;
 
         for (BlockFace face : FACES) {
             final Palette neighborPalette = neighborPalettes[face.ordinal()];
@@ -64,10 +64,10 @@ public final class LightCompute {
                     // Every block costs at least one level, skip the block lookups when that already can't help
                     if (neighborLevel - 1 <= currentLevel) continue;
 
-                    final Block blockTo = getBlock(blockPalette, to);
-                    final int level = neighborLevel - opacity(blockTo);
+                    final int stateTo = stateId(blockPalette, to);
+                    final int level = neighborLevel - opacity(stateTo);
                     if (level <= currentLevel) continue;
-                    if (shapeOccludes(getBlock(neighborPalette, from), blockTo, opposite)) continue;
+                    if (occludes(stateId(neighborPalette, from), stateTo, opposite)) continue;
                     queue.enqueue((short) (to | (level << 12)));
                 }
             }
@@ -119,10 +119,10 @@ public final class LightCompute {
                 // Every block costs at least one level, skip the block lookups when that already can't help
                 if (level - 1 <= currentLevel) continue;
 
-                final Block blockTo = getBlock(blockPalette, to);
-                final int newLevel = level - opacity(blockTo);
+                final int stateTo = stateId(blockPalette, to);
+                final int newLevel = level - opacity(stateTo);
                 if (newLevel <= currentLevel) continue;
-                if (shapeOccludes(getBlock(blockPalette, from), blockTo, face)) continue;
+                if (occludes(stateId(blockPalette, from), stateTo, face)) continue;
                 placeLight(light, to, newLevel);
                 queue.enqueue((short) (to | (newLevel << 12)));
             }
@@ -174,25 +174,29 @@ public final class LightCompute {
         return ((value >>> ((index & 1) << 2)) & 0xF);
     }
 
-    private static Block getBlock(Palette palette, int index) {
-        return getBlock(palette.get(index & 15, index >> 8, (index >> 4) & 15));
+    private static int stateId(Palette palette, int index) {
+        return palette.get(index & 15, index >> 8, (index >> 4) & 15);
     }
 
-    @ApiStatus.Internal
-    public static Block getBlock(int stateId) {
+    static Block getBlock(int stateId) {
         return Objects.requireNonNull(Block.fromStateId(stateId));
     }
 
-    private static int opacity(Block block) {
-        return Math.max(1, block.lightBlocked());
+    private static int opacity(int stateId) {
+        return Math.max(1, LightProperties.blocked(stateId));
     }
 
     /**
      * Returns whether sky light stops instead of going straight down from a block into the one below.
      */
     @ApiStatus.Internal
-    public static boolean blocksSky(Block above, Block block) {
-        return block.lightBlocked() != 0 || shapeOccludes(above, block, BlockFace.BOTTOM);
+    public static boolean blocksSky(int stateAbove, int stateId) {
+        return LightProperties.blocked(stateId) != 0 || occludes(stateAbove, stateId, BlockFace.BOTTOM);
+    }
+
+    private static boolean occludes(int stateFrom, int stateTo, BlockFace face) {
+        return (LightProperties.usesShape(stateFrom) || LightProperties.usesShape(stateTo))
+                && shapeOccludes(getBlock(stateFrom), getBlock(stateTo), face);
     }
 
     public static boolean shapeOccludes(Block from, Block to, BlockFace face) {
@@ -201,5 +205,30 @@ public final class LightCompute {
         final Shape fromOcclusion = fromShape ? from.occlusionShape() : Block.AIR.occlusionShape();
         final Shape toOcclusion = toShape ? to.occlusionShape() : Block.AIR.occlusionShape();
         return fromOcclusion.isOccluded(toOcclusion, face);
+    }
+
+    /**
+     * Caches the properties needed for every block that light passes through, in one byte per block state.
+     * Separate class, so that it is only loaded once light is computed.
+     */
+    private static final class LightProperties {
+        private static final int BLOCKED_MASK = 0xF;
+        private static final int USES_SHAPE = 0x10;
+        private static final byte[] PROPERTIES = new byte[Block.statesCount()];
+
+        static {
+            for (int stateId = 0; stateId < PROPERTIES.length; stateId++) {
+                final Block block = getBlock(stateId);
+                PROPERTIES[stateId] = (byte) (block.lightBlocked() | (block.lightUsesShape() ? USES_SHAPE : 0));
+            }
+        }
+
+        static int blocked(int stateId) {
+            return PROPERTIES[stateId] & BLOCKED_MASK;
+        }
+
+        static boolean usesShape(int stateId) {
+            return (PROPERTIES[stateId] & USES_SHAPE) != 0;
+        }
     }
 }
