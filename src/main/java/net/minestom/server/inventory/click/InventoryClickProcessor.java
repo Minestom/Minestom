@@ -138,6 +138,31 @@ public final class InventoryClickProcessor {
         return clickResult;
     }
 
+    public InventoryClickResult shiftClick(AbstractInventory inventory, AbstractInventory targetInventory,
+                                           int firstStart, int firstEnd, int firstStep,
+                                           int secondStart, int secondEnd, int secondStep,
+                                           Player player, int slot,
+                                           ItemStack clicked, ItemStack cursor) {
+        final InventoryClickResult firstResult = shiftClick(
+                inventory, targetInventory,
+                firstStart, firstEnd, firstStep,
+                player, slot, clicked, cursor
+        );
+        if (!firstResult.isCancel() && firstResult.getClicked().isAir()) {
+            return firstResult;
+        }
+
+        final InventoryClickResult secondResult = shiftClick(
+                inventory, targetInventory,
+                secondStart, secondEnd, secondStep,
+                player, slot, firstResult.getClicked(), cursor
+        );
+        if (secondResult.isCancel()) {
+            return firstResult;
+        }
+        return new InventoryClickResult(secondResult.getClicked(), cursor);
+    }
+
     public @Nullable ItemStack dragging(Player player, AbstractInventory inventory,
                                         List<Integer> slots, int button, ItemStack cursor) {
         final int slotLimit = inventory.getSize() + (inventory instanceof PlayerInventory ? 0 : player.getInventory().getSize());

@@ -205,17 +205,20 @@ public non-sealed class Inventory extends AbstractInventory {
 
         InventoryClickResult clickResult;
         if (isInWindow) {
-            // The player shift-clicked an item in this GUI into their inventory.
-            // Prioritize the hotbar (8->0), then their regular inventory (35->9).
-            clickResult = clickProcessor.shiftClick(
-                    this, playerInventory,
-                    8, -1, -1,
-                    player, clickSlot, clicked, cursor);
-
-            if (clickResult.isCancel()) {
+            if (inventoryType == InventoryType.CRAFTING && clickSlot > 0) {
+                // Crafting grid slots move into the main inventory first, then the hotbar.
                 clickResult = clickProcessor.shiftClick(
                         this, playerInventory,
-                        playerInventory.getInnerSize() - 1, -1, -1,
+                        9, playerInventory.getInnerSize(), 1,
+                        0, 9, 1,
+                        player, clickSlot, clicked, cursor);
+            } else {
+                // The player shift-clicked an item in this GUI into their inventory.
+                // Prioritize the hotbar (8->0), then their regular inventory (35->9).
+                clickResult = clickProcessor.shiftClick(
+                        this, playerInventory,
+                        8, -1, -1,
+                        playerInventory.getInnerSize() - 1, 8, -1,
                         player, clickSlot, clicked, cursor);
             }
         } else {

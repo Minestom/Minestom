@@ -26,6 +26,7 @@ import net.minestom.demo.commands.GamemodeCommand;
 import net.minestom.demo.commands.GiveCommand;
 import net.minestom.demo.commands.HealthCommand;
 import net.minestom.demo.commands.HorseCommand;
+import net.minestom.demo.commands.InventoryPredictionTestCommand;
 import net.minestom.demo.commands.KillCommand;
 import net.minestom.demo.commands.LegacyCommand;
 import net.minestom.demo.commands.MinecartCommand;
@@ -107,6 +108,7 @@ public class Main {
         commandManager.register(new BookCommand());
         commandManager.register(new ShootCommand());
         commandManager.register(new HorseCommand());
+        commandManager.register(new InventoryPredictionTestCommand());
         commandManager.register(new EchoCommand());
         commandManager.register(new SummonCommand());
         commandManager.register(new RemoveCommand());
