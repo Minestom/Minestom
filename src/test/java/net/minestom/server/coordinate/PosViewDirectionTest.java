@@ -3,6 +3,8 @@ package net.minestom.server.coordinate;
 import net.minestom.server.utils.Direction;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PosViewDirectionTest {
@@ -28,12 +30,11 @@ public class PosViewDirectionTest {
 
         position = initialPosition.withLookAt(new Pos(48, 36, 48));
         assertEquals(-45f, position.yaw(), EPSILON);
-        assertEquals(4.76f, position.pitch(), EPSILON);
+        assertEquals(3.37f, position.pitch(), EPSILON);
 
         position = initialPosition.withLookAt(new Pos(48, 36, -17));
         assertEquals(-109.50f, position.yaw(), EPSILON);
-        // should have the same pitch as the previous position
-        assertEquals(4.76f, position.pitch(), EPSILON);
+        assertEquals(4.49f, position.pitch(), EPSILON);
 
         position = initialPosition.withLookAt(new Pos(0, 87, 0));
         // looking from below, not checking the yaw
@@ -41,7 +42,20 @@ public class PosViewDirectionTest {
 
         position = initialPosition.withLookAt(new Pos(-25, 42, 4));
         assertEquals(80.90f, position.yaw(), EPSILON);
-        assertEquals(-4.57f, position.pitch(), EPSILON);
+        assertEquals(-4.52f, position.pitch(), EPSILON);
+    }
+
+    @Test
+    public void withLookAtMatchesDirection() {
+        Pos position = new Pos(3, 40, -7);
+        for (Vec delta : List.of(new Vec(10, 10, 10), new Vec(-5, 3, 5), new Vec(48, -4, -17),
+                new Vec(-25, 2, 4), new Vec(10, 5, 0), new Vec(0, -5, -10))) {
+            Vec expected = delta.normalize();
+            Vec direction = position.withLookAt(position.add(delta)).direction();
+            assertEquals(expected.x(), direction.x(), EPSILON);
+            assertEquals(expected.y(), direction.y(), EPSILON);
+            assertEquals(expected.z(), direction.z(), EPSILON);
+        }
     }
 
     /**

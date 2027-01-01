@@ -96,12 +96,11 @@ public class EntityViewDirectionIntegrationTest {
 
         entity.lookAt(new Pos(48, 36, 48));
         assertEquals(-45f, entity.getPosition().yaw(), EPSILON);
-        assertEquals(6.81f, entity.getPosition().pitch(), EPSILON);
+        assertEquals(4.83f, entity.getPosition().pitch(), EPSILON);
 
         entity.lookAt(new Pos(48, 36, -17));
         assertEquals(-109.50f, entity.getPosition().yaw(), EPSILON);
-        // should have the same pitch as the previous position
-        assertEquals(6.81f, entity.getPosition().pitch(), EPSILON);
+        assertEquals(6.43f, entity.getPosition().pitch(), EPSILON);
 
         entity.lookAt(new Pos(0, 87, 0));
         // looking from below, not checking the yaw
@@ -180,12 +179,12 @@ public class EntityViewDirectionIntegrationTest {
         e2.teleport(new Pos(-16, 40, -16)).join();
         e1.lookAt(e2);
         assertEquals(135f, e1.getPosition().yaw(), EPSILON);
-        assertEquals(3.91f, e1.getPosition().pitch(), EPSILON);
+        assertEquals(2.77f, e1.getPosition().pitch(), EPSILON);
 
         e2.teleport(new Pos(8, 50, -32)).join();
         e1.lookAt(e2);
         assertEquals(-165.96f, e1.getPosition().yaw(), EPSILON);
-        assertEquals(-15.54f, e1.getPosition().pitch(), EPSILON);
+        assertEquals(-15.11f, e1.getPosition().pitch(), EPSILON);
 
         e2.teleport(new Pos(0, 30, -2)).join();
         e1.lookAt(e2);
