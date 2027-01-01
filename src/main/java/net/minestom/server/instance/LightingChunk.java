@@ -206,17 +206,17 @@ public class LightingChunk extends DynamicChunk {
     }
 
     private int computeOcclusionHeight(int x, int z, int startY) {
-        int above = Block.AIR.stateId();
+        Block above = Block.AIR;
         for (int sectionY = CoordConversion.globalToChunk(startY); sectionY >= minSection; sectionY--) {
             final Palette palette = getSection(sectionY).blockPalette();
             if (palette.isEmpty()) {
-                above = Block.AIR.stateId();
+                above = Block.AIR;
                 continue;
             }
             for (int y = CHUNK_SECTION_SIZE - 1; y >= 0; y--) {
-                final int stateId = palette.get(x, y, z);
-                if (LightCompute.blocksSky(above, stateId)) return sectionY * CHUNK_SECTION_SIZE + y + 1;
-                above = stateId;
+                final Block block = LightCompute.getBlock(palette.get(x, y, z));
+                if (LightCompute.blocksSky(above, block)) return sectionY * CHUNK_SECTION_SIZE + y + 1;
+                above = block;
             }
         }
         return minSection * CHUNK_SECTION_SIZE;
